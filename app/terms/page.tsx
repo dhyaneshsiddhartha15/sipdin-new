@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import PolicyPage from "@/components/policy/PolicyPage";
+import { TERMS_SECTIONS, TERMS_EFFECTIVE, TERMS_INTRO } from "@/lib/terms";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | SIDPIN Digital",
+  description:
+    "Terms for using sidpin.digital and buying SIDPIN Digital's creative production, digital marketing, website and branding services.",
+};
+
+export default function TermsPage() {
+  return (
+    <>
+      <Navbar />
+      <PolicyPage
+        eyebrow="Legal"
+        title="Terms of Service"
+        effective={TERMS_EFFECTIVE}
+        intro={TERMS_INTRO}
+        sections={TERMS_SECTIONS}
+      />
+      <Footer />
+    </>
+  );
+}
