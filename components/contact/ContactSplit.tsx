@@ -246,8 +246,8 @@ export default function ContactSplit() {
             </h2>
           </div>
           <p className="font-['Inter'] text-[15px] text-fg-2 max-w-xl">
-            First Floor, Birla Farm, Haripur Kalan, Haridwar, Motichur Range,
-            Uttarakhand 249205
+            1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan,
+            Rishikesh, Dehradun, Uttarakhand 249205, India
           </p>
         </div>
         <div className="overflow-hidden rounded-2xl border border-line shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">
