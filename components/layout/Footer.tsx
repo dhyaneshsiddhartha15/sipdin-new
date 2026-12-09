@@ -167,8 +167,8 @@ export default function Footer() {
               <div className="flex items-start gap-3 max-w-sm">
                 <MapPin size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-[#6E8CFF]" />
                 <address className="font-['Inter'] text-[14px] not-italic text-white/70 leading-relaxed">
-                  First Floor, Birla Farm, Haripur Kalan, Haridwar,
-                  <br className="hidden sm:block" /> Motichur Range, Uttarakhand 249205
+                  1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan,
+                  <br className="hidden sm:block" /> Rishikesh, Dehradun, Uttarakhand 249205, India
                 </address>
               </div>
               <div className="flex items-center gap-3">
@@ -183,8 +183,23 @@ export default function Footer() {
               <p className="font-['Inter'] text-[13px] text-white/60 pt-3 border-t border-white/10">
                 © 2026 SIDPIN Digital. All rights reserved.
                 <br />
-                hello@sidpin.com
+                Udyam Reg. No. UDYAM-UK-05-0104688
+                <br />
+                <a href="mailto:sidpindigital@gmail.com" className="hover:text-white transition-colors">
+                  sidpindigital@gmail.com
+                </a>
               </p>
+              <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1 font-['Inter'] text-[13px] text-white/60">
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  Terms of Service
+                </Link>
+                <Link href="/fair-usage-policy" className="hover:text-white transition-colors">
+                  Fair Usage Policy
+                </Link>
+              </nav>
             </div>
           </div>
         </div>
