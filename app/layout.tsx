@@ -38,6 +38,11 @@ const dancingScript = Dancing_Script({
 export const metadata: Metadata = {
   title: "SIDPIN Digital | Stories That Move Brands Forward",
   description: "We create cinematic content, digital experiences, and growth systems that help modern brands stand out, connect, and grow.",
+  verification: {
+    other: {
+      "facebook-domain-verification": "qcxm2f0wjta3t5s0hw8n53dumc7tvn",
+    },
+  },
 };
 
 export default function RootLayout({
