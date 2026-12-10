@@ -98,7 +98,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     body: [
       { type: "p", text: "We share personal data only when needed, and only with:" },
       { type: "ul", items: [
-        "Service providers who help us run SidPin, such as our CRM (Zoho), payment partner (Razorpay), messaging platform (Meta / WhatsApp), cloud storage (Google), website hosting, and AI provider. They may use your data only to provide their service to us.",
+        "Service providers who help us run SidPin, such as hosting for our website and our own CRM (Vercel and Hostinger), payment partner (Razorpay), messaging platform (Meta / WhatsApp), cloud storage (Google), and AI provider (Anthropic). They may use your data only to provide their service to us.",
         "Professional advisers such as our accountants and lawyers, when required.",
         "Government or legal authorities, when the law requires it.",
       ] },
