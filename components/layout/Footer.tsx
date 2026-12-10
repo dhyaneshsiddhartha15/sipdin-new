@@ -199,6 +199,15 @@ export default function Footer() {
                 <Link href="/fair-usage-policy" className="hover:text-white transition-colors">
                   Fair Usage Policy
                 </Link>
+                <Link href="/pay" className="hover:text-white transition-colors">
+                  Pay an Invoice
+                </Link>
+                <Link href="/refund-policy" className="hover:text-white transition-colors">
+                  Refund Policy
+                </Link>
+                <Link href="/shipping-delivery-policy" className="hover:text-white transition-colors">
+                  Shipping &amp; Delivery
+                </Link>
               </nav>
             </div>
           </div>
