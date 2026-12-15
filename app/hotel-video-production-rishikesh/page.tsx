@@ -66,7 +66,7 @@ const STEPS = [
 
 const FAQ = [
   { q: "What changes the price?", a: "The number of rooms and locations, shoot days, models, travel and how many finished videos you need. For anything bigger than the three options, we visit or talk first and then quote." },
-  { q: "Is GST included?", a: "No. The prices shown are before GST. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the quote." },
+  { q: "Is GST added?", a: "No. Sidpin Digital is not registered for GST at present, so no tax is added. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the quote." },
   { q: "Can you shoot while guests are staying?", a: "Yes. We plan around check-in and check-out, and we do not film guests without their permission." },
   { q: "Do you fly a drone?", a: "Where it is allowed and the weather is safe. Some places near the river and the hills need permission, so we check before promising it." },
   { q: "Can you post the videos for us too?", a: "Yes. Monthly social media and ads are separate services. Ask us and we will quote them separately." },
@@ -124,7 +124,7 @@ export default function HotelVideoPage() {
         <section className="bg-surface-2" id="prices">
           <div className="mx-auto max-w-[1120px] px-6 py-16 md:px-10 md:py-24">
             <h2 className="text-[30px] font-semibold tracking-tight md:text-[44px]" style={HEAD}>What a hotel video shoot costs</h2>
-            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-fg-2">These are starting prices, before GST. If your property needs more, talk to us and we will quote for it.</p>
+            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-fg-2">These are starting prices. If your property needs more, talk to us and we will quote for it.</p>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {PRICES.map((p) => (
                 <div key={p.name} className="rounded-3xl border border-line bg-surface p-7">
