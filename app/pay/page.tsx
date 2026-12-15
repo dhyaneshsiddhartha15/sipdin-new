@@ -11,11 +11,12 @@ import Footer from "@/components/layout/Footer";
  */
 
 export const metadata: Metadata = {
-  title: "Pay an Invoice | SIDPIN Digital",
-  description: "Pay your SIDPIN Digital invoice online by UPI, card or net banking through Razorpay.",
+  title: "Pay an Invoice | Sidpin Digital",
+  description: "Pay your Sidpin Digital invoice online by UPI, card or net banking through Razorpay.",
+  alternates: { canonical: "/pay" },
 };
 
-// SIDPIN's Razorpay Payment Page ("Pay a SIDPIN Digital invoice"). Override with NEXT_PUBLIC_RAZORPAY_PAYMENT_PAGE_URL if it changes.
+// SIDPIN's Razorpay Payment Page ("Pay a Sidpin Digital invoice"). Override with NEXT_PUBLIC_RAZORPAY_PAYMENT_PAGE_URL if it changes.
 const PAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_PAYMENT_PAGE_URL || "https://rzp.io/rzp/kx5rrgkD";
 const payUrlOk = /^https:\/\/(pages\.razorpay\.com|rzp\.io)\//.test(PAY_URL);
 
@@ -46,7 +47,7 @@ export default function PayPage() {
               Pay an invoice
             </h1>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
-              Pay your SIDPIN Digital invoice online by UPI, debit or credit card, or net banking.
+              Pay your Sidpin Digital invoice online by UPI, debit or credit card, or net banking.
             </p>
           </div>
         </section>

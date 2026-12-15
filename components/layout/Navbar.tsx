@@ -47,15 +47,15 @@ export default function Navbar() {
             background: "#ffffff",
           }}
         >
-          {/* Logo circle — SIDPIN Digital mark */}
+          {/* Logo circle — Sidpin Digital mark */}
           <a
             href="/"
-            aria-label="SIDPIN Digital home"
+            aria-label="Sidpin Digital home"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#4169E1]/20 transition-transform duration-300 hover:rotate-[15deg]"
           >
             <img
               src="/logo-mark.png"
-              alt="SIDPIN Digital"
+              alt="Sidpin Digital"
               className="h-7 w-7 object-contain"
             />
           </a>

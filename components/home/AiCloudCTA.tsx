@@ -3,7 +3,7 @@
 /**
  * AiCloudCTA — premium full-width CTA closing out the AI + Cloud section.
  * Left: badge, gradient headline, copy, CTA pair, feature chips.
- * Right: the robot photo (public/icons/robot.png).
+ * Right: the robot photo (public/icons/robot.webp).
  */
 
 import { useState } from "react";
@@ -185,8 +185,9 @@ export default function AiCloudCTA() {
             <div className="absolute -bottom-16 left-1/2 h-[620px] -translate-x-1/2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/icons/robot.png"
+                src="/icons/robot.webp"
                 alt="AI robot"
+                loading="lazy"
                 className="h-full w-auto max-w-none object-contain"
                 style={{ filter: "drop-shadow(0 25px 50px rgba(77,38,124,0.35))" }}
               />

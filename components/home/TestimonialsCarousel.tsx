@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Play, Pause, Star } from "lucide-react";
 const TESTIMONIALS = [
   {
     id: 1,
-    quote: "SIDPIN Digital transformed our online presence completely. Our organic traffic increased by 450% and our conversion rates have never been better. They truly understand digital marketing.",
+    quote: "Sidpin Digital transformed our online presence completely. Our organic traffic increased by 450% and our conversion rates have never been better. They truly understand digital marketing.",
     author: "Sarah Chen",
     role: "CEO, TechStart Inc.",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face",

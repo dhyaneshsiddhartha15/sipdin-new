@@ -221,7 +221,7 @@ export default function TechMarquee() {
             className="mt-6 max-w-[640px]"
             style={{ fontSize: "20px", lineHeight: 1.55, color: "rgba(255,255,255,0.75)" }}
           >
-            Powering SIDPIN Digital with enterprise-grade technologies across AI, Cloud,
+            Powering Sidpin Digital with enterprise-grade technologies across AI, Cloud,
             Frontend, Backend, DevOps and Data.
           </p>
         </motion.div>

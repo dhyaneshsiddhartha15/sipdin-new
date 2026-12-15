@@ -12,10 +12,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const work = getRecentWorkBySlug(slug);
-  if (!work) return { title: "Recent Work | SIDPIN Digital" };
+  if (!work) return { title: "Recent Work | Sidpin Digital" };
   return {
-    title: `${work.brand} — Social Media Campaign | SIDPIN Digital`,
+    title: `${work.brand} — Social Media Campaign | Sidpin Digital`,
     description: work.intro,
+    alternates: { canonical: `/recent-work/${slug}` },
   };
 }
 

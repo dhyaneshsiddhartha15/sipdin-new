@@ -24,8 +24,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
-  if (!study) return { title: "Case Study | SIDPIN Digital" };
-  return { title: `${study.title} | SIDPIN Digital`, description: study.description };
+  if (!study) return { title: "Case Study | Sidpin Digital" };
+  return { title: `${study.title} | Sidpin Digital`, description: study.description, alternates: { canonical: `/case-studies/${slug}` } };
 }
 
 export default async function CaseStudyPage({

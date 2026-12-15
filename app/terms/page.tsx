@@ -5,9 +5,10 @@ import PolicyPage from "@/components/policy/PolicyPage";
 import { TERMS_SECTIONS, TERMS_EFFECTIVE, TERMS_INTRO } from "@/lib/terms";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | SIDPIN Digital",
+  title: "Terms of Service | Sidpin Digital",
   description:
-    "Terms for using sidpin.digital and buying SIDPIN Digital's creative production, digital marketing, website and branding services.",
+    "Terms for using sidpin.digital and buying Sidpin Digital's creative production, digital marketing, website and branding services.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

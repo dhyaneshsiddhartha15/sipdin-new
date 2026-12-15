@@ -6,9 +6,10 @@ import { getAllCaseStudies } from "@/lib/caseStudies";
 import CaseStudiesBackground from "@/components/case-studies/CaseStudiesBackground";
 
 export const metadata: Metadata = {
-  title: "Case Studies | SIDPIN Digital",
+  title: "Case Studies | Sidpin Digital",
   description:
     "Real results from Sidpin Digital — how we design, build, and grow products and brands. Explore our case studies.",
+  alternates: { canonical: "/case-studies" },
 };
 
 export default function CaseStudiesPage() {

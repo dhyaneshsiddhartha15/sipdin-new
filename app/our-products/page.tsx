@@ -4,9 +4,10 @@ import Footer from "@/components/layout/Footer";
 import ReleaseFeed from "@/components/products/ReleaseFeed";
 
 export const metadata: Metadata = {
-  title: "Our Products | SIDPIN Digital",
+  title: "Our Products | Sidpin Digital",
   description:
     "Stay up-to-date with the latest enhancements across the Sidpin product suite — new features, improvements, and fixes.",
+  alternates: { canonical: "/our-products" },
 };
 
 export default function OurProductsPage() {

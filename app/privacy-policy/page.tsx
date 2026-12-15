@@ -5,9 +5,10 @@ import PolicyPage from "@/components/policy/PolicyPage";
 import { PRIVACY_SECTIONS, PRIVACY_EFFECTIVE, PRIVACY_INTRO } from "@/lib/privacyPolicy";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SIDPIN Digital",
+  title: "Privacy Policy | Sidpin Digital",
   description:
-    "How SIDPIN Digital collects, uses, shares and protects your personal data, including WhatsApp communication and your rights under India's DPDP Act.",
+    "How Sidpin Digital collects, uses, shares and protects your personal data, including WhatsApp communication and your rights under India's DPDP Act.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {

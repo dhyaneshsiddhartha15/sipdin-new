@@ -1,48 +1,32 @@
 /**
- * IndustriesShowcase — bordered card grid of the industries Sidpin serves with AI.
+ * IndustriesShowcase — bordered card grid of the industries Sidpin works with.
  * Centered heading + intro, then a responsive 4-column grid of cards
  * (outline icon · accent title · short description).
  */
 
 import type { LucideIcon } from "lucide-react";
 import {
-  HeartPulse,
-  ShieldCheck,
-  Factory,
-  ShoppingCart,
-  GraduationCap,
-  Utensils,
-  Car,
-  Building2,
-  Gem,
+  BedDouble,
   Dumbbell,
-  UtensilsCrossed,
-  Newspaper,
-  Shirt,
+  Flower2,
+  GraduationCap,
   Plane,
-  Clapperboard,
-  Landmark,
+  ShoppingCart,
+  Store,
+  Utensils,
 } from "lucide-react";
 
 type Industry = { name: string; description: string; icon: LucideIcon };
 
 const INDUSTRIES: Industry[] = [
-  { name: "Healthcare", description: "AI diagnostics, patient analytics, and clinical workflow automation.", icon: HeartPulse },
-  { name: "Insurance", description: "Fraud detection, risk scoring, and claims processing intelligence.", icon: ShieldCheck },
-  { name: "Manufacturing", description: "Predictive maintenance, quality control, and smart factory AI.", icon: Factory },
-  { name: "E-Commerce", description: "Personalised recommendations, dynamic pricing AI, and inventory demand forecasting.", icon: ShoppingCart },
-  { name: "Education", description: "Adaptive learning, intelligent tutoring, and outcome analytics.", icon: GraduationCap },
-  { name: "Restaurant", description: "Smart ordering, inventory AI, and customer experience automation.", icon: Utensils },
-  { name: "Automobile", description: "Connected vehicle AI, sales intelligence, and service analytics.", icon: Car },
-  { name: "Real Estate", description: "Property valuation AI, lead scoring, and market prediction.", icon: Building2 },
-  { name: "Luxury", description: "Personalized experiences, customer insights, and brand engagement.", icon: Gem },
-  { name: "Sports", description: "Performance analytics, fan engagement, and event management.", icon: Dumbbell },
-  { name: "Food & Beverage", description: "Demand forecasting, inventory control, and quality management.", icon: UtensilsCrossed },
-  { name: "News", description: "Content personalisation, audience analytics, and AI-powered publishing automation.", icon: Newspaper },
-  { name: "Fashion & Retail", description: "Trend forecasting, inventory optimization, and AI-driven customer insight.", icon: Shirt },
-  { name: "Tourism", description: "Travel personalization, booking automation, and customer engagement.", icon: Plane },
-  { name: "Media & Entertainment", description: "Content recommendations, audience insights, and distribution automation.", icon: Clapperboard },
-  { name: "Bank", description: "Fraud detection, risk analysis, and financial process automation.", icon: Landmark },
+  { name: "Hotels & Homestays", description: "Room, food and property films, Instagram content, and websites that bring direct enquiries.", icon: BedDouble },
+  { name: "Yoga & Wellness", description: "Course videos, social media and websites for yoga schools, retreats and wellness centres.", icon: Flower2 },
+  { name: "Travel & Tourism", description: "Tour and booking websites, destination videos, and Google and Meta ads.", icon: Plane },
+  { name: "Online Stores", description: "Product photography, Shopify and custom stores, and ads that bring buyers.", icon: ShoppingCart },
+  { name: "Education", description: "Admission campaigns, campus films and websites for schools and institutes.", icon: GraduationCap },
+  { name: "Restaurants & Cafes", description: "Food videos, menus, launch campaigns and local social media.", icon: Utensils },
+  { name: "Gyms & Fitness", description: "Reels, offers and local ads that bring new members.", icon: Dumbbell },
+  { name: "Retail & Local Services", description: "Google Business Profile, local ads and simple systems so no enquiry is missed.", icon: Store },
 ];
 
 export default function IndustriesShowcase() {
@@ -55,17 +39,16 @@ export default function IndustriesShowcase() {
             className="font-semibold leading-[1.1] tracking-tight text-fg"
             style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "clamp(30px, 4vw, 46px)" }}
           >
-            Industries We Serve with AI{" "}
-            <span className="text-fg-2">Development Solutions</span>
+            Businesses We Help{" "}
+            <span className="text-fg-2">Get Seen and Get Enquiries</span>
           </h2>
           <p
             className="mx-auto mt-5 max-w-[680px] text-[15px] leading-relaxed text-fg-2 md:text-[16px]"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
-            SIDPIN Digital delivers AI development, machine learning, and custom SaaS
-            solutions across 16+ industries — helping enterprises in healthcare, fintech,
-            manufacturing, e-commerce, education, and more automate operations, reduce
-            costs, and accelerate growth.
+            Sidpin Digital is a creative and digital studio near Haridwar and Rishikesh.
+            We make brand films and reels, run Google and Meta ads, and build websites for
+            businesses across Uttarakhand and beyond.
           </p>
         </div>
 

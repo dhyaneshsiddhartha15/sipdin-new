@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 const WHATSAPP_URL =
   "https://wa.me/917453869244?text=" +
   encodeURIComponent(
-    "Hi SIDPIN Digital! I'm interested in your services. Can we talk?"
+    "Hi Sidpin Digital! I'm interested in your services. Can we talk?"
   );
 
 const WaIcon = ({ size = 22, color = "#ffffff" }: { size?: number; color?: string }) => (
@@ -52,7 +52,7 @@ export default function WhatsAppButton() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-mark.png"
-                  alt="SIDPIN Digital"
+                  alt="Sidpin Digital"
                   className="w-9 h-9 object-contain"
                 />
               </span>
@@ -81,7 +81,7 @@ export default function WhatsAppButton() {
         type="button"
         suppressHydrationWarning
         onClick={() => setOpen((o) => !o)}
-        aria-label="Chat with SIDPIN Digital on WhatsApp"
+        aria-label="Chat with Sidpin Digital on WhatsApp"
         aria-expanded={open}
         className="group relative flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-6 py-3.5 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
       >

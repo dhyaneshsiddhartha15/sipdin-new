@@ -70,7 +70,7 @@ export default function WhyChoosePartner() {
       <div className="max-w-[1200px] mx-auto">
         {/* Heading */}
         <span className="font-['Geist'] text-xs font-medium text-[#6E8CFF] tracking-[0.3em] uppercase mb-4 block">
-          Why Choose SIDPIN Digital As Your
+          Why Choose Sidpin Digital As Your
         </span>
         <h2 className="font-['Hanken_Grotesk'] text-[36px] md:text-[48px] font-medium mb-14">
           Best Digital Marketing Partner

@@ -96,7 +96,7 @@ export default function WhyChooseSidpin() {
                 marginBottom: "24px",
               }}
             >
-              Why Choose SIDPIN Digital
+              Why Choose Sidpin Digital
             </span>
 
             <h2

@@ -50,7 +50,7 @@ export default function CampaignTypes() {
             </span>
           </h2>
           <p className="font-['Inter'] text-[16px] leading-[1.8] text-[#555555] max-w-[560px] mx-auto">
-            Unleash the power of performance marketing with SIDPIN Digital. Our
+            Unleash the power of performance marketing with Sidpin Digital. Our
             focused campaigns, utilizing data-driven insights, target and
             engage your audience effectively. Witness real, measurable results
             that drive <span className="text-[#4169E1]">business success</span>.

@@ -6,9 +6,10 @@ import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/studio/Reveal";
 
 export const metadata: Metadata = {
-  title: "About Us | SIDPIN Digital — Built from curiosity. Driven by purpose.",
+  title: "About Us | Creative Studio near Haridwar | Sidpin Digital",
   description:
-    "The story of SIDPIN Digital — how curiosity, a camera, and three people with different strengths grew into a full-service creative and digital studio.",
+    "The story of Sidpin Digital — how curiosity, a camera, and three people with different strengths grew into a full-service creative and digital studio.",
+  alternates: { canonical: "/about" },
 };
 
 const WHATSAPP =
@@ -151,7 +152,7 @@ export default function AboutPage() {
                 In <strong className="font-semibold text-fg">October 2023</strong>, the idea became more serious. Instead of only working on projects for others, we wanted to build something of our own — something that could bring creative production, marketing, technology and strategy together.
               </p>
               <p className="mt-6 text-[clamp(24px,3vw,34px)] font-extrabold tracking-tight" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                <span className="gradient-text">That became SIDPIN Digital.</span>
+                <span className="gradient-text">That became Sidpin Digital.</span>
               </p>
             </div>
           </Reveal>
@@ -263,7 +264,7 @@ export default function AboutPage() {
                   One team. One direction.
                 </p>
                 <p className="mt-3 text-[15px] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                  That is what SIDPIN Digital is building.
+                  That is what Sidpin Digital is building.
                 </p>
               </div>
             </Reveal>
@@ -409,7 +410,7 @@ export default function AboutPage() {
                 <p>From three people trying to figure things out to a team building something they can call their own.</p>
               </div>
               <p className="mt-12 text-[clamp(28px,3.8vw,44px)] font-extrabold tracking-tight" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                <span className="gradient-text">This is SIDPIN Digital.</span>
+                <span className="gradient-text">This is Sidpin Digital.</span>
               </p>
             </Reveal>
           </div>

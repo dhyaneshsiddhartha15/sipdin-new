@@ -10,7 +10,7 @@ export default function ServiceLogoWall() {
     <section className="border-y border-line/40 bg-surface-2/40 px-6 py-14 md:px-[80px]">
       <div className="mx-auto max-w-[1240px]">
         <p className="font-['Geist'] text-center text-[11px] font-medium uppercase tracking-[0.25em] text-fg-2">
-          Brands that trust SIDPIN Digital — 50+ projects across 20+ industries
+          Brands that trust Sidpin Digital — 50+ projects across 20+ industries
         </p>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -23,7 +23,7 @@ export default function ServiceLogoWall() {
                   served as webp instead of shipped whole. */}
               <Image
                 src={`/logos/${encodeURIComponent(file)}`}
-                alt="SIDPIN Digital client logo"
+                alt="Sidpin Digital client logo"
                 fill
                 sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 260px"
                 className="object-contain p-3.5"

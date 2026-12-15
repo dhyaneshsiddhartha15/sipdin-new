@@ -5,9 +5,10 @@ import PolicyPage from "@/components/policy/PolicyPage";
 import { REFUND_SECTIONS, REFUND_EFFECTIVE, REFUND_INTRO } from "@/lib/refundPolicy";
 
 export const metadata: Metadata = {
-  title: "Cancellation and Refund Policy | SIDPIN Digital",
+  title: "Cancellation and Refund Policy | Sidpin Digital",
   description:
-    "How cancellations and refunds work for SIDPIN Digital's services, and how to ask for a refund.",
+    "How cancellations and refunds work for Sidpin Digital's services, and how to ask for a refund.",
+  alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {
