@@ -2,7 +2,7 @@
  * RecentWorkDetail — full social-media campaign case-study page. Theme-aware
  * (light/dark via semantic tokens: bg-bg / bg-surface / text-fg / border-line)
  * with a per-campaign accent: hero + real Instagram profile card, process
- * cards, results, per-platform performance, an "Our Creative Work" block that
+ * cards, an "Our Creative Work" block that
  * embeds the client's real YouTube channel + posters, tools, quote and CTA.
  */
 
@@ -35,24 +35,8 @@ const PROCESS = [
 
 const TOOLS = ["Meta", "Google Ads", "Canva", "Photoshop", "Illustrator", "Premiere Pro"];
 
-function MiniChart({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 120 34" className="mt-3 h-8 w-full" preserveAspectRatio="none" aria-hidden="true">
-      <polyline
-        points="0,30 18,26 34,28 52,18 70,20 88,10 104,12 120,3"
-        fill="none"
-        stroke={color}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function RecentWorkDetail({ work }: { work: RecentWork }) {
   const a = work.accent;
-  const igFollowers = work.platformPerf.find((p) => p.platform === "Instagram")?.rows.find((r) => /follower/i.test(r.label));
 
   return (
     <main className="bg-bg text-fg">
@@ -131,13 +115,6 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
                 {work.productLine}
               </p>
 
-              {/* Real profile stats */}
-              <div className="mt-6 grid grid-cols-3 gap-3">
-                {igFollowers && <ProfileStat value={igFollowers.value} label="Followers" accent={a} />}
-                <ProfileStat value={work.heroStat.value} label={work.heroStat.label} accent={a} />
-                <ProfileStat value={work.platforms.length.toString()} label="Platforms" accent={a} />
-              </div>
-
               <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-[13px] font-bold text-white transition-colors group-hover:bg-white/20" style={{ fontFamily: "Geist, sans-serif" }}>
                 <Camera size={15} /> View Instagram profile <ArrowUpRightMini />
               </span>
@@ -146,7 +123,7 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
         </div>
 
         {/* How we managed */}
-        <Section title="How We Managed Their Social Media" subtitle="A complete 360° approach to build brand presence and drive measurable results.">
+        <Section title="How We Managed Their Social Media" subtitle="What we do every month, from planning to reporting.">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {PROCESS.map((p) => (
               <div key={p.title} className="rounded-2xl border border-line bg-surface p-5">
@@ -160,43 +137,8 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
           </div>
         </Section>
 
-        {/* Results */}
-        <Section title={`Campaign Results (${work.duration})`}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {work.results.map((r) => (
-              <div key={r.label} className="rounded-2xl border border-line bg-surface p-5">
-                <div className="text-[30px] font-extrabold leading-none" style={{ color: a, fontFamily: "Hanken Grotesk, sans-serif" }}>{r.value}</div>
-                <div className="mt-2 text-[12.5px] text-fg/60" style={{ fontFamily: "Inter, sans-serif" }}>{r.label}</div>
-                <MiniChart color={a} />
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* Performance by platform */}
-        <Section title="Performance by Platform" subtitle="How the campaign performed across every major social platform.">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {work.platformPerf.map((pf) => (
-              <div key={pf.platform} className="rounded-2xl border border-line bg-surface p-6">
-                <p className="text-[15px] font-bold" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>{pf.platform}</p>
-                <div className="mt-4 space-y-3">
-                  {pf.rows.map((row) => (
-                    <div key={row.label} className="flex items-center justify-between text-[13px]" style={{ fontFamily: "Inter, sans-serif" }}>
-                      <span className="text-fg/50">{row.label}</span>
-                      <span className="flex items-center gap-2">
-                        <span className="font-semibold text-fg">{row.value}</span>
-                        <span className="font-semibold" style={{ color: a }}>{row.delta}</span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Section>
-
         {/* Creative work — real embeds */}
-        <Section title="Our Creative Work" subtitle="Designs, videos & content that captured attention and built brand identity.">
+        <Section title="Our Creative Work" subtitle="Designs, videos and posts from this client.">
           <CreativeWork work={work} />
         </Section>
 
@@ -230,7 +172,7 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center md:p-12" style={{ background: a }}>
           <div>
             <h2 className="text-[26px] font-extrabold leading-tight text-black md:text-[34px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Ready to Get Similar Results for Your Brand?
+              Want Content Like This for Your Brand?
             </h2>
             <p className="mt-2 text-[15px] text-black/70" style={{ fontFamily: "Inter, sans-serif" }}>
               Let&apos;s create, manage, and grow your brand together.
@@ -247,15 +189,6 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
 
 function ArrowUpRightMini() {
   return <ArrowRight size={13} className="-rotate-45" />;
-}
-
-function ProfileStat({ value, label, accent }: { value: string; label: string; accent: string }) {
-  return (
-    <div className="rounded-xl bg-black/25 px-3 py-3 text-center backdrop-blur">
-      <div className="text-[18px] font-extrabold leading-none" style={{ color: accent, fontFamily: "Hanken Grotesk, sans-serif" }}>{value}</div>
-      <div className="mt-1.5 text-[10.5px] leading-tight text-white/60" style={{ fontFamily: "Inter, sans-serif" }}>{label}</div>
-    </div>
-  );
 }
 
 /** Real creative work: embedded YouTube channel + posters + profile links. */

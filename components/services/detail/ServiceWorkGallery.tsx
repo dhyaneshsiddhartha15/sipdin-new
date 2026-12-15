@@ -66,16 +66,16 @@ export default function ServiceWorkGallery({ serviceName }: { serviceName: strin
                       className="font-['Hanken_Grotesk'] text-[26px] font-bold leading-none"
                       style={{ color: work.accent }}
                     >
-                      {work.heroStat.value}
+                      {work.brand}
                     </p>
                     <p className="font-['Geist'] mt-1 text-[10.5px] uppercase tracking-[0.16em] text-white/70">
-                      {work.heroStat.label}
+                      {work.industry}
                     </p>
                   </div>
                 </div>
 
                 <p className="font-['Geist'] mt-3 text-[10.5px] uppercase tracking-[0.2em] text-fg-3">
-                  {work.brand} · {work.category}
+                  {work.category}
                 </p>
               </Link>
             );
