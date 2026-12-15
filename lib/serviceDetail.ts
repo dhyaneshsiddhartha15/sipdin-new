@@ -9,8 +9,8 @@ export type StatItem = { value: string; label: string };
 /** Headline numbers shown in the hero row and the hero dashboard mockup. */
 export const SERVICE_STATS: StatItem[] = [
   { value: "50+", label: "projects" },
-  { value: "100%", label: "retention" },
-  { value: "4.9", label: "client rating" },
+  { value: "40", label: "Google reviews" },
+  { value: "5.0", label: "Google rating" },
 ];
 
 /**
