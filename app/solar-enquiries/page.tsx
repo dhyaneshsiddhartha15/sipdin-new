@@ -10,7 +10,7 @@ import SolarEnquiryForm from "@/components/campaign/SolarEnquiryForm";
 export const metadata: Metadata = {
   title: "Site-Visit Enquiries for Solar Installers in Uttarakhand | Sidpin Digital",
   description:
-    "Google or Meta ads, an enquiry page and weekly reports for solar installers in Dehradun, Rishikesh and Haridwar. ₹15,000 a month plus ad spend.",
+    "Google or Meta ads, an enquiry page and weekly reports for solar installers in Dehradun, Rishikesh and Haridwar. ₹18,000 a month plus ad spend.",
   alternates: { canonical: "/solar-enquiries" },
 };
 
@@ -53,7 +53,7 @@ export default function SolarEnquiriesPage() {
                 We run the ads, build the enquiry page and report every week. You do the site visits. For solar installers in Dehradun, Rishikesh and Haridwar.
               </p>
               <p className="mt-8 text-[22px] font-semibold text-white" style={HEAD}>
-                ₹15,000 a month, plus ad spend
+                ₹18,000 a month, plus ad spend
               </p>
               <p className="mt-1 max-w-md text-[15px] leading-relaxed text-white/70">We suggest starting with about ₹500 a day in ads, paid directly to Google or Meta.</p>
             </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const FEE = 15000;
+const FEE = 18000;
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 /** Simple sum: how many extra installations cover the monthly cost. */
