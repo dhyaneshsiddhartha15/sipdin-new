@@ -16,7 +16,7 @@ const details = [
   },
   {
     name: "Marketing",
-    desc: "Used to measure our campaigns and show you relevant SIDPIN Digital offers across platforms.",
+    desc: "Used to measure our campaigns and show you relevant Sidpin Digital offers across platforms.",
   },
 ];
 

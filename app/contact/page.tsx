@@ -4,9 +4,10 @@ import Footer from "@/components/layout/Footer";
 import ContactSplit from "@/components/contact/ContactSplit";
 
 export const metadata: Metadata = {
-  title: "Contact SIDPIN Digital | Have a Project? We Would Love to Help",
+  title: "Contact Sidpin Digital | Haridwar, Rishikesh, Dehradun",
   description:
-    "Tell us about your project — SEO, web and app development, UI/UX, social media, PPC, or AI automation. SIDPIN Digital turns conversations into growth.",
+    "Tell us about your project — SEO, web and app development, UI/UX, social media, PPC, or AI automation. Sidpin Digital turns conversations into growth.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

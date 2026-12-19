@@ -66,14 +66,14 @@ export default function RankOnGoogle() {
             Search Domination
           </span>
           <h2 className="font-['Hanken_Grotesk'] text-[36px] md:text-[52px] font-bold leading-[1.15] text-fg mb-8">
-            Rank Your Website On the{" "}
-            <span className="text-[#4169E1]">1st Page</span> of Google Search
+            Help Customers{" "}
+            <span className="text-[#4169E1]">Find You</span> on Google Search
           </h2>
           <p className="font-['Inter'] text-lg text-fg-2 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
             If your ultimate business goal is to generate qualified leads
-            quickly, you&apos;ve come to the right place. SIDPIN Digital combines
+            quickly, you&apos;ve come to the right place. Sidpin Digital combines
             technical SEO, authority building, and AI-ready search strategy to
-            put your brand where customers are already looking — at the top.
+            help your brand show up where customers are already looking.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center lg:items-start lg:justify-start justify-center gap-5">
@@ -95,7 +95,7 @@ export default function RankOnGoogle() {
                   Give us a call
                 </span>
                 <span className="block font-['Inter'] text-[15px] font-semibold text-fg">
-                  +91 074538 69244
+                  +91 74538 69244
                 </span>
               </span>
             </a>

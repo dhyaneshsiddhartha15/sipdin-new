@@ -124,7 +124,7 @@ export const translations = {
     "hero.web.tab": "Web & Product",
 
     "hero.seo.eyebrow": "Growth Marketing",
-    "hero.seo.title": "Rank #1 and turn clicks into customers.",
+    "hero.seo.title": "Get found on Google and turn clicks into customers.",
     "hero.seo.subtitle": "SEO, Google & Meta Ads engineered around revenue — more visibility, more qualified traffic, more conversions.",
     "hero.seo.cta": "Explore SEO & Ads",
     "hero.seo.tab": "SEO & Ads",
@@ -269,7 +269,7 @@ export const translations = {
     "hero.web.tab": "الويب والمنتجات",
 
     "hero.seo.eyebrow": "تسويق النمو",
-    "hero.seo.title": "احتل المرتبة الأولى وحول النقرات إلى عملاء.",
+    "hero.seo.title": "اظهر على جوجل وحوّل النقرات إلى عملاء.",
     "hero.seo.subtitle": "تحسين محركات البحث وإعلانات جوجل وميتا مصممة حول الإيرادات — رؤية أكثر، وزيارات مؤهلة أكثر، وتحويلات أكثر.",
     "hero.seo.cta": "استكشف تحسين محركات البحث والإعلانات",
     "hero.seo.tab": "تحسين محركات البحث والإعلانات",

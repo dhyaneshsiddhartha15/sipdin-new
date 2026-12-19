@@ -5,9 +5,10 @@ import PolicyPage from "@/components/policy/PolicyPage";
 import { DELIVERY_SECTIONS, DELIVERY_EFFECTIVE, DELIVERY_INTRO } from "@/lib/deliveryPolicy";
 
 export const metadata: Metadata = {
-  title: "Shipping and Delivery Policy | SIDPIN Digital",
+  title: "Shipping and Delivery Policy | Sidpin Digital",
   description:
-    "How SIDPIN Digital delivers videos, designs, websites and other services, and when.",
+    "How Sidpin Digital delivers videos, designs, websites and other services, and when.",
+  alternates: { canonical: "/shipping-delivery-policy" },
 };
 
 export default function DeliveryPolicyPage() {

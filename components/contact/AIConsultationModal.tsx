@@ -44,9 +44,9 @@ const TESTIMONIALS = [
 // Real figures already shown in StatsSection — kept consistent, not invented.
 const TRUST_CAPSULES = [
   "50+ Projects Delivered",
-  "85% Client Retention",
+  "5.0 Google Rating",
   "3+ Years of Excellence",
-  "100% On-Time Delivery",
+  "40 Google Reviews",
 ];
 
 const SERVICE_OPTIONS = [

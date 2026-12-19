@@ -161,7 +161,7 @@ export default function Footer() {
             <div className="flex flex-col gap-5 lg:max-w-[340px]">
               <img
                 src="/logo-full-white.png"
-                alt="SIDPIN Digital"
+                alt="Sidpin Digital"
                 className="h-8 w-auto object-contain self-start"
               />
               <div className="flex items-start gap-3 max-w-sm">
@@ -181,7 +181,7 @@ export default function Footer() {
                 </a>
               </div>
               <p className="font-['Inter'] text-[13px] text-white/60 pt-3 border-t border-white/10">
-                © 2026 SIDPIN Digital. All rights reserved.
+                © 2026 Sidpin Digital. All rights reserved.
                 <br />
                 Udyam Reg. No. UDYAM-UK-05-0104688
                 <br />

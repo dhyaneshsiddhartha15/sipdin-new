@@ -111,7 +111,7 @@ export default function ServiceComparison({ service }: ServiceComparisonProps = 
               SD
             </span>
             <span className="font-['Hanken_Grotesk'] text-[17px] font-semibold text-fg">
-              SIDPIN Digital
+              Sidpin Digital
             </span>
             <span className="font-['Geist'] rounded-full border border-brand/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
               In writing

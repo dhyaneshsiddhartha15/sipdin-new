@@ -6,9 +6,10 @@ import CampaignTypes from "@/components/services/CampaignTypes";
 import CustomSolutionForm from "@/components/services/CustomSolutionForm";
 
 export const metadata: Metadata = {
-  title: "Services | SIDPIN Digital",
+  title: "Video, Marketing, Website & Design Services | Sidpin Digital",
   description:
     "From cinematic content production to custom business systems, every solution is designed to help your business attract attention, build trust, and grow.",
+  alternates: { canonical: "/services" },
 };
 
 const workflowSteps = [

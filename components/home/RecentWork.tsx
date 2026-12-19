@@ -86,7 +86,7 @@ export default function RecentWork() {
                       {w.brand}
                     </h3>
                     <p className="mt-1.5 text-[12px] leading-snug text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
-                      {w.heroStat.value} {w.heroStat.label}
+                      {w.productLine}
                     </p>
                   </div>
                 </div>

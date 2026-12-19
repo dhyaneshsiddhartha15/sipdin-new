@@ -5,9 +5,10 @@ import PolicyPage from "@/components/policy/PolicyPage";
 import { FAIR_USAGE_SECTIONS, FAIR_USAGE_EFFECTIVE, FAIR_USAGE_INTRO } from "@/lib/fairUsage";
 
 export const metadata: Metadata = {
-  title: "Fair Usage Policy | SIDPIN Digital",
+  title: "Fair Usage Policy | Sidpin Digital",
   description:
     "How Sidpin governs the unlimited resources included in our plans so every customer enjoys fast, reliable service.",
+  alternates: { canonical: "/fair-usage-policy" },
 };
 
 export default function FairUsagePolicyPage() {

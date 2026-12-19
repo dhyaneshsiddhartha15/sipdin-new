@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Inter, Geist, Dancing_Script } from "next/font/google";
 import Script from "next/script";
+import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import CookieConsent from "@/components/ui/CookieConsent";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { LocaleProvider } from "@/contexts/LocaleContext";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -36,8 +38,12 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "SIDPIN Digital | Stories That Move Brands Forward",
-  description: "We create cinematic content, digital experiences, and growth systems that help modern brands stand out, connect, and grow.",
+  metadataBase: new URL(SITE_URL),
+  title: "Video, Marketing & Websites in Haridwar | Sidpin Digital",
+  description:
+    "Creative studio near Haridwar and Rishikesh. Brand films and reels, Google and Meta ads, social media and websites that bring enquiries.",
+  openGraph: { siteName: "Sidpin Digital", type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
   verification: {
     other: {
       "facebook-domain-verification": "qcxm2f0wjta3t5s0hw8n53dumc7tvn",
@@ -83,6 +89,7 @@ export default function RootLayout({
             }}
           />
           {children}
+          <OrganizationJsonLd />
           <CookieConsent />
           <WhatsAppButton />
         </LocaleProvider>

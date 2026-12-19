@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const faqs = [
   {
-    q: "What services does SIDPIN Digital offer?",
+    q: "What services does Sidpin Digital offer?",
     a: "We're a full-stack growth partner! SEO, PPC, Meta ads, social media marketing, web & app development, UI/UX design, e-commerce, video editing, and CRM-powered marketing automation — all connected in one ecosystem.",
   },
   {
@@ -24,7 +24,7 @@ const faqs = [
     a: "Yes! Our CRM is tailored for hotels, restaurants, schools, clinics, and more — with lead nurturing, email automation, and follow-up flows so no enquiry ever slips through.",
   },
   {
-    q: "How do we get started with SIDPIN Digital?",
+    q: "How do we get started with Sidpin Digital?",
     a: "Simple! Book a free discovery call. We audit your current presence, map the untapped opportunity, and send you a clear proposal with timelines and pricing — no obligations.",
   },
 ];

@@ -83,7 +83,7 @@ export default function AiPoweredSystem() {
             className="mt-5 max-w-[640px] text-[14px] leading-relaxed text-white/60 md:text-[15px]"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
-            SIDPIN Digital is an AI-first development partner chosen by ambitious businesses
+            Sidpin Digital is an AI-first development partner chosen by ambitious businesses
             across the UK, US, UAE, Australia, Germany, Switzerland, and Singapore. Since 2013,
             we&apos;ve shipped production-ready AI and SaaS solutions across fintech, healthcare,
             logistics, e-commerce, and enterprise automation — built to scale and trusted by teams

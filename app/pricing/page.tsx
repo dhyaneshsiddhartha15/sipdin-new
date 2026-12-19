@@ -7,9 +7,10 @@ import ComparePlans from "@/components/pricing/ComparePlans";
 import { PERKS, TESTIMONIALS, INCLUDED } from "@/lib/pricing";
 
 export const metadata: Metadata = {
-  title: "Pricing | SIDPIN Digital",
+  title: "Website Plans and Pricing | Sidpin Digital",
   description:
     "Simple, transparent pricing. Compare Sidpin plans and see exactly what you get — websites, storage, support, AI tools, SSL and more.",
+  alternates: { canonical: "/pricing" },
 };
 
 const ICONS: Record<string, LucideIcon> = {

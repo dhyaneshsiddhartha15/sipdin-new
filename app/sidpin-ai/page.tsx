@@ -12,9 +12,10 @@ import AiPortfolio from "@/components/sidpin-ai/AiPortfolio";
 import AiFAQ from "@/components/sidpin-ai/AiFAQ";
 
 export const metadata: Metadata = {
-  title: "Sidpin.ai | SIDPIN Digital — AI Agents, Automation & Cloud Systems",
+  title: "Sidpin.ai | Sidpin Digital — AI Agents, Automation & Cloud Systems",
   description:
-    "Sidpin.ai is SIDPIN Digital's AI arm — we design and ship AI agents, workflow automation, RAG knowledge systems, and the cloud infrastructure they run on.",
+    "Sidpin.ai is Sidpin Digital's AI arm — we design and ship AI agents, workflow automation, RAG knowledge systems, and the cloud infrastructure they run on.",
+  alternates: { canonical: "/sidpin-ai" },
 };
 
 export default function SidpinAiPage() {

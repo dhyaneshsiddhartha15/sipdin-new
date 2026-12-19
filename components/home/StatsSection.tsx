@@ -3,14 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Rocket,
-  RefreshCcw,
-  Target,
   Award,
   Building2,
-  Clock,
+  Star,
 } from "lucide-react";
 
+/** Use only numbers we can prove. Update the review count from the Google Business Profile. */
 const stats = [
+  {
+    icon: Star,
+    color: "#22C55E",
+    value: 40,
+    suffix: "",
+    label: "Google Reviews, Rated 5.0",
+    description: "From our Google Business Profile, December 2026",
+  },
   {
     icon: Rocket,
     color: "#6E8CFF",
@@ -18,22 +25,6 @@ const stats = [
     suffix: "+",
     label: "Projects Delivered",
     description: "Across digital marketing, web development, and creative design",
-  },
-  {
-    icon: RefreshCcw,
-    color: "#22C55E",
-    value: 85,
-    suffix: "%",
-    label: "Client Retention Rate",
-    description: "Businesses that choose to grow with us year after year",
-  },
-  {
-    icon: Target,
-    color: "#F97316",
-    value: 3,
-    suffix: "x",
-    label: "Average ROI Increase",
-    description: "Typical growth in marketing performance for our clients",
   },
   {
     icon: Award,
@@ -50,14 +41,6 @@ const stats = [
     suffix: "+",
     label: "Industries Served",
     description: "From hospitality to education, healthcare to retail",
-  },
-  {
-    icon: Clock,
-    color: "#22D3EE",
-    value: 100,
-    suffix: "%",
-    label: "On-Time Delivery",
-    description: "Projects delivered on schedule, every time",
   },
 ];
 
@@ -129,7 +112,7 @@ function AnimatedIcon({
 export default function StatsSection() {
   return (
     <section className="bg-transparent py-3 px-6 md:px-12">
-      <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-0 lg:gap-y-0">
+      <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-0">
         {stats.map((stat, i) => (
           <div
             key={stat.label}

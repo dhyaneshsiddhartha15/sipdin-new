@@ -11,17 +11,17 @@ import Footer from "@/components/layout/Footer";
  */
 
 const WHATSAPP_TEXT = encodeURIComponent(
-  "Hi SIDPIN Digital, I run a tourism / transport business in Qatar and would like a free website check.",
+  "Hi Sidpin Digital, I run a tourism / transport business in Qatar and would like a free website check.",
 );
 const WHATSAPP_URL = `https://wa.me/917453869244?text=${WHATSAPP_TEXT}`;
 
 export const metadata: Metadata = {
-  title: "Tourism Website Development in Qatar | Tour & Safari Booking Websites | SIDPIN Digital",
+  title: "Tourism Website Development in Qatar | Tour & Safari Booking Websites | Sidpin Digital",
   description:
-    "Booking websites for tour operators, desert safari, transport and DMC companies in Doha and across Qatar. Built by SIDPIN Digital, the team behind the Dohabus platform.",
+    "Booking websites for tour operators, desert safari, transport and DMC companies in Doha and across Qatar. Built by Sidpin Digital, the team behind the Dohabus platform.",
   alternates: { canonical: "/qatar/tourism-website-development" },
   openGraph: {
-    title: "Tourism Website Development in Qatar | SIDPIN Digital",
+    title: "Tourism Website Development in Qatar | Sidpin Digital",
     description:
       "Mobile-first booking websites for Qatar tour operators, desert safari and transport companies. See our Dohabus project.",
     images: ["/case-study/Doha-bus/1.jpg"],
@@ -134,7 +134,7 @@ export default function QatarTourismWebsitesPage() {
             <div className="relative overflow-hidden rounded-3xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]">
               <Image
                 src="/case-study/Doha-bus/1.jpg"
-                alt="The Dohabus website designed and built by SIDPIN Digital"
+                alt="The Dohabus website designed and built by Sidpin Digital"
                 width={1280}
                 height={1011}
                 priority
@@ -197,7 +197,7 @@ export default function QatarTourismWebsitesPage() {
                 <div key={n} className="overflow-hidden rounded-2xl">
                   <Image
                     src={`/case-study/Doha-bus/${n}.jpg`}
-                    alt="Screen from the Dohabus website by SIDPIN Digital"
+                    alt="Screen from the Dohabus website by Sidpin Digital"
                     width={346}
                     height={768}
                     className="h-auto w-full"
