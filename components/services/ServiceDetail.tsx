@@ -53,6 +53,60 @@ const serviceImages: Record<string, string> = {
   "managed-cloud": "/expertise/cloud.jpg",
 };
 
+// Focused pages for one kind of business, linked from the closest service so
+// visitors and search engines can find them.
+type RelatedPage = { href: string; title: string; text: string };
+const hotelVideo: RelatedPage = {
+  href: "/hotel-video-production-rishikesh",
+  title: "Hotel and resort videos in Rishikesh",
+  text: "Films and reels for hotels, homestays and retreats, ready for your website, Instagram and booking pages.",
+};
+const cafeReels: RelatedPage = {
+  href: "/cafe-reels-rishikesh",
+  title: "Cafe Reel Pack for Rishikesh cafes",
+  text: "One shoot at your cafe and three edited Instagram reels. No monthly contract.",
+};
+const solarEnquiries: RelatedPage = {
+  href: "/solar-enquiries",
+  title: "Site-visit enquiries for solar installers",
+  text: "Ads, an enquiry page and tracking for solar businesses in Uttarakhand.",
+};
+const relatedPages: Record<string, RelatedPage[]> = {
+  "video-production": [hotelVideo, cafeReels],
+  "video-editing": [hotelVideo, cafeReels],
+  "social-media-management": [cafeReels, hotelVideo],
+  "social-media-marketing": [solarEnquiries],
+  ppc: [solarEnquiries],
+};
+
+function RelatedPages({ pages }: { pages: RelatedPage[] }) {
+  return (
+    <section className="bg-bg px-6 py-[64px] md:px-[80px]">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-['Hanken_Grotesk'] text-[26px] font-bold leading-tight tracking-tight text-fg md:text-[32px]">
+          Pages for your kind of business
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {pages.map((page) => (
+            <Link
+              key={page.href}
+              href={page.href}
+              className="group rounded-[16px] border border-line/50 bg-surface px-7 py-6 transition-colors hover:border-brand"
+            >
+              <span className="font-['Hanken_Grotesk'] block text-[18px] font-semibold text-fg group-hover:text-brand">
+                {page.title} →
+              </span>
+              <span className="font-['Inter'] mt-2 block text-[14.5px] leading-relaxed text-fg-2">
+                {page.text}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ServiceDetail({
   service,
   category,
@@ -85,6 +139,7 @@ export default function ServiceDetail({
       {service.slug === 'ai-saas' && <ServiceSaaSPricing />}
       {service.slug === 'ai-integration' && <ServiceIntegrationPricing />}
       {service.slug === 'generative-ai' && <ServiceGenerativePricing />}
+      {relatedPages[service.slug] && <RelatedPages pages={relatedPages[service.slug]} />}
       <ServiceProcess service={service} />
       <ServiceReviews />
 
