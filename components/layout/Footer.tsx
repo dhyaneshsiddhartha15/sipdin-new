@@ -12,6 +12,7 @@ const columns = [
       { name: "PPC Advertising", href: "/services/ppc" },
       { name: "Meta Ads", href: "/services/social-media-marketing" },
       { name: "Social Media Management", href: "/services/social-media-management" },
+      { name: "Solar Installer Enquiries", href: "/solar-enquiries" },
     ],
   },
   {
@@ -33,7 +34,10 @@ const columns = [
     links: [
       { name: "UI/UX Design", href: "/services/ui-ux-design" },
       { name: "Graphic Designing", href: "/services/graphic-designing" },
+      { name: "Video Production", href: "/services/video-production" },
       { name: "Video Editing", href: "/services/video-editing" },
+      { name: "Hotel Videos in Rishikesh", href: "/hotel-video-production-rishikesh" },
+      { name: "Cafe Reels in Rishikesh", href: "/cafe-reels-rishikesh" },
     ],
   },
 ];
@@ -43,7 +47,7 @@ const otherServices = {
   title: "Automation & Cloud",
   links: [
     { name: "Marketing Automation", href: "/services/marketing-automation" },
-    { name: "CRM Solutions", href: "/services/marketing-automation" },
+    { name: "CRM Solutions", href: "/services/crm-solutions" },
     { name: "Managed Cloud", href: "/services/managed-cloud" },
   ],
 };
