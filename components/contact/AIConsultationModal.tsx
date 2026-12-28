@@ -12,6 +12,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import EnquiryReady from "./EnquiryReady";
+import { REVIEW_COUNT } from "@/lib/reviews";
+import { clientReviews } from "@/lib/testimonials";
 import { buildEnquiry, openChat, type Enquiry } from "@/lib/enquiry";
 
 type Props = {
@@ -19,34 +21,15 @@ type Props = {
   onClose: () => void;
 };
 
-// Real Sidpin client testimonials (same source as TestimonialCarousel).
-const TESTIMONIALS = [
-  {
-    quote:
-      "Sidpin took our 70-year Rudraksha legacy online with complete authenticity. Our sales and customer trust have never been stronger.",
-    name: "Avish Bansal",
-    brand: "Rudradharma",
-  },
-  {
-    quote:
-      "Our brand finally looks as strong as our training. Enquiries went up the moment the new site went live.",
-    name: "Ankit Rawat",
-    brand: "AG Fitness",
-  },
-  {
-    quote:
-      "They understood our vision instantly and turned it into a calm, beautiful digital experience. Bookings keep growing.",
-    name: "Rohan Rawat",
-    brand: "Yog Adhyayan",
-  },
-];
+// Public Google reviews, from lib/reviews.ts.
+const TESTIMONIALS = clientReviews.slice(0, 3).map(({ quote, name, role }) => ({ quote, name, brand: role }));
 
 // Real figures already shown in StatsSection — kept consistent, not invented.
 const TRUST_CAPSULES = [
   "50+ Projects Delivered",
   "5.0 Google Rating",
   "3+ Years of Excellence",
-  "40 Google Reviews",
+  `${REVIEW_COUNT} Google Reviews`,
 ];
 
 const SERVICE_OPTIONS = [

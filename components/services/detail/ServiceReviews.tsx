@@ -4,6 +4,7 @@
 
 import { Star } from "lucide-react";
 import { clientReviews, reviewInitials } from "@/lib/testimonials";
+import { REVIEW_COUNT, REVIEW_RATING, REVIEWS_URL } from "@/lib/reviews";
 import SectionHeading from "./SectionHeading";
 
 const AVATAR_COLORS = ["#4169E1", "#C2410C", "#B45309"];
@@ -25,7 +26,7 @@ export default function ServiceReviews() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[18px] border border-line/50 bg-surface px-7 py-6 md:flex-row md:items-center">
           <div className="flex items-center gap-4">
             <span className="font-['Hanken_Grotesk'] text-[42px] font-bold leading-none text-fg">
-              4.9
+              {REVIEW_RATING}
             </span>
             <span>
               <span className="flex gap-0.5">
@@ -34,13 +35,13 @@ export default function ServiceReviews() {
                 ))}
               </span>
               <span className="font-['Inter'] mt-1.5 block text-[13.5px] text-fg-2">
-                Rated <strong className="font-semibold text-fg">4.9 / 5</strong> by our clients
+                Rated <strong className="font-semibold text-fg">{REVIEW_RATING} / 5</strong> in {REVIEW_COUNT} Google reviews
               </span>
             </span>
           </div>
 
           <a
-            href="https://www.google.com/search?q=SIDPIN+Digital+reviews"
+            href={REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-['Geist'] text-[12px] font-semibold uppercase tracking-[0.14em] text-brand hover:underline"
@@ -83,11 +84,6 @@ export default function ServiceReviews() {
                 {review.quote}
               </p>
 
-              {review.when ? (
-                <p className="font-['Geist'] mt-6 text-[11px] uppercase tracking-[0.14em] text-fg-3">
-                  {review.when}
-                </p>
-              ) : null}
             </article>
           ))}
         </div>

@@ -26,6 +26,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Check, ChevronDown, Gift, Star } from "lucide-react";
+import { REVIEW_COUNT, REVIEWS_URL } from "@/lib/reviews";
 
 /* ---------------------------------------------------------------- data ---- */
 
@@ -170,7 +171,6 @@ function priceText(tier: Tier, price: number, region: Region) {
 }
 
 const PHONE = "+91 74538 69244";
-const REVIEWS_URL = "https://www.google.com/search?q=SIDPIN+Digital+reviews";
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 const BODY = { fontFamily: "Inter, sans-serif" };
 
@@ -526,7 +526,7 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
               ))}
             </span>
             <span className="mt-2 block text-[17px] font-semibold text-white underline decoration-white/40 underline-offset-4 group-hover:decoration-white" style={HEAD}>
-              Rated 5.0 in 40 Google reviews
+              Rated 5.0 in {REVIEW_COUNT} Google reviews
             </span>
           </a>
           <p className="mt-1 text-[15px] leading-snug text-white/80" style={BODY}>
@@ -554,7 +554,7 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
           </ol>
           <p className="mt-4 text-[15px] leading-snug text-white/80" style={BODY}>
             Change your mind before we start? We refund the advance, minus payment charges.{" "}
-            <Link href="/refund-policy" className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+            <Link href="/refund-policy" className="-my-3 inline-block whitespace-nowrap py-3 underline underline-offset-4 hover:text-white">
               Refund policy
             </Link>
           </p>

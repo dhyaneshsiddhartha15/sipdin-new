@@ -4,7 +4,8 @@ import { Check, Wand2, ShieldCheck, Activity, LayoutDashboard, Headphones, Quote
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ComparePlans from "@/components/pricing/ComparePlans";
-import { PERKS, TESTIMONIALS, INCLUDED } from "@/lib/pricing";
+import { PERKS, INCLUDED } from "@/lib/pricing";
+import { clientReviews } from "@/lib/testimonials";
 
 export const metadata: Metadata = {
   title: "Website Plans and Pricing | Sidpin Digital",
@@ -104,10 +105,10 @@ export default function PricingPage() {
         <section className="bg-surface-2">
           <div className="mx-auto max-w-[1200px] px-[24px] py-24 md:px-[40px]">
             <h2 className="mb-12 text-center text-[30px] font-extrabold tracking-tight text-fg md:text-[40px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Trusted by growing brands worldwide
+              What people say on Google
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
+              {clientReviews.slice(0, 3).map((t) => (
                 <figure key={t.name} className="flex flex-col rounded-2xl border border-line bg-surface p-7">
                   <Quote size={26} className="text-brand" />
                   <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>

@@ -166,8 +166,8 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
               {proof.logos && (
                 <span className="flex gap-3">
                   {proof.logos.map((logo) => (
-                    <span key={logo.src} className="relative block h-[96px] w-[96px] overflow-hidden rounded-2xl border border-line bg-white">
-                      <Image src={logo.src} alt={logo.alt} fill sizes="96px" className="object-contain p-2" />
+                    <span key={logo.src} className="relative block h-[80px] w-[80px] shrink-0 overflow-hidden rounded-2xl border border-line bg-white">
+                      <Image src={logo.src} alt={logo.alt} fill sizes="80px" className="object-contain p-1.5" />
                     </span>
                   ))}
                 </span>
