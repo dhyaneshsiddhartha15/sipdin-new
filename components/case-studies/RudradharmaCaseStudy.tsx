@@ -139,12 +139,6 @@ const CASE_STUDY = {
     },
   ],
 
-  // Quote
-  quote: {
-    text: "Sidpin took our 70-year family business online with complete authenticity — customers finally see the exact bead they receive before they buy.",
-    name: "Rudradharma",
-    role: "Brand Owner",
-  },
 };
 
 // === ANIMATION HOOK ===
@@ -519,39 +513,6 @@ function FeatureSection({ feature, index }: { feature: typeof CASE_STUDY.feature
             )}
           </div>
 
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 7. QUOTE SECTION
-function QuoteSection() {
-  const [ref, isVisible] = useScrollReveal();
-
-  return (
-    <section className="bg-[#fafafa] py-24">
-      <div className="mx-auto max-w-[900px] px-6 text-center md:px-12">
-        <div
-          ref={ref}
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div className="mb-8 text-[64px] font-bold leading-none text-[#E08A34]">"</div>
-          <blockquote className="mb-8">
-            <p className="text-[20px] font-semibold italic leading-relaxed text-[#1A1A1A] md:text-[28px]" style={{ fontFamily: "Inter, sans-serif" }}>
-              {CASE_STUDY.quote.text}
-            </p>
-          </blockquote>
-          <figcaption>
-            <div className="text-[18px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              {CASE_STUDY.quote.name}
-            </div>
-            <div className="mt-1 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E08A34]" style={{ fontFamily: "Inter, sans-serif" }}>
-              {CASE_STUDY.quote.role}
-            </div>
-          </figcaption>
         </div>
       </div>
     </section>
@@ -956,7 +917,6 @@ export default function RudradharmaCaseStudy() {
         <FeatureSection key={feature.id} feature={feature} index={index} />
       ))}
 
-      <QuoteSection />
       <BrandIdentitySection />
       <RudradharmaAppGallerySection />
     </main>

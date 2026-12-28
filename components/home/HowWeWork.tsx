@@ -4,6 +4,9 @@
  * The steps follow /terms, so keep them in step with that page.
  */
 
+import Image from "next/image";
+import { FOUNDERS } from "@/lib/team";
+
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 const BODY = { fontFamily: "Inter, sans-serif" };
 
@@ -12,12 +15,6 @@ const STEPS = [
   { title: "You get a written plan", text: "The work, the price and the dates, before you pay anything." },
   { title: "You see it before it goes out", text: "We make it, you tell us what to change, and then it goes live." },
   { title: "We stay with you", text: "Support after launch, or every month if you want us to run it." },
-];
-
-const FOUNDERS = [
-  { name: "Gautam", role: "Marketing and strategy" },
-  { name: "Preeti", role: "Social media and operations" },
-  { name: "Anand Siddhartha", role: "Films and creative direction" },
 ];
 
 export default function HowWeWork() {
@@ -44,7 +41,7 @@ export default function HowWeWork() {
           ))}
         </ol>
 
-        <div className="mt-12 rounded-3xl bg-white/[0.07] p-6 md:mt-16 md:p-10 lg:grid lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-14">
+        <div className="mt-12 rounded-3xl bg-white/[0.07] p-6 md:mt-16 md:p-10 lg:grid lg:grid-cols-[1fr_1.9fr] lg:items-center lg:gap-14">
           <div>
             <h3 className="text-[27px] font-semibold leading-tight tracking-tight md:text-[34px]" style={HEAD}>
               You talk to the founders
@@ -53,14 +50,19 @@ export default function HowWeWork() {
               Behind them is a team of 12 for camera and editing, websites and apps, design, ads and SEO.
             </p>
           </div>
-          <ul className="mt-6 lg:mt-0">
+          <ul className="mt-7 grid gap-5 sm:grid-cols-3 lg:mt-0">
             {FOUNDERS.map((person) => (
-              <li key={person.name} className="flex flex-col gap-0.5 border-b sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 border-white/20 py-4 first:border-t lg:first:border-t-0 lg:last:border-b-0">
-                <span className="text-[20px] font-semibold" style={HEAD}>
-                  {person.name}
+              <li key={person.name} className="flex items-center gap-4 sm:block">
+                <span className="relative block aspect-[4/5] w-[112px] shrink-0 overflow-hidden rounded-2xl bg-white/10 sm:w-full">
+                  <Image src={person.photo} alt={person.alt} fill sizes="(max-width: 640px) 112px, 240px" className="object-cover" />
                 </span>
-                <span className="text-[16px] text-white/80" style={BODY}>
-                  {person.role}
+                <span className="block sm:mt-4">
+                  <span className="block text-[20px] font-semibold leading-tight" style={HEAD}>
+                    {person.name}
+                  </span>
+                  <span className="mt-1 block text-[16px] leading-snug text-white/80" style={BODY}>
+                    {person.role}
+                  </span>
                 </span>
               </li>
             ))}

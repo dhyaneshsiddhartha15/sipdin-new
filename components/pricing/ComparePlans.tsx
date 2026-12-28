@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Check, Minus, Rocket } from "lucide-react";
 import { MATRICES, formatPlans, type PlanValue } from "@/lib/pricing";
 import { useLocale } from "@/contexts/LocaleContext";
+import { regionFromClock, type PricedService, type PriceRegion } from "@/lib/servicePrices";
+import WhyThisPrice from "@/components/pricing/WhyThisPrice";
+
+const neverChanges = () => () => {};
+const REASONS: Record<string, PricedService> = { mobile: "app", saas: "crm" };
 
 function Value({ v }: { v: PlanValue }) {
   if (v === true) return <Check size={20} className="mx-auto text-emerald-500" strokeWidth={2.5} />;
@@ -21,7 +26,9 @@ export default function ComparePlans() {
   const [activeId, setActiveId] = useState(MATRICES[0].id);
 
   const active = MATRICES.find((m) => m.id === activeId) ?? MATRICES[0];
-  const plans = formatPlans(active.plans, locale.region);
+  // Same currency rule as the price tool on the home page, so the two always match.
+  const priceRegion = useSyncExternalStore(neverChanges, regionFromClock, () => "india" as PriceRegion);
+  const plans = formatPlans(active.plans, locale.region, priceRegion);
   const features = active.features;
   const popularIdx = plans.findIndex((p) => p.popular);
 
@@ -61,7 +68,7 @@ export default function ComparePlans() {
                     <div>
                       {p.popular && (
                         <span className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-bold text-white" style={{ fontFamily: "Geist, sans-serif" }}>
-                          ★ Most Popular
+                          We suggest this
                         </span>
                       )}
                       <div className="text-[18px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -124,6 +131,12 @@ export default function ComparePlans() {
       <p className="mt-3 text-center text-[12.5px] text-fg-3 md:hidden" style={{ fontFamily: "Inter, sans-serif" }}>
         ← Swipe to compare plans →
       </p>
+
+      {REASONS[active.id] && (
+        <div className="mt-8">
+          <WhyThisPrice service={REASONS[active.id]} />
+        </div>
+      )}
     </div>
   );
 }

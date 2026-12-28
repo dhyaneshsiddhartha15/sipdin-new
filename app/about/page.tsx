@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Camera, Share2, TrendingUp, Clapperboard, Megaphone, LayoutDashboard } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/studio/Reveal";
+import { FOUNDERS } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "About Us | Creative Studio near Haridwar | Sidpin Digital",
@@ -18,24 +20,21 @@ const WHATSAPP =
 
 const founders = [
   {
-    initial: "G",
     name: "Gautam",
     role: "Digital Marketing",
-    body: "Gautam focuses on the growth side of SIDPIN — digital marketing, strategy, campaigns and helping businesses reach the right audience.",
+    body: "Gautam focuses on the growth side of Sidpin Digital — digital marketing, strategy, campaigns and helping businesses reach the right audience.",
     color: "#4169E1",
   },
   {
-    initial: "P",
     name: "Preeti",
     role: "Social & Operations",
     body: "Preeti works across social media, communication, planning and operations. She helps turn ideas into consistent execution — from managing digital presence to keeping projects and day-to-day work moving.",
     color: "#0EA5A4",
   },
   {
-    initial: "A",
     name: "Anand",
     role: "Creative & Films",
-    body: "The visual side of SIDPIN — filmmaking, cinematography, content creation and creative direction. From shooting and editing to developing visual ideas, Anand focuses on creating work that captures attention and tells a story.",
+    body: "The visual side of Sidpin Digital — filmmaking, cinematography, content creation and creative direction. From shooting and editing to developing visual ideas, Anand focuses on creating work that captures attention and tells a story.",
     color: "#7C3AED",
   },
 ];
@@ -103,7 +102,7 @@ export default function AboutPage() {
             <Reveal delay={120}>
               <div className="mx-auto mt-10 max-w-[680px] space-y-5 text-[17px] leading-[1.85] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
                 <p>
-                  SIDPIN did not begin as a perfectly planned company. It started with curiosity, a camera, and a willingness to figure things out along the way.
+                  Sidpin Digital did not begin as a perfectly planned company. It started with curiosity, a camera, and a willingness to figure things out along the way.
                 </p>
                 <p>
                   What began with photography and filmmaking gradually turned into real work — creating content, managing social media, helping businesses build their digital presence, and understanding what actually makes a brand work.
@@ -140,7 +139,7 @@ export default function AboutPage() {
                 ))}
               </div>
               <p className="mx-auto mt-8 max-w-[680px] text-center text-[16px] leading-[1.85] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                And eventually, businesses started asking for websites, applications, automation, branding, and complete digital solutions. That is how SIDPIN grew — not from a perfect business plan, but by solving real problems for real businesses.
+                And eventually, businesses started asking for websites, applications, automation, branding, and complete digital solutions. That is how Sidpin Digital grew — not from a perfect business plan, but by solving real problems for real businesses.
               </p>
             </div>
           </Reveal>
@@ -170,10 +169,10 @@ export default function AboutPage() {
                   <span className="gradient-text">Different strengths.</span>
                 </h2>
                 <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-[1.85] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                  SIDPIN was built by Gautam, Preeti and Anand — three people brought together by the ambition to build something of their own.
+                  Sidpin Digital was built by Gautam, Preeti and Anand — three people brought together by the ambition to build something of their own.
                 </p>
                 <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-[1.85] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                  The journey was never completely straightforward — experiments, difficult decisions, long working days, mistakes, disagreements and plenty of learning. But those experiences shaped SIDPIN. Instead of trying to make everyone do everything, we gradually found our own strengths and built the company around them.
+                  The journey was never completely straightforward — experiments, difficult decisions, long working days, mistakes, disagreements and plenty of learning. But those experiences shaped Sidpin Digital. Instead of trying to make everyone do everything, we gradually found our own strengths and built the company around them.
                 </p>
               </div>
             </Reveal>
@@ -181,8 +180,8 @@ export default function AboutPage() {
               {founders.map((f, i) => (
                 <Reveal key={f.name} delay={i * 120}>
                   <div className="h-full rounded-2xl border border-line bg-surface p-7 transition-transform duration-300 hover:-translate-y-1.5">
-                    <span className="grid h-14 w-14 place-items-center rounded-xl text-[20px] font-extrabold text-white" style={{ background: f.color, fontFamily: "Hanken Grotesk, sans-serif" }}>
-                      {f.initial}
+                    <span className="relative block aspect-[4/5] w-[180px] max-w-full overflow-hidden rounded-xl bg-surface-2">
+                      <Image src={FOUNDERS[i].photo} alt={FOUNDERS[i].alt} fill sizes="180px" className="object-cover" />
                     </span>
                     <h3 className="mt-5 text-[22px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                       {f.name}
@@ -200,7 +199,7 @@ export default function AboutPage() {
             <Reveal delay={150}>
               <div className="mt-14 text-center">
                 <p className="text-[17px] leading-relaxed text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                  Together, these strengths form the foundation of SIDPIN.
+                  Together, these strengths form the foundation of Sidpin Digital.
                 </p>
                 <p className="mt-4 text-[24px] font-extrabold tracking-tight text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                   <span style={{ color: "#7C3AED" }}>Creative.</span> <span style={{ color: "#4169E1" }}>Marketing.</span>{" "}
@@ -221,7 +220,7 @@ export default function AboutPage() {
               <div>
                 <Eyebrow>The name</Eyebrow>
                 <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-tight text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                  Why SIDPIN?
+                  Why Sidpin Digital?
                 </h2>
               </div>
             </Reveal>
@@ -229,14 +228,14 @@ export default function AboutPage() {
               <div className="space-y-5 text-[17px] leading-[1.9] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
                 <p className="text-[19px] font-semibold text-fg">The name is personal.</p>
                 <p>
-                  SIDPIN comes from two names. <strong className="font-semibold text-fg">Sid</strong> — from Siddhartha.{" "}
+                  Sidpin Digital comes from two names. <strong className="font-semibold text-fg">Sid</strong> — from Siddhartha.{" "}
                   <strong className="font-semibold text-fg">Pin</strong> — from Pintu, our father&apos;s name.
                 </p>
                 <p>
                   The name carries something much more personal than a brand identity. It represents where the journey came from and the values we want to carry forward — hard work, responsibility, simplicity and the courage to build something of our own.
                 </p>
                 <p className="rounded-2xl border-s-4 border-brand bg-surface px-6 py-5 text-fg">
-                  For us, SIDPIN is not just a company name. It is a reminder of where we came from, what we are building, and why the work matters.
+                  For us, Sidpin Digital is not just a company name. It is a reminder of where we came from, what we are building, and why the work matters.
                 </p>
               </div>
             </Reveal>
@@ -369,7 +368,7 @@ export default function AboutPage() {
                 We&apos;re still building.
               </h2>
               <p className="mt-6 text-[18px] font-semibold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                SIDPIN is still young.
+                Sidpin Digital is still young.
               </p>
             </Reveal>
             <Reveal delay={120}>

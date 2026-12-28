@@ -154,6 +154,7 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
         </Section>
 
         {/* Client quote */}
+        {work.clientQuote && (
         <Section title="What Our Client Says">
           <figure className="rounded-3xl border border-line bg-surface p-8 md:p-12">
             <p className="text-[20px] font-semibold italic leading-relaxed text-fg md:text-[26px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -165,6 +166,7 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
             </figcaption>
           </figure>
         </Section>
+        )}
       </div>
 
       {/* Final CTA — accent surface, always black text */}

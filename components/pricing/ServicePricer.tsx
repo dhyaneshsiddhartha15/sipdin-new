@@ -27,10 +27,12 @@ import {
 } from "framer-motion";
 import { Check, ChevronDown, Gift, Star } from "lucide-react";
 import { REVIEW_COUNT, REVIEWS_URL } from "@/lib/reviews";
+import { regionFromClock, SERVICE_PRICES, type PricedService, type PriceRegion } from "@/lib/servicePrices";
+import WhyThisPrice from "@/components/pricing/WhyThisPrice";
 
 /* ---------------------------------------------------------------- data ---- */
 
-type RegionKey = "india" | "gulf" | "usa";
+type RegionKey = PriceRegion;
 type CategoryKey =
   | "business"
   | "clinic"
@@ -79,7 +81,7 @@ type Tier = {
 };
 
 type ServiceDef = {
-  key: string;
+  key: PricedService;
   label: string;
   short: string; // on the button
   ask: string; // inside the WhatsApp message: "the Business plan for a website"
@@ -95,7 +97,7 @@ const SERVICES: ServiceDef[] = [
     short: "Website",
     ask: "a website",
     kind: "site",
-    base: { india: [15000, 25000, 40000], gulf: [2499, 6999, 17999], usa: [999, 2999, 6999] },
+    base: SERVICE_PRICES["website"],
     tiers: [
       { name: "Starter", desc: "For a new business that needs a proper website.", includes: ["Up to 6 pages, for phones and computers", "Basic Google search setup (SEO)", "Contact form, WhatsApp and Google Maps"], bonus: "domain and hosting for 1 year", delivery: "15 days of support after launch" },
       { name: "Business", desc: "For a growing business that wants more enquiries.", includes: ["Up to 15 pages you can edit yourself", "Advanced Google search setup (SEO)", "Blog and business email (5 inboxes)"], bonus: "domain and premium hosting for 1 year", delivery: "30 days of priority support", featured: true, why: "you can update it yourself, and it has the stronger SEO setup." },
@@ -108,7 +110,7 @@ const SERVICES: ServiceDef[] = [
     short: "3D website",
     ask: "a 3D website",
     kind: "site",
-    base: { india: [64999, 149999, 349999], gulf: [8999, 19999, 44999], usa: [2499, 5999, 13999] },
+    base: SERVICE_PRICES["3d-website"],
     tiers: [
       { name: "Launch", desc: "A normal website with one 3D section.", includes: ["One interactive 3D section", "A standard website around it", "3D made to load quickly"], bonus: "making your 3D files lighter", delivery: "Ready in 2–3 weeks, then 15 days of support" },
       { name: "Growth", desc: "Several 3D sections visitors can move through.", includes: ["Several interactive 3D sections", "Visitors can walk through the site", "Basic product builder"], bonus: "a loading screen in your brand", delivery: "Ready in 3–5 weeks, then 30 days of support", featured: true, why: "you get several 3D sections and a basic product builder." },
@@ -121,7 +123,7 @@ const SERVICES: ServiceDef[] = [
     short: "Custom CRM",
     ask: "a custom CRM",
     kind: "system",
-    base: { india: [249999, 699999, 1800000], gulf: [34999, 89999, 240000], usa: [18999, 44999, 95000] },
+    base: SERVICE_PRICES["crm"],
     tiers: [
       { name: "Launch", desc: "Move contacts and leads out of spreadsheets.", includes: ["All contacts in one place", "A board that shows every deal", "One type of user access"], bonus: "60 days of help to get started", delivery: "Ready in 6–8 weeks" },
       { name: "Growth", desc: "Stop doing the same sales work by hand.", includes: ["Follow-ups and tasks that run by themselves", "A dashboard for each team role", "Connects with 2–3 other tools"], bonus: "moving your data from your current tool", delivery: "Ready in 3–4 months", featured: true, why: "follow-ups run by themselves, and we move your old data for free." },
@@ -134,7 +136,7 @@ const SERVICES: ServiceDef[] = [
     short: "Mobile app",
     ask: "a mobile app",
     kind: "system",
-    base: { india: [156000, 375000, 812500], gulf: [16999, 39999, 84999], usa: [8999, 21999, 46999] },
+    base: SERVICE_PRICES["app"],
     tiers: [
       { name: "Launch", desc: "Your first app, to test the idea with real customers.", includes: ["20+ custom screens", "Android or cross-platform app", "Login, admin dashboard and cloud database"], bonus: "help with putting it on the Play Store", delivery: "Ready in 6–8 weeks" },
       { name: "Growth", desc: "A full app with payments and chat, for a growing business.", includes: ["40+ custom screens", "Android and iPhone, payments and live chat", "Maps, notifications, reviews, full dashboard"], bonus: "putting it on the App Store and Play Store", delivery: "Ready in 3–4 months", featured: true, why: "it works on Android and iPhone and can take payments." },
@@ -147,7 +149,7 @@ const SERVICES: ServiceDef[] = [
     short: "Online store",
     ask: "an online store",
     kind: "site",
-    base: { india: [35000, 55000, 110000], gulf: [4999, 12999, 27999], usa: [2499, 6499, 13999] },
+    base: SERVICE_PRICES["ecommerce"],
     tiers: [
       { name: "Starter Store", desc: "Everything you need to start selling online.", includes: ["Up to 8 pages and 50 products", "Shopify design with secure payments", "Stock, shipping, tax and product reviews"], bonus: "domain and hosting for 1 year", delivery: "Store launch support" },
       { name: "Growth Store", desc: "For a store that already sells and wants to grow.", includes: ["Up to 20 pages and 500 products", "Custom design with several payment options", "Wishlist, coupons, email marketing, reports"], bonus: "domain and hosting for 1 year", delivery: "30 days of support, several currencies", featured: true, why: "it has room for 500 products, with coupons and email marketing." },
@@ -351,14 +353,6 @@ function Dropdown({
 
 const neverChanges = () => () => {};
 
-/** The device's time zone is enough to pick a currency, so no location lookup is needed. */
-function regionFromClock(): RegionKey {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  if (/^Asia\/(Dubai|Qatar|Riyadh)$/.test(zone)) return "gulf";
-  if (zone.startsWith("America/")) return "usa";
-  return "india";
-}
-
 const ORDER = ["website", "ecommerce", "app", "crm", "3d-website"];
 
 export default function ServicePricer({ defaultService = "website" }: { defaultService?: string }) {
@@ -516,7 +510,12 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
 
       </div>
 
-      {/* 5. The worries that stop people: who are you, what happens next, what if I change my mind */}
+      {/* 5. An app or a custom CRM is a big step, so say why it costs this much */}
+      <div className="mt-8 empty:hidden md:mt-10">
+        <WhyThisPrice service={service.key} dark />
+      </div>
+
+      {/* 6. The worries that stop people: who are you, what happens next, what if I change my mind */}
       <div className="mt-8 grid gap-6 rounded-2xl border border-white/20 bg-[#0c0918] p-5 md:mt-10 lg:grid-cols-[1fr_2fr] lg:gap-10 md:p-7">
         <div>
           <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="group inline-block min-h-[44px]">

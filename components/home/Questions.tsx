@@ -6,12 +6,13 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { buildEnquiry, CALL_LABEL, CALL_URL } from "@/lib/enquiry";
+import { planPrice } from "@/lib/servicePrices";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 const BODY = { fontFamily: "Inter, sans-serif" };
 
 const QUESTIONS = [
-  { q: "How much will it cost me?", a: "A website starts at ₹15,000. Other prices are on this page. For your own project, you get the exact price in writing before any work starts." },
+  { q: "How much will it cost me?", a: `A website starts at ${planPrice("website", 0)}, a mobile app at ${planPrice("app", 0)} and a custom CRM at ${planPrice("crm", 0)}. For your own project, you get the exact price in writing before any work starts.` },
   { q: "How do I pay?", a: "You pay an advance before the work starts and the balance before the final delivery or launch. You can pay by UPI, card or net banking." },
   { q: "What if I change my mind?", a: "If you cancel before we start, we refund your advance, minus the payment charges. You can stop a monthly service with 30 days' written notice." },
   { q: "How soon will I see results?", a: "Ads can bring enquiries soon after they start. Google search takes longer, usually 3 to 6 months. We can't promise a number, but we show you the report." },
