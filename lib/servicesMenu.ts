@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BedDouble, Clapperboard, Coffee, Film, Globe, Megaphone, Search, Share2, ShoppingBag, TrendingUp, UsersRound } from "lucide-react";
+import { BedDouble, Clapperboard, Coffee, Film, Globe, Languages, Megaphone, Search, Share2, ShoppingBag, TrendingUp, UsersRound } from "lucide-react";
 
 export type MegaMenuItem = {
   name: string;
@@ -41,6 +41,7 @@ export const servicesMenuColumns: MegaMenuColumn[] = [
     items: [
       { name: "Business website", description: "From ₹15,000", href: "/services/web-development", icon: Globe },
       { name: "Online store", description: "Shopify and custom stores", href: "/services/ecommerce-development", icon: ShoppingBag },
+      { name: "Dubai and Qatar", description: "Websites priced in dirhams", href: "/dubai-qatar-website-development", icon: Languages },
       { name: "Sidpin CRM", description: "Enquiries, bookings and bills", href: "https://sidpin.com", icon: UsersRound },
     ],
   },

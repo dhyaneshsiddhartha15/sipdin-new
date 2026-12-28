@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAIL, GOOGLE_REVIEWS_URL } from "@/lib/site";
+import { EMAIL, GOOGLE_REVIEWS_URL, UDYAM_NUMBER, UDYAM_PORTAL } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -41,6 +41,13 @@ const COLUMNS = [
   },
 ];
 
+const PLACES = [
+  { name: "Haridwar", href: "/digital-marketing-haridwar" },
+  { name: "Rishikesh", href: "/digital-marketing-rishikesh" },
+  { name: "Dehradun", href: "/digital-marketing-dehradun" },
+  { name: "Dubai and Qatar", href: "/dubai-qatar-website-development" },
+];
+
 const LEGAL = [
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms of Service", href: "/terms" },
@@ -69,6 +76,11 @@ export default function Footer() {
               <br />
               <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
             </p>
+            <p className="mt-5 max-w-[36ch] text-[15px] leading-relaxed text-white/75">
+              Registered MSME, Government of India
+              <br />
+              <a href={UDYAM_PORTAL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{UDYAM_NUMBER}</a>
+            </p>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
@@ -89,8 +101,15 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/15 pt-7 text-[14px] text-white/65 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Sidpin Digital. Udyam Reg. No. UDYAM-UK-05-0104688</p>
+        <nav aria-label="Where we work" className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[15px]">
+          <span className="font-semibold" style={HEAD}>Where we work</span>
+          {PLACES.map((l) => (
+            <Link key={l.name} href={l.href} className="py-1.5 text-white/75 transition-colors hover:text-white">{l.name}</Link>
+          ))}
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-7 text-[14px] text-white/65 md:flex-row md:items-center md:justify-between">
+          <p>© 2026 Sidpin Digital</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
             {LEGAL.map((l) => (
               <Link key={l.name} href={l.href} className="py-1 transition-colors hover:text-white">{l.name}</Link>

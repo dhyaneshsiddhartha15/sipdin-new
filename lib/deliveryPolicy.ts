@@ -1,6 +1,6 @@
 /**
  * Shipping and Delivery Policy content for /shipping-delivery-policy.
- * SidPin sells services; deliverables are sent digitally.
+ * Sidpin sells services; deliverables are sent digitally.
  */
 
 import type { PolicySection } from "@/components/policy/PolicyPage";
@@ -8,7 +8,7 @@ import type { PolicySection } from "@/components/policy/PolicyPage";
 export const DELIVERY_EFFECTIVE = "Effective December 10, 2026";
 
 export const DELIVERY_INTRO =
-  "SidPin Digital (\"SidPin\", \"we\", \"us\"), Udyam Registration No. UDYAM-UK-05-0104688, Rishikesh, Uttarakhand, India, sells creative production, digital marketing, website and branding services. We do not sell or ship physical products. This page explains how and when you receive what you paid for.";
+  "Sidpin Digital (\"Sidpin\", \"we\", \"us\"), Udyam Registration No. UDYAM-UK-05-0104688, Rishikesh, Uttarakhand, India, sells creative production, digital marketing, website and branding services. We do not sell or ship physical products. This page explains how and when you receive what you paid for.";
 
 export const DELIVERY_SECTIONS: PolicySection[] = [
   {

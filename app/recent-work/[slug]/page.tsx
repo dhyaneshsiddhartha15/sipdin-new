@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const work = getRecentWorkBySlug(slug);
   if (!work) return { title: "Recent Work | Sidpin Digital" };
   return {
-    title: `${work.brand} — Social Media Campaign | Sidpin Digital`,
+    title: `${work.brand}, Social Media Work | Sidpin Digital`,
     description: work.intro,
     alternates: { canonical: `/recent-work/${slug}` },
   };

@@ -16,7 +16,6 @@ export default function FairUsagePolicyPage() {
     <>
       <Navbar />
       <PolicyPage
-        eyebrow="Legal"
         title="Fair Usage Policy"
         effective={FAIR_USAGE_EFFECTIVE}
         intro={FAIR_USAGE_INTRO}

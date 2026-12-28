@@ -1,175 +1,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Wand2, ShieldCheck, Activity, LayoutDashboard, Headphones, Quote, Info, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ComparePlans from "@/components/pricing/ComparePlans";
-import { PERKS, TESTIMONIALS, INCLUDED } from "@/lib/pricing";
+import { BODY, CallToAction, H2, HEAD, MsmeNote, PageHead, Points, Questions, Rows, Split, TextLink, WRAP, type Row } from "@/components/site/Parts";
+import WebsitePrices from "@/components/pricing/WebsitePrices";
+import WebsiteCompare from "@/components/pricing/WebsiteCompare";
+import { CRM_URL, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Website Plans and Pricing | Sidpin Digital",
+  title: "Prices for Films, Ads and Websites | Sidpin Digital",
   description:
-    "Simple, transparent pricing. Compare Sidpin plans and see exactly what you get — websites, storage, support, AI tools, SSL and more.",
+    "What Sidpin Digital charges: hotel films from ₹18,000, Cafe Reel Pack ₹6,999, ads managed for ₹18,000 a month, websites from ₹15,000 in India and AED 2,499 in Dubai and Qatar.",
   alternates: { canonical: "/pricing" },
 };
 
-const ICONS: Record<string, LucideIcon> = {
-  builder: Wand2,
-  security: ShieldCheck,
-  uptime: Activity,
-  dashboard: LayoutDashboard,
-  support: Headphones,
-};
+const FILMS: Row[] = [
+  { name: "Cafe Reel Pack", what: "One visit of up to 2 hours, 3 reels with captions", price: "₹6,999", href: "/cafe-reels-rishikesh" },
+  { name: "Homestay film", what: "Half a day, one film and 3 reels", price: "From ₹18,000", href: "/hotel-video-production-rishikesh#prices" },
+  { name: "Hotel film", what: "One day, one film, 6 reels and 20 photos", price: "From ₹35,000", href: "/hotel-video-production-rishikesh#prices" },
+  { name: "Resort or retreat film", what: "Two days, one film, 10 reels and 40 photos", price: "From ₹65,000", href: "/hotel-video-production-rishikesh#prices" },
+];
+
+const MONTHLY: Row[] = [
+  { name: "Ads on Meta or Google", what: "We make the ads, run them and report every week. You pay the ad budget straight to Meta or Google.", price: "₹18,000 a month", href: "/services/social-media-marketing" },
+  { name: "Social media management", what: "Depends on how many reels and posts you need, and whether we shoot them.", price: "Quote after a call", href: "/services/social-media-management" },
+  { name: "Sidpin CRM", what: "Enquiries, bookings, bills and follow-ups in one app.", price: "Free plan, then from ₹999 a month", href: CRM_URL },
+];
+
+const PAYING = [
+  { title: "You get a quote", text: "One fixed price in writing, with the dates and what is not included." },
+  { title: "You pay an advance", text: "By UPI, card or net banking through Razorpay, or by bank transfer. Then we start." },
+  { title: "You pay the balance at the end", text: "Before we hand over the final files or put the website live." },
+];
+
+const FAQ = [
+  { q: "Why do some prices say \"From\"?", a: "Because a homestay with 4 rooms and a resort with 40 rooms are not the same work. After a call or a visit you get one fixed price, and it does not change unless you ask for more." },
+  { q: "Are there costs I should know about?", a: "Ad budgets go straight to Meta or Google from your own account. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the quote. After the first year you pay for your own domain and hosting." },
+  { q: "Can I stop a monthly service?", a: "Yes, with 30 days' written notice, unless your proposal says something different." },
+  { q: "What if I cancel?", a: "Before work starts, we return the advance minus payment charges. After that, you pay for the work already done. The full rules are in our Refund Policy." },
+];
 
 export default function PricingPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-bg">
-        {/* Hero */}
-        <section className="mx-auto max-w-[1200px] px-[24px] pb-8 pt-36 text-center md:px-[40px] md:pt-44">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.4em] text-brand" style={{ fontFamily: "Geist, sans-serif" }}>
-            Pricing
-          </span>
-          <h1 className="mx-auto mt-4 max-w-3xl text-[40px] font-extrabold leading-[1.05] tracking-tight text-fg md:text-[64px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-            Plans that scale with you.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[17px] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-            Find the perfect balance of features, performance, and affordability — no surprises, no lock-in.
-          </p>
-        </section>
+      <main className="bg-bg text-fg" style={BODY}>
+        <PageHead
+          title="What it costs"
+          text="The prices we can put on a page are here. For anything else you get a fixed quote in writing before work begins."
+        />
 
-        {/* Perks — no extra cost */}
-        <section className="mx-auto max-w-[1100px] px-[24px] py-10 md:px-[40px]">
-          <div className="rounded-3xl border border-line bg-surface p-8 md:p-10">
-            <h2 className="text-center text-[24px] font-bold text-fg md:text-[30px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Enjoy all this. At no extra cost.
-            </h2>
-            <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2">
-              {PERKS.map((perk) => (
-                <div key={perk} className="flex items-center gap-3 text-[15px] font-medium text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                  <Check size={18} className="shrink-0 text-emerald-500" strokeWidth={2.5} />
-                  {perk}
-                </div>
-              ))}
+        <Split tint title="Films" text="One-time prices for shoots in Haridwar, Rishikesh and Dehradun.">
+          <Rows rows={FILMS} />
+        </Split>
+
+        <Split title="Every month" text="Services that need steady work to be useful.">
+          <Rows rows={MONTHLY} />
+        </Split>
+
+        <section id="websites" className="scroll-mt-28 bg-surface-2">
+          <div className={`${WRAP} py-16 md:py-24`}>
+            <h2 className={H2} style={HEAD}>Websites</h2>
+            <p className="mb-10 mt-5 max-w-[56ch] text-[17px] leading-relaxed text-fg-2">
+              We build for businesses in India, and for businesses in Dubai and Qatar.
+            </p>
+            <WebsitePrices />
+            <WebsiteCompare />
+            <p className="mt-6 max-w-[64ch] text-[16px] leading-relaxed text-fg-2">
+              &ldquo;Unlimited&rdquo; is subject to our{" "}
+              <Link href="/fair-usage-policy" className="font-semibold text-brand underline-offset-4 hover:underline">Fair Usage Policy</Link>.
+            </p>
+            <div className="mt-2">
+              <TextLink href="/dubai-qatar-website-development">Websites for Dubai and Qatar</TextLink>
             </div>
           </div>
         </section>
 
-        {/* Compare plans */}
-        <section className="mx-auto max-w-[1200px] px-[24px] pb-24 pt-14 md:px-[40px]">
-          <div className="mb-10 text-center">
-            <h2 className="text-[32px] font-extrabold tracking-tight text-fg md:text-[44px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Compare our plans
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-[16px] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-              See at a glance what each plan costs and what you get for your money.
-            </p>
+        <Split title="How you pay" text="Clear steps, so there are no surprises on either side.">
+          <Points items={PAYING} numbered />
+          <div className="mt-5 flex flex-wrap gap-x-8">
+            <TextLink href="/pay">Pay an invoice</TextLink>
+            <TextLink href="/refund-policy">Refund Policy</TextLink>
           </div>
-          <ComparePlans />
+        </Split>
 
-          {/* Fair-usage disclaimer */}
-          <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-surface-2 px-5 py-4">
-            <Info size={18} className="mt-0.5 shrink-0 text-brand" />
-            <p className="text-[13.5px] leading-relaxed text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-              Unlimited features are subject to our{" "}
-              <Link href="/fair-usage-policy" className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand">
-                Fair Usage Policy
-              </Link>
-              . All plans are paid upfront. The monthly rate reflects the total plan price divided by the number of months in your plan.
-            </p>
-          </div>
+        <Split tint title="Questions about price">
+          <Questions items={FAQ} />
+          <MsmeNote className="mt-8 max-w-[62ch]" />
+        </Split>
 
-          {/* CRM callout */}
-          <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-line bg-surface px-6 py-6 text-center sm:flex-row sm:justify-between sm:text-left">
-            <div>
-              <h3 className="text-[18px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                Looking for a custom CRM?
-              </h3>
-              <p className="mt-1 text-[14px] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                We build Starter, Growth &amp; Premium CRM solutions from ₹45,000. Tell us your workflow.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="shrink-0 rounded-full bg-fg px-6 py-3 text-[14px] font-bold text-bg transition-transform duration-300 hover:scale-[1.04]"
-              style={{ fontFamily: "Geist, sans-serif" }}
-            >
-              Talk to us
-            </Link>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="bg-surface-2">
-          <div className="mx-auto max-w-[1200px] px-[24px] py-24 md:px-[40px]">
-            <h2 className="mb-12 text-center text-[30px] font-extrabold tracking-tight text-fg md:text-[40px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Trusted by growing brands worldwide
-            </h2>
-            <div className="grid gap-6 md:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <figure key={t.name} className="flex flex-col rounded-2xl border border-line bg-surface p-7">
-                  <Quote size={26} className="text-brand" />
-                  <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                    {t.quote}
-                  </blockquote>
-                  <figcaption className="mt-6">
-                    <span className="block text-[15px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                      {t.name}
-                    </span>
-                    <span className="text-[13px] text-fg-3" style={{ fontFamily: "Inter, sans-serif" }}>
-                      {t.role}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Included with every plan */}
-        <section className="mx-auto max-w-[1200px] px-[24px] py-24 md:px-[40px]">
-          <h2 className="mb-12 text-center text-[30px] font-extrabold tracking-tight text-fg md:text-[40px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-            Included with every plan
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {INCLUDED.map((item) => {
-              const Icon = ICONS[item.icon] ?? Check;
-              return (
-                <div key={item.title} className="rounded-2xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_20px_50px_-30px_rgba(65,105,225,0.4)]">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand/10 text-brand">
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="mt-5 text-[19px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                    {item.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="mx-auto max-w-[1200px] px-[24px] pb-28 md:px-[40px]">
-          <div className="rounded-3xl bg-[#111318] px-8 py-14 text-center text-white md:px-16">
-            <h2 className="text-[28px] font-extrabold md:text-[38px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Not sure which plan fits?
-            </h2>
-            <p className="mx-auto mt-3 max-w-lg text-[15px] text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
-              Tell us about your project and we&apos;ll recommend the right plan — free, no pressure.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-black transition-transform duration-300 hover:scale-[1.04]"
-              style={{ fontFamily: "Geist, sans-serif" }}
-            >
-              Get started
-            </Link>
-          </div>
-        </section>
+        <CallToAction
+          title="Tell us what you need"
+          text="Send your business name, your city and what you have in mind. You will get a fixed price in writing."
+          href={whatsappUrl("Namaste Sidpin Digital, I would like a quote.\nBusiness name:\nCity:\nI need:")}
+          label="Ask for a quote"
+        />
       </main>
       <Footer />
     </>
