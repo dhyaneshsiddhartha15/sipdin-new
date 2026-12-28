@@ -74,18 +74,18 @@ export default function Story() {
     <section className={s.deep} style={{ "--room": site.room } as CSSProperties} aria-labelledby="story">
       <div ref={box} className="relative h-[440svh]">
         <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
-          <div className="mx-auto grid h-full w-full max-w-[1320px] grid-rows-[auto_1fr] gap-4 px-6 pb-6 pt-28 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-1 lg:items-center lg:gap-16 lg:pb-10 lg:pt-24">
+          <div className="mx-auto grid h-full w-full max-w-[1320px] grid-rows-[auto_1fr] gap-4 px-6 pb-6 pt-24 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-1 lg:items-center lg:gap-16 lg:pb-10 lg:pt-24">
             <div>
               <h2 id="story" className="text-[17px] font-semibold text-white/70 lg:text-[19px]">
                 A website is the start. Then:
               </h2>
-              <div className="relative mt-3 h-[250px] sm:h-[230px] lg:mt-6 lg:h-[330px]">
+              <div className="mt-2 grid lg:mt-6">
                 {BEATS.map((b, i) => (
-                  <div key={b.title} data-on={beat === i} className={`${s.beat} absolute inset-0`}>
-                    <h3 className="text-balance text-[36px] font-semibold leading-[1.02] tracking-[-0.03em] lg:text-[68px]" style={HEAD}>{b.title}</h3>
-                    <p className="mt-3 max-w-[44ch] text-[17px] leading-relaxed text-white/80 lg:mt-5 lg:text-[19px]">{b.text}</p>
-                    <p className="mt-3 text-[17px] font-semibold lg:mt-5">{b.price}</p>
-                    <Link href={b.href} className="mt-1 inline-flex min-h-[44px] items-center text-[16px] font-semibold underline underline-offset-4">{b.link}</Link>
+                  <div key={b.title} data-on={beat === i} className={`${s.beat} [grid-area:1/1]`}>
+                    <h3 className="text-balance text-[32px] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-[40px] lg:text-[68px]" style={HEAD}>{b.title}</h3>
+                    <p className="mt-2 max-w-[44ch] text-[16px] leading-normal text-white/80 sm:text-[17px] lg:mt-5 lg:text-[19px] lg:leading-relaxed">{b.text}</p>
+                    <p className="mt-2 text-[16px] font-semibold lg:mt-5 lg:text-[17px]">{b.price}</p>
+                    <Link href={b.href} className="inline-flex min-h-[44px] items-center text-[16px] font-semibold underline underline-offset-4">{b.link}</Link>
                   </div>
                 ))}
               </div>
@@ -100,8 +100,8 @@ export default function Story() {
               </ol>
             </div>
 
-            <div className="relative grid min-h-0 place-items-center">
-              <div className={`${s.phone} w-[min(46vw,22svh)] sm:w-[min(40vw,24svh)] lg:w-[min(24vw,36svh)]`}>
+            <div className="relative grid min-h-0 place-items-center max-lg:[container-type:size]">
+              <div className={`${s.phone} w-[min(46vw,46cqh)] lg:w-[min(24vw,36svh)]`}>
                 <SampleSite phone />
               </div>
 
