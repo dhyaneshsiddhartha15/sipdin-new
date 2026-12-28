@@ -1,41 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { sendForm } from "@/lib/sendForm";
+import EnquiryReady from "@/components/contact/EnquiryReady";
+import { buildEnquiry, openChat, type Enquiry } from "@/lib/enquiry";
 
 export default function CustomSolutionForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-  const sent = status === "sent";
+  const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
-    setErrorMsg("");
-    const res = await sendForm("Custom Solution Request", {
+    const ready = buildEnquiry("Hello Sidpin Digital, I need help with a project.", {
       Name: name,
-      Email: email,
       Phone: phone,
-      Message: message,
+      Email: email,
+      "About the project": message,
     });
-    if (res.ok) {
-      setStatus("sent");
-      setName("");
-      setEmail("");
-      setPhone("");
-      setMessage("");
-    } else {
-      setStatus("error");
-      setErrorMsg(res.error || "Something went wrong.");
-    }
+    openChat(ready);
+    setEnquiry(ready);
   };
 
   const inputClass =
-    "w-full bg-white border border-[#e5e2da] rounded-[4px] px-4 py-3 font-['Inter'] text-[14px] text-[#1A1A1A] placeholder:text-[#9a968c] outline-none focus:border-[#4169E1] transition-colors";
+    "w-full bg-white border border-[#e5e2da] rounded-[4px] px-4 py-3 font-['Inter'] text-[16px] text-[#1A1A1A] placeholder:text-[#6b675e] outline-none focus:border-[#4169E1] transition-colors";
 
   return (
     <div className="relative">
@@ -85,6 +74,11 @@ export default function CustomSolutionForm() {
       </div>
 
       {/* Card */}
+      {enquiry ? (
+        <div className="relative rounded-lg bg-[#F6F6F4] p-8 shadow-[0_20px_60px_-30px_rgba(26,26,26,0.25)] md:p-10">
+          <EnquiryReady enquiry={enquiry} onEdit={() => setEnquiry(null)} light />
+        </div>
+      ) : (
       <form
         onSubmit={handleSubmit}
         className="relative bg-[#F6F6F4] rounded-lg p-8 md:p-10 shadow-[0_20px_60px_-30px_rgba(26,26,26,0.25)]"
@@ -96,21 +90,26 @@ export default function CustomSolutionForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
+            aria-label="Your name"
+            autoComplete="name"
             className={inputClass}
           />
           <input
             type="email"
-            required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Your email"
+            placeholder="Your email (optional)"
+            aria-label="Your email (optional)"
+            autoComplete="email"
             className={inputClass}
           />
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="Your phone"
+            placeholder="Your phone (optional)"
+            aria-label="Your phone (optional)"
+            autoComplete="tel"
             className={inputClass}
           />
           <textarea
@@ -118,35 +117,24 @@ export default function CustomSolutionForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Tell us about your project"
-            rows={6}
+            aria-label="Tell us about your project"
+            rows={4}
             className={`${inputClass} resize-y`}
           />
         </div>
 
         <button
           type="submit"
-          disabled={status === "sending"}
-          className="font-['Geist'] text-[11px] font-bold tracking-[0.12em] uppercase text-[#4169E1] border border-[#4169E1] rounded-[4px] px-6 py-3 cursor-pointer hover:bg-[#4169E1] hover:text-white transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="min-h-[50px] w-full cursor-pointer rounded-[4px] bg-[#4169E1] px-6 font-['Inter'] text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#3557c4]"
         >
-          {status === "sending" ? "Sending..." : "Send Message"}
+          Send on WhatsApp
         </button>
 
-        <p className="font-['Inter'] text-[13.5px] text-[#555555] text-center mt-8">
-          {sent ? (
-            <>
-              Thanks! Your message has been sent —{" "}
-              <strong className="text-[#1A1A1A]">we&apos;ll reply fast.</strong>
-            </>
-          ) : status === "error" ? (
-            <span className="text-[#c0392b]">{errorMsg}</span>
-          ) : (
-            <>
-              Let&apos;s Boost Your{" "}
-              <strong className="text-[#1A1A1A]">Online Success!</strong>
-            </>
-          )}
+        <p className="mt-4 font-['Inter'] text-[15px] leading-relaxed text-[#4a4a4a]">
+          WhatsApp opens with your message already written. You can read it before you send it.
         </p>
       </form>
+      )}
     </div>
   );
 }
