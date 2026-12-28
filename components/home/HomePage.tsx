@@ -17,7 +17,7 @@ import GlobalTestimonials from "@/components/home/GlobalTestimonials";
 import PricingSection from "@/components/home/PricingSection";
 import MadeWithSidpin from "@/components/home/MadeWithSidpin";
 import RecentWork from "@/components/home/RecentWork";
-import AiCloudSection from "@/components/home/AiCloudSection";
+import CrmProduct from "@/components/home/CrmProduct";
 import ClientLogos from "@/components/home/ClientLogos";
 import TechMarquee from "@/components/home/TechMarquee";
 // import ExpertiseGrid from "@/components/home/ExpertiseGrid"; // merged into ProductGrid
@@ -47,8 +47,8 @@ export default function HomePage() {
         {/* 1.57 ONE SYSTEM — pick your business in Rishikesh and see how we run it (replaces the industries list) */}
         <RishikeshSystem />
 
-        {/* 1.6 AI SOLUTIONS & MANAGED CLOUD — one combined section (01 AI, 02 Cloud) */}
-        <AiCloudSection />
+        {/* 1.6 SIDPIN CRM — our own app, free to start (replaces the AI and cloud section; AI work is on /sidpin-ai) */}
+        <CrmProduct />
 
         {/* 1.8 WHY CHOOSE SIDPIN — digital marketing partner accordion */}
         <WhyChoosePartner />
