@@ -1,5 +1,5 @@
 import Films from "@/components/site/Films";
-import { BODY, CallToAction, HEAD, MainButton, PageHead, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
+import { BODY, CallToAction, H2, HEAD, MainButton, PageHead, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
 import { getAllRecentWork, type RecentWork } from "@/lib/recentWork";
 import { VIDEO_CHECK_URL } from "@/lib/site";
 
@@ -28,21 +28,30 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
           ))}
         </dl>
 
-        {work.films ? (
-          <Films films={work.films} className="mt-12" />
-        ) : work.youtubeUploadsId ? (
-          <div className="mt-12 aspect-video overflow-hidden rounded-[28px] bg-black">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
-              title={`${work.brand} on YouTube`}
-              className="h-full w-full border-0"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-            />
+        {work.films && <Films films={work.films} className="mt-12" />}
+
+        {work.youtubeUploadsId && (
+          <div className={work.films ? "mt-16 md:mt-24" : "mt-12"}>
+            {work.films && (
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+                <h2 className={H2} style={HEAD}>Latest from the channel</h2>
+                {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Open the channel</TextLink>}
+              </div>
+            )}
+            {/* The channel's own uploads, newest first. It loads only when the visitor scrolls near it. */}
+            <div className="aspect-video overflow-hidden rounded-[28px] bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
+                title={`Latest videos from ${work.brand} on YouTube`}
+                className="h-full w-full border-0"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
           </div>
-        ) : null}
+        )}
 
         {!!work.posters?.length && (
           <div className="mt-12 grid gap-6 sm:grid-cols-2">

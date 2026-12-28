@@ -27,7 +27,7 @@ export type RecentWork = {
   youtubeUploadsId?: string;
   /** YouTube channel URL (human-facing link). */
   youtubeUrl?: string;
-  /** Films that play on the page, in place of the channel's latest videos. */
+  /** Chosen films, shown above the channel's latest videos. */
   films?: Film[];
   /** Real poster / creative artwork paths for the "Our Creative Work" gallery. */
   posters?: string[];
