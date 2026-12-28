@@ -16,7 +16,7 @@ export function generateStaticParams() {
 /** Search titles that name the area we serve. Other services use their page heading. */
 const SEARCH_TITLES: Record<string, string> = {
   "video-production": "Video Production in Haridwar & Rishikesh",
-  "web-development": "Website Development in Haridwar",
+  "web-development": "Website Design & Development in Haridwar",
   "social-media-management": "Social Media Management in Haridwar",
   ppc: "Google & Meta Ads in Haridwar",
 };

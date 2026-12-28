@@ -36,31 +36,33 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "web-development",
         name: "Web Development",
-        heroTitle: "Web Development Services",
-        tagline: "Websites engineered for speed, trust, and conversions",
+        heroTitle: "Website Design & Development in Haridwar",
+        tagline: "Websites that bring local calls, WhatsApp messages and bookings",
         description:
-          "We design and develop fast, secure, SEO-ready websites that turn visitors into customers and support your business objectives.",
+          "Website design in Haridwar and Rishikesh: fast, mobile-friendly business websites with WhatsApp, Google Maps and enquiry forms, plus our own photos and video.",
         intro:
-          "From planning and design to development and launch, we ensure a smooth process that results in a scalable website tailored to your users and market.",
+          "We are based at Haripur Kalan, between Haridwar and Rishikesh, so we can visit your business, see how your customers find you, and plan the pages around the questions they ask before they call.",
         aboutLabel: "Web Development",
-        aboutTitle: "Building digital experiences that perform",
+        aboutTitle: "A website your local customers can use in seconds",
         aboutText:
-          "Your website is your hardest-working salesperson. We build modern, responsive websites with clean code, fast load times, and conversion-focused layouts — engineered to rank on search engines and built to scale with your business.",
+          "Most people searching for a business in Haridwar or Rishikesh are on a phone and want one thing quickly: what you offer, where you are, and how to call or WhatsApp you. We build websites that load fast on mobile data, show that information clearly, and are set up for Google from day one, with proper page titles, a sitemap and a link to your Google Business Profile. Sidpin is also a video and photography studio, so we can shoot your rooms, food, products or team, and your website shows your real business instead of stock photos.",
         offeringsTitle: "What We Build",
         offerings: [
-          { title: "Business Websites", description: "Professional corporate websites that establish credibility and communicate your brand story clearly." },
-          { title: "Landing Pages", description: "High-converting landing pages designed for campaigns, lead generation, and product launches." },
+          { title: "Business Websites", description: "Clear, fast websites for shops, clinics, schools, hotels and service businesses, with click-to-call, WhatsApp and Google Maps." },
+          { title: "Landing Pages", description: "Single pages for one offer or ad campaign, built to turn visitors into enquiries." },
           { title: "Web Applications", description: "Custom web apps with dashboards, portals, and business logic tailored to your workflows." },
           { title: "CMS Websites", description: "Easy-to-manage websites so your team can update content without touching code." },
           { title: "Website Redesigns", description: "Modernize outdated websites with improved design, performance, and mobile experience." },
           { title: "Performance Optimization", description: "Speed audits, Core Web Vitals fixes, and technical tuning for faster load times." },
         ],
         faqIntro:
-          "Our web development solutions are built to solve real business challenges with fast, secure, and scalable websites. From planning and design to development and launch, we help you build a web presence that delivers results.",
+          "Questions business owners in Haridwar and Rishikesh usually ask us before starting a website.",
         faqs: [
+          { question: "Can you meet us at our business in Haridwar or Rishikesh?", answer: "Yes. Our office is at Haripur Kalan, between Haridwar and Rishikesh, so a visit to see your business and plan the website is easy to arrange." },
           { question: "How long does it take to build a website?", answer: "A standard business website takes 2–4 weeks. Larger websites or custom web applications typically take 6–10 weeks depending on scope and features." },
           { question: "Will my website work on mobile devices?", answer: "Yes. Every website we build is fully responsive and tested across phones, tablets, and desktops to ensure a seamless experience everywhere." },
-          { question: "Is SEO included in web development?", answer: "All our websites are built SEO-ready — clean structure, fast load times, proper meta tags, and schema. Ongoing SEO campaigns are available as a separate service." },
+          { question: "Will my website show up on Google?", answer: "We set up every website so Google can read it properly: page titles and descriptions, a sitemap, fast loading and a link to your Google Business Profile. Nobody can honestly guarantee a ranking; ongoing SEO is a separate service." },
+          { question: "Can you shoot photos and video for the website?", answer: "Yes. Video and photography are our main work, so we can shoot your property, products or team for the site. This is planned and quoted separately, based on what you need." },
           { question: "Do you provide maintenance after launch?", answer: "Yes. We offer maintenance plans covering updates, backups, security monitoring, and content changes so your website stays fast and secure." },
         ],
       },
