@@ -473,7 +473,7 @@ export default function AiPortfolio() {
             <p className="mx-auto mt-5 max-w-[700px] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
               We don't just claim to be a top AI company—we prove it with real,
               production-ready results. Here are AI systems built and deployed for
-              real clients.
+              real clients worldwide.
             </p>
           </motion.div>
 

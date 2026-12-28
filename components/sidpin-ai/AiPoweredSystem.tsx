@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AiPoweredSystem — "Let the Software Do the Repeating Work" split panel.
+ * AiPoweredSystem — "Turn Your Business Into an AI-Powered System" split panel.
  * Left: dark composed AI visual. Right: heading, positioning copy, three
  * capability cards, and CTAs. Matches the sidpin-ai dark aesthetic.
  */
@@ -20,9 +20,9 @@ type Capability = {
 };
 
 const CAPABILITIES: Capability[] = [
-  { title: "Answers", icon: Sparkles, items: ["Website chat", "WhatsApp replies", "Common questions"] },
-  { title: "Follow-ups", icon: Eye, items: ["New enquiries", "Payment reminders"] },
-  { title: "Connections", icon: Database, note: "Your forms, sheets, CRM and WhatsApp working from the same details." },
+  { title: "Gen AI Integration", icon: Sparkles, items: ["AI Agents", "Chatbots", "Coding Assistants"] },
+  { title: "Computer Vision", icon: Eye, items: ["Quality Control", "Facial Recognition"] },
+  { title: "Data Engineering", icon: Database, note: "Building the infrastructure that feeds that AI." },
 ];
 
 const AI_IMG =
@@ -74,19 +74,20 @@ export default function AiPoweredSystem() {
             className="font-semibold leading-[1.1] tracking-tight text-white"
             style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "clamp(28px, 3.4vw, 44px)" }}
           >
-            Let the Software
+            Turn Your Business
             <br />
-            <span style={{ color: "#8FB5FF" }}>Do the Repeating Work</span>
+            <span style={{ color: "#8FB5FF" }}>Into an AI-Powered System</span>
           </h2>
 
           <p
             className="mt-5 max-w-[640px] text-[14px] leading-relaxed text-white/60 md:text-[15px]"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
-            Sidpin Digital is a creative and digital company. We use AI where it saves your team real
-            work: answering common questions, following up on enquiries, and moving details between
-            the apps you already use. If a simple form or a phone call would do the job better, we
-            will tell you.
+            Sidpin Digital is an AI-first development partner chosen by ambitious businesses
+            across the UK, US, UAE, Australia, Germany, Switzerland, and Singapore. Since 2013,
+            we&apos;ve shipped production-ready AI and SaaS solutions across fintech, healthcare,
+            logistics, e-commerce, and enterprise automation — built to scale and trusted by teams
+            worldwide.
           </p>
 
           {/* Capability cards */}

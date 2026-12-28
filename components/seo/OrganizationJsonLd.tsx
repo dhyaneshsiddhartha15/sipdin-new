@@ -1,4 +1,4 @@
-import { GOOGLE_REVIEWS_URL, SITE_URL, UDYAM_NUMBER } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 /** Business details for search engines. Keep in step with the Google Business Profile. */
 const DATA = {
@@ -20,11 +20,7 @@ const DATA = {
     postalCode: "249205",
     addressCountry: "IN",
   },
-  areaServed: ["Haridwar", "Rishikesh", "Dehradun", "Uttarakhand", "India", "United Arab Emirates", "Qatar"],
-  foundingDate: "2023-10",
-  founder: ["Gautam", "Preeti", "Anand Siddhartha"].map((name) => ({ "@type": "Person", name })),
-  identifier: { "@type": "PropertyValue", propertyID: "Udyam Registration Number (MSME, Government of India)", value: UDYAM_NUMBER },
-  hasMap: GOOGLE_REVIEWS_URL,
+  areaServed: ["Haridwar", "Rishikesh", "Dehradun", "Uttarakhand", "India"],
   sameAs: ["https://www.instagram.com/sidpindigital/"],
 };
 

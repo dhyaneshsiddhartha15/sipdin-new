@@ -16,6 +16,7 @@ export default function DeliveryPolicyPage() {
     <>
       <Navbar />
       <PolicyPage
+        eyebrow="Legal"
         title="Shipping and Delivery Policy"
         effective={DELIVERY_EFFECTIVE}
         intro={DELIVERY_INTRO}

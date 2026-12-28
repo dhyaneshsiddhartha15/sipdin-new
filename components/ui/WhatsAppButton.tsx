@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 const WHATSAPP_URL =
   "https://wa.me/917453869244?text=" +
   encodeURIComponent(
-    "Namaste Sidpin Digital, I have a question."
+    "Hi Sidpin Digital! I'm interested in your services. Can we talk?"
   );
 
 const WaIcon = ({ size = 22, color = "#ffffff" }: { size?: number; color?: string }) => (
@@ -35,7 +35,8 @@ export default function WhatsAppButton() {
               <X size={15} />
             </button>
             <p className="font-['Inter'] text-[15px] leading-relaxed text-white font-medium">
-              Ask us anything on WhatsApp, in Hindi or English.
+              Hello! Our team is available on WhatsApp to answer your questions.
+              Feel free to ask anything!
             </p>
           </div>
 
@@ -55,13 +56,17 @@ export default function WhatsAppButton() {
                   className="w-9 h-9 object-contain"
                 />
               </span>
+              <span className="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 rounded-full bg-[#22C55E] border-2 border-white dark:border-[#0F1626]" />
             </span>
             <span className="flex flex-col">
               <span className="font-['Hanken_Grotesk'] text-[17px] font-bold text-[#111111] dark:text-[#EEF2FB]">
-                Sidpin Digital
+                SIDPIN Business Head
               </span>
               <span className="font-['Inter'] text-[13px] text-[#666] dark:text-[#AAB4C9]">
-                +91 74538 69244
+                Sales &amp; Support
+              </span>
+              <span className="font-['Inter'] text-[12px] text-[#22C55E] mt-1">
+                Available
               </span>
             </span>
             <span className="ml-auto">
@@ -78,10 +83,13 @@ export default function WhatsAppButton() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Chat with Sidpin Digital on WhatsApp"
         aria-expanded={open}
-        className="group relative flex items-center gap-3 rounded-full bg-[#25D366] p-4 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
+        className="group relative flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-6 py-3.5 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
       >
         <span className="absolute inset-0 rounded-full bg-[#25D366] wa-pulse -z-10" />
-        <WaIcon size={26} />
+        <WaIcon size={24} />
+        <span className="font-['Inter'] text-[15px] font-semibold text-white whitespace-nowrap">
+          Hi, how can I help?
+        </span>
       </button>
 
       <style>{`

@@ -99,7 +99,7 @@ export const FAIR_USAGE_SECTIONS: PolicySection[] = [
     title: "Contact Us",
     body: [
       { type: "p", text: "If you have questions about this policy or believe your account has been flagged in error, our team is happy to help." },
-      { type: "p", text: "Email: sidpindigital@gmail.com" },
+      { type: "p", text: "Email: hello@sidpin.com" },
     ],
   },
 ];

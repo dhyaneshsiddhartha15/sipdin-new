@@ -2,112 +2,135 @@
 
 import { useState } from "react";
 import { sendForm } from "@/lib/sendForm";
-import { whatsappUrl } from "@/lib/site";
 
-const NEEDS = ["Film or reels", "Social media", "Ads", "Google and Maps", "Website", "Online store", "Something else"];
-
-const FIELD =
-  "mt-2 min-h-[54px] w-full rounded-2xl border border-line bg-bg px-4 text-[17px] text-fg outline-none transition-colors duration-200 hover:border-fg/40 focus-visible:border-[#4169e1] focus-visible:ring-2 focus-visible:ring-[#4169e1]/30";
-
-/** Enquiry form. Name and phone are enough. The rest is optional. */
 export default function ContactForm() {
-  const [needs, setNeeds] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  /** What the visitor typed, kept so a failed message can still reach us on WhatsApp. */
-  const [backup, setBackup] = useState("");
+  const [feedback, setFeedback] = useState("");
 
-  const toggle = (n: string) => setNeeds((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
-
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const value = (k: string) => String(data.get(k) ?? "").trim();
-    setStatus("sending");
-    const fields = {
-      Name: value("name"),
-      "Phone or WhatsApp": value("phone"),
-      Email: value("email"),
-      "Business and city": value("business"),
-      Needs: needs.join(", "),
-      Message: value("message"),
+    const fields: Record<string, string> = {
+      Name: (data.get("name") as string) || "",
+      Company: (data.get("company") as string) || "",
+      Email: (data.get("email") as string) || "",
+      Phone: (data.get("phone") as string) || "",
+      Website: (data.get("website") as string) || "",
+      Industry: (data.get("industry") as string) || "",
+      "Budget Range": (data.get("budget") as string) || "",
+      Timeline: (data.get("timeline") as string) || "",
+      "Project Description": (data.get("description") as string) || "",
     };
-    setBackup(Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"));
-    const res = await sendForm("Website enquiry", fields);
+
+    setStatus("sending");
+    setFeedback("");
+    const res = await sendForm("Project Inquiry", fields);
     if (res.ok) {
       setStatus("sent");
-      setNeeds([]);
+      setFeedback("Thanks! Your inquiry has been sent — we'll be in touch soon.");
       form.reset();
     } else {
       setStatus("error");
+      setFeedback(res.error || "Something went wrong. Please try again.");
     }
   };
 
+  const inputClass =
+    "w-full bg-transparent border-0 border-b border-fg/20 py-4 focus:ring-0 focus:border-[#4169E1] transition-colors font-['Inter'] text-lg text-fg outline-none";
+  const labelClass =
+    "block font-['Geist'] text-xs font-medium text-fg/60 uppercase tracking-widest mb-2";
+
   return (
-    <form onSubmit={submit} className="rounded-[28px] border border-line bg-surface p-6 md:p-10">
-      <fieldset>
-        <legend className="text-[16px] font-semibold">What do you need?</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {NEEDS.map((n) => {
-            const on = needs.includes(n);
-            return (
-              <button
-                key={n}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle(n)}
-                className={`min-h-[44px] cursor-pointer rounded-full border px-4 text-[16px] font-medium transition-colors duration-200 ${
-                  on ? "border-[#4169e1] bg-[#4169e1] text-white" : "border-line text-fg-2 hover:border-fg/40 hover:text-fg"
+    <section className="py-40 bg-surface-2">
+      <div className="max-w-4xl mx-auto px-[24px] md:px-[80px]">
+        <div className="text-center mb-24">
+          <p className="font-['Geist'] text-xs font-medium text-[#4169E1] tracking-[0.3em] uppercase mb-6">
+            Enquiry
+          </p>
+          <h2 className="font-['Hanken_Grotesk'] text-[32px] md:text-[48px] font-medium tracking-[0.05em] text-fg">
+            Tell Us About Your Vision.
+          </h2>
+        </div>
+        <form className="glass-card p-8 md:p-12 lg:p-20 space-y-12" onSubmit={handleSubmit}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+              <label className={labelClass}>Name</label>
+              <input name="name" className={inputClass} placeholder="John Doe" type="text" />
+            </div>
+            <div>
+              <label className={labelClass}>Company</label>
+              <input name="company" className={inputClass} placeholder="Nexus Corp" type="text" />
+            </div>
+            <div>
+              <label className={labelClass}>Email</label>
+              <input name="email" className={inputClass} placeholder="john@nexus.com" type="email" required />
+            </div>
+            <div>
+              <label className={labelClass}>Phone</label>
+              <input name="phone" className={inputClass} placeholder="+1 234 567 890" type="tel" />
+            </div>
+            <div>
+              <label className={labelClass}>Website</label>
+              <input name="website" className={inputClass} placeholder="www.nexus.com" type="url" />
+            </div>
+            <div>
+              <label className={labelClass}>Industry</label>
+              <select name="industry" className={`${inputClass} appearance-none`}>
+                <option className="bg-bg">Technology</option>
+                <option className="bg-bg">Fashion</option>
+                <option className="bg-bg">Real Estate</option>
+                <option className="bg-bg">Entertainment</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelClass}>Budget Range</label>
+              <select name="budget" className={`${inputClass} appearance-none`}>
+                <option className="bg-bg">$10k - $25k</option>
+                <option className="bg-bg">$25k - $50k</option>
+                <option className="bg-bg">$50k - $100k</option>
+                <option className="bg-bg">$100k+</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelClass}>Timeline</label>
+              <select name="timeline" className={`${inputClass} appearance-none`}>
+                <option className="bg-bg">ASAP</option>
+                <option className="bg-bg">1-3 Months</option>
+                <option className="bg-bg">3-6 Months</option>
+                <option className="bg-bg">Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div className="pt-6">
+            <label className={labelClass}>Project Description</label>
+            <textarea
+              name="description"
+              className={`${inputClass} resize-none`}
+              placeholder="Tell us about the challenges and goals of your project..."
+              rows={4}
+            />
+          </div>
+          <div className="flex flex-col items-center gap-6 pt-12">
+            <button
+              className="bg-[#4169E1] text-[#FFFFFF] px-16 py-6 font-['Geist'] text-xs font-medium tracking-[0.2em] uppercase hover:shadow-[0_0_30px_rgba(65,105,225,0.4)] transition-all duration-500 w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+              type="submit"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending..." : "Submit Inquiry"}
+            </button>
+            {feedback && (
+              <p
+                className={`font-['Inter'] text-sm text-center ${
+                  status === "error" ? "text-[#c0392b]" : "text-[#0eab93]"
                 }`}
               >
-                {n}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <label className="block text-[16px] font-semibold">
-          Your name
-          <input name="name" required autoComplete="name" className={`${FIELD} font-normal`} />
-        </label>
-        <label className="block text-[16px] font-semibold">
-          Phone or WhatsApp
-          <input name="phone" type="tel" required autoComplete="tel" className={`${FIELD} font-normal`} />
-        </label>
-        <label className="block text-[16px] font-semibold">
-          Business and city
-          <input name="business" autoComplete="organization" className={`${FIELD} font-normal`} />
-        </label>
-        <label className="block text-[16px] font-semibold">
-          Email <span className="font-normal text-fg-2">(optional)</span>
-          <input name="email" type="email" autoComplete="email" className={`${FIELD} font-normal`} />
-        </label>
-        <label className="block text-[16px] font-semibold sm:col-span-2">
-          Anything we should know? <span className="font-normal text-fg-2">(optional)</span>
-          <textarea name="message" rows={4} className={`${FIELD} py-3.5 font-normal`} />
-        </label>
+                {feedback}
+              </p>
+            )}
+          </div>
+        </form>
       </div>
-
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="mt-8 inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-full bg-[#4169e1] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#3557c4] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
-      >
-        {status === "sending" ? "Sending" : "Send"}
-      </button>
-      <p role="status" className="mt-4 text-[16px] leading-relaxed">
-        {status === "sent" && "Thank you. Your message has reached us and we will call or write to you."}
-        {status === "error" && (
-          <span className="text-[#b3261e] dark:text-[#ff9b94]">
-            Sorry, the form could not be sent.{" "}
-            <a href={whatsappUrl(backup)} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
-              Send the same message on WhatsApp
-            </a>
-          </span>
-        )}
-      </p>
-    </form>
+    </section>
   );
 }

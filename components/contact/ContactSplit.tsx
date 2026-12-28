@@ -124,10 +124,10 @@ export default function ContactSplit() {
             to help.
           </h1>
           <a
-            href="mailto:sidpindigital@gmail.com"
+            href="mailto:hello@sidpin.com"
             className="font-['Inter'] text-[#101528]/75 hover:text-[#101528] dark:text-white/80 dark:hover:text-white transition-colors text-base mt-16"
           >
-            sidpindigital@gmail.com
+            hello@sidpin.com
           </a>
         </div>
       </div>

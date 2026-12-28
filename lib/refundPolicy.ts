@@ -8,7 +8,7 @@ import type { PolicySection } from "@/components/policy/PolicyPage";
 export const REFUND_EFFECTIVE = "Effective December 10, 2026";
 
 export const REFUND_INTRO =
-  "This policy explains how cancellations and refunds work for services bought from Sidpin Digital (\"Sidpin\", \"we\", \"us\"), a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688), at 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India. It is part of our Terms of Service. If your signed proposal says something different, the proposal applies.";
+  "This policy explains how cancellations and refunds work for services bought from SidPin Digital (\"SidPin\", \"we\", \"us\"), a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688), at 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India. It is part of our Terms of Service. If your signed proposal says something different, the proposal applies.";
 
 export const REFUND_SECTIONS: PolicySection[] = [
   {

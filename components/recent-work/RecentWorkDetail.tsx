@@ -1,86 +1,312 @@
-import FilmPlayer from "@/components/home/FilmPlayer";
-import { BODY, CallToAction, HEAD, MainButton, PageHead, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
-import { getAllRecentWork, type RecentWork } from "@/lib/recentWork";
-import { VIDEO_CHECK_URL } from "@/lib/site";
+/**
+ * RecentWorkDetail — full social-media campaign case-study page. Theme-aware
+ * (light/dark via semantic tokens: bg-bg / bg-surface / text-fg / border-line)
+ * with a per-campaign accent: hero + real Instagram profile card, process
+ * cards, an "Our Creative Work" block that
+ * embeds the client's real YouTube channel + posters, tools, quote and CTA.
+ */
 
-/** A social media client: who they are, their real channel, their artwork and their words. */
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Play,
+  Target,
+  PenTool,
+  Users,
+  TrendingUp,
+  PieChart,
+  Building2,
+  Clock,
+  Share2,
+  Camera,
+  MonitorPlay,
+  ExternalLink,
+} from "lucide-react";
+import type { RecentWork } from "@/lib/recentWork";
+
+const PROCESS = [
+  { icon: Target, title: "Strategy & Planning", body: "We researched the audience, competitors, and market trends to create a data-driven content strategy." },
+  { icon: PenTool, title: "Content Creation", body: "High-quality posts, reels, stories, carousels, and ads designed to engage and convert." },
+  { icon: Users, title: "Community Management", body: "We engaged with the audience, replied to comments, and built a strong, loyal community." },
+  { icon: TrendingUp, title: "Paid Campaigns", body: "Targeted ad campaigns to increase reach, website traffic, and product sales." },
+  { icon: PieChart, title: "Analytics & Reporting", body: "Regular performance tracking and reports to optimize strategy and maximize ROI." },
+];
+
+const TOOLS = ["Meta", "Google Ads", "Canva", "Photoshop", "Illustrator", "Premiere Pro"];
+
 export default function RecentWorkDetail({ work }: { work: RecentWork }) {
-  const others = getAllRecentWork().filter((w) => w.slug !== work.slug);
-  const isRaga = work.slug === "raga-rishikesh";
+  const a = work.accent;
 
   return (
-    <main className="bg-bg text-fg" style={BODY}>
-      <PageHead title={work.brand} text={work.intro}>
-        <MainButton href={work.instagramUrl}>Open {work.handle}</MainButton>
-        {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Watch on YouTube</TextLink>}
-      </PageHead>
+    <main className="bg-bg text-fg">
+      <div className="mx-auto max-w-[1120px] px-[24px] pt-32 md:px-[40px] md:pt-36">
+        {/* Top bar */}
+        <div className="flex items-center justify-between">
+          <Link href="/case-studies" className="inline-flex items-center gap-2 text-[13px] font-medium text-fg/70 transition-colors hover:text-fg" style={{ fontFamily: "Geist, sans-serif" }}>
+            <ArrowLeft size={16} /> Back to All Work
+          </Link>
+        </div>
 
-      <section className={`${WRAP} pb-16 md:pb-24`}>
-        <dl className="grid gap-x-10 border-b border-line sm:grid-cols-3">
-          {[
-            { k: "Business", v: work.industry },
-            { k: "Worked on", v: work.platforms.join(", ") },
-            { k: "Campaign length", v: work.duration.toLowerCase() },
-          ].map((x) => (
-            <div key={x.k} className="border-t border-line py-5">
-              <dt className="text-[16px] text-fg-2">{x.k}</dt>
-              <dd className="mt-1 text-[20px] font-semibold leading-snug" style={HEAD}>{x.v}</dd>
+        {/* Hero */}
+        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span className="inline-block rounded-md px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-black" style={{ background: a, fontFamily: "Geist, sans-serif" }}>
+              Social Media Campaign
+            </span>
+            <h1 className="mt-6 text-[38px] font-extrabold leading-[1.03] tracking-tight md:text-[52px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+              {work.heroTitle}
+              <br />
+              <span style={{ color: a }}>{work.heroTitleAccent}</span>
+            </h1>
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-fg/60" style={{ fontFamily: "Inter, sans-serif" }}>
+              {work.intro}
+            </p>
+
+            {/* Meta */}
+            <div className="mt-8 flex flex-wrap gap-8">
+              <Meta icon={Building2} label="Industry" value={work.industry} />
+              <Meta icon={Clock} label="Duration" value={work.duration} />
+              <Meta icon={Share2} label="Platforms" value={work.platforms.join(" · ")} />
             </div>
-          ))}
-        </dl>
 
-        {isRaga ? (
-          <FilmPlayer id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" className="group mt-12 block w-full text-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/film/raga-valley.webp" alt="The Ganga running through a valley near Rishikesh" width={1280} height={720} className="aspect-video w-full rounded-[28px] object-cover" />
-            <span className="mt-4 block text-[18px] font-semibold transition-colors duration-200 group-hover:text-brand" style={HEAD}>Play the resort film</span>
-          </FilmPlayer>
-        ) : work.youtubeUploadsId ? (
-          <div className="mt-12 aspect-video overflow-hidden rounded-[28px] bg-black">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
-              title={`${work.brand} on YouTube`}
-              className="h-full w-full border-0"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={work.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-bold text-black transition-transform duration-300 hover:scale-[1.04]" style={{ background: a, fontFamily: "Geist, sans-serif" }}>
+                View Live Campaign <ArrowRight size={16} />
+              </a>
+              {work.youtubeUrl && (
+                <a href={work.youtubeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[14px] font-semibold text-fg transition-colors hover:border-fg/40" style={{ fontFamily: "Geist, sans-serif" }}>
+                  Watch on YouTube <Play size={14} fill="currentColor" />
+                </a>
+              )}
+            </div>
           </div>
-        ) : null}
 
-        {!!work.posters?.length && (
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {work.posters.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt={`Poster made for ${work.brand}`} loading="lazy" className="w-full rounded-[24px] border border-line" />
+          {/* Real Instagram profile card — colored gradient surface, always white text */}
+          <a
+            href={work.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block overflow-hidden rounded-3xl border border-white/10 p-8 text-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:-translate-y-1"
+            style={{ background: `linear-gradient(160deg, ${work.gradient[0]}, ${work.gradient[1]})` }}
+          >
+            <div className="pointer-events-none absolute inset-0 opacity-40" style={{ background: `radial-gradient(520px 240px at 70% 0%, ${a}44, transparent)` }} />
+            <div className="relative">
+              <div className="flex items-center gap-4">
+                <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-full text-[18px] font-extrabold text-black" style={{ background: a, fontFamily: "Hanken Grotesk, sans-serif" }}>
+                  {work.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={work.logo} alt={work.brand} className="h-full w-full object-cover" />
+                  ) : (
+                    work.brand[0]
+                  )}
+                </span>
+                <div>
+                  <p className="text-[20px] font-extrabold leading-tight" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+                    {work.brand}
+                  </p>
+                  <span className="flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: a, fontFamily: "Geist, sans-serif" }}>
+                    <Camera size={14} /> {work.handle}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-5 text-[14px] text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
+                {work.productLine}
+              </p>
+
+              <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-[13px] font-bold text-white transition-colors group-hover:bg-white/20" style={{ fontFamily: "Geist, sans-serif" }}>
+                <Camera size={15} /> View Instagram profile <ArrowUpRightMini />
+              </span>
+            </div>
+          </a>
+        </div>
+
+        {/* How we managed */}
+        <Section title="How We Managed Their Social Media" subtitle="What we do every month, from planning to reporting.">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {PROCESS.map((p) => (
+              <div key={p.title} className="rounded-2xl border border-line bg-surface p-5">
+                <span className="grid h-10 w-10 place-items-center rounded-lg" style={{ background: `${a}22`, color: a }}>
+                  <p.icon size={19} />
+                </span>
+                <h3 className="mt-4 text-[15px] font-bold" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>{p.title}</h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-fg/60" style={{ fontFamily: "Inter, sans-serif" }}>{p.body}</p>
+              </div>
             ))}
           </div>
-        )}
-      </section>
+        </Section>
 
-      <section className="bg-surface-2">
-        <figure className={`${WRAP} py-16 md:py-24`}>
-          <blockquote className="max-w-[30ch] text-balance text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[44px]" style={HEAD}>
-            &ldquo;{work.clientQuote.text}&rdquo;
-          </blockquote>
-          <figcaption className="mt-6 text-[17px] text-fg-2">
-            {work.clientQuote.name}
-            {work.clientQuote.role !== work.clientQuote.name && `, ${work.clientQuote.role}`}
-          </figcaption>
-        </figure>
-      </section>
+        {/* Creative work — real embeds */}
+        <Section title="Our Creative Work" subtitle="Designs, videos and posts from this client.">
+          <CreativeWork work={work} />
+        </Section>
 
-      <Split title="Other pages we work on">
-        <Rows rows={others.map((w) => ({ name: w.brand, what: w.industry, href: `/recent-work/${w.slug}` }))} />
-      </Split>
+        {/* Tools */}
+        <Section title="Tools & Platforms We Use">
+          <div className="flex flex-wrap gap-3">
+            {TOOLS.map((t) => (
+              <span key={t} className="rounded-full border border-line bg-surface px-5 py-2.5 text-[13px] font-semibold text-fg/80" style={{ fontFamily: "Geist, sans-serif" }}>
+                {t}
+              </span>
+            ))}
+          </div>
+        </Section>
 
-      <CallToAction
-        title="Want help with your page?"
-        text="Send us your Instagram name. We will tell you what we would change first. It is free."
-        href={VIDEO_CHECK_URL}
-        label="Message us on WhatsApp"
-      />
+        {/* Client quote */}
+        <Section title="What Our Client Says">
+          <figure className="rounded-3xl border border-line bg-surface p-8 md:p-12">
+            <p className="text-[20px] font-semibold italic leading-relaxed text-fg md:text-[26px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+              &ldquo;{work.clientQuote.text}&rdquo;
+            </p>
+            <figcaption className="mt-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <span className="block text-[15px] font-bold text-fg">{work.clientQuote.name}</span>
+              <span className="text-[13px] text-fg/55">{work.clientQuote.role}</span>
+            </figcaption>
+          </figure>
+        </Section>
+      </div>
+
+      {/* Final CTA — accent surface, always black text */}
+      <div className="mx-auto mt-20 max-w-[1120px] px-[24px] pb-24 md:px-[40px]">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center md:p-12" style={{ background: a }}>
+          <div>
+            <h2 className="text-[26px] font-extrabold leading-tight text-black md:text-[34px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+              Want Content Like This for Your Brand?
+            </h2>
+            <p className="mt-2 text-[15px] text-black/70" style={{ fontFamily: "Inter, sans-serif" }}>
+              Let&apos;s create, manage, and grow your brand together.
+            </p>
+          </div>
+          <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-black px-7 py-3.5 text-[14px] font-bold text-white transition-transform duration-300 hover:scale-[1.04]" style={{ fontFamily: "Geist, sans-serif" }}>
+            Let&apos;s Work Together <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
     </main>
+  );
+}
+
+function ArrowUpRightMini() {
+  return <ArrowRight size={13} className="-rotate-45" />;
+}
+
+/** Real creative work: embedded YouTube channel + posters + profile links. */
+function CreativeWork({ work }: { work: RecentWork }) {
+  const a = work.accent;
+  const hasYouTube = !!work.youtubeUploadsId;
+  const hasPosters = !!work.posters?.length;
+
+  return (
+    <div className="space-y-8">
+      {/* YouTube channel embed + posters — same row (side by side) on large screens */}
+      {(hasYouTube || hasPosters) && (
+        <div className={hasYouTube && hasPosters ? "grid gap-6 lg:grid-cols-2 lg:items-start" : "space-y-8"}>
+          {hasYouTube && (
+            <div>
+              <p className="mb-3 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.15em] text-fg/60" style={{ fontFamily: "Geist, sans-serif" }}>
+                <MonitorPlay size={16} style={{ color: a }} /> Latest from their channel
+              </p>
+              <div className="overflow-hidden rounded-2xl border border-line bg-black shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9)]">
+                <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
+                    title={`${work.brand} on YouTube`}
+                    className="absolute inset-0 h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {hasPosters && (
+            <div>
+              <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.15em] text-fg/60" style={{ fontFamily: "Geist, sans-serif" }}>
+                Poster &amp; campaign artwork
+              </p>
+              <div className="grid grid-cols-1 gap-4">
+                {work.posters!.map((src) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`${work.brand} campaign poster`}
+                    className="w-full rounded-2xl border border-line object-cover shadow-[0_30px_70px_-40px_rgba(0,0,0,0.9)]"
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Follow / watch link cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a
+          href={work.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-fg/25 hover:bg-surface-2"
+        >
+          <span className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: `${a}22`, color: a }}>
+              <Camera size={20} />
+            </span>
+            <span style={{ fontFamily: "Inter, sans-serif" }}>
+              <span className="block text-[14px] font-bold text-fg">Instagram</span>
+              <span className="text-[12.5px] text-fg/55">{work.handle}</span>
+            </span>
+          </span>
+          <ExternalLink size={16} className="text-fg/40 transition-colors group-hover:text-fg" />
+        </a>
+
+        {work.youtubeUrl && (
+          <a
+            href={work.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-fg/25 hover:bg-surface-2"
+          >
+            <span className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: `${a}22`, color: a }}>
+                <MonitorPlay size={20} />
+              </span>
+              <span style={{ fontFamily: "Inter, sans-serif" }}>
+                <span className="block text-[14px] font-bold text-fg">YouTube</span>
+                <span className="text-[12.5px] text-fg/55">Watch the channel</span>
+              </span>
+            </span>
+            <ExternalLink size={16} className="text-fg/40 transition-colors group-hover:text-fg" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Meta({ icon: Icon, label, value }: { icon: typeof Building2; label: string; value: string }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <Icon size={17} className="mt-0.5 text-fg/40" />
+      <div style={{ fontFamily: "Inter, sans-serif" }}>
+        <p className="text-[11px] uppercase tracking-wide text-fg/40">{label}</p>
+        <p className="text-[14px] font-semibold text-fg">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-20">
+      <h2 className="text-[26px] font-extrabold tracking-tight md:text-[34px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>{title}</h2>
+      {subtitle && <p className="mt-2 max-w-2xl text-[14px] text-fg/55" style={{ fontFamily: "Inter, sans-serif" }}>{subtitle}</p>}
+      <div className="mt-8">{children}</div>
+    </section>
   );
 }
