@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Cookie, X } from "lucide-react";
 
 const STORAGE_KEY = "sidpin-cookie-consent";
 
@@ -43,91 +42,42 @@ export default function CookieConsent() {
 
   return (
     <div
-      role="dialog"
-      aria-label="Cookie consent"
-      className="cookie-slide-up fixed bottom-5 left-5 right-5 md:right-auto md:max-w-[420px] z-[90] rounded-2xl bg-[#0C1424] border border-[#4169E1]/30 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden"
+      role="region"
+      aria-label="Cookie notice"
+      className="cookie-slide-up fixed bottom-5 left-5 right-[92px] z-[90] rounded-2xl bg-[#0C1424] px-5 py-3.5 font-['Inter'] text-white shadow-[0_18px_44px_rgba(0,0,0,0.35)] sm:right-auto sm:max-w-[560px]"
     >
-      {/* accent top line */}
-      <div className="h-[3px] bg-gradient-to-r from-[#4169E1] to-[#6E8CFF]" />
-
-      <div className="p-6">
-        <div className="flex items-start justify-between gap-4 mb-3">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-[#4169E1]/15 border border-[#4169E1]/30 flex items-center justify-center shrink-0">
-              <Cookie size={19} className="text-[#6E8CFF]" />
-            </span>
-            <h4 className="font-['Hanken_Grotesk'] text-[17px] font-bold text-white">
-              This website uses cookies
-            </h4>
-          </div>
-          <button
-            type="button"
-            onClick={() => decide("declined")}
-            aria-label="Dismiss cookie banner"
-            className="text-white/40 hover:text-white transition-colors cursor-pointer shrink-0"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <p className="font-['Inter'] text-[13px] leading-relaxed text-white/75 mb-4">
-          This website uses cookies to improve user experience. By using our
-          website you consent to all cookies in accordance with our Cookie
-          Policy.{" "}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <p className="text-[14px] leading-snug text-white/85">
+          We use cookies to improve this site.{" "}
           <button
             type="button"
             onClick={() => setShowDetails((s) => !s)}
-            className="text-[#6E8CFF] hover:text-[#8FB0FF] underline underline-offset-2 cursor-pointer transition-colors"
+            aria-expanded={showDetails}
+            className="cursor-pointer underline underline-offset-2 hover:text-white"
           >
-            Read more
+            {showDetails ? "Hide details" : "Details"}
           </button>
         </p>
-
-        {/* Expandable details */}
-        <div
-          className="grid transition-[grid-template-rows] duration-400 ease-out"
-          style={{ gridTemplateRows: showDetails ? "1fr" : "0fr" }}
-        >
-          <div className="overflow-hidden">
-            <div className="flex flex-col gap-3 mb-4 rounded-xl bg-white/[0.04] border border-white/10 p-4">
-              {details.map((d) => (
-                <div key={d.name}>
-                  <span className="font-['Hanken_Grotesk'] text-[13px] font-bold text-white block mb-0.5">
-                    {d.name}
-                  </span>
-                  <span className="font-['Inter'] text-[12px] leading-relaxed text-white/60">
-                    {d.desc}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => decide("accepted")}
-            className="flex-1 font-['Geist'] text-[11px] font-semibold tracking-[0.12em] uppercase bg-[#4169E1] text-white rounded-full px-5 py-3 cursor-pointer hover:bg-[#2E4FB8] transition-colors"
-          >
-            Accept All
+        <div className="flex items-center gap-4">
+          <button type="button" onClick={() => decide("accepted")} className="min-h-[40px] cursor-pointer text-[14px] font-semibold text-white hover:underline">
+            Accept
           </button>
-          <button
-            type="button"
-            onClick={() => decide("declined")}
-            className="flex-1 font-['Geist'] text-[11px] font-semibold tracking-[0.12em] uppercase bg-transparent border border-white/25 text-white/85 rounded-full px-5 py-3 cursor-pointer hover:border-white/60 hover:text-white transition-colors"
-          >
+          <button type="button" onClick={() => decide("declined")} className="min-h-[40px] cursor-pointer text-[14px] font-semibold text-white/75 hover:text-white hover:underline">
             Decline
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowDetails((s) => !s)}
-            className="font-['Geist'] text-[11px] font-semibold tracking-[0.12em] uppercase text-[#6E8CFF] hover:text-[#8FB0FF] cursor-pointer transition-colors whitespace-nowrap"
-          >
-            {showDetails ? "Hide" : "Show"} details
           </button>
         </div>
       </div>
+
+      {showDetails && (
+        <dl className="mt-2 space-y-2.5 border-t border-white/15 pb-1 pt-3">
+          {details.map((d) => (
+            <div key={d.name}>
+              <dt className="text-[13px] font-semibold">{d.name}</dt>
+              <dd className="text-[13px] leading-relaxed text-white/70">{d.desc}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       <style>{`
         .cookie-slide-up {

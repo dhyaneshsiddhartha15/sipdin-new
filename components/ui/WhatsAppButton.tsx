@@ -60,7 +60,7 @@ export default function WhatsAppButton() {
             </span>
             <span className="flex flex-col">
               <span className="font-['Hanken_Grotesk'] text-[17px] font-bold text-[#111111] dark:text-[#EEF2FB]">
-                SIDPIN Business Head
+                Sidpin Digital
               </span>
               <span className="font-['Inter'] text-[13px] text-[#666] dark:text-[#AAB4C9]">
                 Sales &amp; Support
@@ -83,11 +83,11 @@ export default function WhatsAppButton() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Chat with Sidpin Digital on WhatsApp"
         aria-expanded={open}
-        className="group relative flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-6 py-3.5 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
+        className="group relative flex items-center gap-3 rounded-full bg-[#25D366] p-3.5 sm:pl-4 sm:pr-6 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
       >
         <span className="absolute inset-0 rounded-full bg-[#25D366] wa-pulse -z-10" />
         <WaIcon size={24} />
-        <span className="font-['Inter'] text-[15px] font-semibold text-white whitespace-nowrap">
+        <span className="font-['Inter'] hidden text-[15px] font-semibold text-white whitespace-nowrap sm:inline">
           Hi, how can I help?
         </span>
       </button>

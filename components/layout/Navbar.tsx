@@ -2,9 +2,11 @@
 
 import { useState, useMemo } from "react";
 import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { servicesMenuColumns, servicesMenuPromos } from "@/lib/servicesMenu";
+import { servicesMenuColumns } from "@/lib/servicesMenu";
+import { VIDEO_CHECK_URL } from "@/lib/site";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { TranslationKey } from "@/lib/translations";
 
@@ -15,16 +17,13 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const pathname = usePathname();
 
-  // `external` links point off-site (Studio lives on sidpin.media) and open in a new tab.
-  const navLinks = useMemo<{ nameKey: TranslationKey; href: string; external?: boolean }[]>(() => [
-    { nameKey: "nav.home", href: "/" },
-    { nameKey: "nav.about", href: "/about" },
+  const navLinks = useMemo<{ nameKey: TranslationKey; href: string }[]>(() => [
+    { nameKey: "nav.hotelFilms", href: "/hotel-video-production-rishikesh" },
+    { nameKey: "nav.cafeReels", href: "/cafe-reels-rishikesh" },
+    { nameKey: "nav.work", href: "/case-studies" },
     { nameKey: "nav.services", href: "/services" },
-    { nameKey: "nav.caseStudies", href: "/case-studies" },
-    // { nameKey: "nav.products", href: "/our-products" }, // hidden for now
     { nameKey: "nav.pricing", href: "/pricing" },
-    { nameKey: "nav.studio", href: "https://sidpin.media", external: true },
-    { nameKey: "nav.sidpinAi", href: "/sidpin-ai" },
+    { nameKey: "nav.about", href: "/about" },
   ], []);
 
   return (
@@ -61,14 +60,13 @@ export default function Navbar() {
           </a>
 
           {/* Center links */}
-          <div className="hidden items-center gap-9 lg:flex">
+          <div className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/services"
                   ? pathname.startsWith("/services")
                   : pathname === link.href;
               const isServices = link.href === "/services";
-              const isSidpinAi = link.href === "/sidpin-ai";
               return (
                 <div
                   key={link.nameKey}
@@ -78,12 +76,8 @@ export default function Navbar() {
                 >
                   <a
                     href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
                     className={`nav-pill-link inline-block py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${
-                      isSidpinAi
-                        ? "text-[#4169E1] hover:text-[#2E4FB8]"
-                        : isActive
+                      isActive
                         ? "text-[#0B1226]"
                         : "text-[#0B1226]/70 hover:text-[#0B1226]"
                     }`}
@@ -129,37 +123,6 @@ export default function Navbar() {
                             </div>
                           ))}
                         </div>
-
-                        {/* Promo row */}
-                        <div className="mt-6 grid grid-cols-3 gap-6 border-t border-[#0B1226]/10 pt-6">
-                          {servicesMenuPromos.map((promo) => {
-                            const Icon = promo.icon;
-                            return (
-                              <a
-                                key={promo.title}
-                                href={promo.href}
-                                className="group flex items-start gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-[#4169E1]/[0.06]"
-                              >
-                                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#4169E1]/10 text-[#4169E1] transition-colors group-hover:bg-[#4169E1] group-hover:text-white">
-                                  <Icon className="h-[19px] w-[19px]" strokeWidth={1.75} />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="flex items-baseline gap-2">
-                                    <span className="font-['Inter'] text-[14px] font-semibold text-[#0B1226]">
-                                      {promo.title}
-                                    </span>
-                                    <span className="font-['Inter'] text-[11px] font-semibold text-[#4169E1]">
-                                      {promo.audience}
-                                    </span>
-                                  </span>
-                                  <span className="block font-['Inter'] text-[11.5px] leading-snug text-[#0B1226]/50">
-                                    {promo.description}
-                                  </span>
-                                </span>
-                              </a>
-                            );
-                          })}
-                        </div>
                       </div>
                     </div>
                   )}
@@ -173,22 +136,23 @@ export default function Navbar() {
             <ThemeToggle className="!h-12 !w-12 !border-[#4169E1]/20 !bg-[#4169E1]/10 !text-[#4169E1] hover:!border-[#4169E1]/50 hover:!text-[#4169E1]" />
             <LanguageSwitcher />
             <a
-              href="mailto:hello@sidpin.com"
-              className="hidden items-center rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
+              href={VIDEO_CHECK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center whitespace-nowrap rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
             >
-              hello@sidpin.com
+              {t("nav.whatsapp")}
             </a>
 
             {/* Mobile menu toggle */}
             <button
               type="button"
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
               className="grid h-12 w-12 place-items-center rounded-full bg-[#4169E1]/10 text-[#4169E1] lg:hidden"
             >
-              <span className="material-symbols-outlined text-[22px]">
-                {menuOpen ? "close" : "menu"}
-              </span>
+              {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
             </button>
           </div>
         </div>
@@ -208,13 +172,11 @@ export default function Navbar() {
                         className="flex w-full items-center justify-between py-4 font-['Inter'] text-[16px] font-medium text-[#0B1226]/85"
                       >
                         {t("nav.services")}
-                        <span
-                          className={`material-symbols-outlined text-[20px] transition-transform duration-300 ${
-                            mobileServicesOpen ? "rotate-180" : ""
-                          }`}
-                        >
-                          expand_more
-                        </span>
+                        <ChevronDown
+                          size={20}
+                          aria-hidden
+                          className={`transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`}
+                        />
                       </button>
                       {mobileServicesOpen && (
                         <div className="mb-2 rounded-2xl bg-[#4169E1]/[0.06] p-2">
@@ -255,24 +217,20 @@ export default function Navbar() {
                   <a
                     key={link.nameKey}
                     href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={
-                      link.href === "/sidpin-ai"
-                        ? "py-4 font-['Inter'] text-[16px] font-medium text-[#4169E1]"
-                        : "py-4 font-['Inter'] text-[16px] font-medium text-[#0B1226]/85 hover:text-[#0B1226]"
-                    }
+                    className="py-4 font-['Inter'] text-[16px] font-medium text-[#0B1226]/85 hover:text-[#0B1226]"
                   >
                     {t(link.nameKey)}
                   </a>
                 );
               })}
               <a
-                href="mailto:hello@sidpin.com"
+                href={VIDEO_CHECK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
                 className="mt-4 rounded-full bg-[#4169E1] px-6 py-3.5 text-center font-['Inter'] text-[15px] font-medium text-white"
               >
-                hello@sidpin.com
+                {t("nav.whatsapp")}
               </a>
             </div>
           </div>
