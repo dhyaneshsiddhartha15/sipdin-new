@@ -65,7 +65,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
           </ul>
           {page.films && (
             <>
-              <h3 className="mt-16 text-[26px] font-semibold leading-tight tracking-[-0.02em] md:mt-24" style={HEAD}>Press play</h3>
+              <h3 className="mt-16 text-[26px] font-semibold leading-tight tracking-[-0.02em] md:mt-24" style={HEAD}>Films we made</h3>
               <Films films={page.films} className="mt-8" />
             </>
           )}

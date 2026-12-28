@@ -11,7 +11,7 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
     <main className="bg-bg text-fg" style={BODY}>
       <PageHead title={work.brand} text={work.intro}>
         <MainButton href={work.instagramUrl}>Open {work.handle}</MainButton>
-        {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Watch on YouTube</TextLink>}
+        {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Open the YouTube channel</TextLink>}
       </PageHead>
 
       <section className={`${WRAP} pb-16 md:pb-24`}>
@@ -28,30 +28,24 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
           ))}
         </dl>
 
-        {work.films && <Films films={work.films} className="mt-12" />}
-
-        {work.youtubeUploadsId && (
-          <div className={work.films ? "mt-16 md:mt-24" : "mt-12"}>
-            {work.films && (
-              <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-                <h2 className={H2} style={HEAD}>Latest from the channel</h2>
-                {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Open the channel</TextLink>}
-              </div>
-            )}
-            {/* The channel's own uploads, newest first. It loads only when the visitor scrolls near it. */}
-            <div className="aspect-video overflow-hidden rounded-[28px] bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
-                title={`Latest videos from ${work.brand} on YouTube`}
-                className="h-full w-full border-0"
-                allow="encrypted-media; picture-in-picture; fullscreen"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+        {work.films ? (
+          <div className="mt-16 md:mt-20">
+            <h2 className={H2} style={HEAD}>Films we made</h2>
+            <Films films={work.films} className="mt-8" />
           </div>
-        )}
+        ) : work.youtubeUploadsId ? (
+          <div className="mt-12 aspect-video overflow-hidden rounded-[28px] bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${work.youtubeUploadsId}`}
+              title={`${work.brand} on YouTube`}
+              className="h-full w-full border-0"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        ) : null}
 
         {!!work.posters?.length && (
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
