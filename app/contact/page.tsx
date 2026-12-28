@@ -8,7 +8,7 @@ import { EMAIL, GOOGLE_REVIEWS_URL, PHONE_INTERNATIONAL, PHONE_URL, whatsappUrl 
 export const metadata: Metadata = {
   title: "Contact Sidpin Digital, Haripur Kalan near Haridwar",
   description:
-    "Message Sidpin Digital on WhatsApp, call 74538 69244 or visit our office in Haripur Kalan, between Haridwar and Rishikesh, Uttarakhand 249205.",
+    "Message Sidpin Digital on WhatsApp, call +91 74538 69244 or visit our office in Haripur Kalan, between Haridwar and Rishikesh, Uttarakhand 249205.",
   alternates: { canonical: "/contact" },
 };
 

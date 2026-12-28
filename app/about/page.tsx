@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { BODY, CallToAction, H2, H3, HEAD, MsmeNote, PageHead, Points, Split, TextLink, WRAP } from "@/components/site/Parts";
+import { TEAM_SIZE, TEAM_WORK } from "@/lib/team";
 import { GOOGLE_REVIEWS_URL, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -46,11 +47,15 @@ export default function AboutPage() {
           <p className="mt-3 text-[16px] text-fg-2">A frame from our film for Raga on the Ganges, a resort near Rishikesh.</p>
         </section>
 
-        <Split title="Three founders, three jobs" text="Nobody here does everything. Each of us does the part we are good at, and you know who to call.">
+        <Split title="Three founders, three jobs" text="Each of us leads the part we are good at, and you know who to call.">
           <Points items={FOUNDERS} />
         </Split>
 
-        <section className="bg-surface-2">
+        <Split tint title={`And a team of ${TEAM_SIZE}`} text="People who shoot, edit, design, code and run ads, working in one place.">
+          <Points items={TEAM_WORK} />
+        </Split>
+
+        <section>
           <div className={`${WRAP} grid items-end gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20`}>
             <div>
               <h2 className={H2} style={HEAD}>The name is personal</h2>
@@ -76,16 +81,16 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Split title="Four questions before we start" text="We do not make something only because it is trending. First we want to understand the business behind it.">
+        <Split tint title="Four questions before we start" text="We do not make something only because it is trending. First we want to understand the business behind it.">
           <Points items={QUESTIONS} numbered />
         </Split>
 
-        <section className="bg-surface-2">
+        <section>
           <div className={`${WRAP} grid gap-12 py-16 md:grid-cols-2 md:gap-16 md:py-24`}>
             <div>
-              <h2 className="text-[28px] font-semibold tracking-[-0.02em] md:text-[38px]" style={HEAD}>We are still building</h2>
+              <h2 className="text-[28px] font-semibold tracking-[-0.02em] md:text-[38px]" style={HEAD}>What we are working towards</h2>
               <p className="mt-5 max-w-[50ch] text-[17px] leading-relaxed text-fg-2">
-                Sidpin Digital is a young company. We still try things, make mistakes and find better ways to work. We would rather tell you that than pretend we have it all worked out.
+                To be the company people think of first when a yoga school, a retreat, a resort or a tour company wants to be known outside its own town. We started from Haridwar and Rishikesh in 2023, and our work already reaches Doha.
               </p>
             </div>
             <div>

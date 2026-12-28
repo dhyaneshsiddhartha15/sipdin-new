@@ -43,7 +43,7 @@ export default function SolarEnquiriesPage() {
     <>
       <Navbar />
       <main className="bg-bg text-fg" style={BODY}>
-        <section className="rounded-b-[40px] bg-[#12245c] pb-16 pt-32 md:rounded-b-[52px] md:pb-20 md:pt-40">
+        <section className="rounded-b-[40px] bg-[#0d1738] pb-16 pt-32 md:rounded-b-[52px] md:pb-20 md:pt-40">
           <div className="mx-auto grid max-w-[1120px] gap-10 px-6 md:px-10 lg:grid-cols-[1fr_400px] lg:gap-16">
             <div>
               <h1 className="text-[40px] font-semibold leading-[1.06] tracking-tight text-white md:text-[60px]" style={HEAD}>

@@ -45,7 +45,7 @@ export default function CampaignTypes() {
           <h2 className="font-['Hanken_Grotesk'] text-[clamp(30px,4vw,46px)] font-semibold leading-[1.25] text-[#1A1A1A] mb-8">
             Types of campaigns we run to <br className="hidden md:block" />
             achieve{" "}
-            <span className="underline decoration-[#4169E1] decoration-[4px] underline-offset-[8px]">
+            <span className="underline decoration-[#2a3ce8] decoration-[4px] underline-offset-[8px]">
               results.
             </span>
           </h2>
@@ -53,7 +53,7 @@ export default function CampaignTypes() {
             Unleash the power of performance marketing with Sidpin Digital. Our
             focused campaigns, utilizing data-driven insights, target and
             engage your audience effectively. Witness real, measurable results
-            that drive <span className="text-[#4169E1]">business success</span>.
+            that drive <span className="text-[#2a3ce8]">business success</span>.
           </p>
         </div>
 

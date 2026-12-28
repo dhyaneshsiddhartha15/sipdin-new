@@ -8,8 +8,11 @@ const DATA = {
   name: "Sidpin Digital",
   url: SITE_URL,
   logo: `${SITE_URL}/logo-full.png`,
-  image: `${SITE_URL}/opengraph-image.png`,
+  image: `${SITE_URL}/share.jpg`,
+  description: "Sidpin Digital builds wellness and travel brands: websites, films, social media and ads for yoga schools, retreats, hotels, resorts and tour companies.",
   slogan: "From Vision to Success",
+  knowsAbout: ["Yoga and wellness marketing", "Hotel marketing", "Travel and tourism marketing", "Website development", "Film production", "Social media marketing", "Google and Meta ads", "Search engine optimisation"],
+  numberOfEmployees: { "@type": "QuantitativeValue", value: 15 },
   telephone: "+917453869244",
   email: "sidpindigital@gmail.com",
   address: {

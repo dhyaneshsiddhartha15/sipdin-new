@@ -3,6 +3,14 @@ import { EMAIL, GOOGLE_REVIEWS_URL, UDYAM_NUMBER, UDYAM_PORTAL } from "@/lib/sit
 
 const COLUMNS = [
   {
+    title: "Who we work with",
+    links: [
+      { name: "Yoga and wellness", href: "/wellness-yoga-marketing-agency" },
+      { name: "Hotels and travel", href: "/hotel-travel-marketing-agency" },
+      { name: "Local businesses", href: "/sample-website" },
+    ],
+  },
+  {
     title: "Websites and CRM",
     links: [
       { name: "Business website", href: "/services/web-development" },
@@ -61,7 +69,7 @@ const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0C1424] text-white" style={{ fontFamily: "Inter, sans-serif" }}>
+    <footer className="w-full bg-[#0d1738] text-white" style={{ fontFamily: "Inter, sans-serif" }}>
       <div className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
           <div>
@@ -72,7 +80,7 @@ export default function Footer() {
               1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India
             </address>
             <p className="mt-4 text-[15px] leading-[1.9] text-white/75">
-              <a href="tel:+917453869244" className="transition-colors hover:text-white">74538 69244</a>
+              <a href="tel:+917453869244" className="transition-colors hover:text-white">+91 74538 69244</a>
               <br />
               <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
             </p>
@@ -83,7 +91,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
             {COLUMNS.map((c) => (
               <div key={c.title}>
                 <h2 className="text-[16px] font-semibold" style={HEAD}>{c.title}</h2>

@@ -1,31 +1,26 @@
 import type { Metadata } from "next";
-import { Gloock } from "next/font/google";
-import WebHomePage from "@/components/live/WebHomePage";
+import CompanyHome from "@/components/journey/CompanyHome";
 
-/** Serif for the hotel and yoga samples on the homepage. */
-const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock", display: "swap" });
+const TITLE = "Sidpin Digital | Wellness and Travel Marketing Agency, Rishikesh";
+const DESCRIPTION =
+  "Websites, films, ads and social media for yoga schools, retreats, hotels, resorts and tour companies. A team of 15 in Rishikesh, with clients across India and in Qatar.";
 
 export const metadata: Metadata = {
-  title: "Websites, Ads and CRM for Growing Businesses | Sidpin Digital",
-  description:
-    "Type your business name and see a sample of your website. Sidpin Digital builds websites and online stores, runs Meta and Google ads, and follows up every enquiry with Sidpin CRM. Haridwar, Dehradun, Dubai and Qatar.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Type your name. See your website.",
-    description: "Websites, ads and Sidpin CRM for growing businesses.",
+    title: "We build wellness and travel brands.",
+    description: DESCRIPTION,
     url: "/",
     siteName: "Sidpin Digital",
     type: "website",
     locale: "en_IN",
-    images: [{ url: "/share-home.jpg", width: 1200, height: 630, alt: "A sample hotel website made on the Sidpin Digital homepage" }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Sidpin Digital: we build wellness and travel brands" }],
   },
-  twitter: { card: "summary_large_image", images: ["/share-home.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/share.jpg"] },
 };
 
 export default function Page() {
-  return (
-    <div className={gloock.variable}>
-      <WebHomePage />
-    </div>
-  );
+  return <CompanyHome />;
 }

@@ -39,7 +39,7 @@ export default function ComparePlans() {
               aria-pressed={isActive}
               className={`rounded-full px-5 py-2.5 text-[13px] font-bold transition-colors ${
                 isActive
-                  ? "bg-brand text-white shadow-[0_4px_16px_rgba(65,105,225,0.4)]"
+                  ? "bg-brand text-white shadow-[0_4px_16px_rgba(42,60,232,0.4)]"
                   : "border border-line text-fg-2 hover:border-fg/40 hover:text-fg"
               }`}
               style={{ fontFamily: "Geist, sans-serif" }}

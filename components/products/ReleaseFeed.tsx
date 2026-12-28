@@ -166,7 +166,7 @@ export default function ReleaseFeed() {
       {/* Hero */}
       <section className="relative overflow-hidden pt-40 md:pt-48">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 left-1/4 h-[420px] w-[560px] rounded-full bg-[#4169e1]/20 blur-[150px]" />
+          <div className="absolute -top-24 left-1/4 h-[420px] w-[560px] rounded-full bg-[#2a3ce8]/20 blur-[150px]" />
           <div className="absolute right-0 top-10 h-[380px] w-[520px] rounded-full bg-[#7c5cec]/20 blur-[150px]" />
         </div>
         <div className="relative mx-auto max-w-[1120px] px-[24px] text-center md:px-[40px]">

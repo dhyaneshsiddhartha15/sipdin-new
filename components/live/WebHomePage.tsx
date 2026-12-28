@@ -86,7 +86,7 @@ export default function WebHomePage() {
               A website with bought photos looks like every other website. We started as filmmakers, so yours can open with your real place and your real people.
             </p>
             <FilmPlayer id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" className="group mt-8 inline-flex min-h-[56px] w-fit items-center gap-4 text-[18px] font-semibold">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#dfe7ff]"><Play size={20} fill="currentColor" aria-hidden /></span>
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff]"><Play size={20} fill="currentColor" aria-hidden /></span>
               Watch a film we made
             </FilmPlayer>
           </div>

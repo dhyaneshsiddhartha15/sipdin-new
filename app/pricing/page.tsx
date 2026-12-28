@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import OfferBand from "@/components/site/OfferBand";
 import { BODY, CallToAction, H2, HEAD, MsmeNote, PageHead, Points, Questions, Rows, Split, TextLink, WRAP, type Row } from "@/components/site/Parts";
 import WebsitePrices from "@/components/pricing/WebsitePrices";
 import WebsiteCompare from "@/components/pricing/WebsiteCompare";
@@ -47,8 +48,10 @@ export default function PricingPage() {
       <main className="bg-bg text-fg" style={BODY}>
         <PageHead
           title="What it costs"
-          text="The prices we can put on a page are here. For anything else you get a fixed quote in writing before work begins."
+          text="Most brands start with a website and a film, then stay with us every month. You can also buy one thing at a time. Every quote is fixed and in writing before work begins."
         />
+
+        <OfferBand title="For wellness and travel brands" />
 
         <section id="websites" className="scroll-mt-28 bg-surface-2">
           <div className={`${WRAP} py-16 md:py-24`}>

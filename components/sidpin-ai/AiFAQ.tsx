@@ -150,7 +150,7 @@ export default function AiFAQ() {
             {/* Label */}
             <span
               className="inline-block text-[14px] font-semibold uppercase tracking-wider"
-              style={{ color: "#4169E1" }}
+              style={{ color: "#2a3ce8" }}
             >
               Need Expert Guidance?
             </span>
@@ -163,7 +163,7 @@ export default function AiFAQ() {
               Let's Build Your
               <br />
               Next{" "}
-              <span style={{ color: "#4169E1" }}>
+              <span style={{ color: "#2a3ce8" }}>
                 AI Product
               </span>
               <br />
@@ -181,7 +181,7 @@ export default function AiFAQ() {
               href="/contact"
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-[16px] font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
               style={{
-                background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)",
+                background: "linear-gradient(100deg, #1E3A8A 0%, #2a3ce8 55%, #00B8FF 100%)",
                 boxShadow: "0 16px 40px -14px rgba(0,184,255,0.55)",
               }}
               whileHover={{ scale: 1.03 }}
@@ -209,8 +209,8 @@ export default function AiFAQ() {
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3 text-[15px] text-fg-2"
                 >
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#4169E1]/10">
-                    <Check size={12} className="text-[#4169E1]" strokeWidth={3} />
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#2a3ce8]/10">
+                    <Check size={12} className="text-[#2a3ce8]" strokeWidth={3} />
                   </span>
                   {item.text}
                 </motion.div>

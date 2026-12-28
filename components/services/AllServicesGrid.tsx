@@ -21,7 +21,7 @@ export default function AllServicesGrid() {
     <section className="overflow-hidden bg-bg px-[24px] py-[80px] md:py-[160px] md:px-[64px]">
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-12 md:mb-20 max-w-3xl">
-          <span className="mb-4 block font-['Geist'] text-xs font-medium uppercase tracking-[0.4em] text-[#4169E1]">
+          <span className="mb-4 block font-['Geist'] text-xs font-medium uppercase tracking-[0.4em] text-[#2a3ce8]">
             Our Expertise
           </span>
           <h2 className="mb-6 font-['Hanken_Grotesk'] text-[34px] font-medium sm:text-[42px] md:text-[48px]">
@@ -54,7 +54,7 @@ export default function AllServicesGrid() {
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group flex h-full flex-col rounded-xl border border-line/50 bg-surface p-8 shadow-[0_10px_40px_-18px_rgba(17,24,39,0.14)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(65,105,225,0.35)]"
+                    className="group flex h-full flex-col rounded-xl border border-line/50 bg-surface p-8 shadow-[0_10px_40px_-18px_rgba(17,24,39,0.14)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(42,60,232,0.35)]"
                   >
                     <h4 className="mb-3 font-['Hanken_Grotesk'] text-[20px] font-bold leading-snug text-fg">
                       {service.name}
@@ -64,7 +64,7 @@ export default function AllServicesGrid() {
                     </p>
                     <span
                       aria-hidden="true"
-                      className="mt-8 inline-block text-[26px] leading-none text-fg transition-all duration-300 group-hover:translate-x-2 group-hover:text-[#4169E1]"
+                      className="mt-8 inline-block text-[26px] leading-none text-fg transition-all duration-300 group-hover:translate-x-2 group-hover:text-[#2a3ce8]"
                     >
                       &#8594;
                     </span>

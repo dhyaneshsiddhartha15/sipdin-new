@@ -60,7 +60,7 @@ export default function CaseStudiesPage() {
                 <span className="relative block overflow-hidden rounded-[24px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={f.image} alt={f.alt} width={1280} height={720} className="aspect-video w-full object-cover" />
-                  <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#dfe7ff]">
+                  <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff]">
                     <Play size={20} fill="currentColor" aria-hidden />
                   </span>
                 </span>

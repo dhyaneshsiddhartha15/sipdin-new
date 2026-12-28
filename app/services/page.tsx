@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { BODY, CallToAction, MainButton, PageHead, Points, Rows, Split, TextLink, type Row } from "@/components/site/Parts";
+import { START_PROJECT_URL } from "@/lib/offer";
 import { CRM_URL, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -58,10 +59,10 @@ export default function ServicesPage() {
       <Navbar />
       <main className="bg-bg text-fg" style={BODY}>
         <PageHead
-          title="Start with a website. Grow from there."
-          text="A website gives people a place to trust you. Ads bring them there, Sidpin CRM makes sure nobody is forgotten, and our films make it look like nobody else's. Choose one thing or all of it."
+          title="Websites, films, ads and follow-up"
+          text="A film makes people want to come. A website gives them a place to trust you, ads bring the right people to it, and Sidpin CRM makes sure nobody is forgotten. Choose one thing or all of it."
         >
-          <MainButton href="/">See a sample of your website</MainButton>
+          <MainButton href={START_PROJECT_URL}>Start a project</MainButton>
           <TextLink href="/pricing">See all prices</TextLink>
         </PageHead>
 

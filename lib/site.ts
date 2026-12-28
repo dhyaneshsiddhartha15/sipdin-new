@@ -11,7 +11,7 @@ export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=1086234103074
 export const EMAIL = "sidpindigital@gmail.com";
 
 /** The one public phone number, for calls and WhatsApp. */
-export const PHONE = "74538 69244";
+export const PHONE = "+91 74538 69244";
 export const PHONE_INTERNATIONAL = "+91 74538 69244";
 export const PHONE_URL = "tel:+917453869244";
 

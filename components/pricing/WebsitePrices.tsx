@@ -30,7 +30,7 @@ export default function WebsitePrices({ only }: { only?: Market }) {
               aria-pressed={market === m.key}
               onClick={() => setChosen(m.key)}
               className={`min-h-[44px] cursor-pointer rounded-full px-5 text-[16px] font-semibold transition-colors duration-200 ${
-                market === m.key ? "bg-[#4169e1] text-white" : "text-fg-2 hover:text-fg"
+                market === m.key ? "bg-[#2a3ce8] text-white" : "text-fg-2 hover:text-fg"
               }`}
             >
               {m.label}

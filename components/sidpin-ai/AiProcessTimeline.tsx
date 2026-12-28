@@ -76,10 +76,10 @@ function NeuralNodes({ flip = false }: { flip?: boolean }) {
       fill="none"
     >
       <path d="M6 50 L34 30 L62 38 L90 10" stroke="rgba(110,140,255,0.55)" strokeWidth="1.5" />
-      <circle cx="6" cy="50" r="3" fill="#4169e1" />
-      <circle cx="34" cy="30" r="4" fill="#6e8cff" />
-      <circle cx="62" cy="38" r="3" fill="#4169e1" />
-      <circle cx="90" cy="10" r="4" fill="#8fb0ff" />
+      <circle cx="6" cy="50" r="3" fill="#2a3ce8" />
+      <circle cx="34" cy="30" r="4" fill="#8e9bff" />
+      <circle cx="62" cy="38" r="3" fill="#2a3ce8" />
+      <circle cx="90" cy="10" r="4" fill="#b3bcff" />
     </svg>
   );
 }
@@ -123,33 +123,33 @@ function BentoCard({
       style={
         isCta
           ? undefined
-          : { backgroundImage: "linear-gradient(160deg, rgba(65,105,225,0.035) 0%, transparent 55%)" }
+          : { backgroundImage: "linear-gradient(160deg, rgba(42,60,232,0.035) 0%, transparent 55%)" }
       }
       initial={{ opacity: 0, y: 20, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: EASE }}
       whileHover={{
-        boxShadow: "0 12px 48px rgba(65,105,225,0.25), 0 0 0 1px rgba(110,140,255,0.4)",
+        boxShadow: "0 12px 48px rgba(42,60,232,0.25), 0 0 0 1px rgba(110,140,255,0.4)",
       }}
     >
       {/* CTA card tint (gradient) */}
       {isCta && (
         <div
           aria-hidden
-          className="absolute inset-0 bg-[#4169e1]/[0.07] dark:bg-[linear-gradient(135deg,rgba(65,105,225,0.25)_0%,rgba(110,140,255,0.12)_50%,rgba(20,28,58,0.9)_100%)]"
+          className="absolute inset-0 bg-[#2a3ce8]/[0.07] dark:bg-[linear-gradient(135deg,rgba(42,60,232,0.25)_0%,rgba(110,140,255,0.12)_50%,rgba(20,28,58,0.9)_100%)]"
         />
       )}
 
       {/* Top accent line — brightens on hover */}
-      <div className="absolute left-0 top-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full" style={{ background: "linear-gradient(90deg, #4169e1, #8fb0ff)" }} />
+      <div className="absolute left-0 top-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full" style={{ background: "linear-gradient(90deg, #2a3ce8, #b3bcff)" }} />
 
       {/* Ghost step numeral */}
       <span
         aria-hidden
         className="pointer-events-none absolute -top-3 right-4 select-none text-[88px] font-extrabold leading-none tracking-tighter opacity-[0.22] dark:opacity-[0.16]"
         style={{
-          WebkitTextStroke: "1.5px #6e8cff",
+          WebkitTextStroke: "1.5px #8e9bff",
           color: "transparent",
           fontFamily: "Hanken Grotesk, sans-serif",
         }}
@@ -161,16 +161,16 @@ function BentoCard({
       <div className="relative z-10 flex h-full flex-col items-start">
         {/* Icon tile */}
         <div
-          className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-[0_6px_20px_rgba(65,105,225,0.35)] dark:shadow-[0_6px_20px_rgba(65,105,225,0.4)]"
-          style={{ background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)" }}
+          className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-[0_6px_20px_rgba(42,60,232,0.35)] dark:shadow-[0_6px_20px_rgba(42,60,232,0.4)]"
+          style={{ background: "linear-gradient(135deg, #2a3ce8 0%, #8e9bff 100%)" }}
         >
           <Icon size={22} className="text-white" />
         </div>
 
         {/* Phase label */}
         <div className="mb-2 inline-flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#4169e1] dark:bg-[#6e8cff]" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4169e1] dark:text-[#8fb0ff]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2a3ce8] dark:bg-[#8e9bff]" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#2a3ce8] dark:text-[#b3bcff]">
             Phase {item.phase}
           </span>
         </div>
@@ -190,7 +190,7 @@ function BentoCard({
               <div key={i} className="flex items-center gap-3 text-[14px] font-medium text-fg-2 dark:text-white/80">
                 <div
                   className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full shadow-[0_0_12px_rgba(110,140,255,0.45)]"
-                  style={{ background: "linear-gradient(135deg, #4169e1, #6e8cff)" }}
+                  style={{ background: "linear-gradient(135deg, #2a3ce8, #8e9bff)" }}
                 >
                   <Check size={12} className="text-white" strokeWidth={2.5} />
                 </div>
@@ -204,8 +204,8 @@ function BentoCard({
         {item.cta && (
           <motion.a
             href="#contact"
-            className="mt-auto inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white shadow-[0_10px_36px_rgba(65,105,225,0.4)] transition-all duration-300 hover:shadow-[0_14px_48px_rgba(110,140,255,0.55)]"
-            style={{ background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)" }}
+            className="mt-auto inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white shadow-[0_10px_36px_rgba(42,60,232,0.4)] transition-all duration-300 hover:shadow-[0_14px_48px_rgba(110,140,255,0.55)]"
+            style={{ background: "linear-gradient(135deg, #2a3ce8 0%, #8e9bff 100%)" }}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -233,10 +233,10 @@ export default function AiProcessTimeline() {
       {/* Ambient glows — soft in light, vivid in dark */}
       <div className="pointer-events-none absolute inset-0">
         <div
-          className="absolute -top-32 left-1/4 h-[420px] w-[720px] rounded-full blur-[160px] bg-[#4169e1]/[0.07] dark:bg-[#4169e1]/[0.16]"
+          className="absolute -top-32 left-1/4 h-[420px] w-[720px] rounded-full blur-[160px] bg-[#2a3ce8]/[0.07] dark:bg-[#2a3ce8]/[0.16]"
         />
         <div
-          className="absolute bottom-0 right-1/4 h-[360px] w-[560px] rounded-full blur-[160px] bg-[#6e8cff]/[0.05] dark:bg-[#6e8cff]/[0.10]"
+          className="absolute bottom-0 right-1/4 h-[360px] w-[560px] rounded-full blur-[160px] bg-[#8e9bff]/[0.05] dark:bg-[#8e9bff]/[0.10]"
         />
         {/* Faint dot grid */}
         <div
@@ -264,7 +264,7 @@ export default function AiProcessTimeline() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#4169e1] dark:text-[#6e8cff]">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#2a3ce8] dark:text-[#8e9bff]">
             Our Process
           </span>
           <h2

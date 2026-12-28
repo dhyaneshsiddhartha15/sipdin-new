@@ -82,7 +82,7 @@ export default function ContactSplit() {
           className="absolute -inset-[20%] opacity-80 dark:opacity-95"
           style={{
             background:
-              "radial-gradient(closest-side, #4169E1 0%, transparent 70%)",
+              "radial-gradient(closest-side, #2a3ce8 0%, transparent 70%)",
             filter: "blur(60px)",
             animation: "sidpin-blob-a 18s ease-in-out infinite",
           }}
@@ -240,7 +240,7 @@ export default function ContactSplit() {
       <div className="mx-auto max-w-[1400px] px-[24px] md:px-[56px] pb-24">
         <div className="flex flex-col gap-3 mb-8">
           <div className="flex items-center gap-3 text-fg">
-            <MapPin size={20} strokeWidth={2.2} className="text-[#4169E1]" />
+            <MapPin size={20} strokeWidth={2.2} className="text-[#2a3ce8]" />
             <h2 className="font-['Hanken_Grotesk'] text-[26px] md:text-[32px] font-bold">
               Visit our office
             </h2>
@@ -250,7 +250,7 @@ export default function ContactSplit() {
             Rishikesh, Dehradun, Uttarakhand 249205, India
           </p>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-line shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">
+        <div className="overflow-hidden rounded-2xl border border-line shadow-[0_20px_60px_-24px_rgba(42,60,232,0.35)]">
           <iframe
             title="Sidpin Digital office location"
             src="https://maps.google.com/maps?q=First%20Floor%2C%20Birla%20Farm%2C%20Haripur%20Kalan%2C%20Haridwar%2C%20Motichur%20Range%2C%20Uttarakhand%20249205&z=15&output=embed"
@@ -264,7 +264,7 @@ export default function ContactSplit() {
           href="https://www.google.com/maps?daddr=First+Floor,+Birla+Farm,+Haripur+Kalan,+Haridwar,+Motichur+Range,+Uttarakhand+249205"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 font-['Inter'] text-[15px] font-medium text-[#4169E1] hover:underline"
+          className="mt-6 inline-flex items-center gap-2 font-['Inter'] text-[15px] font-medium text-[#2a3ce8] hover:underline"
         >
           Get directions
           <span aria-hidden="true">→</span>

@@ -30,7 +30,7 @@ export function PageHead({ title, text, children }: { title: string; text: strin
 }
 
 export function MainButton({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
-  const look = light ? "bg-white text-[#12245c] hover:bg-[#dfe7ff]" : "bg-[#4169e1] text-white hover:bg-[#3557c4]";
+  const look = light ? "bg-white text-[#0d1738] hover:bg-[#eef2ff]" : "bg-[#2a3ce8] text-white hover:bg-[#1f2db8]";
   const className = `inline-flex min-h-[54px] items-center justify-center rounded-full px-7 text-center text-[17px] font-semibold transition-colors duration-200 sm:px-8 ${look}`;
   return external(href) ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
@@ -143,7 +143,7 @@ export function Questions({ items }: { items: Question[] }) {
 export function CallToAction({ title, text, href, label, tel = true, children }: { title: string; text: string; href: string; label: string; tel?: boolean; children?: ReactNode }) {
   return (
     <section className={`${WRAP} py-16 md:py-24`}>
-      <div className="rounded-[32px] bg-[#12245c] p-8 text-white md:p-16">
+      <div className="rounded-[32px] bg-[#0d1738] p-8 text-white md:p-16">
         <h2 className={`${H2} max-w-[20ch]`} style={HEAD}>{title}</h2>
         <p className="mt-5 max-w-[54ch] text-[18px] leading-relaxed text-white/80">{text}</p>
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">

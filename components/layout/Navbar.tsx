@@ -6,7 +6,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { servicesMenuColumns } from "@/lib/servicesMenu";
-import { VIDEO_CHECK_URL } from "@/lib/site";
+import { START_PROJECT_URL } from "@/lib/offer";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { TranslationKey } from "@/lib/translations";
 
@@ -18,10 +18,10 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navLinks = useMemo<{ nameKey: TranslationKey; href: string }[]>(() => [
-    { nameKey: "nav.websites", href: "/services/web-development" },
+    { nameKey: "nav.wellness", href: "/wellness-yoga-marketing-agency" },
+    { nameKey: "nav.travel", href: "/hotel-travel-marketing-agency" },
     { nameKey: "nav.services", href: "/services" },
     { nameKey: "nav.work", href: "/case-studies" },
-    { nameKey: "nav.films", href: "/hotel-video-production-rishikesh" },
     { nameKey: "nav.pricing", href: "/pricing" },
     { nameKey: "nav.about", href: "/about" },
   ], []);
@@ -41,7 +41,7 @@ export default function Navbar() {
       <div className="pointer-events-auto relative w-full max-w-[1080px]">
         {/* The pill */}
         <div
-          className="flex items-center justify-between gap-4 rounded-full px-2.5 py-2.5 ring-1 ring-[#4169E1]/30 shadow-[0_0_12px_rgba(65,105,225,0.18),0_18px_45px_-18px_rgba(0,0,0,0.25)]"
+          className="flex items-center justify-between gap-4 rounded-full px-2.5 py-2.5 ring-1 ring-[#2a3ce8]/30 shadow-[0_0_12px_rgba(42,60,232,0.18),0_18px_45px_-18px_rgba(0,0,0,0.25)]"
           style={{
             background: "#ffffff",
           }}
@@ -50,7 +50,7 @@ export default function Navbar() {
           <a
             href="/"
             aria-label="Sidpin Digital home"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#4169E1]/20 transition-transform duration-300 hover:rotate-[15deg]"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#2a3ce8]/20 transition-transform duration-300 hover:rotate-[15deg]"
           >
             <img
               src="/logo-mark.png"
@@ -64,7 +64,7 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/services"
-                  ? pathname.startsWith("/services") && pathname !== "/services/web-development"
+                  ? pathname.startsWith("/services")
                   : pathname === link.href;
               const isServices = link.href === "/services";
               return (
@@ -88,7 +88,7 @@ export default function Navbar() {
                   {/* Services mega-menu */}
                   {isServices && servicesOpen && (
                     <div className="absolute left-1/2 top-full z-50 w-[min(1180px,calc(100vw-2rem))] -translate-x-1/2 pt-4">
-                      <div className="rounded-[24px] bg-white p-7 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_28px_70px_-16px_rgba(11,18,38,0.28)]">
+                      <div className="rounded-[24px] bg-white p-7 ring-1 ring-[#2a3ce8]/20 shadow-[0_0_12px_rgba(42,60,232,0.15),0_28px_70px_-16px_rgba(11,18,38,0.28)]">
                         {/* Category columns */}
                         <div className="grid grid-cols-3 gap-x-6 gap-y-8">
                           {servicesMenuColumns.map((col) => (
@@ -103,9 +103,9 @@ export default function Navbar() {
                                     <a
                                       key={item.name}
                                       href={item.href}
-                                      className="group flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#4169E1]/[0.06]"
+                                      className="group flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#2a3ce8]/[0.06]"
                                     >
-                                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#4169E1]/10 text-[#4169E1] transition-colors group-hover:bg-[#4169E1] group-hover:text-white">
+                                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#2a3ce8]/10 text-[#2a3ce8] transition-colors group-hover:bg-[#2a3ce8] group-hover:text-white">
                                         <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                                       </span>
                                       <span className="min-w-0">
@@ -133,13 +133,13 @@ export default function Navbar() {
 
           {/* Right cluster: theme toggle + language + email pill */}
           <div className="flex items-center gap-2.5">
-            <ThemeToggle className="!h-12 !w-12 !border-[#4169E1]/20 !bg-[#4169E1]/10 !text-[#4169E1] hover:!border-[#4169E1]/50 hover:!text-[#4169E1]" />
+            <ThemeToggle className="!h-12 !w-12 !border-[#2a3ce8]/20 !bg-[#2a3ce8]/10 !text-[#2a3ce8] hover:!border-[#2a3ce8]/50 hover:!text-[#2a3ce8]" />
             <LanguageSwitcher />
             <a
-              href={VIDEO_CHECK_URL}
+              href={START_PROJECT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center whitespace-nowrap rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
+              className="hidden items-center whitespace-nowrap rounded-full bg-[#2a3ce8] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(42,60,232,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
             >
               {t("nav.whatsapp")}
             </a>
@@ -150,7 +150,7 @@ export default function Navbar() {
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="grid h-12 w-12 place-items-center rounded-full bg-[#4169E1]/10 text-[#4169E1] lg:hidden"
+              className="grid h-12 w-12 place-items-center rounded-full bg-[#2a3ce8]/10 text-[#2a3ce8] lg:hidden"
             >
               {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
             </button>
@@ -159,7 +159,7 @@ export default function Navbar() {
 
         {/* Mobile menu panel */}
         {menuOpen && (
-          <div className="mt-3 rounded-3xl bg-white p-6 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_24px_60px_-16px_rgba(11,18,38,0.25)] lg:hidden">
+          <div className="mt-3 rounded-3xl bg-white p-6 ring-1 ring-[#2a3ce8]/20 shadow-[0_0_12px_rgba(42,60,232,0.15),0_24px_60px_-16px_rgba(11,18,38,0.25)] lg:hidden">
             <div className="flex flex-col">
               {navLinks.map((link) => {
                 const isServices = link.href === "/services";
@@ -179,11 +179,11 @@ export default function Navbar() {
                         />
                       </button>
                       {mobileServicesOpen && (
-                        <div className="mb-2 rounded-2xl bg-[#4169E1]/[0.06] p-2">
+                        <div className="mb-2 rounded-2xl bg-[#2a3ce8]/[0.06] p-2">
                           <a
                             href="/services"
                             onClick={() => setMenuOpen(false)}
-                            className="block rounded-xl px-4 py-3 font-['Inter'] text-[14px] text-[#0B1226]/70 hover:bg-[#4169E1]/10"
+                            className="block rounded-xl px-4 py-3 font-['Inter'] text-[14px] text-[#0B1226]/70 hover:bg-[#2a3ce8]/10"
                           >
                             {t("nav.allServices")}
                           </a>
@@ -199,9 +199,9 @@ export default function Navbar() {
                                     key={item.name}
                                     href={item.href}
                                     onClick={() => setMenuOpen(false)}
-                                    className="flex items-center gap-3 rounded-xl px-4 py-2.5 font-['Inter'] text-[14px] text-[#0B1226]/75 hover:bg-[#4169E1]/10"
+                                    className="flex items-center gap-3 rounded-xl px-4 py-2.5 font-['Inter'] text-[14px] text-[#0B1226]/75 hover:bg-[#2a3ce8]/10"
                                   >
-                                    <Icon className="h-[16px] w-[16px] shrink-0 text-[#4169E1]" strokeWidth={1.75} />
+                                    <Icon className="h-[16px] w-[16px] shrink-0 text-[#2a3ce8]" strokeWidth={1.75} />
                                     {item.name}
                                   </a>
                                 );
@@ -225,10 +225,10 @@ export default function Navbar() {
                 );
               })}
               <a
-                href={VIDEO_CHECK_URL}
+                href={START_PROJECT_URL}
               target="_blank"
               rel="noopener noreferrer"
-                className="mt-4 rounded-full bg-[#4169E1] px-6 py-3.5 text-center font-['Inter'] text-[15px] font-medium text-white"
+                className="mt-4 rounded-full bg-[#2a3ce8] px-6 py-3.5 text-center font-['Inter'] text-[15px] font-medium text-white"
               >
                 {t("nav.whatsapp")}
               </a>

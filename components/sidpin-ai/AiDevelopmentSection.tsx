@@ -240,7 +240,7 @@ export default function AiDevelopmentSection() {
           <div className="lg:col-span-12 space-y-10">
             {/* Badge */}
             <div className="ai-dev-badge">
-              <span className="inline-block text-[11px] font-medium uppercase tracking-[0.35em] text-[#4169E1]">
+              <span className="inline-block text-[11px] font-medium uppercase tracking-[0.35em] text-[#2a3ce8]">
                 AI Development
               </span>
             </div>
@@ -251,7 +251,7 @@ export default function AiDevelopmentSection() {
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
               What Is{" "}
-              <span className="bg-gradient-to-r from-[#1a1a2e] via-[#2a2a4e] to-[#1a1a2e] dark:from-[#8FB5FF] dark:via-[#6E8CFF] dark:to-[#8FB5FF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#1a1a2e] via-[#2a2a4e] to-[#1a1a2e] dark:from-[#8FB5FF] dark:via-[#8e9bff] dark:to-[#8FB5FF] bg-clip-text text-transparent">
                 AI Development
               </span>
               <br />
@@ -311,7 +311,7 @@ export default function AiDevelopmentSection() {
         <div
           className="absolute top-1/2 left-1/4 w-[500px] h-[500px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(65,105,225,0.04), transparent 70%)",
+            background: "radial-gradient(circle, rgba(42,60,232,0.04), transparent 70%)",
             filter: "blur(100px)",
           }}
         />

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 export default function ParticleWave({
-  color = "65, 105, 225", // RGB of brand royal-blue (#4169E1)
+  color = "65, 105, 225", // RGB of brand royal-blue (#2a3ce8)
   className = "",
 }: {
   color?: string;

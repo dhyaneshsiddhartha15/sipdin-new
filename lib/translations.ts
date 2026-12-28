@@ -15,6 +15,8 @@ export const translations = {
     "nav.services": "Services",
     "nav.caseStudies": "Case Studies",
     "nav.pricing": "Pricing",
+    "nav.wellness": "Wellness",
+    "nav.travel": "Hotels and travel",
     "nav.websites": "Websites",
     "nav.films": "Films",
     "nav.hotelFilms": "Hotel films",
@@ -24,6 +26,10 @@ export const translations = {
     "nav.whatsapp": "WhatsApp us",
 
     // Homepage first screen
+    "home.title": "We build wellness and travel brands.",
+    "home.text": "Websites, films, ads and follow-up from one team in Rishikesh, for clients from the Himalaya to the Gulf.",
+    "home.start": "Start a project",
+    "home.work": "See our work",
     "live.title": "Type your name. See your website.",
     "live.subtitle": "This is a quick sample. We design the real one for you, then bring people to it.",
     "live.name": "Your business name",
@@ -31,10 +37,6 @@ export const translations = {
     "live.cta": "Build mine",
     "live.work": "See websites we built",
 
-    "home.title": "Films that make people want to visit",
-    "home.subtitle": "Sidpin Digital makes films, reels and ads for hotels, yoga schools, cafes and travel businesses in Uttarakhand.",
-    "home.cta": "Get a free video check",
-    "home.watch": "Watch the film",
 
     // Language Switcher
     "lang.language": "Language",
@@ -176,6 +178,8 @@ export const translations = {
     "nav.services": "الخدمات",
     "nav.caseStudies": "دراسات الحالة",
     "nav.pricing": "التسعير",
+    "nav.wellness": "العافية",
+    "nav.travel": "الفنادق والسفر",
     "nav.websites": "المواقع",
     "nav.films": "الأفلام",
     "nav.hotelFilms": "أفلام الفنادق",
@@ -185,6 +189,10 @@ export const translations = {
     "nav.whatsapp": "راسلنا على واتساب",
 
     // Homepage first screen
+    "home.title": "نبني علامات العافية والسفر",
+    "home.text": "مواقع وأفلام وإعلانات ومتابعة من فريق واحد في ريشيكيش، لعملاء من الهيمالايا إلى الخليج.",
+    "home.start": "ابدأ مشروعك",
+    "home.work": "شاهد أعمالنا",
     "live.title": "اكتب اسم نشاطك وشاهد موقعك",
     "live.subtitle": "هذا نموذج سريع. نصمم لك الموقع الحقيقي، ثم نجلب إليه الزوار.",
     "live.name": "اسم نشاطك التجاري",
@@ -192,10 +200,6 @@ export const translations = {
     "live.cta": "ابنوا موقعي",
     "live.work": "شاهد مواقع بنيناها",
 
-    "home.title": "أفلام تجعل الناس يرغبون في زيارتك",
-    "home.subtitle": "تصنع Sidpin Digital الأفلام والريلز والإعلانات للفنادق ومدارس اليوغا والمقاهي وشركات السفر في أوتاراخند.",
-    "home.cta": "اطلب مراجعة مجانية لفيديوهاتك",
-    "home.watch": "شاهد الفيلم",
 
     // Language Switcher
     "lang.language": "اللغة",

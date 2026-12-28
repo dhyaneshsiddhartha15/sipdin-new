@@ -101,7 +101,7 @@ function FloatField({
       <label
         className={`pointer-events-none absolute left-4 font-medium transition-all duration-200 ${
           active
-            ? "-top-2 rounded bg-white px-1.5 text-[10.5px] text-[#4169E1]"
+            ? "-top-2 rounded bg-white px-1.5 text-[10.5px] text-[#2a3ce8]"
             : "top-2 text-[14px] text-[#9A97A6]"
         }`}
       >
@@ -112,7 +112,7 @@ function FloatField({
 }
 
 const inputClass =
-  "peer w-full rounded-[14px] border border-[#E7E5EF] bg-white px-4 py-2 text-[14px] text-[#1A1730] outline-none transition-all duration-200 focus:border-[#4169E1] focus:shadow-[0_0_0_4px_rgba(65,105,225,0.10)]";
+  "peer w-full rounded-[14px] border border-[#E7E5EF] bg-white px-4 py-2 text-[14px] text-[#1A1730] outline-none transition-all duration-200 focus:border-[#2a3ce8] focus:shadow-[0_0_0_4px_rgba(42,60,232,0.10)]";
 
 export default function AIConsultationModal({ open, onClose }: Props) {
   const [fields, setFields] = useState<FieldState>(EMPTY_FIELDS);
@@ -275,7 +275,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                 <div
                   className="h-full w-full opacity-80"
                   style={{
-                    background: "radial-gradient(closest-side at 70% 30%, #4169E1 0%, transparent 68%)",
+                    background: "radial-gradient(closest-side at 70% 30%, #2a3ce8 0%, transparent 68%)",
                     filter: "blur(55px)",
                     animation: "aicm-blob-b 22s ease-in-out infinite",
                   }}
@@ -355,15 +355,15 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                       backdropFilter: "blur(20px)",
                       WebkitBackdropFilter: "blur(20px)",
                       boxShadow:
-                        "0 30px 70px -30px rgba(65,105,225,0.35), inset 0 1px 0 rgba(255,255,255,0.6)",
+                        "0 30px 70px -30px rgba(42,60,232,0.35), inset 0 1px 0 rgba(255,255,255,0.6)",
                     }}
                   >
-                    <Quote size={22} className="text-[#4169E1]/50" fill="currentColor" />
+                    <Quote size={22} className="text-[#2a3ce8]/50" fill="currentColor" />
                     <p className="mt-3 text-[13.5px] leading-relaxed text-[#1A1F36]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
                     <div className="mt-4 flex items-center gap-2.5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] to-[#4169E1] text-[12px] font-bold text-white">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] to-[#2a3ce8] text-[12px] font-bold text-white">
                         {initials(t.name)}
                       </span>
                       <div>
@@ -380,7 +380,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                     type="button"
                     onClick={prevTestimonial}
                     aria-label="Previous testimonial"
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#4169E1] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#2a3ce8] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -389,7 +389,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                       <span
                         key={item.name}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
-                          i === activeTestimonial ? "w-5 bg-[#4169E1]" : "w-1.5 bg-[#4169E1]/25"
+                          i === activeTestimonial ? "w-5 bg-[#2a3ce8]" : "w-1.5 bg-[#2a3ce8]/25"
                         }`}
                       />
                     ))}
@@ -398,7 +398,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                     type="button"
                     onClick={nextTestimonial}
                     aria-label="Next testimonial"
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#4169E1] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#2a3ce8] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -411,10 +411,10 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                   <div
                     key={label}
                     className="flex items-center gap-2 rounded-[14px] border border-white/60 bg-white/50 px-3 py-2.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/70"
-                    style={{ boxShadow: "0 8px 20px -14px rgba(65,105,225,0.4)" }}
+                    style={{ boxShadow: "0 8px 20px -14px rgba(42,60,232,0.4)" }}
                   >
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#4169E1]/10">
-                      <Check size={12} className="text-[#4169E1]" strokeWidth={3} />
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#2a3ce8]/10">
+                      <Check size={12} className="text-[#2a3ce8]" strokeWidth={3} />
                     </span>
                     <span className="text-[11.5px] font-semibold leading-tight text-[#1E2A4A]">
                       {label}
@@ -435,7 +435,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
               `}</style>
               {status === "sent" ? (
                 <div className="flex flex-1 flex-col items-center justify-center text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] via-[#4169E1] to-[#5B93F5]">
+                  <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] via-[#2a3ce8] to-[#5B93F5]">
                     <Check size={28} className="text-white" strokeWidth={3} />
                   </span>
                   <h3 className="mt-6 text-[28px] font-extrabold text-[#1A1730]">Request sent</h3>
@@ -558,8 +558,8 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                       disabled={status === "sending"}
                       className="group relative mt-2.5 overflow-hidden rounded-full px-8 py-3 text-[14.5px] font-bold text-white transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
                       style={{
-                        background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #5B93F5 100%)",
-                        boxShadow: "0 16px 40px -14px rgba(65,105,225,0.5)",
+                        background: "linear-gradient(100deg, #1E3A8A 0%, #2a3ce8 55%, #5B93F5 100%)",
+                        boxShadow: "0 16px 40px -14px rgba(42,60,232,0.5)",
                       }}
                     >
                       <span

@@ -53,8 +53,8 @@ export default function AiBuildShowcase() {
     >
       {/* Ambient glows */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 right-1/4 h-[380px] w-[640px] rounded-full bg-[#4169e1]/[0.06] blur-[150px] dark:bg-[#4169e1]/[0.14]" />
-        <div className="absolute bottom-0 left-1/4 h-[320px] w-[520px] rounded-full bg-[#6e8cff]/[0.04] blur-[150px] dark:bg-[#6e8cff]/[0.09]" />
+        <div className="absolute -top-24 right-1/4 h-[380px] w-[640px] rounded-full bg-[#2a3ce8]/[0.06] blur-[150px] dark:bg-[#2a3ce8]/[0.14]" />
+        <div className="absolute bottom-0 left-1/4 h-[320px] w-[520px] rounded-full bg-[#8e9bff]/[0.04] blur-[150px] dark:bg-[#8e9bff]/[0.09]" />
         {/* Faint dot grid */}
         <div
           className="absolute inset-0 hidden opacity-[0.05] dark:block"
@@ -81,7 +81,7 @@ export default function AiBuildShowcase() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#4169e1] dark:text-[#6e8cff]">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#2a3ce8] dark:text-[#8e9bff]">
             What We Do
           </span>
           <h2
@@ -105,35 +105,35 @@ export default function AiBuildShowcase() {
                 className="group rounded-2xl p-[1.5px] transition-transform duration-300 hover:-translate-y-2"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(65,105,225,0.55) 0%, rgba(110,140,255,0.22) 45%, rgba(143,176,255,0.30) 100%)",
+                    "linear-gradient(135deg, rgba(42,60,232,0.55) 0%, rgba(110,140,255,0.22) 45%, rgba(143,176,255,0.30) 100%)",
                 }}
                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
                 whileHover={{
-                  boxShadow: "0 14px 48px rgba(65,105,225,0.30)",
+                  boxShadow: "0 14px 48px rgba(42,60,232,0.30)",
                 }}
               >
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[14.5px] bg-white p-6 dark:bg-[#0a0f1e] lg:p-7">
                   {/* Ghost icon watermark */}
                   <Icon
                     aria-hidden
-                    className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 text-[#4169e1]/[0.06] dark:text-[#6e8cff]/[0.09]"
+                    className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 text-[#2a3ce8]/[0.06] dark:text-[#8e9bff]/[0.09]"
                     strokeWidth={1.2}
                   />
 
                   {/* Header row: category */}
                   <div className="relative z-10 mb-5 flex items-start justify-between gap-3">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4169e1]/80 dark:text-[#8fb0ff]/80">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2a3ce8]/80 dark:text-[#b3bcff]/80">
                       {service.category}
                     </span>
                   </div>
 
                   {/* Icon tile */}
                   <div
-                    className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-[0_6px_20px_rgba(65,105,225,0.3)] transition-transform duration-300 group-hover:scale-110 dark:shadow-[0_6px_20px_rgba(65,105,225,0.4)]"
-                    style={{ background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)" }}
+                    className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-[0_6px_20px_rgba(42,60,232,0.3)] transition-transform duration-300 group-hover:scale-110 dark:shadow-[0_6px_20px_rgba(42,60,232,0.4)]"
+                    style={{ background: "linear-gradient(135deg, #2a3ce8 0%, #8e9bff 100%)" }}
                   >
                     <Icon size={20} className="text-white" strokeWidth={2} />
                   </div>

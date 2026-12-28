@@ -138,7 +138,7 @@ export default function StudioPage() {
             </p>
           </div>
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-            <span className="material-symbols-outlined text-[#4169E1] opacity-50">
+            <span className="material-symbols-outlined text-[#2a3ce8] opacity-50">
               keyboard_double_arrow_down
             </span>
           </div>
@@ -148,7 +148,7 @@ export default function StudioPage() {
         <section className="py-40 px-[24px] md:px-[80px] max-w-[1440px] mx-auto overflow-hidden">
           <div className="grid grid-cols-12 gap-[32px]">
             <div className="col-span-12 md:col-span-8">
-              <p className="font-['Geist'] text-xs font-medium text-[#4169E1] uppercase tracking-[0.3em] mb-12">
+              <p className="font-['Geist'] text-xs font-medium text-[#2a3ce8] uppercase tracking-[0.3em] mb-12">
                 The Genesis
               </p>
               <Reveal>
@@ -205,9 +205,9 @@ export default function StudioPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-[24px] md:px-[80px] max-w-[1440px] mx-auto gap-[32px]">
             {philosophyCards.map((card) => (
               <Reveal key={card.title} delay={card.delay}>
-                <div className="glass-card p-10 rounded-xl flex flex-col justify-between h-[450px] transition-all duration-500 hover:scale-[1.02] hover:border-[#4169E1]/30 group">
+                <div className="glass-card p-10 rounded-xl flex flex-col justify-between h-[450px] transition-all duration-500 hover:scale-[1.02] hover:border-[#2a3ce8]/30 group">
                   <span
-                    className="material-symbols-outlined text-4xl text-[#4169E1]"
+                    className="material-symbols-outlined text-4xl text-[#2a3ce8]"
                     style={{ fontVariationSettings: "'FILL' 1" }}
                   >
                     {card.icon}
@@ -260,15 +260,15 @@ export default function StudioPage() {
               </div>
             </Reveal>
             <Reveal>
-              <div className="p-12 glass-card border-2 border-[#4169E1]/40 rounded-2xl shadow-2xl">
-                <h3 className="font-['Hanken_Grotesk'] text-[32px] font-medium text-[#4169E1] mb-8">
+              <div className="p-12 glass-card border-2 border-[#2a3ce8]/40 rounded-2xl shadow-2xl">
+                <h3 className="font-['Hanken_Grotesk'] text-[32px] font-medium text-[#2a3ce8] mb-8">
                   The Sidpin Digital Approach
                 </h3>
                 <ul className="space-y-6">
                   {sidpinItems.map((item) => (
                     <li key={item} className="flex items-center gap-4">
                       <span
-                        className="material-symbols-outlined text-[#4169E1]"
+                        className="material-symbols-outlined text-[#2a3ce8]"
                         style={{ fontVariationSettings: "'FILL' 1" }}
                       >
                         check_circle
@@ -285,7 +285,7 @@ export default function StudioPage() {
         {/* Meet The Team */}
         <section className="py-40 bg-surface overflow-hidden">
           <div className="px-[24px] md:px-[80px] max-w-[1440px] mx-auto mb-20">
-            <p className="font-['Geist'] text-xs font-medium text-[#4169E1] uppercase tracking-[0.3em] mb-4">
+            <p className="font-['Geist'] text-xs font-medium text-[#2a3ce8] uppercase tracking-[0.3em] mb-4">
               The Collective
             </p>
             <h2 className="font-['Hanken_Grotesk'] text-[32px] md:text-[48px] font-medium tracking-[0.05em] text-fg">
@@ -309,7 +309,7 @@ export default function StudioPage() {
                   <p className="font-['Hanken_Grotesk'] text-[32px] font-medium text-fg">
                     {member.name}
                   </p>
-                  <p className="font-['Geist'] text-xs font-medium text-[#4169E1] uppercase tracking-widest mt-1">
+                  <p className="font-['Geist'] text-xs font-medium text-[#2a3ce8] uppercase tracking-widest mt-1">
                     {member.role}
                   </p>
                 </div>
@@ -333,7 +333,7 @@ export default function StudioPage() {
               <h2 className="font-['Hanken_Grotesk'] text-[48px] md:text-[80px] font-semibold leading-tight text-fg mb-8">
                 Building The Future <br /> Of Brand Growth
               </h2>
-              <div className="w-24 h-1 bg-[#4169E1] mx-auto" />
+              <div className="w-24 h-1 bg-[#2a3ce8] mx-auto" />
             </div>
           </Reveal>
         </section>
@@ -355,7 +355,7 @@ export default function StudioPage() {
                       <div
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold mb-6 relative z-10 mx-auto md:mx-0 ${
                           step.active
-                            ? "bg-[#4169E1] text-[#FFFFFF]"
+                            ? "bg-[#2a3ce8] text-[#FFFFFF]"
                             : "bg-surface-2 border border-line/20 text-fg"
                         }`}
                       >
@@ -391,7 +391,7 @@ export default function StudioPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {industries.map((industry) => (
               <Reveal key={industry.label}>
-                <div className="h-40 glass-card flex flex-col items-center justify-center gap-4 group cursor-pointer hover:bg-[#4169E1]/10 transition-colors">
+                <div className="h-40 glass-card flex flex-col items-center justify-center gap-4 group cursor-pointer hover:bg-[#2a3ce8]/10 transition-colors">
                   <span className="material-symbols-outlined text-3xl text-fg group-hover:scale-110 transition-transform">
                     {industry.icon}
                   </span>
@@ -424,7 +424,7 @@ export default function StudioPage() {
               <div className="flex flex-col md:flex-row gap-6 justify-center">
                 <a
                   href="/contact"
-                  className="bg-[#4169E1] text-[#FFFFFF] px-12 py-5 rounded-full font-['Geist'] text-xs font-medium tracking-wider uppercase transition-all duration-300 hover:opacity-80 royal-blue-glow"
+                  className="bg-[#2a3ce8] text-[#FFFFFF] px-12 py-5 rounded-full font-['Geist'] text-xs font-medium tracking-wider uppercase transition-all duration-300 hover:opacity-80 royal-blue-glow"
                 >
                   Start A Project
                 </a>

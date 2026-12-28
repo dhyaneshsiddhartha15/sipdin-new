@@ -35,7 +35,7 @@ export default function CustomSolutionForm() {
   };
 
   const inputClass =
-    "w-full bg-white border border-[#e5e2da] rounded-[4px] px-4 py-3 font-['Inter'] text-[14px] text-[#1A1A1A] placeholder:text-[#9a968c] outline-none focus:border-[#4169E1] transition-colors";
+    "w-full bg-white border border-[#e5e2da] rounded-[4px] px-4 py-3 font-['Inter'] text-[14px] text-[#1A1A1A] placeholder:text-[#9a968c] outline-none focus:border-[#2a3ce8] transition-colors";
 
   return (
     <div className="relative">
@@ -126,7 +126,7 @@ export default function CustomSolutionForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="font-['Geist'] text-[11px] font-bold tracking-[0.12em] uppercase text-[#4169E1] border border-[#4169E1] rounded-[4px] px-6 py-3 cursor-pointer hover:bg-[#4169E1] hover:text-white transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="font-['Geist'] text-[11px] font-bold tracking-[0.12em] uppercase text-[#2a3ce8] border border-[#2a3ce8] rounded-[4px] px-6 py-3 cursor-pointer hover:bg-[#2a3ce8] hover:text-white transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {status === "sending" ? "Sending..." : "Send Message"}
         </button>

@@ -43,7 +43,7 @@ export const RELEASES: Release[] = [
       "Brand-aware colour and type selection",
       "One-click section regeneration",
     ],
-    gradient: ["#4169e1", "#7c5cec"],
+    gradient: ["#2a3ce8", "#7c5cec"],
   },
   {
     id: "crm-pipelines",
@@ -153,7 +153,7 @@ export const RELEASES: Release[] = [
 ];
 
 export const TYPE_COLORS: Record<ReleaseType, { bg: string; text: string }> = {
-  New: { bg: "rgba(65,105,225,0.16)", text: "#93b0ff" },
+  New: { bg: "rgba(42,60,232,0.16)", text: "#93b0ff" },
   Improvement: { bg: "rgba(16,185,129,0.16)", text: "#5ee9b5" },
   Beta: { bg: "rgba(168,85,247,0.16)", text: "#d8b4fe" },
   Fix: { bg: "rgba(245,158,11,0.16)", text: "#fcd34d" },

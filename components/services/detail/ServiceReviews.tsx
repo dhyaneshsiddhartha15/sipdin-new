@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 import { clientReviews, reviewInitials } from "@/lib/testimonials";
 import SectionHeading from "./SectionHeading";
 
-const AVATAR_COLORS = ["#4169E1", "#C2410C", "#B45309"];
+const AVATAR_COLORS = ["#2a3ce8", "#C2410C", "#B45309"];
 
 export default function ServiceReviews() {
   const reviews = clientReviews.slice(0, 3);

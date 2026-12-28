@@ -34,15 +34,15 @@ export default function ProjectTypeSelector() {
               onClick={() => setSelected(type)}
               className={`flex-none w-72 h-40 glass-card rounded-none flex items-center justify-center p-8 text-center group transition-all ${
                 isSelected
-                  ? "border-2 border-[#4169E1]"
-                  : "hover:border-[#4169E1]"
+                  ? "border-2 border-[#2a3ce8]"
+                  : "hover:border-[#2a3ce8]"
               }`}
             >
               <span
                 className={`font-['Hanken_Grotesk'] text-[32px] font-medium transition-colors ${
                   isSelected
-                    ? "text-[#4169E1]"
-                    : "text-fg group-hover:text-[#4169E1]"
+                    ? "text-[#2a3ce8]"
+                    : "text-fg group-hover:text-[#2a3ce8]"
                 }`}
               >
                 {type}

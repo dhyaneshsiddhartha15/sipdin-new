@@ -165,8 +165,8 @@ function AccordionItem({
         className="flex w-full items-center justify-between gap-4 px-5 py-6 text-left transition-all duration-300 hover:bg-fg-3/30"
       >
         <div className="flex items-center gap-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#4169E1]/10">
-            <Icon size={20} className="text-[#4169E1]" strokeWidth={1.5} />
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#2a3ce8]/10">
+            <Icon size={20} className="text-[#2a3ce8]" strokeWidth={1.5} />
           </span>
           <span className="text-[17px] font-semibold text-fg">
             {industry.title}
@@ -257,7 +257,7 @@ export default function AiIndustries() {
                 href="/contact"
                 className="inline-flex items-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5"
                 style={{
-                  background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)",
+                  background: "linear-gradient(100deg, #1E3A8A 0%, #2a3ce8 55%, #00B8FF 100%)",
                   boxShadow: "0 16px 40px -14px rgba(0,184,255,0.55)",
                 }}
               >

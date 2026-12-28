@@ -93,7 +93,7 @@ function WhatsAppLink({ children, light = false }: { children: string; light?: b
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex w-fit rounded-full px-7 py-4 text-[16px] font-semibold ${light ? "bg-white text-[#12245c]" : "bg-[#4169e1] text-white"}`}
+      className={`inline-flex w-fit rounded-full px-7 py-4 text-[16px] font-semibold ${light ? "bg-white text-[#0d1738]" : "bg-[#2a3ce8] text-white"}`}
     >
       {children}
     </a>
@@ -190,12 +190,12 @@ export default function HotelVideoPage() {
         </section>
 
         <section className="mx-auto max-w-[1120px] px-6 py-16 md:px-10 md:py-24">
-          <div className="rounded-[32px] bg-[#12245c] p-8 text-white md:p-14">
+          <div className="rounded-[32px] bg-[#0d1738] p-8 text-white md:p-14">
             <h2 className="max-w-2xl text-[30px] font-semibold leading-tight tracking-tight md:text-[44px]" style={HEAD}>Send us your property name</h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">We will tell you which videos are missing from your page. That check is free.</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <WhatsAppLink light>Message us on WhatsApp</WhatsAppLink>
-              <a href="tel:+917453869244" className="text-[17px] font-semibold text-white underline-offset-4 hover:underline">Call 74538 69244</a>
+              <a href="tel:+917453869244" className="text-[17px] font-semibold text-white underline-offset-4 hover:underline">Call +91 74538 69244</a>
             </div>
           </div>
         </section>

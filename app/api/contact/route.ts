@@ -60,7 +60,7 @@ export async function POST(req: Request) {
   const textBody = [`New submission — ${formType}`, "", ...entries.map(([k, v]) => `${k}: ${v}`)].join("\n");
   const htmlBody = `
     <div style="font-family:Inter,Arial,sans-serif;color:#1a1a1a">
-      <h2 style="margin:0 0 12px;color:#4169E1">New submission — ${escapeHtml(formType)}</h2>
+      <h2 style="margin:0 0 12px;color:#2a3ce8">New submission — ${escapeHtml(formType)}</h2>
       <table style="border-collapse:collapse">
         ${entries
           .map(

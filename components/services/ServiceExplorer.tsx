@@ -147,7 +147,7 @@ export default function ServiceExplorer() {
       <div className="max-w-[1440px] mx-auto px-[24px] md:px-[80px]">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div>
-            <span className="font-['Geist'] text-xs font-medium text-[#4169E1] tracking-[0.2em] uppercase mb-4 block">
+            <span className="font-['Geist'] text-xs font-medium text-[#2a3ce8] tracking-[0.2em] uppercase mb-4 block">
               Our Expertise
             </span>
             <h2 className="font-['Hanken_Grotesk'] text-[32px] md:text-[48px] font-medium tracking-[0.05em] text-fg">
@@ -170,10 +170,10 @@ export default function ServiceExplorer() {
                 type="button"
                 onClick={() => switchService(key)}
                 className={`group glass-card p-8 aspect-square flex flex-col justify-between text-left transition-all duration-500 cursor-pointer ${
-                  isActive ? "service-active" : "hover:border-[#4169E1]/50"
+                  isActive ? "service-active" : "hover:border-[#2a3ce8]/50"
                 }`}
               >
-                <span className="material-symbols-outlined text-[#4169E1] text-4xl group-hover:scale-110 transition-transform">
+                <span className="material-symbols-outlined text-[#2a3ce8] text-4xl group-hover:scale-110 transition-transform">
                   {service.icon}
                 </span>
                 <h3 className="font-['Hanken_Grotesk'] text-xl md:text-2xl font-medium text-fg">
@@ -200,13 +200,13 @@ export default function ServiceExplorer() {
                 {current.desc}
               </p>
               <div className="space-y-4">
-                <span className="font-['Geist'] text-xs font-medium uppercase tracking-[0.2em] text-[#4169E1] block">
+                <span className="font-['Geist'] text-xs font-medium uppercase tracking-[0.2em] text-[#2a3ce8] block">
                   What&apos;s Included
                 </span>
                 <ul className="space-y-3">
                   {current.list.map((item) => (
                     <li key={item} className="flex items-center gap-3">
-                      <span className="material-symbols-outlined text-[#4169E1] text-sm">
+                      <span className="material-symbols-outlined text-[#2a3ce8] text-sm">
                         check_circle
                       </span>
                       <span className="font-['Inter'] text-fg">
@@ -222,7 +222,7 @@ export default function ServiceExplorer() {
                 <span className="font-['Geist'] text-xs text-fg-2 uppercase block mb-2">
                   Starting Investment
                 </span>
-                <div className="font-['Hanken_Grotesk'] text-[32px] md:text-[48px] font-medium text-[#4169E1]">
+                <div className="font-['Hanken_Grotesk'] text-[32px] md:text-[48px] font-medium text-[#2a3ce8]">
                   {current.price}{" "}
                   <span className="font-['Inter'] text-base text-fg-2">
                     / Project
@@ -237,7 +237,7 @@ export default function ServiceExplorer() {
               </div>
               <button
                 type="button"
-                className="w-full bg-[#4169E1] text-[#FFFFFF] py-5 font-['Geist'] text-xs font-medium uppercase tracking-[0.2em] hover:brightness-110 transition-all"
+                className="w-full bg-[#2a3ce8] text-[#FFFFFF] py-5 font-['Geist'] text-xs font-medium uppercase tracking-[0.2em] hover:brightness-110 transition-all"
               >
                 Enquire Now
               </button>

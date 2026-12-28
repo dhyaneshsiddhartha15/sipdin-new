@@ -110,7 +110,7 @@ export default function ServiceHero({
                     style={{
                       height: `${h}%`,
                       backgroundImage:
-                        "linear-gradient(180deg,#6E8CFF 0%,#4169E1 55%,#2E4FB8 100%)",
+                        "linear-gradient(180deg,#8e9bff 0%,#2a3ce8 55%,#2E4FB8 100%)",
                     }}
                   />
                 ))}

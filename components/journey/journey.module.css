@@ -1,0 +1,26 @@
+/* Homepage: the journey from the Himalaya to the Gulf, and the cards after it. */
+.scene { position: absolute; inset: 0; overflow: hidden; background: #0d1738; }
+.still { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+.canvas { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; transition: opacity 900ms ease; }
+.canvas[data-on="true"] { opacity: 1; }
+/* Keeps white words readable on snow, water and sand. */
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 14, 38, 0.52), rgba(8, 14, 38, 0.24) 42%, rgba(8, 14, 38, 0) 68%), linear-gradient(0deg, rgba(8, 14, 38, 0.42), rgba(8, 14, 38, 0) 34%); }
+.stage { transition: opacity 520ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms; }
+.stage[data-on="false"] { opacity: 0; visibility: hidden; pointer-events: none; }
+.stage[data-side="after"] { transform: translateY(34px); }
+.stage[data-side="before"] { transform: translateY(-34px); }
+.show { transition: opacity 620ms ease 90ms, transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 90ms; }
+.stage[data-on="false"] .show { opacity: 0; transform: translateY(60px) scale(0.96); }
+
+@media (max-width: 1023px) {
+  .shade { background: linear-gradient(180deg, rgba(8, 14, 38, 0.5), rgba(8, 14, 38, 0.2) 55%, rgba(8, 14, 38, 0.3)); }
+}
+
+/* Four cards that slide over one another. */
+.card { position: sticky; top: calc(96px + var(--n) * 14px); }
+@media (max-width: 1023px), (max-height: 640px) { .card { position: static; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas, .stage, .show { transition: none; }
+  .card { position: static; }
+}

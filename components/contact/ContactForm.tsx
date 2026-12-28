@@ -7,7 +7,7 @@ import { whatsappUrl } from "@/lib/site";
 const NEEDS = ["Website", "Online store", "Ads", "Google and Maps", "Social media", "Film or reels", "CRM", "Something else"];
 
 const FIELD =
-  "mt-2 min-h-[54px] w-full rounded-2xl border border-line bg-bg px-4 text-[17px] text-fg outline-none transition-colors duration-200 hover:border-fg/40 focus-visible:border-[#4169e1] focus-visible:ring-2 focus-visible:ring-[#4169e1]/30";
+  "mt-2 min-h-[54px] w-full rounded-2xl border border-line bg-bg px-4 text-[17px] text-fg outline-none transition-colors duration-200 hover:border-fg/40 focus-visible:border-[#2a3ce8] focus-visible:ring-2 focus-visible:ring-[#2a3ce8]/30";
 
 /** Enquiry form. Name and phone are enough. The rest is optional. */
 export default function ContactForm() {
@@ -57,7 +57,7 @@ export default function ContactForm() {
                 aria-pressed={on}
                 onClick={() => toggle(n)}
                 className={`min-h-[44px] cursor-pointer rounded-full border px-4 text-[16px] font-medium transition-colors duration-200 ${
-                  on ? "border-[#4169e1] bg-[#4169e1] text-white" : "border-line text-fg-2 hover:border-fg/40 hover:text-fg"
+                  on ? "border-[#2a3ce8] bg-[#2a3ce8] text-white" : "border-line text-fg-2 hover:border-fg/40 hover:text-fg"
                 }`}
               >
                 {n}
@@ -93,7 +93,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-full bg-[#4169e1] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#3557c4] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+        className="mt-8 inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-full bg-[#2a3ce8] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#1f2db8] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? "Sending" : "Send"}
       </button>

@@ -8,6 +8,8 @@ import { SITE_URL } from "@/lib/site";
 const PAGES = [
   "/",
   "/about",
+  "/wellness-yoga-marketing-agency",
+  "/hotel-travel-marketing-agency",
   "/services",
   "/case-studies",
   "/pricing",
@@ -21,6 +23,7 @@ const PAGES = [
   "/hotel-video-production-rishikesh",
   "/cafe-reels-rishikesh",
   "/solar-enquiries",
+  "/sample-website",
   "/pay",
   "/privacy-policy",
   "/terms",

@@ -44,7 +44,7 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="cookie-slide-up fixed bottom-5 left-5 right-[92px] z-[90] rounded-2xl bg-[#0C1424] px-5 py-3.5 font-['Inter'] text-white shadow-[0_18px_44px_rgba(0,0,0,0.35)] sm:right-auto sm:max-w-[560px]"
+      className="cookie-slide-up fixed bottom-5 left-5 right-[92px] z-[90] rounded-2xl bg-[#0d1738] px-5 py-3.5 font-['Inter'] text-white shadow-[0_18px_44px_rgba(0,0,0,0.35)] sm:right-auto sm:max-w-[560px]"
     >
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         <p className="text-[14px] leading-snug text-white/85">

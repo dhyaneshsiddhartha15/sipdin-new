@@ -39,9 +39,9 @@ const dancingScript = Dancing_Script({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Websites, Ads and CRM | Sidpin Digital, Haridwar",
+  title: "Sidpin Digital | We Build Wellness and Travel Brands",
   description:
-    "Websites and online stores, Google and Meta ads, Sidpin CRM and films for growing businesses. Near Haridwar and Rishikesh.",
+    "Websites, films, ads and social media for yoga schools, retreats, hotels and tour companies. From Rishikesh to the Gulf.",
   openGraph: { siteName: "Sidpin Digital", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
   verification: {
@@ -80,7 +80,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-bg text-fg selection:bg-[#4169E1] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-bg text-fg selection:bg-[#2a3ce8] selection:text-white">
         <LocaleProvider>
           {/* No-flash theme: apply saved/system preference before first paint. */}
           <template

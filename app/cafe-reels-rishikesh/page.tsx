@@ -104,7 +104,7 @@ export default function CafeReelsPage() {
     <>
       <Navbar />
       <main className="bg-bg text-fg" style={BODY}>
-        <section className="bg-[#12245c] text-white">
+        <section className="bg-[#0d1738] text-white">
           <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-40 lg:grid-cols-[1fr_1.15fr]">
             <div>
               <h1 className="text-[40px] font-semibold leading-[1.05] tracking-tight md:text-[60px]" style={HEAD}>
@@ -116,7 +116,7 @@ export default function CafeReelsPage() {
               <p className="mt-8 text-[52px] font-semibold leading-none tracking-tight" style={HEAD}>{PRICE}</p>
               <p className="mt-3 text-[16px] text-white/80">Pay once. No monthly contract.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#ffd84a] px-7 py-4 text-[16px] font-semibold text-[#12245c]">Check shoot dates</a>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#ffd84a] px-7 py-4 text-[16px] font-semibold text-[#0d1738]">Check shoot dates</a>
                 <a href="#book" className="text-[17px] font-semibold underline underline-offset-4">Pay online</a>
               </div>
             </div>
@@ -146,11 +146,11 @@ export default function CafeReelsPage() {
               Sidpin Digital is a video and marketing company at Haripur Kalan, between Haridwar and Rishikesh. We are rated 5.0 from 40 Google reviews (December 2026).
             </p>
           </div>
-          <div className="h-fit rounded-[32px] bg-[#4169e1] p-8 text-white md:p-10">
+          <div className="h-fit rounded-[32px] bg-[#2a3ce8] p-8 text-white md:p-10">
             <h2 className="text-[26px] font-semibold" style={HEAD}>Cafe Reel Pack</h2>
             <p className="mt-3 text-[52px] font-semibold leading-none tracking-tight" style={HEAD}>{PRICE}</p>
             <p className="mt-5 text-[16px] leading-relaxed">Agree a shoot date with us first, then pay here.</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 flex w-full justify-center rounded-full bg-white px-6 py-4 text-[16px] font-semibold text-[#12245c]">Check dates on WhatsApp</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 flex w-full justify-center rounded-full bg-white px-6 py-4 text-[16px] font-semibold text-[#0d1738]">Check dates on WhatsApp</a>
             <a href={PAY_URL} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-full justify-center rounded-full border-2 border-white px-6 py-4 text-[16px] font-semibold">Pay {PRICE}</a>
             <p className="mt-5 text-[14px] leading-relaxed">
               Opens Razorpay&apos;s secure page: UPI, cards and net banking. See the{" "}
@@ -163,7 +163,7 @@ export default function CafeReelsPage() {
           <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.5fr]">
             <div>
               <h2 className="text-[32px] font-semibold leading-[1.1] tracking-tight md:text-[48px]" style={HEAD}>Before you book</h2>
-              <a href="tel:+917453869244" className="mt-5 inline-block text-[17px] font-semibold text-brand">Call 74538 69244</a>
+              <a href="tel:+917453869244" className="mt-5 inline-block text-[17px] font-semibold text-brand">Call +91 74538 69244</a>
             </div>
             <dl className="divide-y divide-line border-y border-line">
               {FAQ.map((f) => (

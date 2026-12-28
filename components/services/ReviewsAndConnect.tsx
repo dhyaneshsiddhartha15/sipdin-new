@@ -26,17 +26,17 @@ export default function ReviewsAndConnect(_props: { currentService?: string }) {
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-14 lg:grid-cols-2">
         {/* Left — testimonial carousel */}
         <div>
-          <span className="font-['Geist'] mb-4 block text-xs font-medium uppercase tracking-[0.4em] text-[#4169E1]">
+          <span className="font-['Geist'] mb-4 block text-xs font-medium uppercase tracking-[0.4em] text-[#2a3ce8]">
             Testimonials
           </span>
           <h2 className="font-['Hanken_Grotesk'] mb-12 text-[36px] font-medium md:text-[48px]">
-            Review From <span className="text-[#4169E1]">Clients</span>
+            Review From <span className="text-[#2a3ce8]">Clients</span>
           </h2>
 
           <div className="glass-card relative rounded-2xl border border-line/30 p-10 md:p-12">
             <Quote
               size={44}
-              className="absolute right-8 top-8 text-[#4169E1]/20"
+              className="absolute right-8 top-8 text-[#2a3ce8]/20"
               aria-hidden="true"
             />
             <div className="mb-6 flex gap-1" aria-label="5 star rating">
@@ -54,7 +54,7 @@ export default function ReviewsAndConnect(_props: { currentService?: string }) {
                 &ldquo;{review.quote}&rdquo;
               </p>
               <div className="flex items-center gap-4">
-                <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-gradient-to-br from-[#2E4FB8] to-[#6E8CFF] font-['Hanken_Grotesk'] text-lg font-bold text-white">
+                <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-gradient-to-br from-[#2E4FB8] to-[#8e9bff] font-['Hanken_Grotesk'] text-lg font-bold text-white">
                   {review.name[0]}
                 </span>
                 <span>
@@ -79,7 +79,7 @@ export default function ReviewsAndConnect(_props: { currentService?: string }) {
                 onClick={() => setActive(i)}
                 className={`h-2 rounded-full transition-all duration-500 ${
                   i === active
-                    ? "w-7 bg-[#4169E1]"
+                    ? "w-7 bg-[#2a3ce8]"
                     : "w-2 bg-fg/20 hover:bg-fg/40"
                 }`}
               />
@@ -92,9 +92,9 @@ export default function ReviewsAndConnect(_props: { currentService?: string }) {
           <div className="mb-16 text-center">
             <h3 className="font-['Hanken_Grotesk'] text-[26px] font-semibold leading-snug">
               Connect with our{" "}
-              <span className="text-[#4169E1]">Digital Marketing Experts</span>
+              <span className="text-[#2a3ce8]">Digital Marketing Experts</span>
             </h3>
-            <span className="mt-4 inline-block h-[3px] w-14 rounded-full bg-[#4169E1]" />
+            <span className="mt-4 inline-block h-[3px] w-14 rounded-full bg-[#2a3ce8]" />
           </div>
           <CustomSolutionForm />
         </div>

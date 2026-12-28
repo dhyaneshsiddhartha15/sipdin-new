@@ -38,7 +38,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const touched = useRef(false);
   const counted = useRef(false);
 
-  // A link can arrive with the business already filled in: /?type=hotel&name=Ganga+View
+  // A link can arrive with the business already filled in: /sample-website?type=hotel&name=Ganga+View
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const asked = new URLSearchParams(window.location.search);

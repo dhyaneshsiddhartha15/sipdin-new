@@ -24,7 +24,7 @@ export default function WhatsAppButton() {
       {open && (
         <div className="wa-panel-in w-[330px] max-w-[calc(100vw-48px)] rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.4)] bg-white dark:bg-[#0F1626] border border-black/5 dark:border-[#243049]">
           {/* Header */}
-          <div className="relative bg-[#4169E1] px-6 py-6 text-center">
+          <div className="relative bg-[#2a3ce8] px-6 py-6 text-center">
             <button
               type="button"
               suppressHydrationWarning
@@ -47,7 +47,7 @@ export default function WhatsAppButton() {
             className="flex items-center gap-4 px-5 py-5 hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
           >
             <span className="relative shrink-0">
-              <span className="w-[54px] h-[54px] rounded-xl bg-[#4169E1]/10 border border-[#4169E1]/25 flex items-center justify-center overflow-hidden">
+              <span className="w-[54px] h-[54px] rounded-xl bg-[#2a3ce8]/10 border border-[#2a3ce8]/25 flex items-center justify-center overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-mark.png"

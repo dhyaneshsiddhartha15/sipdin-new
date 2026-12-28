@@ -9,7 +9,7 @@ const PLACE: Place = {
   path: "/digital-marketing-rishikesh",
   description:
     "Websites, ads, reels and films for hotels, yoga schools, cafes and rafting companies in Rishikesh and Tapovan. Websites from ₹15,000, hotel films from ₹18,000.",
-  title: "Websites, ads and films for Rishikesh businesses",
+  title: "Digital marketing in Rishikesh for yoga, hotels and travel",
   text: "For hotels, yoga schools, cafes and adventure companies in Rishikesh, Tapovan and along the Ganga. We build your website, bring the right travellers to it, and film your place so they want to come.",
   services: {
     title: "What Rishikesh businesses ask us for",
@@ -33,6 +33,7 @@ const PLACE: Place = {
     ],
   },
   questions: [
+    { q: "How do I choose a digital marketing agency in Rishikesh?", a: "Ask for three things: work for a business like yours, results you can see inside the client's own account, and a written promise that the website and the ad account will be yours. Ask us the same questions." },
     { q: "Do you shoot in Tapovan and on the Ganga side roads?", a: "Yes. Rishikesh, Tapovan, Laxman Jhula and nearby places are all part of our normal area, with no travel charge." },
     { q: "Can you fly a drone in Rishikesh?", a: "Only where it is allowed and safe. Some places near the river need permission, so we check first and do not promise it before that." },
     { q: "Most of our guests come from other countries. Does that change the work?", a: "Yes. We add English captions, show prices and distances clearly, and run ads in the countries your guests come from." },
@@ -41,7 +42,7 @@ const PLACE: Place = {
 };
 
 export const metadata: Metadata = {
-  title: "Website Design and Digital Marketing in Rishikesh | Sidpin Digital",
+  title: "Digital Marketing Company in Rishikesh for Yoga, Hotels and Travel",
   description: PLACE.description,
   alternates: { canonical: PLACE.path },
 };
@@ -55,7 +56,7 @@ function Work() {
           <span className="relative block overflow-hidden rounded-[28px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/film/raga-valley.webp" alt="The Ganga running through a valley near Rishikesh, from our film for Raga on the Ganges" width={1280} height={720} loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
-            <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#dfe7ff] md:bottom-8 md:start-8">
+            <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff] md:bottom-8 md:start-8">
               <Play size={20} fill="currentColor" aria-hidden />
             </span>
           </span>
