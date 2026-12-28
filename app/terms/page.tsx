@@ -16,7 +16,6 @@ export default function TermsPage() {
     <>
       <Navbar />
       <PolicyPage
-        eyebrow="Legal"
         title="Terms of Service"
         effective={TERMS_EFFECTIVE}
         intro={TERMS_INTRO}

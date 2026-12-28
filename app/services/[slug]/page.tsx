@@ -3,11 +3,8 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ServiceDetail from "@/components/services/ServiceDetail";
-import {
-  getAllServices,
-  getServiceBySlug,
-  getCategoryForService,
-} from "@/lib/services";
+import { getAllServices, getServiceBySlug } from "@/lib/services";
+import { SERVICE_EXTRAS } from "@/lib/serviceExtras";
 
 export function generateStaticParams() {
   return getAllServices().map((service) => ({ slug: service.slug }));
@@ -31,7 +28,7 @@ export async function generateMetadata({
   if (!service) return { title: "Service | Sidpin Digital" };
   return {
     title: `${SEARCH_TITLES[slug] ?? service.heroTitle} | Sidpin Digital`,
-    description: service.description,
+    description: SERVICE_EXTRAS[slug]?.text ?? service.description,
     alternates: { canonical: `/services/${slug}` },
   };
 }
@@ -43,16 +40,15 @@ export default async function ServicePage({
 }) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
-  const category = getCategoryForService(slug);
 
-  if (!service || !category) {
+  if (!service) {
     notFound();
   }
 
   return (
     <>
       <Navbar />
-      <ServiceDetail service={service} category={category} />
+      <ServiceDetail service={service} />
       <Footer />
     </>
   );
