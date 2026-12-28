@@ -30,8 +30,8 @@ export const translations = {
     "hero.cta": "Start Your Project",
 
     // Pricing Section - Home
-    "pricing.title": "Simple, Transparent & Fair Pricing",
-    "pricing.subtitle": "High-quality websites, 3D experiences & custom CRM solutions that drive results.",
+    "pricing.title": "Know the price before you call",
+    "pricing.subtitle": "Pick what you need. See what you get and what it costs.",
     "pricing.pricingFor": "Pricing for",
     "pricing.requiredFor": "Required for",
     "pricing.includes": "Includes",
@@ -175,8 +175,8 @@ export const translations = {
     "hero.cta": "ابدأ مشروعك",
 
     // Pricing Section - Home
-    "pricing.title": "تسعير بسيط وشفاف وعادل",
-    "pricing.subtitle": "مواقع عالية الجودة وتجارب ثلاثية الأبعاد وحلول إدارة علاقات العملاء المخصصة التي تحقق النتائج.",
+    "pricing.title": "اعرف السعر قبل أن تتصل",
+    "pricing.subtitle": "اختر ما تحتاجه، واعرف ما ستحصل عليه وكم يكلف.",
     "pricing.pricingFor": "التسعير لـ",
     "pricing.requiredFor": "مطلوب لـ",
     "pricing.includes": "يتضمن",
