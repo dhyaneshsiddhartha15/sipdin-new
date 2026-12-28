@@ -48,7 +48,7 @@ const serviceImages: Record<string, string> = {
   "video-production": "/expertise/video-production.jpg",
   "video-editing": "/expertise/video-editing.jpg",
   "graphic-designing": "/expertise/graphic-design.jpg",
-  "crm-solutions": "/crm/app/hotel-computer.webp",
+  "crm-solutions": "/crm/app/yoga-computer.webp",
   "marketing-automation": "/expertise/automation.jpg",
   "managed-cloud": "/expertise/cloud.jpg",
 };

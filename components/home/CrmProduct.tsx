@@ -8,7 +8,7 @@
  * sidpin.com/pricing, so change them here when they change there.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AlarmClock, LayoutGrid, ReceiptText } from "lucide-react";
 import { buildEnquiry } from "@/lib/enquiry";
@@ -41,6 +41,26 @@ const DEMO = buildEnquiry("Hello Sidpin Digital, I would like to see Sidpin CRM 
 export default function CrmProduct() {
   const [active, setActive] = useState(0);
   const screen = SCREENS[active];
+
+  // Load every screen shortly before the section is reached, so tapping a business is instant.
+  const phone = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!phone.current) return;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        watcher.disconnect();
+      },
+      { rootMargin: "700px" },
+    );
+    watcher.observe(phone.current);
+    return () => watcher.disconnect();
+  }, []);
+
+  // On a weak connection a picture can fail once. Then ask for the original file instead.
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   return (
     // The words are in English, so they read left to right on the Arabic page too.
@@ -95,16 +115,27 @@ export default function CrmProduct() {
             ))}
           </div>
           <figure className="mt-6">
-            <div className="mx-auto w-[256px] rounded-[40px] bg-[#0B0F2E] p-[9px] md:w-[288px]">
-              <Image
-                key={screen.key}
-                src={`/crm/app/${screen.key}.webp`}
-                alt={`Sidpin CRM on a phone for this business: ${screen.label}. It shows ${screen.shows.toLowerCase()}.`}
-                width={640}
-                height={1312}
-                sizes="288px"
-                className="h-auto w-full rounded-[32px]"
-              />
+            <div ref={phone} className="mx-auto w-[256px] rounded-[40px] bg-[#0B0F2E] p-[9px] md:w-[288px]">
+              <div className="relative aspect-[640/1312] overflow-hidden rounded-[32px] bg-[#F1F0E4]">
+                {SCREENS.map((s, i) => {
+                  const on = i === active;
+                  if (!on && !near) return null;
+                  return (
+                    <Image
+                      key={s.key}
+                      src={`/crm/app/${s.key}.webp`}
+                      alt={on ? `Sidpin CRM on a phone for this business: ${s.label}. It shows ${s.shows.toLowerCase()}.` : ""}
+                      aria-hidden={!on}
+                      fill
+                      sizes="288px"
+                      loading={near ? "eager" : "lazy"}
+                      unoptimized={failed[s.key]}
+                      onError={() => setFailed((f) => (f[s.key] ? f : { ...f, [s.key]: true }))}
+                      className={on ? "" : "invisible"}
+                    />
+                  );
+                })}
+              </div>
             </div>
             <figcaption className="mt-4 text-center text-[16px] leading-snug" style={BODY} aria-live="polite">
               <span className="block font-semibold">{screen.shows}</span>
