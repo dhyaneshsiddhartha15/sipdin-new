@@ -41,11 +41,11 @@ const LINK = "inline-flex min-h-[44px] w-fit items-center gap-2 text-[17px] font
 /** Shows one real project beside its place. */
 function Project({ place, name, text, link, href, children }: { place: string; name: string; text: string; link: string; href: string; children: ReactNode }) {
   return (
-    <div className="mx-auto grid h-full max-w-[1400px] content-center gap-7 px-6 pb-24 pt-28 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:pb-20">
+    <div className={`mx-auto grid h-full max-w-[1400px] content-center gap-7 px-6 pb-24 pt-28 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:pb-20 ${s.stop} ${s.project}`}>
       <div>
         <p className="text-[18px] font-medium text-white/85 md:text-[20px]">{place}</p>
-        <h2 className={`${TITLE} mt-2`} style={MIDDLE}>{name}</h2>
-        <p className="mt-4 max-w-[38ch] text-[17px] leading-relaxed text-white/90 md:mt-6 md:text-[20px]">{text}</p>
+        <h2 className={`${TITLE} mt-2 ${s.title}`} style={MIDDLE}>{name}</h2>
+        <p className={`mt-4 max-w-[38ch] text-[17px] leading-relaxed text-white/90 md:mt-6 md:text-[20px] ${s.words}`}>{text}</p>
         <Link href={href} className={`${LINK} mt-3 md:mt-5`}>{link}<ArrowRight size={18} aria-hidden /></Link>
       </div>
       <div className={s.show}>{children}</div>
@@ -141,10 +141,10 @@ export default function Journey() {
 
         <Stage i={0} now={now}>
           <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(270deg,rgba(8,14,38,0.55),rgba(8,14,38,0.3)_44%,rgba(8,14,38,0)_74%)] lg:rtl:block" />
-          <div className="mx-auto flex h-full max-w-[1400px] flex-col justify-center px-6 pb-20 pt-28 md:px-10">
-            <h1 className={`${TITLE} max-w-[11ch] rtl:!leading-[1.22] rtl:!tracking-normal`} style={BIG}>{t("home.title")}</h1>
-            <p className="mt-6 max-w-[40ch] text-[18px] leading-relaxed text-white/90 md:mt-8 md:text-[21px]">{t("home.text")}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-10">
+          <div className={`mx-auto flex h-full max-w-[1400px] flex-col justify-center px-6 pb-20 pt-28 md:px-10 ${s.stop}`}>
+            <h1 className={`${TITLE} max-w-[11ch] rtl:!leading-[1.22] rtl:!tracking-normal ${s.title}`} style={BIG}>{t("home.title")}</h1>
+            <p className={`mt-6 max-w-[40ch] text-[18px] leading-relaxed text-white/90 md:mt-8 md:text-[21px] ${s.intro}`}>{t("home.text")}</p>
+            <div className={`mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-10 ${s.act}`}>
               <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className={`${PILL} bg-[#2a3ce8] text-white hover:bg-[#1f2db8]`}>{t("home.start")}</a>
               <a href="#work" className={LINK}>{t("home.work")}</a>
             </div>
@@ -176,10 +176,10 @@ export default function Journey() {
           </Stage>
 
           <Stage i={3} now={now}>
-            <div className="mx-auto flex h-full max-w-[1400px] flex-col justify-center px-6 pb-24 pt-28 md:px-10">
-              <h2 className={`${TITLE} max-w-[10ch]`} style={BIG}>Your place is next.</h2>
-              <p className="mt-6 max-w-[40ch] text-[18px] leading-relaxed text-white/90 md:mt-8 md:text-[21px]">Tell us where it is and who should come. You get a plan and a fixed price in writing.</p>
-              <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className={`${PILL} mt-8 w-fit bg-white text-[#0d1738] hover:bg-[#eef2ff] md:mt-10`}>Start a project</a>
+            <div className={`mx-auto flex h-full max-w-[1400px] flex-col justify-center px-6 pb-24 pt-28 md:px-10 ${s.stop}`}>
+              <h2 className={`${TITLE} max-w-[10ch] ${s.title}`} style={BIG}>Your place is next.</h2>
+              <p className={`mt-6 max-w-[40ch] text-[18px] leading-relaxed text-white/90 md:mt-8 md:text-[21px] ${s.intro}`}>Tell us where it is and who should come. You get a plan and a fixed price in writing.</p>
+              <a href={START_PROJECT_URL} target="_blank" rel="noopener noreferrer" className={`${PILL} mt-8 w-fit bg-white text-[#0d1738] hover:bg-[#eef2ff] md:mt-10 ${s.act}`}>Start a project</a>
             </div>
           </Stage>
 

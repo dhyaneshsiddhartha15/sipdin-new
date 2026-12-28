@@ -7,8 +7,8 @@
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 14, 38, 0.52), rgba(8, 14, 38, 0.24) 42%, rgba(8, 14, 38, 0) 68%), linear-gradient(0deg, rgba(8, 14, 38, 0.42), rgba(8, 14, 38, 0) 34%); }
 .stage { transition: opacity 520ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms; }
 .stage[data-on="false"] { opacity: 0; visibility: hidden; pointer-events: none; }
-.stage[data-side="after"] { transform: translateY(34px); }
-.stage[data-side="before"] { transform: translateY(-34px); }
+.stage[data-on="false"][data-side="after"] { transform: translateY(34px); }
+.stage[data-on="false"][data-side="before"] { transform: translateY(-34px); }
 .show { transition: opacity 620ms ease 90ms, transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 90ms; }
 .stage[data-on="false"] .show { opacity: 0; transform: translateY(60px) scale(0.96); }
 
@@ -23,4 +23,29 @@
 @media (prefers-reduced-motion: reduce) {
   .canvas, .stage, .show { transition: none; }
   .card { position: static; }
+}
+
+/* Short screens: keep every stop between the menu and the progress list. */
+.stop { justify-content: safe center; }
+.project { justify-content: normal; align-content: safe center; }
+@media (max-height: 720px) {
+  .stop { padding-top: 104px; padding-bottom: 76px; }
+  .project { gap: 16px; }
+  .intro { margin-top: 16px; line-height: 1.5; }
+  .act { margin-top: 20px; }
+}
+@media (max-width: 1023px) and (max-height: 720px) {
+  .words { display: none; }
+  .intro { font-size: 17px; }
+}
+@media (max-width: 559px) and (max-height: 600px) {
+  .stop { padding-top: 98px; }
+  .title { font-size: 36px !important; }
+}
+@media (min-width: 560px) and (max-height: 520px) {
+  .stop { padding-top: 100px; padding-bottom: 64px; }
+  .title { font-size: 38px !important; max-width: 16ch; }
+  .project { grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; }
+  .words, .intro { display: none; }
+  .show { max-width: 300px; justify-self: end; }
 }
