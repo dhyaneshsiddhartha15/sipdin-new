@@ -1,16 +1,22 @@
 "use client";
 
 /**
- * ServicePricer — interactive pricing (ported from the multi-service / region /
- * category reference). Three dropdowns (service · region · category) drive a set
- * of three tier cards whose price recomputes from a per-region base and a
- * category multiplier, and whose feature list gains a category-specific line.
+ * ServicePricer — "what does it cost" in two taps.
  *
- * Rendered on a dark parent (home PricingSection + the /pricing panel), so it
- * ships no background of its own — just white-on-dark controls and 3D cards.
+ * Built around how people decide:
+ * - One easy first question (what do you need), as buttons, not a form.
+ * - All three prices are visible together. On phones they are a short list with
+ *   the suggested plan already open; from lg up they are three cards.
+ * - The suggested plan says why it is suggested.
+ * - The button opens WhatsApp with the plan already written in the message.
+ * - What happens next and the refund rule sit beside the button. They repeat
+ *   /terms and /refund-policy, so keep them in step with those pages.
+ *
+ * Never add fake urgency, "most chosen" labels or struck-out prices here.
+ * Rendered on a dark parent, so it ships no background of its own.
  */
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -19,7 +25,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { Check, ChevronDown, Gift } from "lucide-react";
+import { Check, ChevronDown, Gift, Star } from "lucide-react";
 
 /* ---------------------------------------------------------------- data ---- */
 
@@ -33,12 +39,12 @@ type CategoryKey =
   | "gym"
   | "hotel";
 
-type Region = { label: string; symbol: string; locale: string; step: number; note: string };
+type Region = { label: string; menu: string; symbol: string; locale: string; step: number; note: string };
 
 const REGIONS: Record<RegionKey, Region> = {
-  india: { label: "India", symbol: "₹", locale: "en-IN", step: 500, note: "one-time" },
-  gulf: { label: "Gulf (UAE / QA / SA)", symbol: "AED ", locale: "en-US", step: 10, note: "one-time" },
-  usa: { label: "USA / Canada", symbol: "$", locale: "en-US", step: 10, note: "one-time" },
+  india: { label: "India", menu: "India (₹)", symbol: "₹", locale: "en-IN", step: 500, note: "one-time payment" },
+  gulf: { label: "UAE, Qatar and Saudi Arabia", menu: "Gulf (AED)", symbol: "AED ", locale: "en-US", step: 10, note: "one-time payment" },
+  usa: { label: "USA and Canada", menu: "US, Canada ($)", symbol: "$", locale: "en-US", step: 10, note: "one-time payment" },
 };
 
 // Per-category price multiplier + the extra deliverable it unlocks, split into
@@ -51,13 +57,13 @@ const CATEGORIES: {
   siteFeature: string;
   systemFeature: string;
 }[] = [
-  { key: "business", label: "Business", site: 1.0, system: 1.0, siteFeature: "Click-to-WhatsApp lead routing", systemFeature: "Deal pipeline + task automation" },
-  { key: "clinic", label: "Clinic / hospital", site: 1.45, system: 1.15, siteFeature: "Doctor profiles + slot booking", systemFeature: "Patient records + visit history" },
-  { key: "restaurant", label: "Restaurant", site: 1.1, system: 1.1, siteFeature: "Live digital menu + table reservations", systemFeature: "Table turnover + order history tracking" },
-  { key: "school", label: "School / institute", site: 1.35, system: 1.2, siteFeature: "Admissions intake + notice board", systemFeature: "Student & parent record management" },
-  { key: "realestate", label: "Real estate", site: 1.5, system: 1.25, siteFeature: "Listings with map-based search", systemFeature: "Property & deal pipeline tracking" },
-  { key: "gym", label: "Gym / fitness", site: 1.1, system: 1.1, siteFeature: "Class calendar + membership signup", systemFeature: "Membership renewals + attendance log" },
-  { key: "hotel", label: "Hotel", site: 1.6, system: 1.2, siteFeature: "Room availability + booking engine", systemFeature: "Guest profiles + stay history" },
+  { key: "business", label: "Business", site: 1.0, system: 1.0, siteFeature: "Enquiries come straight to your WhatsApp", systemFeature: "Deals and tasks for your team" },
+  { key: "clinic", label: "Clinic / hospital", site: 1.45, system: 1.15, siteFeature: "Doctor profiles and slot booking", systemFeature: "Patient records and visit history" },
+  { key: "restaurant", label: "Restaurant", site: 1.1, system: 1.1, siteFeature: "Live menu and table bookings", systemFeature: "Table use and order history" },
+  { key: "school", label: "School / institute", site: 1.35, system: 1.2, siteFeature: "Admission forms and notice board", systemFeature: "Student and parent records" },
+  { key: "realestate", label: "Real estate", site: 1.5, system: 1.25, siteFeature: "Property listings with map search", systemFeature: "Property and deal tracking" },
+  { key: "gym", label: "Gym / fitness", site: 1.1, system: 1.1, siteFeature: "Class calendar and membership signup", systemFeature: "Membership renewals and attendance" },
+  { key: "hotel", label: "Hotel", site: 1.6, system: 1.2, siteFeature: "Room availability and online booking", systemFeature: "Guest profiles and stay history" },
 ];
 
 type Tier = {
@@ -66,13 +72,16 @@ type Tier = {
   includes: string[];
   bonus: string;
   delivery: string;
-  featured?: boolean; // middle tier — "Recommended"
+  featured?: boolean; // middle tier, the one we suggest
+  why?: string; // the honest reason we suggest it, taken from its own features
   fromPrice?: boolean; // show "From " before the price
 };
 
 type ServiceDef = {
   key: string;
   label: string;
+  short: string; // on the button
+  ask: string; // inside the WhatsApp message: "the Business plan for a website"
   kind: "site" | "system";
   base: Record<RegionKey, [number, number, number]>;
   tiers: [Tier, Tier, Tier];
@@ -82,56 +91,66 @@ const SERVICES: ServiceDef[] = [
   {
     key: "website",
     label: "Website development",
+    short: "Website",
+    ask: "a website",
     kind: "site",
     base: { india: [15000, 25000, 40000], gulf: [2499, 6999, 17999], usa: [999, 2999, 6999] },
     tiers: [
-      { name: "Starter", desc: "For startups & small businesses establishing their online presence.", includes: ["Up to 6 custom pages, responsive", "Basic on-page SEO + speed optimization", "Contact form, WhatsApp & Maps"], bonus: "1-year domain + web hosting", delivery: "15-day post-launch support" },
-      { name: "Business", desc: "For growing businesses looking to generate more leads.", includes: ["Up to 15 pages + editable CMS", "Advanced technical SEO + Search Console", "Blog module + business email (5 inboxes)"], bonus: "1-year domain + premium hosting", delivery: "30-day priority support", featured: true },
-      { name: "Enterprise", desc: "Enterprise-grade functionality, integrations & custom features.", includes: ["Unlimited pages, fully custom UI/UX", "CRM + payment gateway + booking system", "AI chat + multi-language + multi-location"], bonus: "1-year domain + premium hosting", delivery: "Dedicated PM · priority support", fromPrice: true },
+      { name: "Starter", desc: "For a new business that needs a proper website.", includes: ["Up to 6 pages, for phones and computers", "Basic Google search setup (SEO)", "Contact form, WhatsApp and Google Maps"], bonus: "domain and hosting for 1 year", delivery: "15 days of support after launch" },
+      { name: "Business", desc: "For a growing business that wants more enquiries.", includes: ["Up to 15 pages you can edit yourself", "Advanced Google search setup (SEO)", "Blog and business email (5 inboxes)"], bonus: "domain and premium hosting for 1 year", delivery: "30 days of priority support", featured: true, why: "you can update it yourself, and it has the stronger SEO setup." },
+      { name: "Enterprise", desc: "For bookings, payments and custom features.", includes: ["Unlimited pages, designed only for you", "CRM, online payments and booking system", "AI chat, more languages and branches"], bonus: "domain and premium hosting for 1 year", delivery: "Your own project manager, priority support", fromPrice: true },
     ],
   },
   {
     key: "3d-website",
     label: "3D website development",
+    short: "3D website",
+    ask: "a 3D website",
     kind: "site",
     base: { india: [64999, 149999, 349999], gulf: [8999, 19999, 44999], usa: [2499, 5999, 13999] },
     tiers: [
-      { name: "Launch", desc: "One immersive 3D showcase moment on an otherwise standard site.", includes: ["One interactive 3D showcase section", "Standard responsive build around it", "Optimised load for the 3D scene"], bonus: "3D asset optimisation pass", delivery: "2–3 week turnaround · 15-day support window" },
-      { name: "Growth", desc: "Multiple interactive 3D sections with a walkthrough feel.", includes: ["Multiple interactive 3D sections", "Walkthrough-style navigation", "Basic product configurator"], bonus: "Branded loading experience", delivery: "3–5 week turnaround · 30-day support window", featured: true },
-      { name: "Premium", desc: "A full 3D experience with custom configurators, tuned across devices.", includes: ["Full 3D interactive experience", "Custom configurators", "Optimised across all devices"], bonus: "Free AI FAQ assistant on launch", delivery: "5–8 week turnaround · 90-day support window" },
+      { name: "Launch", desc: "A normal website with one 3D section.", includes: ["One interactive 3D section", "A standard website around it", "3D made to load quickly"], bonus: "making your 3D files lighter", delivery: "Ready in 2–3 weeks, then 15 days of support" },
+      { name: "Growth", desc: "Several 3D sections visitors can move through.", includes: ["Several interactive 3D sections", "Visitors can walk through the site", "Basic product builder"], bonus: "a loading screen in your brand", delivery: "Ready in 3–5 weeks, then 30 days of support", featured: true, why: "you get several 3D sections and a basic product builder." },
+      { name: "Premium", desc: "A full 3D website with custom product builders.", includes: ["Full interactive 3D website", "Custom product builders", "Made for every device"], bonus: "an AI assistant that answers common questions", delivery: "Ready in 5–8 weeks, then 90 days of support" },
     ],
   },
   {
     key: "crm",
     label: "Custom CRM",
+    short: "Custom CRM",
+    ask: "a custom CRM",
     kind: "system",
     base: { india: [249999, 699999, 1800000], gulf: [34999, 89999, 240000], usa: [18999, 44999, 95000] },
     tiers: [
-      { name: "Launch", desc: "Get contacts, leads and pipeline out of spreadsheets.", includes: ["Centralised contact database", "Visual sales pipeline board", "Single-role access control"], bonus: "60-day onboarding support included", delivery: "6–8 week build" },
-      { name: "Growth", desc: "Automate the repetitive parts of your sales & ops workflow.", includes: ["Custom automation rules engine", "Role-based team dashboards", "2–3 third-party integrations"], bonus: "Free data migration from your current tool", delivery: "3–4 month build", featured: true },
-      { name: "Scale", desc: "A CRM built to run multi-branch or high-volume operations.", includes: ["AI-assisted lead scoring", "Multi-branch data architecture", "5+ enterprise integrations"], bonus: "Dedicated onboarding specialist", delivery: "6–9 month build", fromPrice: true },
+      { name: "Launch", desc: "Move contacts and leads out of spreadsheets.", includes: ["All contacts in one place", "A board that shows every deal", "One type of user access"], bonus: "60 days of help to get started", delivery: "Ready in 6–8 weeks" },
+      { name: "Growth", desc: "Stop doing the same sales work by hand.", includes: ["Follow-ups and tasks that run by themselves", "A dashboard for each team role", "Connects with 2–3 other tools"], bonus: "moving your data from your current tool", delivery: "Ready in 3–4 months", featured: true, why: "follow-ups run by themselves, and we move your old data for free." },
+      { name: "Scale", desc: "For many branches or a lot of leads.", includes: ["AI shows which leads to call first", "Separate data for each branch", "Connects with 5+ other tools"], bonus: "a specialist who helps your team start", delivery: "Ready in 6–9 months", fromPrice: true },
     ],
   },
   {
     key: "app",
     label: "App development",
+    short: "Mobile app",
+    ask: "a mobile app",
     kind: "system",
     base: { india: [156000, 375000, 812500], gulf: [16999, 39999, 84999], usa: [8999, 21999, 46999] },
     tiers: [
-      { name: "MVP", desc: "A market-ready app to validate your idea & attract first customers.", includes: ["Custom UI/UX — 20+ premium screens", "Android or cross-platform app", "Auth + admin dashboard + cloud DB"], bonus: "Play Store deployment assistance", delivery: "6–8 week delivery" },
-      { name: "Growth", desc: "A feature-rich app to engage users & accelerate growth.", includes: ["Premium UI/UX — 40+ custom screens", "Android + iOS, payments + real-time chat", "GPS + push + reviews + advanced dashboard"], bonus: "App Store & Play Store deployment", delivery: "3–4 month delivery", featured: true },
-      { name: "Enterprise", desc: "Enterprise-grade solution with AI, automation & limitless scale.", includes: ["Unlimited screens, fully custom ecosystem", "AI assistant + live video + voice/video calls", "Marketplace + wallet + subscriptions + LMS"], bonus: "Dedicated onboarding specialist", delivery: "Custom project timeline", fromPrice: true },
+      { name: "Launch", desc: "Your first app, to test the idea with real customers.", includes: ["20+ custom screens", "Android or cross-platform app", "Login, admin dashboard and cloud database"], bonus: "help with putting it on the Play Store", delivery: "Ready in 6–8 weeks" },
+      { name: "Growth", desc: "A full app with payments and chat, for a growing business.", includes: ["40+ custom screens", "Android and iPhone, payments and live chat", "Maps, notifications, reviews, full dashboard"], bonus: "putting it on the App Store and Play Store", delivery: "Ready in 3–4 months", featured: true, why: "it works on Android and iPhone and can take payments." },
+      { name: "Enterprise", desc: "A large app with AI, live video and more.", includes: ["Unlimited custom screens", "AI assistant, live video and calls", "Marketplace, wallet, subscriptions, courses"], bonus: "a specialist who helps your team start", delivery: "Dates agreed with you", fromPrice: true },
     ],
   },
   {
     key: "ecommerce",
     label: "E-commerce (Shopify)",
+    short: "Online store",
+    ask: "an online store",
     kind: "site",
     base: { india: [35000, 55000, 110000], gulf: [4999, 12999, 27999], usa: [2499, 6499, 13999] },
     tiers: [
-      { name: "Starter Store", desc: "Everything you need to start selling professionally.", includes: ["Up to 8 pages, up to 50 products", "Premium Shopify design + secure gateway", "Inventory, shipping/tax & product reviews"], bonus: "1-year domain + hosting", delivery: "Store launch support" },
-      { name: "Growth Store", desc: "A conversion-focused store built to grow your sales.", includes: ["Up to 20 pages, up to 500 products", "Fully custom design + multiple gateways", "Wishlist, coupons, email marketing & analytics"], bonus: "1-year domain + hosting", delivery: "30-day support · multi-currency", featured: true },
-      { name: "Enterprise Commerce", desc: "Enterprise commerce with automation & scalability.", includes: ["Unlimited pages & products, bespoke build", "AI recommendations + CRM/ERP + custom APIs", "Warehouse automation + subscriptions + BI"], bonus: "1-year domain + premium hosting", delivery: "Dedicated launch manager · priority support", fromPrice: true },
+      { name: "Starter Store", desc: "Everything you need to start selling online.", includes: ["Up to 8 pages and 50 products", "Shopify design with secure payments", "Stock, shipping, tax and product reviews"], bonus: "domain and hosting for 1 year", delivery: "Store launch support" },
+      { name: "Growth Store", desc: "For a store that already sells and wants to grow.", includes: ["Up to 20 pages and 500 products", "Custom design with several payment options", "Wishlist, coupons, email marketing, reports"], bonus: "domain and hosting for 1 year", delivery: "30 days of support, several currencies", featured: true, why: "it has room for 500 products, with coupons and email marketing." },
+      { name: "Enterprise Commerce", desc: "For a large store with its own systems.", includes: ["Unlimited pages and products", "AI suggestions, CRM and ERP connections", "Warehouse, subscriptions and business reports"], bonus: "domain and premium hosting for 1 year", delivery: "Your own launch manager, priority support", fromPrice: true },
     ],
   },
 ];
@@ -146,6 +165,15 @@ function priceFor(base: number, mult: number, region: Region) {
   return Math.round((base * mult) / region.step) * region.step;
 }
 
+function priceText(tier: Tier, price: number, region: Region) {
+  return `${tier.fromPrice ? "From " : ""}${region.symbol}${fmt(price, region)}`;
+}
+
+const PHONE = "+91 74538 69244";
+const REVIEWS_URL = "https://www.google.com/search?q=SIDPIN+Digital+reviews";
+const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
+const BODY = { fontFamily: "Inter, sans-serif" };
+
 /* ----------------------------------------------------------- plan card ---- */
 
 function PlanCard({
@@ -154,12 +182,16 @@ function PlanCard({
   region,
   feature,
   index,
+  open,
+  href,
 }: {
   tier: Tier;
   price: number;
   region: Region;
   feature: string;
   index: number;
+  open: boolean; // on phones only the chosen plan is shown
+  href: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(0.5);
@@ -191,85 +223,91 @@ function PlanCard({
       transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={[
-        "group relative flex flex-col overflow-hidden rounded-2xl border p-6 md:p-7",
+        "group relative flex-col overflow-hidden rounded-2xl border p-5 md:p-7",
+        open ? "flex" : "hidden lg:flex",
         hi
-          ? "border-white/25 bg-gradient-to-b from-[#1b1b27] to-[#0d0d15] shadow-[0_40px_90px_-30px_rgba(99,102,241,0.6)] md:-translate-y-3"
-          : "border-white/10 bg-[#0c0c14] shadow-[0_24px_70px_-40px_rgba(99,102,241,0.5)]",
+          ? "border-white/25 bg-gradient-to-b from-[#1b1b27] to-[#0d0d15] shadow-[0_40px_90px_-30px_rgba(99,102,241,0.6)] "
+          : "border-white/15 bg-[#0c0c14] shadow-[0_24px_70px_-40px_rgba(99,102,241,0.5)]",
       ].join(" ")}
     >
       {/* Top glow */}
       <div
         className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[140%] -translate-x-1/2 rounded-[50%] blur-3xl"
-        style={{
-          background: hi
-            ? "radial-gradient(closest-side, rgba(255,255,255,0.5), rgba(180,180,255,0.15), transparent)"
-            : "radial-gradient(closest-side, rgba(79,70,229,0.75), rgba(124,58,237,0.3), transparent)",
-        }}
+        style={{ background: `radial-gradient(closest-side, rgba(99,82,246,${hi ? 0.8 : 0.45}), rgba(124,58,237,0.2), transparent)` }}
       />
 
-      {hi && (
-        <span
-          className="absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-full bg-white px-3.5 py-1 text-[11px] font-bold text-black"
-          style={{ fontFamily: "Geist, sans-serif", transform: "translateX(-50%) translateZ(60px)" }}
-        >
-          ★ Recommended
-        </span>
-      )}
-
-      <div className="relative z-10 flex flex-1 flex-col" style={{ transform: "translateZ(40px)" }}>
-        <p className={`text-[15px] font-medium ${hi ? "mt-5" : ""} text-white/85`} style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-          {tier.name}
-        </p>
-        <p className="mt-1 min-h-[36px] text-[12px] leading-snug text-white/45" style={{ fontFamily: "Inter, sans-serif" }}>
-          {tier.desc}
-        </p>
-
-        <div className="mt-3 flex items-end gap-1">
-          <span className="text-[30px] font-semibold leading-none text-white md:text-[34px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-            {tier.fromPrice ? "From " : ""}
-            {region.symbol}
-            {fmt(price, region)}
-          </span>
-        </div>
-        <span className="mt-1 text-[12px] text-white/45">{region.note}</span>
-
-        <div className="my-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] text-white/35">
-          <span className="h-px flex-1 bg-white/10" />
-          What you get
-          <span className="h-px flex-1 bg-white/10" />
+      <div className="relative z-10 flex flex-1 flex-col lg:[transform:translateZ(40px)]">
+        {/* On phones the name and price are in the list above, so they are not repeated here */}
+        <div className="hidden lg:block">
+          <div className="flex min-h-[28px] items-center justify-between gap-3">
+            <h3 className="text-[20px] font-semibold text-white" style={HEAD}>
+              {tier.name}
+            </h3>
+            {hi && (
+              <span className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#0b0a14]" style={HEAD}>
+                We suggest this
+              </span>
+            )}
+          </div>
+          <p className="mt-2 min-h-[44px] text-[15px] leading-snug text-white/80" style={BODY}>
+            {tier.desc}
+          </p>
+          <p className="mt-4 text-[34px] font-semibold leading-none text-white xl:text-[38px]" style={HEAD}>
+            {priceText(tier, price, region)}
+          </p>
+          <p className="mt-2 text-[14px] text-white/70" style={BODY}>
+            {region.note}
+          </p>
         </div>
 
-        <ul className="space-y-3">
+        <p className="text-[17px] font-semibold text-white lg:mt-6 lg:border-t lg:border-white/15 lg:pt-5" style={HEAD}>
+          What you get<span className="lg:hidden"> with {tier.name}</span>
+        </p>
+        {hi && tier.why && (
+          <p className="mt-2 text-[15px] leading-snug text-[#cfc3ff]" style={BODY}>
+            Why we suggest it: {tier.why}
+          </p>
+        )}
+
+        <ul className="mt-4 space-y-3">
           {includes.map((f) => (
-            <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
-              <Check size={15} className="mt-[2px] shrink-0 text-emerald-400" />
+            <li key={f} className="flex items-start gap-3 text-[15px] leading-snug text-white/90" style={BODY}>
+              <Check size={18} className="mt-px shrink-0 text-emerald-400" aria-hidden />
               {f}
             </li>
           ))}
+          <li className="flex items-start gap-3 text-[15px] leading-snug text-white/90" style={BODY}>
+            <Check size={18} className="mt-px shrink-0 text-emerald-400" aria-hidden />
+            {tier.delivery}
+          </li>
         </ul>
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#c4b5fd]/30 bg-[#c4b5fd]/[0.08] px-3.5 py-3">
-          <Gift size={15} className="mt-[2px] shrink-0 text-[#c4b5fd]" />
-          <span className="text-[12.5px] leading-snug text-white/70" style={{ fontFamily: "Inter, sans-serif" }}>
-            <span className="font-bold text-[#c4b5fd]">Thrown in free — </span>
-            {tier.bonus}
+        <p className="mt-5 flex items-start gap-3 rounded-xl bg-[#c4b5fd]/[0.12] px-4 py-3 text-[15px] leading-snug text-white" style={BODY}>
+          <Gift size={18} className="mt-px shrink-0 text-[#c4b5fd]" aria-hidden />
+          <span>
+            <span className="font-semibold text-[#d9ceff]">Included free:</span> {tier.bonus}
           </span>
-        </div>
-
-        <p className="mt-4 text-[12px] text-white/45" style={{ fontFamily: "Inter, sans-serif" }}>
-          {tier.delivery}
         </p>
 
-        <Link
-          href="/contact"
-          className={[
-            "mt-6 block w-full rounded-full py-3 text-center text-[14px] font-semibold transition-all duration-300",
-            hi ? "bg-white text-black hover:bg-white/90" : "border border-white/20 text-white hover:border-white/40 hover:bg-white/5",
-          ].join(" ")}
-          style={{ fontFamily: "Geist, sans-serif" }}
-        >
-          Get started
-        </Link>
+        <div className="mt-6 lg:mt-auto lg:pt-6">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={[
+              "flex min-h-[52px] w-full items-center justify-center rounded-full px-3 text-center text-[15px] font-semibold min-[360px]:text-[16px] lg:text-[15px] xl:text-[16px] transition-colors duration-200",
+              hi
+                ? "bg-white text-[#0b0a14] hover:bg-white/90"
+                : "bg-white text-[#0b0a14] hover:bg-white/90 lg:border lg:border-white/40 lg:bg-transparent lg:text-white lg:hover:bg-white/10",
+            ].join(" ")}
+            style={HEAD}
+          >
+            Ask for {tier.name} on WhatsApp
+          </a>
+          <p className="mt-3 text-center text-[14px] text-white/75" style={BODY}>
+            Free to ask. Nothing to pay now.
+          </p>
+        </div>
       </div>
     </motion.div>
   );
@@ -290,7 +328,7 @@ function Dropdown({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/40" style={{ fontFamily: "Geist, sans-serif" }}>
+      <span className="text-[15px] font-medium text-white/85" style={HEAD}>
         {label}
       </span>
       <div className="relative">
@@ -298,12 +336,12 @@ function Dropdown({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-label={label}
-          className="w-full cursor-pointer appearance-none rounded-full border border-white/15 bg-white/5 py-2.5 pe-11 ps-5 text-sm font-medium text-white outline-none transition-colors hover:border-white/30 focus:border-[#7c3aed] focus:ring-2 focus:ring-[#7c3aed]/40"
-          style={{ fontFamily: "Geist, sans-serif" }}
+          className="min-h-[48px] w-full cursor-pointer appearance-none truncate rounded-xl border border-white/25 bg-[#151026] pe-8 ps-3.5 text-[16px] font-medium text-white outline-none transition-colors hover:border-white/50 focus-visible:border-[#a78bfa] focus-visible:ring-2 focus-visible:ring-[#a78bfa]/60"
+          style={HEAD}
         >
           {children}
         </select>
-        <ChevronDown size={16} className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-white/60" />
+        <ChevronDown size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-white/60" />
       </div>
     </div>
   );
@@ -311,11 +349,27 @@ function Dropdown({
 
 /* ------------------------------------------------------------- pricer ---- */
 
+const neverChanges = () => () => {};
+
+/** The device's time zone is enough to pick a currency, so no location lookup is needed. */
+function regionFromClock(): RegionKey {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  if (/^Asia\/(Dubai|Qatar|Riyadh)$/.test(zone)) return "gulf";
+  if (zone.startsWith("America/")) return "usa";
+  return "india";
+}
+
+const ORDER = ["website", "ecommerce", "app", "crm", "3d-website"];
+
 export default function ServicePricer({ defaultService = "website" }: { defaultService?: string }) {
   const [serviceKey, setServiceKey] = useState(defaultService);
-  const [regionKey, setRegionKey] = useState<RegionKey>("india");
+  const ownRegion = useSyncExternalStore(neverChanges, regionFromClock, () => "india" as RegionKey);
+  const [chosenRegion, setChosenRegion] = useState<RegionKey | null>(null);
   const [categoryKey, setCategoryKey] = useState<CategoryKey>("business");
+  const [plan, setPlan] = useState(1); // the suggested plan is open first
 
+  // Start with the visitor's own currency; the menu can change it.
+  const regionKey: RegionKey = chosenRegion ?? ownRegion;
   const service = SERVICES.find((s) => s.key === serviceKey) ?? SERVICES[0];
   const region = REGIONS[regionKey];
   const category = CATEGORIES.find((c) => c.key === categoryKey) ?? CATEGORIES[0];
@@ -328,62 +382,187 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
     };
   }, [service.kind, category]);
 
-  const base = service.base[regionKey];
+  const prices = service.base[regionKey].map((b) => priceFor(b, mult, region));
+
+  const linkFor = (tier: Tier, price: number) =>
+    `https://wa.me/917453869244?text=${encodeURIComponent(
+      `Hello Sidpin Digital, I would like to know more about the ${tier.name} plan for ${service.ask} (${priceText(tier, price, region)}). ${category.key === "business" ? "" : `My business: ${category.label}. `}Country or region: ${region.label}.`,
+    )}`;
 
   return (
-    <div className="relative">
-      {/* Dropdown controls */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Dropdown label="Pricing for" value={serviceKey} onChange={setServiceKey}>
-          {SERVICES.map((s) => (
-            <option key={s.key} value={s.key} className="bg-[#0d0d15] text-white">
-              {s.label}
-            </option>
-          ))}
-        </Dropdown>
-        <Dropdown label="Region" value={regionKey} onChange={(v) => setRegionKey(v as RegionKey)}>
-          {(Object.keys(REGIONS) as RegionKey[]).map((k) => (
-            <option key={k} value={k} className="bg-[#0d0d15] text-white">
-              {REGIONS[k].label}
-            </option>
-          ))}
-        </Dropdown>
-        <Dropdown label="Required for" value={categoryKey} onChange={(v) => setCategoryKey(v as CategoryKey)}>
+    // The plans are written in English, so they read left to right on the Arabic page too.
+    <div className="relative" dir="ltr" lang="en">
+      {/* 1. One easy question */}
+      <div role="group" aria-labelledby="pricer-need">
+        <p id="pricer-need" className="text-[17px] font-semibold text-white" style={HEAD}>
+          What do you need?
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {ORDER.map((k) => {
+            const s = SERVICES.find((x) => x.key === k)!;
+            const on = s.key === serviceKey;
+            return (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  setServiceKey(k);
+                  setPlan(1);
+                }}
+                className={[
+                  "min-h-[46px] cursor-pointer rounded-full border px-3 text-[15px] font-semibold min-[380px]:px-4 md:px-5 md:text-[16px] transition-colors duration-200",
+                  on ? "border-white bg-white text-[#0b0a14]" : "border-white/25 bg-[#151026] text-white hover:border-white/50",
+                ].join(" ")}
+                style={HEAD}
+              >
+                {s.short}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Two details that change the price */}
+      <div className="mt-5 grid grid-cols-2 gap-3 md:max-w-[560px]">
+        <Dropdown label="Your business" value={categoryKey} onChange={(v) => setCategoryKey(v as CategoryKey)}>
           {CATEGORIES.map((c) => (
             <option key={c.key} value={c.key} className="bg-[#0d0d15] text-white">
-              {c.label}
+              {c.key === "business" ? "Any business" : c.label}
+            </option>
+          ))}
+        </Dropdown>
+        <Dropdown label="Your country" value={regionKey} onChange={(v) => setChosenRegion(v as RegionKey)}>
+          {(Object.keys(REGIONS) as RegionKey[]).map((k) => (
+            <option key={k} value={k} className="bg-[#0d0d15] text-white">
+              {REGIONS[k].menu}
             </option>
           ))}
         </Dropdown>
       </div>
 
-      {/* Cards */}
-      <div className="mt-10" style={{ perspective: "1200px" }}>
+      {/* 3. Phones and tablets: all three prices at a glance, suggested plan already chosen */}
+      <div className="md:grid md:grid-cols-2 md:items-start md:gap-5 lg:block">
+      <div className="mt-6 space-y-2.5 lg:hidden" role="radiogroup" aria-label="Choose a plan">
+        {service.tiers.map((tier, i) => {
+          const on = i === plan;
+          return (
+            <label
+              key={tier.name}
+              className={[
+                "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors duration-200 focus-within:ring-2 focus-within:ring-[#a78bfa]",
+                on ? "border-white bg-[#251a4d]" : "border-white/20 bg-[#0f0b1d]",
+              ].join(" ")}
+            >
+              <input
+                type="radio"
+                name="pricer-plan"
+                className="mt-1 h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-white/60 bg-transparent outline-none checked:border-[6px] checked:border-white"
+                checked={on}
+                onChange={() => setPlan(i)}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="text-[18px] font-semibold text-white" style={HEAD}>
+                    {tier.name}
+                  </span>
+                  <span className="text-[20px] font-semibold text-white" style={HEAD}>
+                    {priceText(tier, prices[i], region)}
+                  </span>
+                </span>
+                <span className="mt-1 block text-[15px] leading-snug text-white/80" style={BODY}>
+                  {tier.desc}
+                </span>
+                {tier.featured && (
+                  <span className="mt-2.5 inline-block rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#0b0a14]" style={HEAD}>
+                    We suggest this
+                  </span>
+                )}
+              </span>
+            </label>
+          );
+        })}
+        <p className="pt-1 text-[14px] text-white/75" style={BODY}>
+          Each price is one payment for the whole project, not monthly.
+        </p>
+      </div>
+
+      {/* 4. What the plan includes, with the button */}
+      <div className="mt-4 md:mt-6 lg:mt-10" style={{ perspective: "1200px" }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={`${serviceKey}-${regionKey}-${categoryKey}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="grid gap-6 md:grid-cols-3 md:items-stretch"
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="grid gap-6 lg:grid-cols-3 lg:items-stretch"
           >
             {service.tiers.map((tier, i) => (
               <PlanCard
                 key={`${serviceKey}-${tier.name}`}
                 tier={tier}
-                price={priceFor(base[i], mult, region)}
+                price={prices[i]}
                 region={region}
                 feature={feature}
                 index={i}
+                open={i === plan}
+                href={linkFor(tier, prices[i])}
               />
             ))}
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <p className="mt-8 text-center text-[12.5px] text-white/40" style={{ fontFamily: "Inter, sans-serif" }}>
-        Prices are indicative one-time estimates and adapt to your region &amp; industry. Final quote confirmed after a quick scoping call.
+      </div>
+
+      {/* 5. The worries that stop people: who are you, what happens next, what if I change my mind */}
+      <div className="mt-8 grid gap-6 rounded-2xl border border-white/20 bg-[#0c0918] p-5 md:mt-10 lg:grid-cols-[1fr_2fr] lg:gap-10 md:p-7">
+        <div>
+          <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="group inline-block min-h-[44px]">
+            <span className="flex gap-1" aria-hidden>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} size={20} className="fill-[#FBBC04] text-[#FBBC04]" />
+              ))}
+            </span>
+            <span className="mt-2 block text-[17px] font-semibold text-white underline decoration-white/40 underline-offset-4 group-hover:decoration-white" style={HEAD}>
+              Rated 5.0 in 40 Google reviews
+            </span>
+          </a>
+          <p className="mt-1 text-[15px] leading-snug text-white/80" style={BODY}>
+            Prefer to talk?{" "}
+            <a href="tel:+917453869244" className="inline-block whitespace-nowrap py-3 font-semibold text-white underline underline-offset-4">
+              Call {PHONE}
+            </a>
+          </p>
+        </div>
+        <div>
+          <p className="text-[17px] font-semibold text-white" style={HEAD}>
+            What happens next
+          </p>
+          <ol className="mt-3 grid gap-3 text-[15px] leading-snug text-white/90 lg:grid-cols-3 lg:gap-6" style={BODY}>
+            {[
+              "You message us and tell us what you need.",
+              "We send the exact price, work and dates in writing.",
+              "You approve it and pay an advance. Then we start.",
+            ].map((step, i) => (
+              <li key={step} className="flex gap-3">
+                <span className="font-semibold text-[#cfc3ff]">{i + 1}.</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[15px] leading-snug text-white/80" style={BODY}>
+            Change your mind before we start? We refund the advance, minus payment charges.{" "}
+            <Link href="/refund-policy" className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+              Refund policy
+            </Link>
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-6 text-[14px] leading-relaxed text-white/70 md:text-center" style={BODY}>
+        These prices are estimates. They change with your business type and country, and with extra work you ask for.
       </p>
     </div>
   );
