@@ -44,8 +44,7 @@ const SITES: SiteItem[] = [
   { image: "/work/home/camera-market-dehradun.webp", alt: "Home page of the Camera Market Dehradun online store", name: "Camera Market Dehradun", what: "Online store", href: "/case-studies/camera-market-dehradun-photography-e-commerce" },
 ];
 
-function Film({ film }: { film: FilmItem }) {
-  const [playing, setPlaying] = useState(false);
+function Film({ film, playing, onPlay }: { film: FilmItem; playing: boolean; onPlay: () => void }) {
   return (
     <article>
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
@@ -58,7 +57,7 @@ function Film({ film }: { film: FilmItem }) {
             className="absolute inset-0 h-full w-full border-0"
           />
         ) : (
-          <button type="button" onClick={() => setPlaying(true)} aria-label={`Play the film for ${film.name}`} className="group absolute inset-0 cursor-pointer">
+          <button type="button" onClick={onPlay} aria-label={`Play the film for ${film.name}`} className="group absolute inset-0 cursor-pointer">
             <Image src={film.image} alt={film.alt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#0A0F24]">
               <Play size={26} fill="currentColor" className="ms-1" aria-hidden />
@@ -108,6 +107,9 @@ function Site({ site }: { site: SiteItem }) {
 }
 
 export default function OurWork() {
+  // Only one film plays at a time, so two soundtracks never run together.
+  const [playingId, setPlayingId] = useState<string | null>(null);
+
   return (
     <section dir="ltr" lang="en" id="work" aria-labelledby="work-title" className="w-full bg-[#0A0F24] py-[56px] text-white md:py-[104px]">
       <div className="mx-auto max-w-[1200px] px-[20px] md:px-[40px]">
@@ -120,7 +122,7 @@ export default function OurWork() {
 
         <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-2">
           {FILMS.map((film) => (
-            <Film key={film.id} film={film} />
+            <Film key={film.id} film={film} playing={playingId === film.id} onPlay={() => setPlayingId(film.id)} />
           ))}
         </div>
 
