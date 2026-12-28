@@ -15,17 +15,10 @@ export const translations = {
     "nav.services": "Services",
     "nav.caseStudies": "Case Studies",
     "nav.pricing": "Pricing",
-    "nav.hotelFilms": "Hotel films",
-    "nav.cafeReels": "Cafe reels",
-    "nav.work": "Work",
+    "nav.studio": "Studio",
+    "nav.sidpinAi": "Sidpin.ai",
     "nav.allServices": "All Services",
-    "nav.whatsapp": "WhatsApp us",
-
-    // Homepage first screen
-    "home.title": "Films that make people want to visit",
-    "home.subtitle": "Sidpin Digital makes films, reels and ads for hotels, yoga schools, cafes and travel businesses in Uttarakhand.",
-    "home.cta": "Get a free video check",
-    "home.watch": "Watch the film",
+    "nav.email": "hello@sidpin.com",
 
     // Language Switcher
     "lang.language": "Language",
@@ -167,17 +160,10 @@ export const translations = {
     "nav.services": "الخدمات",
     "nav.caseStudies": "دراسات الحالة",
     "nav.pricing": "التسعير",
-    "nav.hotelFilms": "أفلام الفنادق",
-    "nav.cafeReels": "ريلز المقاهي",
-    "nav.work": "أعمالنا",
+    "nav.studio": "الاستوديو",
+    "nav.sidpinAi": "Sidpin.ai",
     "nav.allServices": "جميع الخدمات",
-    "nav.whatsapp": "راسلنا على واتساب",
-
-    // Homepage first screen
-    "home.title": "أفلام تجعل الناس يرغبون في زيارتك",
-    "home.subtitle": "تصنع Sidpin Digital الأفلام والريلز والإعلانات للفنادق ومدارس اليوغا والمقاهي وشركات السفر في أوتاراخند.",
-    "home.cta": "اطلب مراجعة مجانية لفيديوهاتك",
-    "home.watch": "شاهد الفيلم",
+    "nav.email": "hello@sidpin.com",
 
     // Language Switcher
     "lang.language": "اللغة",

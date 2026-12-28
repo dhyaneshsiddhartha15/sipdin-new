@@ -228,7 +228,7 @@ export default function AiHero() {
             transition={{ duration: 0.3 }}
           >
             <Sparkles size={14} strokeWidth={2} />
-            AI and automation
+            Introducing Sidpin.ai
           </motion.div>
 
           {/* Enhanced Heading */}
@@ -256,7 +256,7 @@ export default function AiHero() {
                 marginBottom: "0.14em",
               }}
             >
-              Less typing,
+              AI-Powered
             </span>
             <br />
             <span
@@ -267,7 +267,7 @@ export default function AiHero() {
                 backgroundClip: "text",
               }}
             >
-              more hosting
+              Digital Excellence
             </span>
           </h1>
 
@@ -280,25 +280,25 @@ export default function AiHero() {
               textAlign: "left",
             }}
           >
-            Chat replies, follow-ups and reminders that run by themselves, so your team can look
-            after the people in front of them.
+            Transform your business with intelligent AI solutions that automate workflows,
+            enhance decision-making, and drive sustainable growth in the digital age.
           </motion.p>
 
           {/* Feature Badges */}
           <div className="ai-hero-features flex flex-wrap items-center justify-start gap-4 mb-12 w-full">
-            <FeatureBadge icon={Zap} text="Answers questions" />
-            <FeatureBadge icon={Shield} text="Follows up" />
-            <FeatureBadge icon={TrendingUp} text="Connects your apps" />
+            <FeatureBadge icon={Zap} text="Lightning Fast" />
+            <FeatureBadge icon={Shield} text="Enterprise Secure" />
+            <FeatureBadge icon={TrendingUp} text="Scalable Growth" />
           </div>
 
           {/* Enhanced CTA Buttons */}
           <div className="ai-hero-cta flex flex-wrap items-center justify-start gap-5 w-full" style={{alignSelf: 'flex-start'}}>
             <MagneticButton variant="primary" href="#contact">
-              Talk to us
+              Start Your AI Journey
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>
             <MagneticButton variant="secondary" href="#capabilities">
-              See what it can do
+              Explore Solutions
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>
           </div>

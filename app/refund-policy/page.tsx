@@ -16,6 +16,7 @@ export default function RefundPolicyPage() {
     <>
       <Navbar />
       <PolicyPage
+        eyebrow="Legal"
         title="Cancellation and Refund Policy"
         effective={REFUND_EFFECTIVE}
         intro={REFUND_INTRO}

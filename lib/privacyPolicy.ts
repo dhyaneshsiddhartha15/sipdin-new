@@ -7,14 +7,14 @@ import type { PolicySection } from "@/components/policy/PolicyPage";
 export const PRIVACY_EFFECTIVE = "Effective December 9, 2026";
 
 export const PRIVACY_INTRO =
-  "This Privacy Policy explains how Sidpin Digital (\"Sidpin\", \"we\", \"us\") collects, uses, shares and protects your personal data when you visit sidpin.digital, contact us on WhatsApp or any other channel, or use our services.";
+  "This Privacy Policy explains how SidPin Digital (\"SidPin\", \"we\", \"us\") collects, uses, shares and protects your personal data when you visit sidpin.digital, contact us on WhatsApp or any other channel, or use our services.";
 
 export const PRIVACY_SECTIONS: PolicySection[] = [
   {
     id: "who-we-are",
     title: "Who We Are",
     body: [
-      { type: "p", text: "Sidpin Digital is a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688)." },
+      { type: "p", text: "SidPin Digital is a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688)." },
       { type: "p", text: "Registered address: 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India" },
       { type: "p", text: "Phone: +91 74538 69244" },
       { type: "p", text: "Email: sidpindigital@gmail.com" },
@@ -59,7 +59,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
         "To deliver the services you have paid for, and to send project updates.",
         "To create invoices, collect payments and keep accounting and tax records.",
         "To send you service messages about your project on WhatsApp or email.",
-        "To send you offers or updates from Sidpin, only if you have agreed to receive them. You can stop these at any time.",
+        "To send you offers or updates from SidPin, only if you have agreed to receive them. You can stop these at any time.",
         "To improve our website and services.",
         "To meet our legal obligations.",
       ] },
@@ -72,10 +72,10 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     body: [
       { type: "p", text: "We use automated tools, including an AI assistant, to reply to enquiries on WhatsApp, organise our records and help prepare documents." },
       { type: "ul", items: [
-        "Our WhatsApp assistant tells you that it is Sidpin's assistant. It does not pretend to be a person.",
+        "Our WhatsApp assistant tells you that it is SidPin's assistant. It does not pretend to be a person.",
         "You can ask to talk to a member of our team at any time.",
         "Prices, proposals and important decisions are always reviewed and approved by a member of our team.",
-        "Information shared by the assistant is general. Only a written proposal approved by Sidpin is binding.",
+        "Information shared by the assistant is general. Only a written proposal approved by SidPin is binding.",
       ] },
       { type: "p", text: "To provide this, your messages are processed by our technology providers, including our AI provider, under their data protection terms." },
     ],
@@ -98,7 +98,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     body: [
       { type: "p", text: "We share personal data only when needed, and only with:" },
       { type: "ul", items: [
-        "Service providers who help us run Sidpin, such as hosting for our website and our own CRM (Vercel and Hostinger), payment partner (Razorpay), messaging platform (Meta / WhatsApp), cloud storage (Google), and AI provider (Anthropic). They may use your data only to provide their service to us.",
+        "Service providers who help us run SidPin, such as hosting for our website and our own CRM (Vercel and Hostinger), payment partner (Razorpay), messaging platform (Meta / WhatsApp), cloud storage (Google), and AI provider (Anthropic). They may use your data only to provide their service to us.",
         "Professional advisers such as our accountants and lawyers, when required.",
         "Government or legal authorities, when the law requires it.",
       ] },
@@ -166,7 +166,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     id: "contact-and-grievance-officer",
     title: "Contact and grievance officer",
     body: [
-      { type: "p", text: "Grievance Officer: Anand Siddhartha, Founder, Sidpin Digital" },
+      { type: "p", text: "Grievance Officer: Anand Siddhartha, Founder, SidPin Digital" },
       { type: "p", text: "Phone: +91 74538 69244" },
       { type: "p", text: "Email: sidpindigital@gmail.com" },
       { type: "p", text: "Address: 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India" },

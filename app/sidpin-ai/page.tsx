@@ -12,9 +12,9 @@ import AiPortfolio from "@/components/sidpin-ai/AiPortfolio";
 import AiFAQ from "@/components/sidpin-ai/AiFAQ";
 
 export const metadata: Metadata = {
-  title: "AI and Automation for Small Businesses | Sidpin Digital",
+  title: "Sidpin.ai | Sidpin Digital — AI Agents, Automation & Cloud Systems",
   description:
-    "Chat replies, follow-ups and automation for hotels, travel companies and shops, set up by Sidpin Digital in Uttarakhand.",
+    "Sidpin.ai is Sidpin Digital's AI arm — we design and ship AI agents, workflow automation, RAG knowledge systems, and the cloud infrastructure they run on.",
   alternates: { canonical: "/sidpin-ai" },
 };
 
