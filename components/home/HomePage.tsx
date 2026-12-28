@@ -9,8 +9,8 @@ import ParticleWave from "@/components/ui/ParticleWave";
 import VideoShowcase from "@/components/home/VideoShowcase";
 // import IntegrationHero from "@/components/home/IntegrationHero"; // legacy hero — kept, swap back if needed
 import AdobeStyleHero from "@/components/home/AdobeStyleHero";
-// import ProductShowcaseGallery from "@/components/home/ProductShowcaseGallery"; // replaced by IndustriesShowcase
-import IndustriesShowcase from "@/components/home/IndustriesShowcase";
+// import ProductShowcaseGallery from "@/components/home/ProductShowcaseGallery"; // replaced by RishikeshSystem
+import RishikeshSystem from "@/components/home/RishikeshSystem";
 import ProductGrid from "@/components/home/ProductGrid";
 // import TestimonialCarousel from "@/components/home/TestimonialCarousel"; // hidden — replaced by GlobalTestimonials
 import GlobalTestimonials from "@/components/home/GlobalTestimonials";
@@ -44,8 +44,8 @@ export default function HomePage() {
         {/* 1.56 PRICING — glowing 3D cards with a per-service dropdown */}
         <PricingSection />
 
-        {/* 1.57 INDUSTRIES SHOWCASE — hover-reveal image list (replaces the expanding cards) */}
-        <IndustriesShowcase />
+        {/* 1.57 ONE SYSTEM — pick your business in Rishikesh and see how we run it (replaces the industries list) */}
+        <RishikeshSystem />
 
         {/* 1.6 AI SOLUTIONS & MANAGED CLOUD — one combined section (01 AI, 02 Cloud) */}
         <AiCloudSection />
