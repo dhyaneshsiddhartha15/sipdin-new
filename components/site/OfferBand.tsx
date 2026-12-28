@@ -29,7 +29,7 @@ export default function OfferBand({ title = "Start once. Grow every month.", chi
           <Offer title="Every month" price={MONTHLY_PRICE} note="A month, plus your ad budget" items={MONTHLY_INCLUDES} />
         </div>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-t border-white/25 pt-8">
-          <p className="max-w-[54ch] text-[18px] leading-relaxed">Outside India, projects start from {GULF_PRICE}. You get one fixed price in writing before any work begins.</p>
+          <p className="max-w-[54ch] text-[18px] leading-relaxed">For brands in Dubai and Qatar, a full project like this starts from {GULF_PRICE}. You get one fixed price in writing before any work begins.</p>
           {children}
         </div>
       </div>
