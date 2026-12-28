@@ -19,7 +19,7 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
         dir="ltr"
         role="group"
         aria-label="Language"
-        className="flex h-10 items-center rounded-full bg-[#2a3ce8]/10 p-1"
+        className="flex h-12 items-stretch rounded-full bg-[#2a3ce8]/10 p-0.5"
       >
         {LANG_ORDER.map((l) => {
           const isActive = locale.language === l.key;
@@ -29,9 +29,8 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
               type="button"
               onClick={() => setLanguage(l.key)}
               aria-pressed={isActive}
-              className="w-11 rounded-full text-[13px] font-bold leading-none"
+              className="w-11 cursor-pointer rounded-full text-[14px] font-bold leading-none"
               style={{
-                paddingBlock: "0.45rem",
                 background: isActive ? "#2a3ce8" : "transparent",
                 color: isActive ? "#ffffff" : "#2a3ce8",
                 boxShadow: isActive ? "0 2px 8px rgba(42,60,232,0.45)" : "none",

@@ -82,9 +82,9 @@ export default function Footer() {
               1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India
             </address>
             <p className="mt-4 text-[15px] leading-[1.9] text-white/75">
-              <a href="tel:+917453869244" className="transition-colors hover:text-white">+91 74538 69244</a>
+              <a href="tel:+917453869244" className="inline-flex min-h-[44px] items-center md:min-h-[34px] transition-colors hover:text-white">+91 74538 69244</a>
               <br />
-              <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
+              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center md:min-h-[34px] transition-colors hover:text-white">{EMAIL}</a>
             </p>
             <p className="mt-5 max-w-[36ch] text-[15px] leading-relaxed text-white/75">
               Registered MSME, Government of India
@@ -100,7 +100,7 @@ export default function Footer() {
                 <ul className="mt-3">
                   {c.links.map((l) => (
                     <li key={l.name}>
-                      <Link href={l.href} className="inline-block py-1.5 text-[15px] text-white/75 transition-colors hover:text-white">
+                      <Link href={l.href} className="inline-flex min-h-[44px] items-center md:min-h-[34px] text-[15px] text-white/75 transition-colors hover:text-white">
                         {l.name}
                       </Link>
                     </li>
@@ -111,18 +111,18 @@ export default function Footer() {
           </nav>
         </div>
 
-        <nav aria-label="Where we work" className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[15px]">
+        <nav aria-label="Where we work" className="mt-14 flex flex-wrap items-baseline gap-x-6 text-[15px]">
           <span className="font-semibold" style={HEAD}>Where we work</span>
           {PLACES.map((l) => (
-            <Link key={l.name} href={l.href} className="py-1.5 text-white/75 transition-colors hover:text-white">{l.name}</Link>
+            <Link key={l.name} href={l.href} className="inline-flex min-h-[44px] items-center md:min-h-[34px] text-white/75 transition-colors hover:text-white">{l.name}</Link>
           ))}
         </nav>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-7 text-[14px] text-white/65 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Sidpin Digital</p>
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
             {LEGAL.map((l) => (
-              <Link key={l.name} href={l.href} className="py-1 transition-colors hover:text-white">{l.name}</Link>
+              <Link key={l.name} href={l.href} className="inline-flex min-h-[44px] items-center md:min-h-[34px] transition-colors hover:text-white">{l.name}</Link>
             ))}
           </nav>
         </div>
