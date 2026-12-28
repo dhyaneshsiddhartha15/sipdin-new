@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
+import { CLIENTS } from "@/lib/clients";
 import { HIMALAYAN_YOGI_FILMS } from "@/lib/films";
 import IndustryPage, { type Industry } from "@/components/site/IndustryPage";
 
 const PAGE: Industry = {
   path: "/wellness-yoga-marketing-agency",
   description:
-    "Websites, films, Instagram and ads for yoga schools, retreats, ashrams and wellness brands. A team in Rishikesh that has worked with Raga on the Ganges, Panchbhoot Yog and A Himalayan Yogi.",
+    "Websites, films, Instagram and ads for yoga schools, retreats, ashrams and wellness brands. A team in Rishikesh that has worked with A Himalayan Yogi, Panchbhoot Yog and AG Fitness.",
   scene: "ganga",
   title: "Marketing for yoga and wellness brands",
   text: "For yoga schools, retreats, ashrams, healers and spiritual brands. We live and work beside the Ganga, so we know what your students are looking for when they come here.",
-  work: [
-    { href: "/recent-work/raga-rishikesh", image: "/film/raga-steps.webp", alt: "Three people meditating on stone steps beside the Ganga", name: "Raga on the Ganges", what: "Film and social media for a riverside resort in Rishikesh" },
-    { href: "/recent-work/himalayan-yogi", image: "/home/campaign.webp", alt: "Poster for A Himalayan Yogi's Omkar Initiation in Rishikesh", name: "A Himalayan Yogi", what: "Films, reels and posters for a spiritual teacher" },
-  ],
+  work: [CLIENTS.himalayanYogi, CLIENTS.agFitness, CLIENTS.rudradharma, CLIENTS.raga],
   films: [HIMALAYAN_YOGI_FILMS[0], HIMALAYAN_YOGI_FILMS[1]],
   services: {
     title: "What we do for you",

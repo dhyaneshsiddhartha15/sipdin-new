@@ -3,6 +3,8 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { BODY, CallToAction, H2, HEAD, PageHead, Rows, Split, WRAP, type Row } from "@/components/site/Parts";
+import ClientWork from "@/components/site/ClientWork";
+import { CLIENTS } from "@/lib/clients";
 import Films from "@/components/site/Films";
 import { HIMALAYAN_YOGI_FILMS, RAGA_FILMS } from "@/lib/films";
 import { getAllRecentWork } from "@/lib/recentWork";
@@ -11,14 +13,12 @@ import { VIDEO_CHECK_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Work: Films, Social Media and Websites | Sidpin Digital",
   description:
-    "Films for A Himalayan Yogi and Raga on the Ganges, social media for yoga schools and shops, and websites for Dohabus, Rudradharma, Camera Market Dehradun and more.",
+    "Films for A Himalayan Yogi, websites for Panchbhoot Yatra, AG Fitness, Rudradharma and Dohabus, and the brand of Rishikesh Pottery Studio. See the work of Sidpin Digital.",
   alternates: { canonical: "/case-studies" },
 };
 
 const SITES = [
-  { slug: "rudradharma-spiritual-ecommerce", image: "rudradharma", name: "Rudradharma", what: "Online store for a Rudraksha shop, with product photos and Meta ads" },
   { slug: "dohabus-qatar-tourism-platform", image: "dohabus", name: "Dohabus, Qatar", what: "Tour booking website for a sightseeing company in Doha" },
-  { slug: "camera-market-dehradun-photography-e-commerce", image: "camera-market", name: "Camera Market Dehradun", what: "Online store for a camera shop in Dehradun" },
   { slug: "ritm-hospitality-institute-website", image: "ritm", name: "RITM, Dehradun", what: "Website for a hotel management institute" },
   { slug: "akhil-bhartiya-shri-shyam-akhada-parishad", image: "shri-shyam", name: "Shri Shyam Akhada Parishad, Haridwar", what: "Website for a spiritual and social service organisation" },
   { slug: "wafeeq-inclusive-digital-learning", image: "wafeeq", name: "Wafeeq", what: "Learning platform for deaf students, in Arabic and English" },
@@ -32,7 +32,7 @@ const MORE: Row[] = [
 ];
 
 export default function CaseStudiesPage() {
-  const social: Row[] = getAllRecentWork().map((w) => ({
+  const social: Row[] = getAllRecentWork().filter((w) => w.duration).map((w) => ({
     name: w.brand,
     what: `${w.platforms.join(", ")}`,
     href: `/recent-work/${w.slug}`,
@@ -47,6 +47,10 @@ export default function CaseStudiesPage() {
           text="Press play, open the websites, look at the pages. That tells you more about us than we can."
         />
 
+        <section className={`${WRAP} pb-16 md:pb-24`} aria-label="Clients">
+          <ClientWork lead={CLIENTS.himalayanYogi} clients={[CLIENTS.agFitness, CLIENTS.potteryStudio, CLIENTS.panchbhootYatra, CLIENTS.trimurti, CLIENTS.rudradharma, CLIENTS.cameraMarket]} />
+        </section>
+
         <section className={`${WRAP} pb-16 md:pb-24`} aria-labelledby="films">
           <h2 id="films" className={H2} style={HEAD}>Films</h2>
           <Films films={[...HIMALAYAN_YOGI_FILMS, ...RAGA_FILMS]} className="mt-10" />
@@ -54,7 +58,7 @@ export default function CaseStudiesPage() {
 
         <section className="bg-surface-2" aria-labelledby="websites">
           <div className={`${WRAP} py-16 md:py-24`}>
-            <h2 id="websites" className={H2} style={HEAD}>Websites and stores</h2>
+            <h2 id="websites" className={H2} style={HEAD}>More websites</h2>
             <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
               {SITES.map((s) => (
                 <li key={s.slug}>

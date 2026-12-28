@@ -1,25 +1,30 @@
 import Films from "@/components/site/Films";
-import { BODY, CallToAction, H2, HEAD, MainButton, PageHead, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
+import { BODY, CallToAction, H2, HEAD, MainButton, PageHead, Points, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
 import { getAllRecentWork, type RecentWork } from "@/lib/recentWork";
 import { VIDEO_CHECK_URL } from "@/lib/site";
 
-/** A social media client: who they are, their real channel, their artwork and their words. */
+/** One client: who they are, what we made, and where to see it. */
 export default function RecentWorkDetail({ work }: { work: RecentWork }) {
   const others = getAllRecentWork().filter((w) => w.slug !== work.slug);
 
   return (
     <main className="bg-bg text-fg" style={BODY}>
       <PageHead title={work.brand} text={work.intro}>
-        <MainButton href={work.instagramUrl}>Open {work.handle}</MainButton>
+        {work.websiteUrl ? <MainButton href={work.websiteUrl}>Open the website</MainButton> : work.instagramUrl && <MainButton href={work.instagramUrl}>Open {work.handle}</MainButton>}
+        {work.websiteUrl && work.instagramUrl && <TextLink href={work.instagramUrl}>Open {work.handle}</TextLink>}
         {work.youtubeUrl && <TextLink href={work.youtubeUrl}>Open the YouTube channel</TextLink>}
       </PageHead>
 
       <section className={`${WRAP} pb-16 md:pb-24`}>
-        <dl className="grid gap-x-10 border-b border-line sm:grid-cols-3">
+        {work.picture && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={work.picture.src} alt={work.picture.alt} width={1280} height={720} className="mb-10 aspect-video w-full rounded-[24px] border border-line object-cover object-top md:mb-14 md:rounded-[32px]" />
+        )}
+        <dl className={`grid gap-x-10 border-b border-line ${work.duration ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
           {[
             { k: "Business", v: work.industry },
             { k: "Worked on", v: work.platforms.join(", ") },
-            { k: "Campaign length", v: work.duration.toLowerCase() },
+            ...(work.duration ? [{ k: "Campaign length", v: work.duration.toLowerCase() }] : []),
           ].map((x) => (
             <div key={x.k} className="border-t border-line py-5">
               <dt className="text-[16px] text-fg-2">{x.k}</dt>
@@ -57,7 +62,13 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
         )}
       </section>
 
-      <section className="bg-surface-2">
+      {work.did && (
+        <Split title="What we did">
+          <Points items={work.did} />
+        </Split>
+      )}
+
+      {work.clientQuote && <section className="bg-surface-2">
         <figure className={`${WRAP} py-16 md:py-24`}>
           <blockquote className="max-w-[30ch] text-balance text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[44px]" style={HEAD}>
             &ldquo;{work.clientQuote.text}&rdquo;
@@ -67,15 +78,15 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
             {work.clientQuote.role !== work.clientQuote.name && `, ${work.clientQuote.role}`}
           </figcaption>
         </figure>
-      </section>
+      </section>}
 
-      <Split title="Other pages we work on">
-        <Rows rows={others.map((w) => ({ name: w.brand, what: w.industry, href: `/recent-work/${w.slug}` }))} />
+      <Split tint={!work.clientQuote} title="More clients">
+        <Rows rows={others.map((w) => ({ name: w.brand, what: w.platforms.join(", "), href: `/recent-work/${w.slug}` }))} />
       </Split>
 
       <CallToAction
-        title="Want help with your page?"
-        text="Send us your Instagram name. We will tell you what we would change first. It is free."
+        title="Want us to look at yours?"
+        text="Send us your website or your Instagram name. We will tell you what we would change first. It is free."
         href={VIDEO_CHECK_URL}
         label="Message us on WhatsApp"
       />

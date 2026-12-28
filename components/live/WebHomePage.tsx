@@ -78,14 +78,14 @@ export default function WebHomePage() {
         {/* The camera */}
         <section className="relative isolate overflow-hidden bg-[#06191c] text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/film/raga-steps.webp" alt="Three people meditating on stone steps beside the Ganga, from our film for Raga on the Ganges" width={1280} height={720} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center]" />
+          <img src="/film/raga-steps.webp" alt="Three people meditating on stone steps beside the Ganga, from one of our films" width={1280} height={720} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center]" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,22,25,0.88)_0%,rgba(4,22,25,0.6)_45%,rgba(4,22,25,0.05)_80%)] max-md:bg-[rgba(4,22,25,0.62)]" />
           <div className={`${WRAP} flex min-h-[620px] flex-col justify-end py-16 md:min-h-[760px] md:py-24`}>
             <h2 className={`${H2} max-w-[13ch] md:!text-[72px] md:!leading-[1]`} style={HEAD}>We also bring the camera</h2>
             <p className="mt-6 max-w-[46ch] text-[19px] leading-relaxed text-white/85">
               A website with bought photos looks like every other website. We started as filmmakers, so yours can open with your real place and your real people.
             </p>
-            <FilmPlayer id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" className="group mt-8 inline-flex min-h-[56px] w-fit items-center gap-4 text-[18px] font-semibold">
+            <FilmPlayer id="saw0uWa_2zE" title="Omkar Initiation. Film for A Himalayan Yogi" className="group mt-8 inline-flex min-h-[56px] w-fit items-center gap-4 text-[18px] font-semibold">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff]"><Play size={20} fill="currentColor" aria-hidden /></span>
               Watch a film we made
             </FilmPlayer>

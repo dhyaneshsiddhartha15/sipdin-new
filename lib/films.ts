@@ -7,6 +7,6 @@ export const RAGA_FILMS: Film[] = [
 ];
 
 export const HIMALAYAN_YOGI_FILMS: Film[] = [
-  { id: "saw0uWa_2zE", image: "/film/omkar.webp", alt: "A Himalayan Yogi seated beside the Ganga at sunset, with the title Omkar Initiation", title: "Omkar Initiation", note: "For A Himalayan Yogi. 22 minutes 38 seconds" },
-  { id: "RytCOWCePIw", image: "/film/neelkanth.webp", alt: "A Himalayan Yogi speaking to a group of hikers in a forest, with the title Neelkanth", title: "Neelkanth, conscious hiking", note: "For A Himalayan Yogi. 51 minutes 9 seconds" },
+  { id: "saw0uWa_2zE", image: "/film/omkar.webp", alt: "A Himalayan Yogi seated beside the Ganga at sunset, with the title Omkar Initiation", title: "Omkar Initiation", note: "Film by Sidpin Digital for A Himalayan Yogi. 22 minutes 38 seconds" },
+  { id: "RytCOWCePIw", image: "/film/neelkanth.webp", alt: "A Himalayan Yogi speaking to a group of hikers in a forest, with the title Neelkanth", title: "Neelkanth, conscious hiking", note: "Film by Sidpin Digital for A Himalayan Yogi. 51 minutes 9 seconds" },
 ];

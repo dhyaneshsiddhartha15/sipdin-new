@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CLIENTS } from "@/lib/clients";
 import IndustryPage, { type Industry } from "@/components/site/IndustryPage";
 
 const PAGE: Industry = {
@@ -8,10 +9,7 @@ const PAGE: Industry = {
   scene: "desert",
   title: "Marketing for hotels and travel companies",
   text: "For hotels, resorts, homestays and tour companies. We make the website, the film and the ads, so more of your guests come to you directly.",
-  work: [
-    { href: "/case-studies/dohabus-qatar-tourism-platform", image: "/work/sites/dohabus.webp", alt: "Home page of the Dohabus website, with a yellow tour bus", name: "Dohabus", what: "Tour website for a sightseeing company in Doha, Qatar" },
-    { href: "/recent-work/raga-rishikesh", image: "/film/raga-valley.webp", alt: "The Ganga running through a green valley near Rishikesh", name: "Raga on the Ganges", what: "Film and social media for a riverside resort in Rishikesh" },
-  ],
+  work: [CLIENTS.dohabus, CLIENTS.panchbhootYatra, CLIENTS.potteryStudio, CLIENTS.raga],
   services: {
     title: "What we do for you",
     text: "Choose one part or the whole journey, from the first search to the day your guest arrives.",

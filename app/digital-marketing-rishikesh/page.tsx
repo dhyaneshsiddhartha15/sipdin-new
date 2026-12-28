@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Play } from "lucide-react";
-import FilmPlayer from "@/components/home/FilmPlayer";
+import ClientWork from "@/components/site/ClientWork";
 import PlacePage, { type Place } from "@/components/site/PlacePage";
 import { H2, HEAD, TextLink, WRAP } from "@/components/site/Parts";
+import { CLIENTS } from "@/lib/clients";
 
 const PLACE: Place = {
   city: "Rishikesh",
@@ -51,19 +51,9 @@ function Work() {
   return (
     <section className="bg-surface-2">
       <div className={`${WRAP} py-16 md:py-24`}>
-        <h2 className={H2} style={HEAD}>Filmed beside the Ganga</h2>
-        <FilmPlayer id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" className="group mt-10 block w-full text-start">
-          <span className="relative block overflow-hidden rounded-[28px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/film/raga-valley.webp" alt="The Ganga running through a valley near Rishikesh, from our film for Raga on the Ganges" width={1280} height={720} loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
-            <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff] md:bottom-8 md:start-8">
-              <Play size={20} fill="currentColor" aria-hidden />
-            </span>
-          </span>
-          <span className="mt-4 block text-[20px] font-semibold" style={HEAD}>Raga on the Ganges</span>
-          <span className="mt-0.5 block text-[16px] text-fg-2">Resort film, 1 minute 9 seconds</span>
-        </FilmPlayer>
-        <div className="mt-6"><TextLink href="/case-studies">See all our work</TextLink></div>
+        <h2 className={H2} style={HEAD}>Our work in Rishikesh</h2>
+        <ClientWork lead={CLIENTS.himalayanYogi} clients={[CLIENTS.potteryStudio, CLIENTS.panchbhootYatra]} className="mt-10" />
+        <div className="mt-10"><TextLink href="/case-studies">See all our work</TextLink></div>
       </div>
     </section>
   );

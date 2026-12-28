@@ -58,7 +58,7 @@ export default function RecentWork() {
                 {/* Poster */}
                 <div
                   className="relative flex aspect-[3/4.4] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-5 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9)]"
-                  style={{ background: `linear-gradient(160deg, ${w.gradient[0]}, ${w.gradient[1]})` }}
+                  style={{ background: `linear-gradient(160deg, ${w.gradient?.[0] ?? "#13214f"}, ${w.gradient?.[1] ?? "#0d1738"})` }}
                 >
                   {/* Brand cover wash — the Instagram profile image, blurred as a soft backdrop */}
                   {w.logo && (
@@ -72,7 +72,7 @@ export default function RecentWork() {
                   )}
                   <div className="pointer-events-none absolute inset-0 opacity-40" style={{ background: `radial-gradient(420px 200px at 30% 0%, ${w.accent}55, transparent)` }} />
                   {/* Legibility scrim — darkens the lower half so the title/stat stay crisp */}
-                  <div className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 35%, ${w.gradient[1]} 100%)` }} />
+                  <div className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 35%, ${w.gradient?.[1]} 100%)` }} />
                   <div className="relative">
                     <span className="grid h-11 w-11 place-items-center rounded-full overflow-hidden text-[16px] font-extrabold text-black" style={{ background: w.accent, fontFamily: "Hanken Grotesk, sans-serif" }}>
                       {w.logo ? (

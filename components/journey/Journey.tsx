@@ -153,10 +153,10 @@ export default function Journey() {
 
         <div dir="ltr" lang="en">
           <Stage i={1} now={now}>
-            <Project place="Rishikesh, India" name="Raga on the Ganges" text="A resort on the bank of the river. We made its film and ran a 90-day campaign on Instagram, Facebook and YouTube." link="See the project" href="/recent-work/raga-rishikesh">
-              <FilmPlayer id="C_1qnbg2_0w" title="Raga on the Ganges, resort film" className="group relative block w-full overflow-hidden rounded-[22px] shadow-[0_50px_90px_-30px_rgba(3,20,24,0.75)] lg:rounded-[30px]">
+            <Project place="Rishikesh, India" name="A Himalayan Yogi" text="A spiritual teacher who guides people beside the Ganga and as far away as London. We make his films, reels and posters." link="See the project" href="/recent-work/himalayan-yogi">
+              <FilmPlayer id="RytCOWCePIw" title="Neelkanth, conscious hiking. Film for A Himalayan Yogi" className="group relative block w-full overflow-hidden rounded-[22px] shadow-[0_50px_90px_-30px_rgba(3,20,24,0.75)] lg:rounded-[30px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/film/raga-steps.webp" alt="Three people meditating on stone steps beside the Ganga" width={1280} height={720} loading="lazy" className="aspect-video w-full object-cover" />
+                <img src="/film/neelkanth.webp" alt="A Himalayan Yogi speaking to a group of hikers in a forest, with the title Neelkanth" width={1280} height={720} loading="lazy" className="aspect-video w-full object-cover" />
                 <span className="absolute bottom-4 left-4 flex items-center gap-3 text-[17px] font-semibold md:bottom-7 md:left-7">
                   <span className="grid h-13 w-13 place-items-center rounded-full bg-white p-4 text-[#0d1738] transition-transform duration-300 group-hover:scale-105"><Play size={20} fill="currentColor" aria-hidden /></span>
                   Watch the film

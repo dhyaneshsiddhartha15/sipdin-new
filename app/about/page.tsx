@@ -38,13 +38,13 @@ export default function AboutPage() {
         <section className={WRAP}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/film/raga-valley.webp"
-            alt="The Ganga running through a valley near Rishikesh, a frame from our film for Raga on the Ganges"
-            width={1280}
-            height={720}
+            src="/film/valley.webp"
+            alt="The Ganga running through a valley near Rishikesh"
+            width={1120}
+            height={630}
             className="aspect-[4/3] w-full rounded-[28px] object-cover md:aspect-[21/9]"
           />
-          <p className="mt-3 text-[16px] text-fg-2">A frame from our film for Raga on the Ganges, a resort near Rishikesh.</p>
+          <p className="mt-3 text-[16px] text-fg-2">The Ganga near Rishikesh, a frame from one of our films.</p>
         </section>
 
         <Split title="Three founders, three jobs" text="Each of us leads the part we are good at, and you know who to call.">

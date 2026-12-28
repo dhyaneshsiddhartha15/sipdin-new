@@ -13,6 +13,8 @@ export type ServiceExtra = {
 };
 
 const RAGA = { href: "/case-studies", image: "/film/raga-valley.webp", name: "Raga on the Ganges, resort film" };
+const YOGI_FILM = { href: "/recent-work/himalayan-yogi", image: "/film/neelkanth.webp", name: "Neelkanth, film for A Himalayan Yogi" };
+const YOGI_POSTER = { href: "/recent-work/himalayan-yogi", image: "/home/campaign.webp", name: "Posters for A Himalayan Yogi" };
 const site = (href: string, image: string, name: string) => ({ href: `/case-studies/${href}`, image: `/work/sites/${image}.webp`, name });
 
 const RUDRA = site("rudradharma-spiritual-ecommerce", "rudradharma", "Rudradharma, online store and Meta ads");
@@ -70,11 +72,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
   "video-editing": {
     title: "Send us the footage. We finish the film.",
     text: "Phone clips or camera files, we cut them, clean the sound, match the colour and add captions, for reels, YouTube or your website.",
-    work: RAGA,
+    work: YOGI_FILM,
   },
   "graphic-designing": {
     title: "Logos, posts, menus and packaging",
     text: "Design that looks like one brand everywhere, on the phone, on paper and on the shop wall.",
+    work: YOGI_POSTER,
   },
   "ai-development": { work: SOLBIT },
   "ai-chatbot": { work: SOLBIT },

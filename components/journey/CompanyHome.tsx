@@ -7,6 +7,8 @@ import { BODY, H2, HEAD, MsmeNote, TextLink, WRAP } from "@/components/site/Part
 import OfferBand from "@/components/site/OfferBand";
 import { START_PROJECT_URL } from "@/lib/offer";
 import { CRM_URL, GOOGLE_REVIEWS_URL, PHONE_INTERNATIONAL, PHONE_URL } from "@/lib/site";
+import ClientWork from "@/components/site/ClientWork";
+import { CLIENTS } from "@/lib/clients";
 import { FOUNDERS, TEAM, TEAM_SIZE, TEAM_WORK } from "@/lib/team";
 import Journey from "./Journey";
 import s from "./journey.module.css";
@@ -19,27 +21,28 @@ import s from "./journey.module.css";
 const TITLE = `${H2} md:!text-[72px] md:!leading-[1]`;
 
 /** Logos already shown on the website, wellness and travel only. */
-const CLIENTS = [
-  { file: "10", name: "Panchbhoot Yatra" },
-  { file: "9", name: "Panchbhoot Yog" },
+const LOGOS = [
   { file: "20", name: "A Himalayan Yogi" },
-  { file: "3", name: "Yes Retreat" },
-  { file: "vacation", name: "Yog Adhyayan Yoga School" },
-  { file: "25", name: "Mazri Grant Resort" },
+  { file: "pottery", name: "Rishikesh Pottery Studio" },
+  { file: "16", name: "AG Fitness" },
+  { file: "10", name: "Panchbhoot Yatra" },
   { file: "15", name: "Rudradharma" },
+  { file: "trimurti", name: "Trimurti Photography" },
+  { file: "9", name: "Panchbhoot Yog" },
+  { file: "3", name: "Yes Retreat" },
+  { file: "11", name: "Energym Fitness Club" },
+  { file: "25", name: "Mazri Grant Resort" },
+  { file: "vacation", name: "Yog Adhyayan Yoga School" },
+  { file: "23", name: "Camera Market Dehradun" },
   { file: "17", name: "JD Tours and Travels" },
+  { file: "4", name: "Sutra, The Spiritual Clinic" },
   { file: "27", name: "Swaminarayan Travels" },
   { file: "14", name: "Arhat Yoga Nyas" },
-  { file: "4", name: "Sutra, The Spiritual Clinic" },
+  { file: "13", name: "Dr. Soumya's Physiotherapy & Rehab" },
   { file: "19", name: "Chetan Jyoti Ashram" },
 ];
 
-const WORK = [
-  { href: "/recent-work/himalayan-yogi", image: "/film/neelkanth.webp", alt: "A Himalayan Yogi speaking to a group of hikers in a forest", name: "A Himalayan Yogi", what: "Films, reels and posters for a spiritual teacher in Rishikesh" },
-  { href: "/case-studies/rudradharma-spiritual-ecommerce", image: "/work/sites/rudradharma.webp", alt: "Home page of the Rudradharma website", name: "Rudradharma", what: "Online store and Meta ads for a rudraksha house from 1953" },
-  { href: "/case-studies/ritm-hospitality-institute-website", image: "/work/sites/ritm.webp", alt: "Home page of the Raboche Institute of Technology & Management website", name: "Raboche Institute of Technology & Management", what: "Website for a hospitality institute" },
-  { href: "/case-studies/akhil-bhartiya-shri-shyam-akhada-parishad", image: "/work/sites/shri-shyam.webp", alt: "Home page of the Akhil Bhartiya Shri Shyam Akhada Parishad website", name: "Akhil Bhartiya Shri Shyam Akhada Parishad", what: "Website for a spiritual organisation in Haridwar" },
-];
+const WORK = [CLIENTS.agFitness, CLIENTS.potteryStudio, CLIENTS.panchbhootYatra, CLIENTS.trimurti, CLIENTS.rudradharma, CLIENTS.cameraMarket, CLIENTS.ritm, CLIENTS.shriShyam];
 
 const PLACES = [
   { name: "Rishikesh", href: "/digital-marketing-rishikesh" },
@@ -77,7 +80,7 @@ export default function CompanyHome() {
         <div dir="ltr" lang="en">
           {/* Who we serve */}
           <section className={`${WRAP} py-20 md:py-32`} aria-labelledby="serve">
-            <h2 id="serve" className={`${TITLE} max-w-[17ch]`} style={HEAD}>Yoga schools, retreats, resorts, ashrams and tour companies</h2>
+            <h2 id="serve" className={`${TITLE} max-w-[17ch]`} style={HEAD}>Yoga schools, retreats, resorts, studios and tour companies</h2>
             <div className="mt-7 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
               <p className="max-w-[52ch] text-[18px] leading-relaxed text-fg-2 md:text-[20px]">
                 People choose these places with their heart, often from another country. We live beside one of them, so we know how that choice is made.
@@ -88,7 +91,7 @@ export default function CompanyHome() {
               </div>
             </div>
             <ul className="mt-12 grid grid-cols-3 gap-3 sm:grid-cols-4 md:mt-16 md:gap-4 lg:grid-cols-6">
-              {CLIENTS.map((c) => (
+              {LOGOS.map((c) => (
                 <li key={c.file} className="aspect-square overflow-hidden rounded-[18px] border border-line bg-white md:rounded-[24px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/logos/wall/${c.file}.webp`} alt={c.name} width={320} height={320} loading="lazy" className="h-full w-full object-cover" />
@@ -110,11 +113,11 @@ export default function CompanyHome() {
               </Card>
               <Card n={1} color="#0f4a52" title="The film" text="We bring the cameras and drones to you, and show the real place and the real people in it." href="/hotel-video-production-rishikesh" link="About our films">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/film/raga-valley.webp" alt="The Ganga running through a green valley, from our film for Raga on the Ganges" width={1280} height={720} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img src="/film/valley.webp" alt="The Ganga running through a green valley near Rishikesh, from one of our films" width={1120} height={630} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               </Card>
               <Card n={2} color="#9a4219" title="The campaign" text="Posters, reels and ads made for the people who would really travel to you, in the countries they live in." href="/services/social-media-marketing" link="About our ads">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/home/campaign.webp" alt="Poster we designed for A Himalayan Yogi" width={1280} height={795} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-right" />
+                <img src="/home/campaign.webp" alt="Two posters we designed for A Himalayan Yogi, one for an event in London" width={1300} height={1000} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-right" />
               </Card>
               <Card n={3} color="#0d1738" title="The follow-up" text="Every enquiry goes into Sidpin CRM, our own app. Your team sees who to call back today and who arrives tomorrow." href={CRM_URL} link="Open Sidpin CRM">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -130,20 +133,7 @@ export default function CompanyHome() {
                 <h2 id="work-title" className={TITLE} style={HEAD}>Selected work</h2>
                 <TextLink href="/case-studies">See all our work</TextLink>
               </div>
-              <ul className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
-                {WORK.map((w, i) => (
-                  <li key={w.href} className={i % 2 ? "md:mt-24" : ""}>
-                    <Link href={w.href} className="group block">
-                      <span className="block overflow-hidden rounded-[24px] border border-line bg-white">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={w.image} alt={w.alt} width={1120} height={630} loading="lazy" className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
-                      </span>
-                      <span className="mt-5 block text-[26px] font-semibold leading-tight tracking-[-0.02em] transition-colors duration-200 group-hover:text-brand" style={HEAD}>{w.name}</span>
-                      <span className="mt-1 block text-[17px] text-fg-2">{w.what}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <ClientWork lead={CLIENTS.himalayanYogi} clients={WORK} className="mt-12 md:mt-16" />
             </div>
           </section>
 

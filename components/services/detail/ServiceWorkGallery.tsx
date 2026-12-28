@@ -48,7 +48,7 @@ export default function ServiceWorkGallery({ serviceName }: { serviceName: strin
                 <div
                   className="relative aspect-[3/4.6] overflow-hidden rounded-[18px] shadow-[0_20px_55px_-30px_rgba(15,23,42,0.55)]"
                   style={{
-                    backgroundImage: `linear-gradient(160deg, ${work.gradient[0]} 0%, ${work.gradient[1]} 100%)`,
+                    backgroundImage: `linear-gradient(160deg, ${work.gradient?.[0] ?? "#13214f"} 0%, ${work.gradient?.[1] ?? "#0d1738"} 100%)`,
                   }}
                 >
                   {poster ? (
