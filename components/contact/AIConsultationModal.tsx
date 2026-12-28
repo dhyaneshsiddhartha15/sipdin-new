@@ -10,9 +10,9 @@ import {
   Lock,
   Check,
   ArrowRight,
-  Loader2,
 } from "lucide-react";
-import { sendForm } from "@/lib/sendForm";
+import EnquiryReady from "./EnquiryReady";
+import { buildEnquiry, openChat, type Enquiry } from "@/lib/enquiry";
 
 type Props = {
   open: boolean;
@@ -117,7 +117,8 @@ const inputClass =
 export default function AIConsultationModal({ open, onClose }: Props) {
   const [fields, setFields] = useState<FieldState>(EMPTY_FIELDS);
   const [focusField, setFocusField] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "ready" | "error">("idle");
+  const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
   const [feedback, setFeedback] = useState("");
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -157,7 +158,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
     setParallax({ x, y });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Validate required fields
@@ -175,26 +176,18 @@ export default function AIConsultationModal({ open, onClose }: Props) {
       return;
     }
 
-    setStatus("sending");
-    setFeedback("");
-
-    const res = await sendForm("AI Consultation Request", {
-      "First Name": fields.firstName,
-      "Last Name": fields.lastName,
-      Email: fields.email,
-      Phone: fields.phone,
+    const ready = buildEnquiry("Hello Sidpin Digital, I would like an AI consultation.", {
+      Name: `${fields.firstName.trim()} ${fields.lastName.trim()}`,
       Company: fields.company,
-      Service: fields.service,
-      Message: fields.message,
+      "I need": fields.service,
+      "About the project": fields.message,
+      Phone: fields.phone,
+      Email: fields.email,
     });
-
-    if (res.ok) {
-      setStatus("sent");
-      setFeedback("Thanks — your request is in. We'll be in touch within one business day.");
-    } else {
-      setStatus("error");
-      setFeedback(res.error || "Something went wrong. Please try again.");
-    }
+    openChat(ready);
+    setEnquiry(ready);
+    setFeedback("");
+    setStatus("ready");
   };
 
   const t = TESTIMONIALS[activeTestimonial];
@@ -433,22 +426,9 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                 .aicm-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
                 .aicm-no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
               `}</style>
-              {status === "sent" ? (
-                <div className="flex flex-1 flex-col items-center justify-center text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] via-[#4169E1] to-[#5B93F5]">
-                    <Check size={28} className="text-white" strokeWidth={3} />
-                  </span>
-                  <h3 className="mt-6 text-[28px] font-extrabold text-[#1A1730]">Request sent</h3>
-                  <p className="mt-3 max-w-[380px] text-[15px] leading-relaxed text-[#6B6478]">
-                    {feedback}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="mt-8 rounded-full bg-[#1A1730] px-8 py-3 text-[14px] font-semibold text-white transition-transform hover:scale-[1.03]"
-                  >
-                    Close
-                  </button>
+              {status === "ready" && enquiry ? (
+                <div className="flex flex-1 flex-col justify-center py-10" id="ai-consult-heading">
+                  <EnquiryReady enquiry={enquiry} onEdit={() => setStatus("idle")} light />
                 </div>
               ) : (
                 <>
@@ -460,8 +440,8 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                     Let&apos;s Build Something Amazing
                   </h2>
                   <p className="mt-1.5 max-w-[480px] text-[13.5px] leading-relaxed text-[#6B6478]">
-                    Tell us about your project and we&apos;ll come back with a clear plan —
-                    usually within one business day.
+                    Tell us about your project. WhatsApp opens with your message already written,
+                    and you can read it before you send it.
                   </p>
 
                   <form onSubmit={handleSubmit} className="mt-4 flex flex-1 flex-col">
@@ -555,8 +535,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
 
                     <button
                       type="submit"
-                      disabled={status === "sending"}
-                      className="group relative mt-2.5 overflow-hidden rounded-full px-8 py-3 text-[14.5px] font-bold text-white transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="group relative mt-2.5 overflow-hidden rounded-full px-8 py-3 text-[14.5px] font-bold text-white transition-transform duration-300 hover:-translate-y-0.5"
                       style={{
                         background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #5B93F5 100%)",
                         boxShadow: "0 16px 40px -14px rgba(65,105,225,0.5)",
@@ -572,17 +551,8 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                         }}
                       />
                       <span className="relative inline-flex items-center gap-2">
-                        {status === "sending" ? (
-                          <>
-                            <Loader2 size={18} className="animate-spin" />
-                            Sending...
-                          </>
-                        ) : (
-                          <>
-                            Start Your Project
-                            <ArrowRight size={18} strokeWidth={2.5} />
-                          </>
-                        )}
+                        Send on WhatsApp
+                        <ArrowRight size={18} strokeWidth={2.5} aria-hidden />
                       </span>
                     </button>
 

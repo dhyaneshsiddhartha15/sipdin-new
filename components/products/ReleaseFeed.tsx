@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ReleaseFeed — dark "Our Products" changelog page. Hero + email subscribe,
+ * ReleaseFeed — dark "Our Products" changelog page. Hero + updates link,
  * Release Type / Product Area filter dropdowns, a two-column grid of release
  * cards (colour tag, title, summary, Key Benefits, screenshot placeholder),
  * pagination, and a closing CTA. Modelled on a CustomerShip-style release feed.
@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Check, ArrowRight } from "lucide-react";
-import { sendForm } from "@/lib/sendForm";
+import { buildEnquiry } from "@/lib/enquiry";
 import {
   RELEASES,
   PRODUCT_AREAS,
@@ -20,6 +20,7 @@ import {
 } from "@/lib/products";
 
 const PAGE_SIZE = 6;
+const UPDATES = buildEnquiry("Hello Sidpin Digital, please send me your product updates.", {});
 
 function Filter({
   label,
@@ -125,24 +126,6 @@ export default function ReleaseFeed() {
   const [type, setType] = useState<string>(RELEASE_TYPES[0]);
   const [area, setArea] = useState<string>(PRODUCT_AREAS[0]);
   const [page, setPage] = useState(0);
-  const [subEmail, setSubEmail] = useState("");
-  const [subStatus, setSubStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [subMsg, setSubMsg] = useState("");
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubStatus("sending");
-    setSubMsg("");
-    const res = await sendForm("Newsletter subscribe", { Email: subEmail });
-    if (res.ok) {
-      setSubStatus("sent");
-      setSubMsg("You're subscribed! We'll keep you posted.");
-      setSubEmail("");
-    } else {
-      setSubStatus("error");
-      setSubMsg(res.error || "Something went wrong. Please try again.");
-    }
-  };
 
   const filtered = useMemo(() => {
     return RELEASES.filter(
@@ -180,37 +163,16 @@ export default function ReleaseFeed() {
             Every improvement we ship across the Sidpin product suite — new features, upgrades, and fixes that help you grow faster.
           </p>
 
-          {/* Subscribe */}
-          <form
-            onSubmit={handleSubscribe}
-            className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+          {/* There is no mailing list, so updates are asked for in WhatsApp */}
+          <a
+            href={UPDATES.chat}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-[52px] items-center justify-center rounded-full bg-white px-8 text-[16px] font-semibold text-black transition-colors duration-200 hover:bg-white/90"
+            style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
           >
-            <input
-              type="email"
-              required
-              value={subEmail}
-              onChange={(e) => setSubEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="flex-1 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-[14px] text-white outline-none placeholder:text-white/40 focus:border-[#7c5cec] focus:ring-2 focus:ring-[#7c5cec]/30"
-              style={{ fontFamily: "Inter, sans-serif" }}
-            />
-            <button
-              type="submit"
-              disabled={subStatus === "sending"}
-              className="rounded-full bg-white px-6 py-3 text-[14px] font-bold text-black transition-transform duration-300 hover:scale-[1.03] disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ fontFamily: "Geist, sans-serif" }}
-            >
-              {subStatus === "sending" ? "Subscribing..." : "Subscribe"}
-            </button>
-          </form>
-          {subMsg && (
-            <p
-              className={`mt-3 text-[13px] ${subStatus === "error" ? "text-red-400" : "text-emerald-400"}`}
-              style={{ fontFamily: "Inter, sans-serif" }}
-            >
-              {subMsg}
-            </p>
-          )}
+            Get updates on WhatsApp
+          </a>
         </div>
       </section>
 

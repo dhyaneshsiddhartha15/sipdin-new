@@ -1,29 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { Paperclip, Check, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import FluidCanvas from "./FluidCanvas";
-import { sendForm } from "@/lib/sendForm";
+import EnquiryReady from "./EnquiryReady";
+import { buildEnquiry, CALL_LABEL, CALL_URL, openChat, type Enquiry } from "@/lib/enquiry";
 
 const interests = [
+  "Website",
+  "Online store",
+  "Mobile app",
+  "CRM",
+  "Google or Meta ads",
   "SEO",
-  "Web Development",
-  "App Development",
-  "UI/UX Design",
-  "Social Media",
-  "PPC Ads",
-  "AI Automation",
-  "Other",
+  "Social media",
+  "Video",
+  "Design",
+  "AI automation",
+  "Not sure yet",
 ];
 
+const FIELD =
+  "mt-1 w-full border-0 border-b border-line bg-transparent py-3 font-['Inter'] text-[17px] text-fg outline-none transition-colors hover:border-fg/50 focus:border-fg";
+const LABEL = "block font-['Inter'] text-[16px] font-medium text-fg";
+
 export default function ContactSplit() {
-  const [selected, setSelected] = useState<string[]>([interests[0]]);
+  const [selected, setSelected] = useState<string[]>([]);
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [business, setBusiness] = useState("");
   const [message, setMessage] = useState("");
-  const [fileName, setFileName] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [feedback, setFeedback] = useState("");
+  const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
 
   const toggle = (item: string) => {
     setSelected((prev) =>
@@ -31,29 +37,16 @@ export default function ContactSplit() {
     );
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
-    setFeedback("");
-    const res = await sendForm("Project enquiry", {
+    const ready = buildEnquiry("Hello Sidpin Digital, I have a project to discuss.", {
       Name: name,
-      Email: email,
-      "Interested in": selected.join(", "),
-      Message: message,
-      ...(fileName ? { Attachment: fileName } : {}),
+      "Business and city": business,
+      "I need": selected.join(", "),
+      "About the project": message,
     });
-    if (res.ok) {
-      setStatus("sent");
-      setFeedback("Thanks! Your request has been sent — we'll reply fast.");
-      setName("");
-      setEmail("");
-      setMessage("");
-      setSelected([interests[0]]);
-      setFileName(null);
-    } else {
-      setStatus("error");
-      setFeedback(res.error || "Something went wrong. Please try again.");
-    }
+    openChat(ready);
+    setEnquiry(ready);
   };
 
   return (
@@ -75,7 +68,7 @@ export default function ContactSplit() {
       `}</style>
 
       {/* Left — fluid gradient panel */}
-      <div className="relative lg:w-[55%] min-h-[520px] lg:min-h-screen overflow-hidden bg-[#e9edfb] dark:bg-[#05060f] flex">
+      <div className="relative min-h-[400px] md:min-h-[460px] lg:min-h-screen lg:w-[55%] overflow-hidden bg-[#e9edfb] dark:bg-[#05060f] flex">
         {/* Animated iridescent blobs */}
         <div
           aria-hidden="true"
@@ -117,15 +110,15 @@ export default function ContactSplit() {
         />
 
         {/* Copy */}
-        <div className="relative z-10 flex flex-col justify-between w-full px-[24px] md:px-[64px] pt-40 pb-14">
-          <h1 className="font-['Hanken_Grotesk'] text-[44px] md:text-[64px] font-bold leading-[1.1] text-[#101528] dark:text-white max-w-xl">
+        <div className="relative z-10 flex flex-col justify-between w-full px-[24px] pb-10 pt-32 md:px-[64px] lg:pb-14 lg:pt-40">
+          <h1 className="font-['Hanken_Grotesk'] text-[40px] md:text-[64px] font-bold leading-[1.1] text-[#101528] dark:text-white max-w-xl">
             Have a project? <br />
             We would love <br />
             to help.
           </h1>
           <a
             href="mailto:hello@sidpin.com"
-            className="font-['Inter'] text-[#101528]/75 hover:text-[#101528] dark:text-white/80 dark:hover:text-white transition-colors text-base mt-16"
+            className="font-['Inter'] text-[#101528]/75 hover:text-[#101528] dark:text-white/80 dark:hover:text-white transition-colors text-[17px] mt-6 inline-flex min-h-[44px] items-center self-start"
           >
             hello@sidpin.com
           </a>
@@ -134,104 +127,91 @@ export default function ContactSplit() {
 
       {/* Right — form panel */}
       <div className="lg:w-[45%] bg-surface dark:bg-[#0a0a0f] flex items-center">
-        <form
-          onSubmit={handleSubmit}
-          className="w-full max-w-[560px] mx-auto px-[24px] md:px-[56px] pt-24 pb-20 lg:pt-44"
-        >
-          <p className="font-['Inter'] text-[15px] text-fg-2 mb-6">
-            I&apos;m interested in...
-          </p>
+        <div className="mx-auto w-full max-w-[560px] px-[24px] pb-16 pt-12 md:px-[56px] lg:pt-44">
+          {enquiry ? (
+            <EnquiryReady enquiry={enquiry} onEdit={() => setEnquiry(null)} />
+          ) : (
+            <form onSubmit={handleSubmit}>
+              <fieldset>
+                <legend className={LABEL}>What do you need?</legend>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {interests.map((item) => {
+                    const active = selected.includes(item);
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        aria-pressed={active}
+                        suppressHydrationWarning
+                        onClick={() => toggle(item)}
+                        className={`min-h-[44px] cursor-pointer rounded-sm border px-4 font-['Inter'] text-[15px] transition-colors duration-200 ${
+                          active
+                            ? "border-fg bg-fg font-semibold text-surface dark:text-black"
+                            : "border-line text-fg-2 hover:border-fg/60 hover:text-fg"
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
-          {/* Interest pills */}
-          <div className="flex flex-wrap gap-3 mb-14">
-            {interests.map((item) => {
-              const active = selected.includes(item);
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  suppressHydrationWarning
-                  onClick={() => toggle(item)}
-                  className={`px-5 py-2.5 font-['Geist'] text-[13px] tracking-wide border rounded-sm transition-all duration-300 ${
-                    active
-                      ? "border-fg bg-fg text-surface font-semibold dark:text-black"
-                      : "border-line text-fg-2 hover:border-fg/60 hover:text-fg"
-                  }`}
-                >
-                  {item}
-                </button>
-              );
-            })}
-          </div>
+              <div className="mt-9 space-y-7">
+                <label className={LABEL}>
+                  Your name
+                  <input
+                    type="text"
+                    required
+                    autoComplete="name"
+                    suppressHydrationWarning
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={FIELD}
+                  />
+                </label>
+                <label className={LABEL}>
+                  Your business and city <span className="font-normal text-fg-2">(optional)</span>
+                  <input
+                    type="text"
+                    autoComplete="organization"
+                    suppressHydrationWarning
+                    value={business}
+                    onChange={(e) => setBusiness(e.target.value)}
+                    className={FIELD}
+                  />
+                </label>
+                <label className={LABEL}>
+                  About your project <span className="font-normal text-fg-2">(optional)</span>
+                  <textarea
+                    rows={3}
+                    suppressHydrationWarning
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className={`${FIELD} resize-none`}
+                  />
+                </label>
+              </div>
 
-          {/* Minimal underline inputs */}
-          <div className="space-y-12 mb-12">
-            <input
-              type="text"
-              required
-              suppressHydrationWarning
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              className="w-full bg-transparent border-0 border-b border-line pb-3 font-['Inter'] text-[17px] text-fg placeholder:text-fg-3 outline-none focus:border-fg transition-colors"
-            />
-            <input
-              type="email"
-              required
-              suppressHydrationWarning
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email"
-              className="w-full bg-transparent border-0 border-b border-line pb-3 font-['Inter'] text-[17px] text-fg placeholder:text-fg-3 outline-none focus:border-fg transition-colors"
-            />
-            <textarea
-              rows={1}
-              suppressHydrationWarning
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell us about your project"
-              className="w-full bg-transparent border-0 border-b border-line pb-3 font-['Inter'] text-[17px] text-fg placeholder:text-fg-3 outline-none focus:border-fg transition-colors resize-none"
-            />
-          </div>
-
-          {/* Attachment */}
-          <label className="inline-flex items-center gap-3 cursor-pointer text-fg-2 hover:text-fg transition-colors mb-14">
-            {fileName ? (
-              <Check size={18} className="text-[#0eab93] dark:text-[#35d6c2]" />
-            ) : (
-              <Paperclip size={18} />
-            )}
-            <span className="font-['Inter'] text-[15px]">
-              {fileName ?? "Add attachment"}
-            </span>
-            <input
-              type="file"
-              className="hidden"
-              suppressHydrationWarning
-              onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
-            />
-          </label>
-
-          <div>
-            <button
-              type="submit"
-              suppressHydrationWarning
-              disabled={status === "sending"}
-              className="bg-fg text-surface dark:text-black font-['Geist'] text-[14px] font-bold px-10 py-4 rounded-sm hover:opacity-90 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {status === "sending" ? "Sending..." : "Send request"}
-            </button>
-            {feedback && (
-              <p
-                className={`mt-4 font-['Inter'] text-[14px] ${
-                  status === "error" ? "text-[#c0392b]" : "text-[#0eab93] dark:text-[#35d6c2]"
-                }`}
+              <button
+                type="submit"
+                suppressHydrationWarning
+                className="mt-9 min-h-[54px] w-full cursor-pointer rounded-sm bg-fg px-10 font-['Inter'] text-[17px] font-semibold text-surface transition-opacity duration-200 hover:opacity-90 sm:w-auto dark:text-black"
               >
-                {feedback}
+                Send on WhatsApp
+              </button>
+              <p className="mt-4 font-['Inter'] text-[15px] leading-relaxed text-fg-2">
+                WhatsApp opens with your message already written. You can read it before you send it, and add photos or files there.
               </p>
-            )}
-          </div>
-        </form>
+              <p className="mt-2 font-['Inter'] text-[15px] text-fg-2">
+                Prefer to talk?{" "}
+                <a href={CALL_URL} className="inline-flex min-h-[44px] items-center font-semibold text-fg underline underline-offset-4">
+                  Call {CALL_LABEL}
+                </a>
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </section>
 
