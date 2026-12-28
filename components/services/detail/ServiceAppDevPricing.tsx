@@ -1,186 +1,60 @@
-/**
- * ServiceAppDevPricing — Custom pricing table for app development services
- * Designed to match the reference dark table UI
- */
+/** ServiceAppDevPricing — app prices on the app service page. Prices come from lib/servicePrices.ts. */
 
 import Link from "next/link";
+import { Check } from "lucide-react";
+import WhyThisPrice from "@/components/pricing/WhyThisPrice";
+import { planPrice } from "@/lib/servicePrices";
 
-const APP_PLANS = [
-  {
-    name: "MVP App",
-    features: "Core features, one platform (iOS or Android), basic UI, standard integrations",
-    price: "₹2,00,000 - ₹4,00,000",
-    timeline: "8-10 weeks"
-  },
-  {
-    name: "Full Product App",
-    features: "Both iOS and Android, advanced UI/UX, custom features, API integrations, testing",
-    price: "₹5,00,000 - ₹10,00,000",
-    timeline: "12-16 weeks"
-  },
-  {
-    name: "Enterprise App",
-    features: "Multi-platform, complex architecture, advanced security, custom backend, full testing",
-    price: "₹10,00,000+",
-    timeline: "16+ weeks"
-  }
-];
+const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
+const BODY = { fontFamily: "Inter, sans-serif" };
 
-const APP_FEATURES = [
-  "Native iOS and Android development",
-  "Cross-platform (React Native/Flutter) available",
-  "App Store and Play Store submission",
-  "Push notification setup",
-  "Payment gateway integration",
-  "User authentication & security",
-  "Analytics and tracking integration",
-  "Bug fixing and performance optimization"
-];
+const PLANS = [
+  { name: "Launch", text: "Your first app, to test the idea with real customers.", time: "Ready in 6–8 weeks", points: ["20+ custom screens", "Android or cross-platform app", "Login, admin dashboard and cloud database", "Help with putting it on the Play Store"] },
+  { name: "Growth", text: "A full app with payments and chat, for a growing business.", time: "Ready in 3–4 months", points: ["40+ custom screens", "Android and iPhone", "Payments, live chat, maps and notifications", "We put it on the App Store and Play Store"] },
+  { name: "Enterprise", text: "A large app with AI, live video and more.", time: "Dates agreed with you", points: ["Unlimited custom screens", "AI assistant, live video and calls", "Marketplace, wallet, subscriptions or courses", "A specialist who helps your team start"] },
+] as const;
 
 export default function ServiceAppDevPricing() {
   return (
-    <section className="bg-surface-2/40 px-6 py-[88px] md:px-[80px]">
-      <div className="mx-auto max-w-[1240px]">
-        {/* Section Header */}
-        <div className="mb-12 text-center">
-          <span className="font-['Geist'] block text-[11px] font-semibold uppercase tracking-[0.35em] text-brand">
-            Pricing
-          </span>
-          <h2 className="font-['Hanken_Grotesk'] mt-6 text-[32px] font-bold leading-[1.1] tracking-tight text-fg md:text-[42px]">
-            Mobile App Development{" "}
-            <em className="not-italic text-brand md:italic">Packages and Pricing</em>
-          </h2>
-          <p className="font-['Inter'] mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-fg-2">
-            App development costs depend on features, platforms, and complexity. Below is an honest breakdown of what different types of apps cost, what's included, and timeline expectations.
-          </p>
-        </div>
+    <section dir="ltr" lang="en" aria-labelledby="app-prices" className="bg-surface-2/40 px-[20px] py-[64px] md:px-[40px] md:py-[96px]">
+      <div className="mx-auto max-w-[1200px]">
+        <h2 id="app-prices" className="text-balance text-[33px] font-semibold leading-[1.1] tracking-tight text-fg md:text-[50px]" style={HEAD}>
+          What a mobile app costs
+        </h2>
+        <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
+          One payment for the whole project, not monthly. You get the exact price in writing before any work starts.
+        </p>
 
-        {/* Dark Pricing Table */}
-        <div className="rounded-xl overflow-hidden border border-line/30 bg-[#0f172a]">
-          <div className="overflow-x-auto no-scrollbar">
-            <table className="w-full min-w-[640px] text-left">
-              {/* Table Header */}
-              <thead>
-                <tr className="border-b border-[#1e293b] bg-[#1e293b]/50">
-                  <th className="sticky left-0 z-10 bg-[#1e293b] px-4 py-4 font-['Hanken_Grotesk'] text-sm font-semibold text-white md:px-6">
-                    Package
-                  </th>
-                  <th className="px-6 py-4 font-['Hanken_Grotesk'] text-sm font-semibold text-white">
-                    What's Included
-                  </th>
-                  <th className="px-6 py-4 font-['Hanken_Grotesk'] text-sm font-semibold text-white">
-                    Price (INR)
-                  </th>
-                  <th className="px-6 py-4 font-['Hanken_Grotesk'] text-sm font-semibold text-white">
-                    Timeline
-                  </th>
-                </tr>
-              </thead>
-
-              {/* Table Body */}
-              <tbody>
-                {APP_PLANS.map((plan, index) => (
-                  <tr
-                    key={index}
-                    className={`border-b border-[#1e293b] ${
-                      index === APP_PLANS.length - 1 ? '' : ''
-                    } hover:bg-white/5 transition-colors`}
-                  >
-                    <td className="px-6 py-4">
-                      <div className="font-['Hanken_Grotesk'] font-semibold text-white">
-                        {plan.name}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="font-['Inter'] text-sm text-gray-300">
-                        {plan.features}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="font-['Hanken_Grotesk'] font-semibold text-brand">
-                        {plan.price}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="font-['Geist'] text-sm text-gray-300">
-                        {plan.timeline}
-                      </div>
-                    </td>
-                  </tr>
+        <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-3">
+          {PLANS.map((plan, i) => (
+            <div key={plan.name} className="flex flex-col rounded-2xl border border-line bg-surface p-6 md:p-7">
+              <h3 className="text-[20px] font-semibold text-fg" style={HEAD}>
+                {plan.name}
+              </h3>
+              <p className="mt-3 text-[32px] font-semibold leading-none tracking-tight text-fg md:text-[36px]" style={HEAD}>
+                {planPrice("app", i as 0 | 1 | 2)}
+              </p>
+              <p className="mt-3 text-[16px] leading-snug text-fg-2" style={BODY}>
+                {plan.text}
+              </p>
+              <ul className="mt-5 space-y-3 border-t border-line pt-5">
+                {[...plan.points, plan.time].map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-[16px] leading-snug text-fg" style={BODY}>
+                    <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    {point}
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p className="mt-3 text-center text-[12px] text-gray-400 md:hidden" style={{ fontFamily: "Inter, sans-serif" }}>
-            ← Swipe to see full pricing →
-          </p>
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* What's Included Section */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-xl border border-line/30 bg-surface p-6">
-            <h3 className="font-['Hanken_Grotesk'] text-lg font-semibold text-fg mb-4">
-              What's Included in All Packages
-            </h3>
-            <ul className="space-y-3">
-              {APP_FEATURES.map((feature, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <span className="text-brand mt-1">✓</span>
-                  <span className="font-['Inter'] text-sm text-fg-2">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-xl border border-line/30 bg-surface p-6">
-            <h3 className="font-['Hanken_Grotesk'] text-lg font-semibold text-fg mb-4">
-              What Affects Pricing
-            </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <span className="text-fg-3 mt-1">•</span>
-                <span className="font-['Inter'] text-sm text-fg-2">
-                  <strong>Platforms:</strong> iOS only, Android only, or both
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-fg-3 mt-1">•</span>
-                <span className="font-['Inter'] text-sm text-fg-2">
-                  <strong>Features:</strong> Custom functionality, integrations, complexity
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-fg-3 mt-1">•</span>
-                <span className="font-['Inter'] text-sm text-fg-2">
-                  <strong>Design:</strong> Custom UI/UX vs template-based approach
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-fg-3 mt-1">•</span>
-                <span className="font-['Inter'] text-sm text-fg-2">
-                  <strong>Backend:</strong> Custom API development vs existing systems
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-fg-3 mt-1">•</span>
-                <span className="font-['Inter'] text-sm text-fg-2">
-                  <strong>Maintenance:</strong> Ongoing support and updates
-                </span>
-              </li>
-            </ul>
-          </div>
+        <div className="mt-6">
+          <WhyThisPrice service="app" />
         </div>
-
-        {/* CTA Section */}
-        <div className="mt-10 rounded-xl border-l-4 border-brand bg-surface p-6">
-          <p className="font-['Inter'] text-sm text-fg-2">
-            <strong className="text-fg">Every app is different.</strong> These ranges are realistic starting points based on 50+ mobile projects.
-            <Link href="/contact" className="text-brand hover:underline ml-2">
-              Get a detailed quote →
-            </Link>
-          </p>
-        </div>
+        <Link href="/contact" className="mt-7 inline-flex min-h-[54px] w-full items-center justify-center rounded-full bg-[#2A3CE8] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#1F2DB8] sm:w-auto" style={HEAD}>
+          Tell us about your app
+        </Link>
       </div>
     </section>
   );

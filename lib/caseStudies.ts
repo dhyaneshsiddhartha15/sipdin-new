@@ -207,12 +207,6 @@ const CASE_STUDIES: CaseStudy[] = [
         ],
         note: "Sidpin Digital continues to support the brand with creative content, marketing strategy, and performance campaigns to scale its online growth.",
       },
-      {
-        type: "quote",
-        text: "Sidpin took our 70-year family business online with complete authenticity — customers finally see the exact bead they receive before they buy.",
-        name: "Rudradharma",
-        role: "Brand Owner",
-      },
     ],
   },
   {
@@ -539,12 +533,6 @@ const CASE_STUDIES: CaseStudy[] = [
           "A professional, conversion-focused digital platform that positions Dohabus as Qatar's leading sightseeing brand, giving international tourists a seamless way to explore and book tours across Doha.",
         ],
       },
-      {
-        type: "quote",
-        text: "Sidpin gave our tours a home online — international travelers can now discover and book every Dohabus experience in one place.",
-        name: "Dohabus",
-        role: "Operations Lead",
-      },
     ],
   },
   {
@@ -641,12 +629,6 @@ const CASE_STUDIES: CaseStudy[] = [
           { text: "Performance-focused and production-ready." },
         ],
         note: "It balances design precision, usability, and marketing effectiveness — delivering a strong digital presence for Anvi Partners.",
-      },
-      {
-        type: "quote",
-        text: "Sidpin turned our positioning into a landing page that actually converts — clean, fast, and built around the free-audit booking.",
-        name: "Anvi Partners",
-        role: "Founder",
       },
     ],
   },
@@ -772,12 +754,6 @@ const CASE_STUDIES: CaseStudy[] = [
           { label: "Test in isolation, learn compounding", text: "Running each change as its own before/after test made it possible to attribute lift accurately." },
         ],
       },
-      {
-        type: "quote",
-        text: "Every change was small, testable, and measurable — and together they moved engagement, add-to-cart, and conversion across the entire funnel.",
-        name: "Fragrance & Beauty Retailer",
-        role: "CRO Engagement",
-      },
     ],
   },
   {
@@ -870,12 +846,6 @@ const CASE_STUDIES: CaseStudy[] = [
         ],
         note:
           "The project proved that a constrained budget and a tight timeline don't have to mean a compromised result — RITM now has a website that competes visually and structurally with far larger institutions.",
-      },
-      {
-        type: "quote",
-        text: "We take a real budget and a real deadline and treat them as design constraints to work within, not excuses for a lesser outcome — a site RITM can point prospective students to with confidence.",
-        name: "Raboche Institute of Technology & Management",
-        role: "Website Design & Development",
       },
     ],
   },
@@ -998,12 +968,6 @@ const CASE_STUDIES: CaseStudy[] = [
         body: [
           "धरोहर धागों की now has a complete, cohesive brand identity built for longevity — a monogram that is ownable and recognisable on its own, a colour and type system that extends cleanly across packaging and signage, and finished artwork the client can put into production immediately. The logo is currently in active use as in-store display signage at the client's boutique.",
         ],
-      },
-      {
-        type: "quote",
-        text: "They turned the meaning behind our name into a mark we're proud to hang in the shop — it feels like heritage, and it's ours.",
-        name: "धरोहर धागों की",
-        role: "Boutique Owner",
       },
     ],
   },
@@ -2142,12 +2106,6 @@ const CASE_STUDIES: CaseStudy[] = [
           "The platform takes the expertise and product range of a local camera store and extends it into a digital environment where customers can browse, evaluate, and purchase equipment from anywhere.",
           "From a local destination for photographers to a digital storefront for creators.",
         ],
-      },
-      {
-        type: "quote",
-        text: "From a local destination for photographers to a digital storefront for creators — helping them find the gear to capture their next story.",
-        name: "Camera Market Dehradun",
-        role: "Photography Equipment Retailer",
       },
     ],
   },

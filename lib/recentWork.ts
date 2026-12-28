@@ -19,7 +19,8 @@ export type RecentWork = {
   productLine: string; // small tagline on the highlight card
   accent: string; // lime/brand accent for this campaign
   gradient: [string, string]; // poster + highlight gradient
-  clientQuote: { text: string; name: string; role: string };
+  /** Only a quote the client really gave, such as a public Google review. Leave it out if there is none. */
+  clientQuote?: { text: string; name: string; role: string };
   logo?: string; // optional logo path
   /** YouTube uploads-playlist id ("UU…") — embeds the channel's latest videos. */
   youtubeUploadsId?: string;
@@ -47,11 +48,6 @@ const RECENT_WORK: RecentWork[] = [
     productLine: "Wellness experiences on the banks of the Ganga.",
     accent: "#C6F24E",
     gradient: ["#1f3d2b", "#0c1a12"],
-    clientQuote: {
-      text: "Sidpin captured the calm and energy of our retreats perfectly. Our bookings and reach grew faster than we imagined.",
-      name: "Raga Rishikesh",
-      role: "Wellness Retreat",
-    },
     youtubeUploadsId: "UUfOvNAZqsw3vMDVVrARhD4Q",
     youtubeUrl: "https://youtube.com/@ragarishikesh",
     posters: ["/poster/raga-rishkes.jpeg"],
@@ -73,11 +69,6 @@ const RECENT_WORK: RecentWork[] = [
     productLine: "Yoga for a stronger, calmer everyday.",
     accent: "#8BE9FD",
     gradient: ["#12303a", "#0a1620"],
-    clientQuote: {
-      text: "They understood our vision instantly and turned it into a calm, beautiful digital experience. Our bookings keep growing.",
-      name: "Rohan Rawat",
-      role: "Hith Yoga",
-    },
   },
   {
     slug: "camera-market-dehradun",
@@ -97,9 +88,9 @@ const RECENT_WORK: RecentWork[] = [
     accent: "#FFB020",
     gradient: ["#3a2a12", "#1a1206"],
     clientQuote: {
-      text: "Our reels started pulling real buyers into the store. The team knew exactly how to turn attention into sales.",
+      text: "Their team has handled everything professionally.",
       name: "Camera Market Dehradun",
-      role: "Electronics Retailer",
+      role: "From a public Google review",
     },
     youtubeUploadsId: "UUlnrjq5nKx2GERP-LiNhLGw",
     youtubeUrl: "https://youtube.com/@cmd_studios",
@@ -121,11 +112,6 @@ const RECENT_WORK: RecentWork[] = [
     productLine: "Yoga rooted in the five elements of nature.",
     accent: "#B794F6",
     gradient: ["#2a1f45", "#140f24"],
-    clientQuote: {
-      text: "Sidpin captured the spirit of our practice and brought it to a whole new audience — beautifully and authentically.",
-      name: "Akshat Trivedi",
-      role: "Panchbhoot Yog",
-    },
     youtubeUploadsId: "UUzA0JQQ-r73A4sy8IAvD9xA",
     youtubeUrl: "https://youtube.com/@panchbhootyog",
   },
@@ -146,11 +132,6 @@ const RECENT_WORK: RecentWork[] = [
     productLine: "Authentic Himalayan yoga & meditation.",
     accent: "#68D391",
     gradient: ["#173a2c", "#0b1a13"],
-    clientQuote: {
-      text: "Their creativity, strategy, and consistency helped me reach people across the world. My presence has never been stronger.",
-      name: "A Himalayan Yogi",
-      role: "Yoga Teacher",
-    },
     youtubeUploadsId: "UUVItwzgfjYiKipWtTZWzIrA",
     youtubeUrl: "https://youtube.com/@advaityogbhushan",
     posters: ["/poster/himalay-yogi.jpeg", "/poster/omkara.jpeg"],

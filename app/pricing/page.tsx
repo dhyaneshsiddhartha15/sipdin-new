@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ComparePlans from "@/components/pricing/ComparePlans";
 import { PERKS, INCLUDED } from "@/lib/pricing";
+import { planPrice } from "@/lib/servicePrices";
 import { clientReviews } from "@/lib/testimonials";
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ export default function PricingPage() {
               <Link href="/fair-usage-policy" className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand">
                 Fair Usage Policy
               </Link>
-              . All plans are paid upfront. The monthly rate reflects the total plan price divided by the number of months in your plan.
+              . You pay an advance before the work starts and the balance before the final delivery.
             </p>
           </div>
 
@@ -88,7 +89,7 @@ export default function PricingPage() {
                 Looking for a custom CRM?
               </h3>
               <p className="mt-1 text-[14px] text-fg-2" style={{ fontFamily: "Inter, sans-serif" }}>
-                We build Starter, Growth &amp; Premium CRM solutions from ₹45,000. Tell us your workflow.
+                A CRM built only for you starts at {planPrice("crm", 0)}. Most small teams can use Sidpin CRM instead. It is free to start, and plans begin at ₹999 a month.
               </p>
             </div>
             <Link

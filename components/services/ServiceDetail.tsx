@@ -146,7 +146,7 @@ export default function ServiceDetail({
       </section>
 
       {/* ============ LEAD FORM ============ */}
-      <section className="bg-surface-2/40 px-6 py-[88px] md:px-[80px]">
+      <section className="overflow-x-clip bg-surface-2/40 px-6 py-[88px] md:px-[80px]">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
             <span className="font-['Geist'] block text-[11px] font-semibold uppercase tracking-[0.35em] text-brand">

@@ -5,6 +5,7 @@
 
 import type { Region } from "./locale";
 import { formatPrice } from "./locale";
+import { planPrice, type PricedService, type PriceRegion } from "./servicePrices";
 
 export type PlanValue = boolean | string;
 
@@ -16,6 +17,8 @@ export type Plan = {
   currency?: string; // e.g. "₹"
   popular?: boolean;
   tagline?: string;
+  /** Which plan in lib/servicePrices.ts this is. Its price then comes from there. */
+  from?: [PricedService, 0 | 1 | 2];
 };
 
 export type FeatureRow = {
@@ -23,50 +26,13 @@ export type FeatureRow = {
   values: PlanValue[]; // one per plan, same order as PLANS
 };
 
-// Base plans in INR
-export const BASE_PLANS: Plan[] = [
-  {
-    key: "starter",
-    name: "Starter",
-    price: "₹18,000 – ₹28,000",
-    period: "one-time",
-    currency: "",
-    tagline: "5–7 page custom-designed site, mobile responsive, basic SEO setup"
-  },
-  {
-    key: "growth",
-    name: "Growth",
-    price: "₹40,000 – ₹65,000",
-    period: "one-time",
-    currency: "",
-    popular: true,
-    tagline: "Custom design, up to 12 pages, self-editable CMS, on-page SEO"
-  },
-  {
-    key: "premium",
-    name: "Premium",
-    price: "₹85,000 – ₹1,40,000",
-    period: "one-time",
-    currency: "",
-    tagline: "Fully custom multi-page site, advanced animations, multi-location/branch pages"
-  },
-];
-
-// Region-aware price formatting for any set of plans
-export function formatPlans(plans: Plan[], region: Region): Plan[] {
+/** Prices in the visitor's own currency. Plans without a shared price are converted from rupees. */
+export function formatPlans(plans: Plan[], region: Region, priceRegion: PriceRegion): Plan[] {
   return plans.map((plan) => ({
     ...plan,
-    price: formatPrice(plan.price, region),
+    price: plan.from ? planPrice(plan.from[0], plan.from[1], priceRegion) : formatPrice(plan.price, region),
   }));
 }
-
-// Get formatted plans based on region
-export function getPlans(region: Region): Plan[] {
-  return formatPlans(BASE_PLANS, region);
-}
-
-// For backward compatibility
-export const PLANS = BASE_PLANS;
 
 export const FEATURES: FeatureRow[] = [
   { label: "Pages included", values: ["5–7 pages", "Up to 12 pages", "Unlimited pages"] },
@@ -133,9 +99,9 @@ export const ECOMMERCE_FEATURES: FeatureRow[] = [
 
 // ── Mobile App package matrix ──────────────────────────────
 export const MOBILE_PLANS: Plan[] = [
-  { key: "launch", name: "Launch", price: "₹25,000", period: "one-time", currency: "", tagline: "Get your Android app live" },
-  { key: "growth", name: "Growth", price: "₹45,000", period: "one-time", currency: "", popular: true, tagline: "Cross-platform Android + iOS app" },
-  { key: "enterprise", name: "Enterprise", price: "₹75,000", period: "one-time", currency: "", tagline: "Advanced app with premium integrations" },
+  { key: "launch", name: "Launch", price: planPrice("app", 0), from: ["app", 0], period: "one-time", currency: "", tagline: "Your first app, to test the idea with real customers" },
+  { key: "growth", name: "Growth", price: planPrice("app", 1), from: ["app", 1], period: "one-time", currency: "", popular: true, tagline: "Android and iPhone app with payments and chat" },
+  { key: "enterprise", name: "Enterprise", price: planPrice("app", 2), from: ["app", 2], period: "one-time", currency: "", tagline: "A large app with AI, live video and more" },
 ];
 
 export const MOBILE_FEATURES: FeatureRow[] = [
@@ -144,6 +110,7 @@ export const MOBILE_FEATURES: FeatureRow[] = [
   { label: "iOS App", values: [false, true, true] },
   { label: "Cross-Platform Development", values: [false, true, true] },
   { label: "Responsive Layout", values: [true, true, true] },
+  { label: "Custom Screens", values: ["20+", "40+", "Unlimited"] },
   { label: "User Authentication", values: [true, true, true] },
   { label: "User Profiles", values: [true, true, true] },
   { label: "Push Notifications", values: [true, true, true] },
@@ -152,7 +119,7 @@ export const MOBILE_FEATURES: FeatureRow[] = [
   { label: "Google Maps Integration", values: [false, true, true] },
   { label: "Payment Gateway", values: [false, true, true] },
   { label: "Social Login (Google / Apple)", values: [false, true, true] },
-  { label: "In-App Chat", values: [false, false, true] },
+  { label: "In-App Chat", values: [false, true, true] },
   { label: "Booking & Appointment System", values: [false, false, true] },
   { label: "QR / Barcode Scanner", values: [false, false, true] },
   { label: "File Uploads", values: [false, true, true] },
@@ -179,9 +146,9 @@ export const MOBILE_FEATURES: FeatureRow[] = [
 
 // ── Web Development package matrix (detailed) ──────────────
 export const WEBDEV_PLANS: Plan[] = [
-  { key: "starter", name: "Starter", price: "₹15,000", period: "one-time", currency: "", tagline: "For startups & small businesses establishing an online presence" },
-  { key: "business", name: "Business", price: "₹25,000", period: "one-time", currency: "", popular: true, tagline: "For growing businesses looking to generate more leads" },
-  { key: "enterprise", name: "Enterprise", price: "₹40,000", period: "one-time", currency: "", tagline: "Enterprise-grade functionality, integrations & custom features" },
+  { key: "starter", name: "Starter", price: planPrice("website", 0), from: ["website", 0], period: "one-time", currency: "", tagline: "For startups & small businesses establishing an online presence" },
+  { key: "business", name: "Business", price: planPrice("website", 1), from: ["website", 1], period: "one-time", currency: "", popular: true, tagline: "For growing businesses looking to generate more leads" },
+  { key: "enterprise", name: "Enterprise", price: planPrice("website", 2), from: ["website", 2], period: "one-time", currency: "", tagline: "Enterprise-grade functionality, integrations & custom features" },
 ];
 
 export const WEBDEV_FEATURES: FeatureRow[] = [
@@ -216,9 +183,9 @@ export const WEBDEV_FEATURES: FeatureRow[] = [
 
 // ── SaaS & CRM Solution matrix ─────────────────────────────
 export const SAAS_PLANS: Plan[] = [
-  { key: "starter", name: "Starter", price: "₹50,000", period: "one-time", currency: "", tagline: "Core CRM to manage customers & leads" },
-  { key: "business", name: "Business", price: "₹70,000", period: "one-time", currency: "", popular: true, tagline: "Full CRM with pipelines, automation & collaboration" },
-  { key: "enterprise", name: "Enterprise", price: "₹1,30,000", period: "one-time", currency: "", tagline: "Enterprise SaaS with AI, multi-company & custom workflows" },
+  { key: "launch", name: "Launch", price: planPrice("crm", 0), from: ["crm", 0], period: "one-time", currency: "", tagline: "Move contacts and leads out of spreadsheets" },
+  { key: "growth", name: "Growth", price: planPrice("crm", 1), from: ["crm", 1], period: "one-time", currency: "", popular: true, tagline: "Follow-ups and tasks that run by themselves" },
+  { key: "scale", name: "Scale", price: planPrice("crm", 2), from: ["crm", 2], period: "one-time", currency: "", tagline: "For many branches or a lot of leads" },
 ];
 
 export const SAAS_FEATURES: FeatureRow[] = [
@@ -232,7 +199,7 @@ export const SAAS_FEATURES: FeatureRow[] = [
   { label: "Contact Management", values: [true, true, true] },
   { label: "Task Management", values: [false, true, true] },
   { label: "Calendar & Scheduling", values: [false, true, true] },
-  { label: "Sales Pipeline", values: [false, true, true] },
+  { label: "Sales Pipeline", values: ["Basic", true, true] },
   { label: "Employee Management", values: [false, "Optional", true] },
   { label: "Team Collaboration", values: [false, true, true] },
   { label: "File & Document Management", values: [false, true, true] },
@@ -243,7 +210,7 @@ export const SAAS_FEATURES: FeatureRow[] = [
   { label: "Third-Party Integrations", values: [false, "Basic", "Unlimited"] },
   { label: "Reports & Analytics", values: ["Basic", "Advanced", "Enterprise"] },
   { label: "Real-Time Notifications", values: [false, "Optional", true] },
-  { label: "Workflow Automation", values: [false, "Optional", true] },
+  { label: "Workflow Automation", values: [false, true, true] },
   { label: "AI Chatbot / AI Assistant", values: [false, "Optional", true] },
   { label: "Multi-company Support", values: [false, false, true] },
   { label: "Database Integration", values: [true, true, true] },
@@ -255,14 +222,15 @@ export const SAAS_FEATURES: FeatureRow[] = [
   { label: "Source Code Ownership", values: [true, true, true] },
   { label: "Technical Documentation", values: [false, "Basic", "Complete"] },
   { label: "Training Session", values: [false, false, true] },
-  { label: "Post-launch Support", values: ["1 Month", "2 Months", "3 Months"] },
+  { label: "Moving Your Old Data", values: [false, true, true] },
+  { label: "Post-launch Support", values: ["2 Months", "2 Months", "3 Months"] },
 ];
 
 // ── Shopify / E-Commerce Store matrix ──────────────────────
 export const SHOPIFY_PLANS: Plan[] = [
-  { key: "starter", name: "Starter Store", price: "₹35,000", period: "one-time", currency: "", tagline: "Everything you need to start selling professionally" },
-  { key: "growth", name: "Growth Store", price: "₹55,000", period: "one-time", currency: "", popular: true, tagline: "Conversion-focused store built to grow your sales" },
-  { key: "enterprise", name: "Enterprise Commerce", price: "₹1,10,000+", period: "one-time", currency: "", tagline: "Enterprise commerce with automation & scalability" },
+  { key: "starter", name: "Starter Store", price: planPrice("ecommerce", 0), from: ["ecommerce", 0], period: "one-time", currency: "", tagline: "Everything you need to start selling professionally" },
+  { key: "growth", name: "Growth Store", price: planPrice("ecommerce", 1), from: ["ecommerce", 1], period: "one-time", currency: "", popular: true, tagline: "Conversion-focused store built to grow your sales" },
+  { key: "enterprise", name: "Enterprise Commerce", price: planPrice("ecommerce", 2), from: ["ecommerce", 2], period: "one-time", currency: "", tagline: "Enterprise commerce with automation & scalability" },
 ];
 
 export const SHOPIFY_FEATURES: FeatureRow[] = [
@@ -298,7 +266,7 @@ export const MATRICES: PlanMatrix[] = [
   { id: "ecommerce", label: "E-commerce", plans: ECOMMERCE_PLANS, features: ECOMMERCE_FEATURES },
   { id: "shopify", label: "E-commerce (Shopify)", plans: SHOPIFY_PLANS, features: SHOPIFY_FEATURES },
   { id: "mobile", label: "Mobile App", plans: MOBILE_PLANS, features: MOBILE_FEATURES },
-  { id: "saas", label: "SaaS & CRM", plans: SAAS_PLANS, features: SAAS_FEATURES },
+  { id: "saas", label: "Custom CRM", plans: SAAS_PLANS, features: SAAS_FEATURES },
 ];
 
 export const PERKS: string[] = [
