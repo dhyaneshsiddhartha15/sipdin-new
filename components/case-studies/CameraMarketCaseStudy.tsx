@@ -38,7 +38,7 @@ const GALLERY_IMAGES = [
   '/case-study/camera/9.jpg',
   '/case-study/camera/10.jpg',
   '/case-study/camera/11.jpg',
-  '/case-study/camera/13.png'
+  '/case-study/camera/13.webp'
 ];
 
 // === CAMERA MARKET BRAND IDENTITY SHOWCASE SECTION ===
@@ -135,7 +135,7 @@ function CameraMarketBrandIdentitySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#1E3A8A]" style={{ fontFamily: "Inter, sans-serif" }}>
+          <span className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em] text-[#1E3A8A]" style={{ fontFamily: "Inter, sans-serif" }}>
             Brand Identity
           </span>
           <h2 className="mt-6 text-[36px] md:text-[48px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -161,7 +161,7 @@ function CameraMarketBrandIdentitySection() {
                 paletteVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Color Palette
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -182,8 +182,8 @@ function CameraMarketBrandIdentitySection() {
                     />
                     {/* Color info */}
                     <div>
-                      <div className="text-[12px] font-medium text-[#1A1A1A]">{color.name}</div>
-                      <div className="text-[11px] text-[#888888] font-mono">{color.hex}</div>
+                      <div className="text-[14px] font-medium text-[#1A1A1A]">{color.name}</div>
+                      <div className="text-[14px] text-[#888888] font-mono">{color.hex}</div>
                     </div>
                   </div>
                 ))}
@@ -197,7 +197,7 @@ function CameraMarketBrandIdentitySection() {
                 typographyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Typography
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -209,7 +209,7 @@ function CameraMarketBrandIdentitySection() {
                 <div className="space-y-6">
                   {/* Primary typeface */}
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
                     <div className="text-[24px] text-[#1A1A1A] leading-relaxed" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                       Aa Bb Cc Dd
                     </div>
@@ -223,7 +223,7 @@ function CameraMarketBrandIdentitySection() {
 
                   {/* Typography hierarchy */}
                   <div className="pt-6 border-t border-[#F5F5F5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
                     <div className="space-y-3">
                       <div className="text-[32px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         Heading
@@ -252,7 +252,7 @@ function CameraMarketBrandIdentitySection() {
                 logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Store Identity
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -271,7 +271,7 @@ function CameraMarketBrandIdentitySection() {
                   <div className="text-[20px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                     Camera Market
                   </div>
-                  <div className="text-[12px] text-[#666666] mt-1" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <div className="text-[14px] text-[#666666] mt-1" style={{ fontFamily: "Inter, sans-serif" }}>
                     Dehradun
                   </div>
                 </div>
@@ -282,7 +282,7 @@ function CameraMarketBrandIdentitySection() {
             <div className={`transition-all duration-1000 delay-500 ${
               logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 UI Elements & Accents
               </h3>
 
@@ -290,21 +290,21 @@ function CameraMarketBrandIdentitySection() {
               <div className="space-y-4">
                 {/* Buttons */}
                 <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
+                  <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
                   <div className="flex flex-wrap gap-3">
-                    <button className="px-6 py-3 bg-[#1E3A8A] text-white text-[14px] font-semibold rounded-lg hover:bg-[#1e40af] transition-colors">
+                    <span className="inline-block px-6 py-3 bg-[#1E3A8A] text-white text-[14px] font-semibold rounded-lg">
                       Shop Now
-                    </button>
-                    <button className="px-6 py-3 bg-white text-[#1E3A8A] text-[14px] font-semibold rounded-lg border-2 border-[#1E3A8A] hover:bg-[#1E3A8A] hover:text-white transition-colors">
+                    </span>
+                    <span className="inline-block px-6 py-3 bg-white text-[#1E3A8A] text-[14px] font-semibold rounded-lg border-2 border-[#1E3A8A]">
                       View Products
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Iconography & Borders */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
                     <div className="flex gap-4">
                       <div className="w-10 h-10 rounded-full bg-[#1E3A8A]/10 flex items-center justify-center">
                         <svg className="w-5 h-5 text-[#1E3A8A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -318,16 +318,16 @@ function CameraMarketBrandIdentitySection() {
                         </svg>
                       </div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Photography equipment icons</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Photography equipment icons</div>
                   </div>
 
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
                     <div className="space-y-2">
                       <div className="h-8 rounded-lg border-2 border-[#1E3A8A]/20"></div>
                       <div className="h-8 rounded-full border-2 border-[#1E3A8A]/30"></div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Modern tech-inspired borders</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Modern tech-inspired borders</div>
                   </div>
                 </div>
               </div>
@@ -340,7 +340,7 @@ function CameraMarketBrandIdentitySection() {
         <div className={`mt-20 transition-all duration-1000 delay-600 ${
           logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}>
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6 text-center" style={{ fontFamily: "Inter, sans-serif" }}>
+          <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6 text-center" style={{ fontFamily: "Inter, sans-serif" }}>
             Product Gallery
           </h3>
           <p className="text-[14px] text-[#666666] mb-12 text-center max-w-2xl mx-auto" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -415,7 +415,7 @@ function CameraMarketBrandIdentitySection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
             </div>
-            <div className="text-[12px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>
               Professional gear • Expert guidance • Creator community
             </div>
           </div>

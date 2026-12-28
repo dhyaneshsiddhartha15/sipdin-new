@@ -65,7 +65,7 @@ export default function JourneyPathSection({
           }`}
         >
           <span
-            className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em]"
+            className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em]"
             style={{ color: accent, fontFamily: "Inter, sans-serif" }}
           >
             {heading}
@@ -100,7 +100,7 @@ export default function JourneyPathSection({
               {/* Number chip + icon */}
               <div className="flex items-center justify-between">
                 <span
-                  className="rounded-lg px-2.5 py-1 text-[12px] font-bold text-white"
+                  className="rounded-lg px-2.5 py-1 text-[14px] font-bold text-white"
                   style={{ backgroundColor: accent, fontFamily: "Hanken Grotesk, sans-serif" }}
                 >
                   {step.number}
@@ -120,7 +120,7 @@ export default function JourneyPathSection({
 
               {/* Description */}
               <p
-                className="mt-2 text-[13px] leading-relaxed text-[#666666]"
+                className="mt-2 text-[14px] leading-relaxed text-[#666666]"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
                 {step.description}
@@ -143,7 +143,7 @@ export default function JourneyPathSection({
             >
               <span className="h-2 w-2 shrink-0 rotate-45 rounded-[2px]" style={{ backgroundColor: accent }} />
               <p
-                className="text-[13px] md:text-[14px] font-medium italic text-[#1A1A1A]"
+                className="text-[14px] md:text-[14px] font-medium italic text-[#1A1A1A]"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
                 {conclusion}

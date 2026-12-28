@@ -71,7 +71,7 @@ function RITMBrandIdentitySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#0E8A80]" style={{ fontFamily: "Inter, sans-serif" }}>
+          <span className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em] text-[#0E8A80]" style={{ fontFamily: "Inter, sans-serif" }}>
             Brand Identity
           </span>
           <h2 className="mt-6 text-[36px] md:text-[48px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -97,7 +97,7 @@ function RITMBrandIdentitySection() {
                 paletteVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Color Palette
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -118,8 +118,8 @@ function RITMBrandIdentitySection() {
                     />
                     {/* Color info */}
                     <div>
-                      <div className="text-[12px] font-medium text-[#1A1A1A]">{color.name}</div>
-                      <div className="text-[11px] text-[#888888] font-mono">{color.hex}</div>
+                      <div className="text-[14px] font-medium text-[#1A1A1A]">{color.name}</div>
+                      <div className="text-[14px] text-[#888888] font-mono">{color.hex}</div>
                     </div>
                   </div>
                 ))}
@@ -133,7 +133,7 @@ function RITMBrandIdentitySection() {
                 typographyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Typography
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -145,7 +145,7 @@ function RITMBrandIdentitySection() {
                 <div className="space-y-6">
                   {/* Primary typeface */}
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
                     <div className="text-[24px] text-[#1A1A1A] leading-relaxed" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                       Aa Bb Cc Dd
                     </div>
@@ -159,7 +159,7 @@ function RITMBrandIdentitySection() {
 
                   {/* Typography hierarchy */}
                   <div className="pt-6 border-t border-[#F5F5F5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
                     <div className="space-y-3">
                       <div className="text-[32px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         Heading
@@ -188,7 +188,7 @@ function RITMBrandIdentitySection() {
                 logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Institute Identity
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -212,7 +212,7 @@ function RITMBrandIdentitySection() {
             <div className={`transition-all duration-1000 delay-500 ${
               logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 UI Elements & Accents
               </h3>
 
@@ -220,21 +220,21 @@ function RITMBrandIdentitySection() {
               <div className="space-y-4">
                 {/* Buttons */}
                 <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
+                  <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
                   <div className="flex flex-wrap gap-3">
-                    <button className="px-6 py-3 bg-[#0E8A80] text-white text-[14px] font-semibold rounded-lg hover:bg-[#0c756c] transition-colors">
+                    <span className="inline-block px-6 py-3 bg-[#0E8A80] text-white text-[14px] font-semibold rounded-lg">
                       Apply Now
-                    </button>
-                    <button className="px-6 py-3 bg-white text-[#0E8A80] text-[14px] font-semibold rounded-lg border-2 border-[#0E8A80] hover:bg-[#0E8A80] hover:text-white transition-colors">
+                    </span>
+                    <span className="inline-block px-6 py-3 bg-white text-[#0E8A80] text-[14px] font-semibold rounded-lg border-2 border-[#0E8A80]">
                       Learn More
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Iconography & Borders */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
                     <div className="flex gap-4">
                       <div className="w-10 h-10 rounded-full bg-[#0E8A80]/10 flex items-center justify-center">
                         <svg className="w-5 h-5 text-[#0E8A80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -247,16 +247,16 @@ function RITMBrandIdentitySection() {
                         </svg>
                       </div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Professional education icons</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Professional education icons</div>
                   </div>
 
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
                     <div className="space-y-2">
                       <div className="h-8 rounded-lg border-2 border-[#0E8A80]/20"></div>
                       <div className="h-8 rounded-full border-2 border-[#0E8A80]/30"></div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Clean rounded corners</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Clean rounded corners</div>
                   </div>
                 </div>
               </div>
@@ -288,7 +288,7 @@ function RITMImageSection() {
         {/* RITM-1.png */}
         <div className="w-full max-w-[1000px] overflow-hidden rounded-3xl">
           <img
-            src="/case-study/RITM/RITM-1.png"
+            src="/case-study/RITM/RITM-1.webp"
             alt="RITM Hospitality Institute"
             className="h-full w-full object-contain"
             style={{ maxHeight: "800px" }}
@@ -315,7 +315,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
               titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="inline-block rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ borderColor: study.accent, color: study.accent }}>
+            <span className="inline-block rounded-full border px-4 py-2 text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ borderColor: study.accent, color: study.accent }}>
               {study.tag}
             </span>
             <h1 className="mt-6 text-[32px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A] md:text-[48px] lg:text-[56px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -332,7 +332,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
                   <div className="text-[28px] font-bold leading-none" style={{ color: study.accent, fontFamily: "Hanken Grotesk, sans-serif" }}>
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-[12px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <div className="mt-1 text-[14px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
                     {stat.label}
                   </div>
                 </div>
@@ -348,7 +348,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
             }`}
           >
             <img
-              src="/case-study/RITM/RITM-3.png"
+              src="/case-study/RITM/RITM-3.webp"
               alt={study.title}
               className="h-full w-full object-contain"
               style={{ minHeight: "400px" }}
@@ -367,7 +367,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Industry
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -376,7 +376,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Services
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -385,7 +385,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Timeline
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -394,7 +394,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Platform
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -454,7 +454,7 @@ function ListSection({ section, study, isEven }: { section: any; study: CaseStud
               contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
               {section.heading}
             </span>
 
@@ -534,7 +534,7 @@ function ImageSection({ section, study }: { section: any; study: CaseStudy }) {
             <figure key={i} className="overflow-hidden">
               <img src={img.src} alt={img.caption || "Case study visual"} className="h-auto w-full object-contain" loading="lazy" style={{ maxHeight: "1000px" }} />
               {img.caption && (
-                <figcaption className="p-3 text-center text-[13px] italic text-[#666]" style={{ fontFamily: "Inter, sans-serif" }}>
+                <figcaption className="p-3 text-center text-[14px] italic text-[#666]" style={{ fontFamily: "Inter, sans-serif" }}>
                   {img.caption}
                 </figcaption>
               )}
@@ -568,7 +568,7 @@ function QuoteSection({ section, study }: { section: any; study: CaseStudy }) {
             <span className="block text-[18px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
               {section.name}
             </span>
-            <span className="mt-1 block text-[12px] font-semibold uppercase tracking-[0.2em]" style={{ color: study.accent, fontFamily: "Geist, sans-serif" }}>
+            <span className="mt-1 block text-[14px] font-semibold uppercase tracking-[0.2em]" style={{ color: study.accent, fontFamily: "Geist, sans-serif" }}>
               {section.role}
             </span>
           </figcaption>

@@ -108,7 +108,7 @@ function SolbitGallerySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#0D9488] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+          <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#0D9488] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
             Product Gallery
           </h3>
           <p className="text-[14px] text-[#666666] mb-12 max-w-2xl mx-auto" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -212,7 +212,7 @@ function SolbitBrandIdentitySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#0D9488]" style={{ fontFamily: "Inter, sans-serif" }}>
+          <span className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em] text-[#0D9488]" style={{ fontFamily: "Inter, sans-serif" }}>
             Brand Identity
           </span>
           <h2 className="mt-6 text-[36px] md:text-[48px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -238,7 +238,7 @@ function SolbitBrandIdentitySection() {
                 paletteVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Color Palette
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -256,8 +256,8 @@ function SolbitBrandIdentitySection() {
                     />
                     {/* Color info */}
                     <div>
-                      <div className="text-[12px] font-medium text-[#1A1A1A]">{color.name}</div>
-                      <div className="text-[11px] text-[#888888] font-mono">{color.hex}</div>
+                      <div className="text-[14px] font-medium text-[#1A1A1A]">{color.name}</div>
+                      <div className="text-[14px] text-[#888888] font-mono">{color.hex}</div>
                     </div>
                   </div>
                 ))}
@@ -271,7 +271,7 @@ function SolbitBrandIdentitySection() {
                 typographyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Typography
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -283,7 +283,7 @@ function SolbitBrandIdentitySection() {
                 <div className="space-y-6">
                   {/* Primary typeface */}
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
                     <div className="text-[24px] text-[#1A1A1A] leading-relaxed" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                       Aa Bb Cc Dd
                     </div>
@@ -297,7 +297,7 @@ function SolbitBrandIdentitySection() {
 
                   {/* Typography hierarchy */}
                   <div className="pt-6 border-t border-[#F5F5F5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
                     <div className="space-y-3">
                       <div className="text-[32px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         Heading
@@ -326,7 +326,7 @@ function SolbitBrandIdentitySection() {
                 logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Logo & Brand Mark
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -347,7 +347,7 @@ function SolbitBrandIdentitySection() {
             <div className={`transition-all duration-1000 delay-500 ${
               logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 UI Elements & Accents
               </h3>
 
@@ -355,21 +355,21 @@ function SolbitBrandIdentitySection() {
               <div className="space-y-4">
                 {/* Buttons */}
                 <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
+                  <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
                   <div className="flex flex-wrap gap-3">
-                    <button className="px-6 py-3 bg-[#0D9488] text-white text-[14px] font-semibold rounded-full hover:bg-[#0a7d72] transition-colors">
+                    <span className="inline-block px-6 py-3 bg-[#0D9488] text-white text-[14px] font-semibold rounded-full">
                       Get started
-                    </button>
-                    <button className="px-6 py-3 bg-[#1A1A1A] text-white text-[14px] font-semibold rounded-full hover:bg-black transition-colors">
+                    </span>
+                    <span className="inline-block px-6 py-3 bg-[#1A1A1A] text-white text-[14px] font-semibold rounded-full">
                       Create your workspace
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Iconography & Borders */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
                     <div className="flex gap-4">
                       <div className="w-10 h-10 rounded-full bg-[#0D9488]/10 flex items-center justify-center">
                         <svg className="w-5 h-5 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -382,16 +382,16 @@ function SolbitBrandIdentitySection() {
                         </svg>
                       </div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Line icons with teal accents</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Line icons with teal accents</div>
                   </div>
 
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
                     <div className="space-y-2">
                       <div className="h-8 rounded-full border-2 border-[#0D9488]/20"></div>
                       <div className="h-8 rounded-lg border-2 border-[#0D9488]/30"></div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Soft pill shapes with teal borders</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Soft pill shapes with teal borders</div>
                   </div>
                 </div>
               </div>

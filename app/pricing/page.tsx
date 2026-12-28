@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import OfferBand from "@/components/site/OfferBand";
-import { BODY, CallToAction, H2, HEAD, MsmeNote, PageHead, Points, Questions, Rows, Split, TextLink, WRAP, type Row } from "@/components/site/Parts";
+import { BODY, CallToAction, H2, HEAD, MainButton, MsmeNote, PageHead, Points, Questions, Rows, Split, TextLink, WRAP, type Row } from "@/components/site/Parts";
 import WebsitePrices from "@/components/pricing/WebsitePrices";
 import WebsiteCompare from "@/components/pricing/WebsiteCompare";
 import { CRM_URL, whatsappUrl } from "@/lib/site";
@@ -49,7 +49,10 @@ export default function PricingPage() {
         <PageHead
           title="What it costs"
           text="Most brands start with a website and a film, then stay with us every month. You can also buy one thing at a time. Every quote is fixed and in writing before work begins."
-        />
+        >
+          <MainButton href="/website-development-cost-in-india">Work out my website price</MainButton>
+          <TextLink href="#websites">See website plans</TextLink>
+        </PageHead>
 
         <OfferBand title="For wellness and travel brands" />
 
@@ -65,7 +68,8 @@ export default function PricingPage() {
               &ldquo;Unlimited&rdquo; is subject to our{" "}
               <Link href="/fair-usage-policy" className="font-semibold text-brand underline-offset-4 hover:underline">Fair Usage Policy</Link>.
             </p>
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap gap-x-8">
+              <TextLink href="/website-development-cost-in-india">Work out your website price</TextLink>
               <TextLink href="/dubai-qatar-website-development">Websites for Dubai and Qatar</TextLink>
             </div>
           </div>

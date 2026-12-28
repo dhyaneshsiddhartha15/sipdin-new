@@ -15,19 +15,19 @@ type Site = { src: string; name: string; /** Short label for the tab pills — l
 
 const SITES: Site[] = [
   {
-    src: "/websits/rudradharma.png",
+    src: "/websits/rudradharma.webp",
     name: "Rudradharma",
     description: "A 70-year Rudraksha legacy taken online with an authentic, trust-first storefront.",
     gradient: "linear-gradient(160deg, #F6C177 0%, #E8894A 100%)",
   },
   {
-    src: "/websits/dohabus.png",
+    src: "/websits/dohabus.webp",
     name: "Dohabus",
     description: "A tour & travel booking experience with rich itineraries and immersive media.",
     gradient: "linear-gradient(160deg, #6FD08C 0%, #2FA968 100%)",
   },
   {
-    src: "/websits/ag.png",
+    src: "/websits/ag.webp",
     name: "AG Fitness",
     description: "A fitness brand site engineered to turn visitors into members.",
     gradient: "linear-gradient(160deg, #5AA9F0 0%, #2E6FD6 100%)",
@@ -39,19 +39,19 @@ const SITES: Site[] = [
     gradient: "linear-gradient(160deg, #FF6B6B 0%, #C92A2A 100%)",
   },
   {
-    src: "/websits/avni.png",
+    src: "/websits/avni.webp",
     name: "Anvi Partners",
     description: "A digital consulting site — business systems that connect acquisition to operations.",
     gradient: "linear-gradient(160deg, #E27D8B 0%, #C24A63 100%)",
   },
   {
-    src: "/websits/sign.png",
+    src: "/websits/sign.webp",
     name: "Wafeeq",
     description: "An AI-powered sign language learning platform with real-time feedback.",
     gradient: "linear-gradient(160deg, #7C83F7 0%, #5A4FD6 100%)",
   },
   {
-    src: "/case-study/shyam/1.png",
+    src: "/case-study/shyam/1.webp",
     name: "Shri Shyam Akhada Parishad",
     short: "Shri Shyam Parishad",
     description: "A spiritual organisation's digital home — faith, sacred ashrams, and social service brought together on one devotional platform.",

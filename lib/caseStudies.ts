@@ -56,7 +56,7 @@ export type CaseStudy = {
 };
 
 /** Sidpin's own logo — used on the left square of every case-study banner. */
-export const SIDPIN_LOGO = "/sid-pin.png";
+export const SIDPIN_LOGO = "/sid-pin.webp";
 
 const CASE_STUDIES: CaseStudy[] = [
   {
@@ -68,7 +68,7 @@ const CASE_STUDIES: CaseStudy[] = [
       "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and META campaigns hitting 10–12× ROAS.",
     accent: "#E08A34",
     productInitial: "R",
-    logo: "/logos/15.png",
+    logo: "/logos/15.webp",
     watchUrl: "#",
     stats: [
       { value: "10–12×", label: "ROAS on META" },
@@ -247,7 +247,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/shyam/01.png",
+        src: "/case-study/shyam/01.webp",
         alt: "Akhil Bhartiya Shri Shyam Akhada Parishad website — homepage hero",
         aspectRatio: 1366 / 768,
       },
@@ -399,11 +399,11 @@ const CASE_STUDIES: CaseStudy[] = [
           "Explore the Akhil Bhartiya Shri Shyam Akhada Parishad website on mobile — faith, devotion, and service in every scroll.",
         screens: [
           "/case-study/shyam/1M.png",
-          "/case-study/shyam/2M.png",
-          "/case-study/shyam/3M.png",
-          "/case-study/shyam/4M.png",
-          "/case-study/shyam/5M.png",
-          "/case-study/shyam/6M.png",
+          "/case-study/shyam/2M.webp",
+          "/case-study/shyam/3M.webp",
+          "/case-study/shyam/4M.webp",
+          "/case-study/shyam/5M.webp",
+          "/case-study/shyam/6M.webp",
         ],
       },
       {
@@ -444,7 +444,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/Doha-bus/1.jpg",
+        src: "/case-study/Doha-bus/1.webp",
         alt: "Dohabus platform visual",
         aspectRatio: 1280 / 1011,
       },
@@ -555,6 +555,7 @@ const CASE_STUDIES: CaseStudy[] = [
     description:
       "A modern, conversion-focused single-page site (WordPress + Bricks + custom code) with a glassmorphism design system, built to drive free-audit bookings.",
     accent: "#6D5AE6",
+    heroImage: "/work/sites/anvi.webp",
     productInitial: "A",
     watchUrl: "#",
     stats: [
@@ -889,7 +890,7 @@ const CASE_STUDIES: CaseStudy[] = [
     accent: "#B58350",
     bannerColor: "#4A452F",
     productInitial: "ध",
-    heroImage: "/case-studies/dharohar/final-logo.png",
+    heroImage: "/case-studies/dharohar/final-logo.webp",
     watchUrl: "#",
     stats: [
       { value: "1 Week", label: "Full Identity Turnaround" },
@@ -955,7 +956,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "image",
-        images: [{ src: "/case-studies/dharohar/logo-process.png", caption: "From rough construction sketch to the finalised, client-approved mark, on a proportion grid." }],
+        images: [{ src: "/case-studies/dharohar/logo-process.webp", caption: "From rough construction sketch to the finalised, client-approved mark, on a proportion grid." }],
       },
       {
         type: "text",
@@ -966,7 +967,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "image",
-        images: [{ src: "/case-studies/dharohar/final-logo.png", caption: "Final, approved logo — delivered to the client in editable CDR format." }],
+        images: [{ src: "/case-studies/dharohar/final-logo.webp", caption: "Final, approved logo — delivered to the client in editable CDR format." }],
       },
       {
         type: "text",
@@ -1029,12 +1030,12 @@ const CASE_STUDIES: CaseStudy[] = [
         type: "image",
         align: "left",
         sideImage: {
-          src: "/case-study/wafeeq/wafeeq-hero-5.png",
+          src: "/case-study/wafeeq/wafeeq-hero-5.webp",
           alt: "Wafeeq Mobile App Screens",
         },
         images: [
           {
-            src: "/case-study/wafeeq/hero-wafeeq.png"
+            src: "/case-study/wafeeq/hero-wafeeq.webp"
           }
         ]
       },
@@ -1068,7 +1069,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/wafeeq/bg-wafeeq.png",
+        src: "/case-study/wafeeq/bg-wafeeq.webp",
         alt: "Wafeeq Platform Screens",
         aspectRatio: 1366 / 1060,
       },
@@ -1757,7 +1758,7 @@ const CASE_STUDIES: CaseStudy[] = [
     bannerColor: "#F0FBFA",
     productInitial: "S",
     logo: "/case-study/solbit-logo.jpg",
-    heroImage: "/case-study/solbit/hero-0.png",
+    heroImage: "/case-study/solbit/hero-0.webp",
     watchUrl: "#",
     stats: [
       { value: "9", label: "Adaptive Industries" },
@@ -1778,7 +1779,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/solbit/hero-solbit.png",
+        src: "/case-study/solbit/hero-solbit.webp",
         alt: "SOLBiT CRM platform screens",
         aspectRatio: 1366 / 1060,
       },
@@ -1870,7 +1871,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/solbit/hero-solbit-2.png",
+        src: "/case-study/solbit/hero-solbit-2.webp",
         alt: "SOLBiT engineering and platform screens",
         aspectRatio: 1366 / 1060,
       },
@@ -1928,7 +1929,7 @@ const CASE_STUDIES: CaseStudy[] = [
     accent: "#1E3A8A",
     bannerColor: "#F59E0B",
     productInitial: "C",
-    heroImage: "/ai-card/ai-poster.jpg",
+    heroImage: "/case-study/camera/13.webp",
     watchUrl: "#",
     stats: [
       { value: "7+ Years", label: "Retail Experience" },
@@ -1959,7 +1960,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         type: "fixedImage",
-        src: "/case-study/camera/1.jpg",
+        src: "/case-study/camera/1.webp",
         alt: "Camera Market Dehradun storefront design",
         aspectRatio: 1280 / 1011,
       },

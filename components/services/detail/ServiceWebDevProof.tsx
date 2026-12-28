@@ -13,7 +13,7 @@ import { getAllCaseStudies } from "@/lib/caseStudies";
 
 // Rudradharma app screens for cycling
 const RUDRADHARMA_SCRENS = [
-  '/case-study/1.png',
+  '/case-study/1.webp',
   '/case-study/2.png',
   '/case-study/3.png',
   '/case-study/4.png',
@@ -34,11 +34,11 @@ const DOHABUS_SCRENS = [
 // Shri Shyam Akhada Parishad mobile screens for cycling (same six as the case study gallery)
 const SHYAM_SCREENS = [
   '/case-study/shyam/1M.png',
-  '/case-study/shyam/2M.png',
-  '/case-study/shyam/3M.png',
-  '/case-study/shyam/4M.png',
-  '/case-study/shyam/5M.png',
-  '/case-study/shyam/6M.png',
+  '/case-study/shyam/2M.webp',
+  '/case-study/shyam/3M.webp',
+  '/case-study/shyam/4M.webp',
+  '/case-study/shyam/5M.webp',
+  '/case-study/shyam/6M.webp',
 ];
 
 // Get web development case studies: Rudradharma, Dohabus, and add web-dev focused ones
@@ -60,9 +60,9 @@ const PROJECTS = WEBDEV_CASE_STUDIES.map((cs) => ({
   description: cs.description,
   stats: cs.stats,
   image: cs.heroImage || "https://images.unsplash.com/photo-15566567932-02371d2713ef?w=800&q=80",
-  backgroundImage: cs.slug === "wafeeq-inclusive-digital-learning" ? "/ai-card/ai-wafeeq.png" :
-                  cs.slug === "rudradharma-spiritual-ecommerce" ? "/ai-card/ai-rudra.png" :
-                  cs.slug === "dohabus-qatar-tourism-platform" ? "/ai-card/ai-doha.png" :
+  backgroundImage: cs.slug === "wafeeq-inclusive-digital-learning" ? "/ai-card/ai-wafeeq.webp" :
+                  cs.slug === "rudradharma-spiritual-ecommerce" ? "/ai-card/ai-rudra.webp" :
+                  cs.slug === "dohabus-qatar-tourism-platform" ? "/ai-card/ai-doha.webp" :
                   cs.slug === "akhil-bhartiya-shri-shyam-akhada-parishad" ? "/ai-card/ai-shyam.svg" : null,
   // Light illustrated backgrounds need dark content; dark/photos get white.
   contentColor: cs.slug === "rudradharma-spiritual-ecommerce" ? "#8B4513" :

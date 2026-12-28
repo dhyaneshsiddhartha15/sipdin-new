@@ -102,7 +102,7 @@ function MobileAppGallerySection({
           }`}
         >
           <h3
-            className="mb-5 text-[12px] font-semibold uppercase tracking-[0.2em]"
+            className="mb-5 text-[14px] font-semibold uppercase tracking-[0.2em]"
             style={{ color: accent, fontFamily: "Inter, sans-serif" }}
           >
             {label}

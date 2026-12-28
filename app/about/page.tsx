@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { BODY, CallToAction, H2, H3, HEAD, MsmeNote, PageHead, Points, Split, TextLink, WRAP } from "@/components/site/Parts";
+import { BODY, CallToAction, H2, H3, HEAD, MainButton, MsmeNote, PageHead, Points, Split, TextLink, WRAP } from "@/components/site/Parts";
 import { TEAM_SIZE, TEAM_WORK } from "@/lib/team";
 import { GOOGLE_REVIEWS_URL, whatsappUrl } from "@/lib/site";
 
@@ -33,7 +33,10 @@ export default function AboutPage() {
         <PageHead
           title="It started with a camera"
           text="Photography and films came first. Then the people we filmed asked for help with Instagram, then ads, then websites. In October 2023 we made it a company and called it Sidpin Digital."
-        />
+        >
+          <MainButton href={whatsappUrl("Namaste Gautam, Preeti and Anand,\nMy business:\nWhat I need:")}>Message the founders</MainButton>
+          <TextLink href="/case-studies">See our work</TextLink>
+        </PageHead>
 
         <section className={WRAP}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

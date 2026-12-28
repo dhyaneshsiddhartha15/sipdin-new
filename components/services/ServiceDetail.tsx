@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Service } from "@/lib/services";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import { SERVICE_EXTRAS } from "@/lib/serviceExtras";
 import { BODY, CallToAction, HEAD, MainButton, MsmeNote, PageHead, Points, Questions, Split, TextLink, WRAP } from "@/components/site/Parts";
 import { whatsappUrl } from "@/lib/site";
@@ -18,6 +20,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
   return (
     <main className="bg-bg text-fg" style={BODY}>
+      <BreadcrumbJsonLd trail={[["Services", "/services"], [service.name, `/services/${service.slug}`]]} />
+      <ServiceJsonLd name={service.name} description={extra.text ?? service.description} path={`/services/${service.slug}`} areas={["Haridwar", "Rishikesh", "Dehradun", "India"]} />
       <PageHead title={extra.title ?? service.heroTitle} text={extra.text ?? service.description}>
         <MainButton href={chat}>Ask us on WhatsApp</MainButton>
         <p className="max-w-[34ch] text-[17px] font-semibold leading-snug">{extra.price ?? "Fixed quote after a short call"}</p>
@@ -37,7 +41,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       <Split tint title="What you can ask us for">
         <Points items={service.offerings.map((o) => ({ title: o.title, text: o.description }))} />
-        <div className="mt-5"><TextLink href="/pricing">See our prices</TextLink></div>
+        <div className="mt-5 flex flex-wrap gap-x-8">
+          {extra.more?.map((m) => <TextLink key={m.href} href={m.href}>{m.name}</TextLink>)}
+          <TextLink href="/pricing">See our prices</TextLink>
+        </div>
       </Split>
 
       <Split title="How it works">

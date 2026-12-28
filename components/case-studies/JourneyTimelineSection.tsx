@@ -109,7 +109,7 @@ export default function JourneyTimelineSection({
         >
           {/* Label */}
           <span
-            className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em]"
+            className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em]"
             style={{ color: accent, fontFamily: "Inter, sans-serif" }}
           >
             {heading}
@@ -252,7 +252,7 @@ export default function JourneyTimelineSection({
                         style={{ backgroundColor: accent }}
                       >
                         <span
-                          className="text-[12px] font-bold text-white"
+                          className="text-[14px] font-bold text-white"
                           style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                         >
                           {step.number}
@@ -277,7 +277,7 @@ export default function JourneyTimelineSection({
                         {step.title}
                       </h3>
                       <p
-                        className="text-[13px] leading-relaxed text-[#666666]"
+                        className="text-[14px] leading-relaxed text-[#666666]"
                         style={{ fontFamily: "Inter, sans-serif" }}
                       >
                         {step.description}

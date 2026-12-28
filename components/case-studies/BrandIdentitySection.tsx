@@ -56,7 +56,7 @@ function BrandIdentitySection({
           }`}
         >
           <span
-            className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em]"
+            className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em]"
             style={{ color: accent, fontFamily: "Inter, sans-serif" }}
           >
             {section.label}
@@ -80,7 +80,7 @@ function BrandIdentitySection({
           <div ref={leftRef} className={`space-y-12 transition-all duration-1000 delay-150 ${leftVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             {/* Colour palette */}
             <div>
-              <h3 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="mb-5 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
                 Colour Direction
               </h3>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -94,10 +94,10 @@ function BrandIdentitySection({
                       }}
                     />
                     <div>
-                      <div className="text-[12px] font-medium text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>{color.name}</div>
-                      <div className="font-mono text-[11px] text-[#888888]">{color.hex}</div>
+                      <div className="text-[14px] font-medium text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>{color.name}</div>
+                      <div className="font-mono text-[14px] text-[#888888]">{color.hex}</div>
                       {color.description && (
-                        <div className="mt-0.5 text-[11px] leading-snug text-[#999999]" style={{ fontFamily: "Inter, sans-serif" }}>{color.description}</div>
+                        <div className="mt-0.5 text-[14px] leading-snug text-[#999999]" style={{ fontFamily: "Inter, sans-serif" }}>{color.description}</div>
                       )}
                     </div>
                   </div>
@@ -107,11 +107,11 @@ function BrandIdentitySection({
 
             {/* Typography specimen */}
             <div>
-              <h3 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="mb-5 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
                 Typography
               </h3>
               <div className="rounded-xl border bg-white p-6" style={{ borderColor: `${accent}25` }}>
-                <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888]">Typography Hierarchy</div>
+                <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888]">Typography Hierarchy</div>
                 <div className="mt-4 space-y-3">
                   <div className="text-[30px] font-bold leading-tight text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                     Main Heading
@@ -134,7 +134,7 @@ function BrandIdentitySection({
           <div ref={rightRef} className={`space-y-12 transition-all duration-1000 delay-300 ${rightVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             {/* Identity */}
             <div>
-              <h3 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="mb-5 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
                 Logo & Brand Mark
               </h3>
               <div className="flex min-h-[200px] items-center justify-center rounded-xl border bg-white p-8" style={{ borderColor: `${accent}25` }}>
@@ -158,7 +158,7 @@ function BrandIdentitySection({
                     </div>
                   )}
                   {section.logoTagline && (
-                    <div className="mt-2 text-[12px] font-semibold uppercase tracking-[0.15em]" style={{ color: accent, fontFamily: "Inter, sans-serif" }}>
+                    <div className="mt-2 text-[14px] font-semibold uppercase tracking-[0.15em]" style={{ color: accent, fontFamily: "Inter, sans-serif" }}>
                       {section.logoTagline}
                     </div>
                   )}
@@ -168,33 +168,33 @@ function BrandIdentitySection({
 
             {/* UI Elements */}
             <div>
-              <h3 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="mb-5 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
                 UI Elements & Accents
               </h3>
               <div className="space-y-4">
                 {/* Buttons */}
                 <div className="rounded-xl border bg-white p-5" style={{ borderColor: `${accent}25` }}>
-                  <div className="mb-4 text-[11px] uppercase tracking-[0.15em] text-[#888888]">Buttons</div>
+                  <div className="mb-4 text-[14px] uppercase tracking-[0.15em] text-[#888888]">Buttons</div>
                   <div className="flex flex-wrap gap-3">
-                    <button
-                      className="rounded-lg px-5 py-2.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+                    <span
+                      className="inline-block rounded-lg px-5 py-2.5 text-[14px] font-semibold text-white"
                       style={{ backgroundColor: accent }}
                     >
                       Explore Ashrams
-                    </button>
-                    <button
-                      className="rounded-lg border-2 bg-white px-5 py-2.5 text-[13px] font-semibold transition-colors hover:text-white"
+                    </span>
+                    <span
+                      className="inline-block rounded-lg border-2 bg-white px-5 py-2.5 text-[14px] font-semibold"
                       style={{ borderColor: accent, color: accent }}
                     >
                       View Gallery
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Iconography + Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-xl border bg-white p-5" style={{ borderColor: `${accent}25` }}>
-                    <div className="mb-4 text-[11px] uppercase tracking-[0.15em] text-[#888888]">Iconography</div>
+                    <div className="mb-4 text-[14px] uppercase tracking-[0.15em] text-[#888888]">Iconography</div>
                     <div className="flex gap-3">
                       <div className="grid h-10 w-10 place-items-center rounded-full" style={{ backgroundColor: `${accent}14` }}>
                         <svg className="h-5 w-5" style={{ color: accent }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -208,19 +208,19 @@ function BrandIdentitySection({
                         </svg>
                       </div>
                     </div>
-                    <div className="mt-3 text-[12px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>Spiritual & informational indicators</div>
+                    <div className="mt-3 text-[14px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>Spiritual & informational indicators</div>
                   </div>
 
                   <div className="rounded-xl border bg-white p-5" style={{ borderColor: `${accent}25` }}>
-                    <div className="mb-4 text-[11px] uppercase tracking-[0.15em] text-[#888888]">Cards</div>
+                    <div className="mb-4 text-[14px] uppercase tracking-[0.15em] text-[#888888]">Cards</div>
                     <div className="space-y-2">
                       <div className="rounded-lg border p-2.5" style={{ borderColor: `${accent}30` }}>
-                        <div className="text-[11px] font-bold" style={{ color: accent }}>Chulkana Dham</div>
-                        <div className="mt-1 text-[10px] text-[#999999]">Panipat, Haryana</div>
+                        <div className="text-[14px] font-bold" style={{ color: accent }}>Chulkana Dham</div>
+                        <div className="mt-1 text-[14px] text-[#999999]">Panipat, Haryana</div>
                       </div>
                       <div className="rounded-lg border p-2.5" style={{ borderColor: `${accent}30` }}>
-                        <div className="text-[11px] font-bold" style={{ color: accent }}>Shri Shyam Akhada Ashram</div>
-                        <div className="mt-1 text-[10px] text-[#999999]">Haridwar, Uttarakhand</div>
+                        <div className="text-[14px] font-bold" style={{ color: accent }}>Shri Shyam Akhada Ashram</div>
+                        <div className="mt-1 text-[14px] text-[#999999]">Haridwar, Uttarakhand</div>
                       </div>
                     </div>
                   </div>
@@ -228,12 +228,12 @@ function BrandIdentitySection({
 
                 {/* Image treatment */}
                 <div className="rounded-xl border bg-white p-5" style={{ borderColor: `${accent}25` }}>
-                  <div className="mb-4 text-[11px] uppercase tracking-[0.15em] text-[#888888]">Image Treatment</div>
+                  <div className="mb-4 text-[14px] uppercase tracking-[0.15em] text-[#888888]">Image Treatment</div>
                   <div
                     className="h-16 rounded-lg"
                     style={{ background: `linear-gradient(90deg, ${accent}30, #6B1F1A40, ${accent}15)` }}
                   />
-                  <div className="mt-3 text-[12px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>Large devotional imagery & location visuals</div>
+                  <div className="mt-3 text-[14px] text-[#666666]" style={{ fontFamily: "Inter, sans-serif" }}>Large devotional imagery & location visuals</div>
                 </div>
               </div>
             </div>

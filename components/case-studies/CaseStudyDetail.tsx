@@ -21,7 +21,7 @@ export const PAPER_BG = {
 } as const;
 
 export const PAPER_BG_DARK = {
-  backgroundImage: "url('/case-bg-dark.png')",
+  backgroundImage: "url('/case-bg-dark.webp')",
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundAttachment: "fixed",
@@ -209,7 +209,7 @@ function SectionBlock({ section, accent }: { section: Section; accent: string })
             <span className="block text-[18px] font-bold text-fg" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
               {section.name}
             </span>
-            <span className="mt-1 block text-[12px] font-semibold uppercase tracking-[0.2em]" style={{ color: accent, fontFamily: "Geist, sans-serif" }}>
+            <span className="mt-1 block text-[14px] font-semibold uppercase tracking-[0.2em]" style={{ color: accent, fontFamily: "Geist, sans-serif" }}>
               {section.role}
             </span>
           </figcaption>
@@ -274,7 +274,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
         {study.slug === "rudradharma-spiritual-ecommerce" && (
           <div className="absolute right-0 top-0 z-0 opacity-50 md:opacity-60 pointer-events-none">
             <img
-              src="/website-case-studies/rudradharma/overlay.png"
+              src="/website-case-studies/rudradharma/overlay.webp"
               alt="Rudradharma overlay"
               className="h-full w-auto object-contain"
             />
@@ -293,7 +293,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
 
         <div className="relative z-10 max-w-4xl">
           <span
-            className="inline-block rounded bg-white/20 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.25em] backdrop-blur"
+            className="inline-block rounded bg-white/20 px-3 py-1.5 text-[14px] font-extrabold uppercase tracking-[0.25em] backdrop-blur"
             style={{
               fontFamily: "Geist, sans-serif",
               color: study.slug === "rudradharma-spiritual-ecommerce" ? "#E08A34" : "white"

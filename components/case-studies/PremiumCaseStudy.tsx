@@ -13,23 +13,6 @@ import BrandIdentitySection from "./BrandIdentitySection";
 import MobileAppGallerySection from "./MobileAppGallerySection";
 import FixedImagePanel from "./FixedImagePanel";
 
-// === UNSPLASH IMAGES (TEMPORARY PLACEHOLDERS) ===
-const UNSPLASH_IMAGES = {
-  hero: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
-  showcase: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1600&q=80",
-  gallery1: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
-  gallery2: "https://images.unsplash.com/photo-1610049521610-1d3d3ef254b9?w=800&q=80",
-  gallery3: "https://images.unsplash.com/photo-1621600411688-4be93cd685f6?w=1000&q=80",
-  gallery4: "https://images.unsplash.com/photo-1609949848964-4cf4eb72b0d8?w=800&q=80",
-  feature1: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000&q=80",
-  feature2: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&q=80",
-  feature3: "https://images.unsplash.com/photo-1556742502-ec7370e76d11?w=1000&q=80",
-  feature4: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1000&q=80",
-  feature5: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000&q=80",
-  feature6: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&q=80",
-  feature7: "https://images.unsplash.com/photo-1497366216548-3bbb26053514?w=1000&q=80",
-};
-
 // === ANIMATION HOOK ===
 function useScrollReveal() {
   const [isVisible, setIsVisible] = useState(false);
@@ -60,6 +43,10 @@ function HeroSection({ study }: { study: CaseStudy }) {
   const [titleRef, titleVisible] = useScrollReveal();
   const [imageRef, imageVisible] = useScrollReveal();
 
+  /** Our own picture for this work. Without one the words take the full width. Never use a stock photo here. */
+  const picture = study.slug === "ritm-hospitality-institute-website" ? "/case-study/RITM/RITM-2.webp" : study.slug === "camera-market-dehradun-photography-e-commerce" ? "/case-study/camera/13.webp" : study.slug === "dohabus-qatar-tourism-platform" ? "/case-study/Doha-bus/14.webp" : study.heroImage;
+  const hasPicture = Boolean(picture) || study.slug === "akhil-bhartiya-shri-shyam-akhada-parishad";
+
   // Check if this is Wafeeq case study to hide image and show background
   const isWafeeq = study.slug === "wafeeq-inclusive-digital-learning";
 
@@ -67,7 +54,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
     <section
       className={`relative pt-24 md:pt-32 ${isWafeeq ? "bg-repeat" : "bg-[#fafafa]"}`}
       style={isWafeeq ? {
-        backgroundImage: "url('/case-study/wafeeq/3.png')",
+        backgroundImage: "url('/case-study/wafeeq/3.webp')",
         backgroundSize: "15%",
         backgroundPosition: "center",
         backgroundRepeat: "repeat"
@@ -79,14 +66,14 @@ function HeroSection({ study }: { study: CaseStudy }) {
       )}
 
       <div className="mx-auto max-w-[1400px] px-6 md:px-12 md:pb-16 relative z-10">
-        <div className={`grid gap-12 ${!isWafeeq ? "lg:grid-cols-2 lg:gap-16" : "lg:grid-cols-1"}`}>
+        <div className={`grid gap-12 ${!isWafeeq && hasPicture ? "lg:grid-cols-2 lg:gap-16" : "lg:grid-cols-1"}`}>
           <div
             ref={titleRef}
             className={`transition-all duration-1000 ${
               titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="inline-block rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ borderColor: study.accent, color: study.accent }}>
+            <span className="inline-block rounded-full border px-4 py-2 text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ borderColor: study.accent, color: study.accent }}>
               {study.tag}
             </span>
             <h1 className="mt-6 text-[32px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A] md:text-[48px] lg:text-[56px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -103,7 +90,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
                   <div className="text-[28px] font-bold leading-none" style={{ color: study.accent, fontFamily: "Hanken Grotesk, sans-serif" }}>
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-[12px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <div className="mt-1 text-[14px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
                     {stat.label}
                   </div>
                 </div>
@@ -112,7 +99,7 @@ function HeroSection({ study }: { study: CaseStudy }) {
           </div>
 
           {/* RIGHT - Large Image - Hide for Wafeeq */}
-          {!isWafeeq && (
+          {!isWafeeq && hasPicture && (
             <div
               ref={imageRef}
               className={`relative transition-all duration-1000 ${
@@ -120,10 +107,10 @@ function HeroSection({ study }: { study: CaseStudy }) {
               } ${study.slug === "akhil-bhartiya-shri-shyam-akhada-parishad" ? "flex items-center py-10" : "overflow-hidden rounded-3xl"}`}
             >
               {study.slug === "akhil-bhartiya-shri-shyam-akhada-parishad" ? (
-                <LaptopMockup src="/case-study/shyam/1.png" alt={study.title} />
+                <LaptopMockup src="/case-study/shyam/1.webp" alt={study.title} />
               ) : (
                 <img
-                  src={study.slug === "ritm-hospitality-institute-website" ? "/case-study/RITM/RITM-2.png" : study.slug === "camera-market-dehradun-photography-e-commerce" ? "/case-study/camera/13.png" : study.slug === "dohabus-qatar-tourism-platform" ? "/case-study/Doha-bus/14.png" : (study.heroImage || UNSPLASH_IMAGES.hero)}
+                  src={picture}
                   alt={study.title}
                   className="h-full w-full object-contain"
                   style={{ minHeight: "400px" }}
@@ -175,7 +162,7 @@ function RITMImageSection() {
         {/* LEFT IMAGE - RITM-1.png */}
         <div className="overflow-hidden rounded-3xl">
           <img
-            src="/case-study/RITM/RITM-1.png"
+            src="/case-study/RITM/RITM-1.webp"
             alt="RITM Hospitality Institute"
             className="h-full w-full object-contain"
             style={{ maxHeight: "800px" }}
@@ -185,7 +172,7 @@ function RITMImageSection() {
         {/* RIGHT IMAGE - RITM-3.png */}
         <div className="overflow-hidden rounded-3xl">
           <img
-            src="/case-study/RITM/RITM-3.png"
+            src="/case-study/RITM/RITM-3.webp"
             alt="RITM Campus Life"
             className="h-full w-full object-contain"
             style={{ maxHeight: "800px" }}
@@ -203,7 +190,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Industry
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -212,7 +199,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Services
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -221,7 +208,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Timeline
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -230,7 +217,7 @@ function ProjectInfoSection({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="rounded-2xl border bg-white p-6 transition-all duration-300 hover:shadow-lg" style={{ borderColor: `${study.accent}20` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
               Platform
             </div>
             <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -281,9 +268,6 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
   // Check if this section should be horizontal timeline (Process & Timeline sections)
   const isHorizontalTimeline = section.heading === "Process & Timeline";
 
-  // Sections that opt out of the generic stock photo beside the copy.
-  const showImage = !isHorizontalTimeline && !section.hideImage;
-
   return (
     <section className={`py-24 ${isEven ? "bg-white" : "bg-[#fafafa]"}`}>
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
@@ -295,7 +279,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
               contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
               {section.heading}
             </span>
 
@@ -332,7 +316,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
                           }}
                         >
                           <span
-                            className="text-[12px] font-bold text-white"
+                            className="text-[14px] font-bold text-white"
                             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                           >
                             {String(i + 1).padStart(2, "0")}
@@ -379,7 +363,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
                           {/* Text */}
                           {it.text && (
                             <p
-                              className="text-[13px] leading-relaxed text-[#666666]"
+                              className="text-[14px] leading-relaxed text-[#666666]"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               {it.text}
@@ -403,7 +387,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
                           style={{ backgroundColor: study.accent }}
                         >
                           <span
-                            className="text-[12px] font-bold text-white"
+                            className="text-[14px] font-bold text-white"
                             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                           >
                             {String(i + 1).padStart(2, "0")}
@@ -431,7 +415,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
                         )}
                         {it.text && (
                           <p
-                            className="text-[13px] leading-relaxed text-[#666666]"
+                            className="text-[14px] leading-relaxed text-[#666666]"
                             style={{ fontFamily: "Inter, sans-serif" }}
                           >
                             {it.text}
@@ -465,7 +449,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
                 contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
+              <span className="text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
                 {section.heading}
               </span>
 
@@ -522,7 +506,7 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
               }`}
             >
               <div className="sticky top-8">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
+                <span className="text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
                   {section.solutionHeading}
                 </span>
 
@@ -567,11 +551,11 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
             {/* Content Side — capped when alone so the copy keeps a readable line length. */}
             <div
               ref={contentRef}
-              className={`flex-1 transition-all duration-1000 ${showImage ? "" : "lg:max-w-4xl"} ${
+              className={`flex-1 transition-all duration-1000 lg:max-w-4xl ${
                 contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
+              <span className="text-[14px] font-semibold uppercase tracking-[0.25em]" style={{ color: study.accent, fontFamily: "Inter, sans-serif" }}>
                 {section.heading}
               </span>
 
@@ -620,24 +604,6 @@ function ListSection({ section, study, isEven, index = 0 }: { section: any; stud
               )}
             </div>
 
-            {/* Image Side — skipped for Process & Timeline and `hideImage` sections */}
-            {showImage && (
-              <div
-                ref={imageRef}
-                className={`flex-1 transition-all duration-1000 delay-200 ${
-                  imageVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-              >
-                <div className="overflow-hidden rounded-3xl">
-                  <img
-                    src={UNSPLASH_IMAGES[`feature${(index % 7) + 1}` as keyof typeof UNSPLASH_IMAGES]}
-                    alt={section.heading}
-                    className="h-auto w-full object-cover"
-                    style={{ minHeight: "400px", maxHeight: "500px" }}
-                  />
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
@@ -680,7 +646,7 @@ function ImageSection({ section, study }: { section: any; study: CaseStudy }) {
                   />
                 </div>
                 {img.caption && (
-                  <figcaption className="p-3 text-center text-[13px] italic text-[#666]" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <figcaption className="p-3 text-center text-[14px] italic text-[#666]" style={{ fontFamily: "Inter, sans-serif" }}>
                     {img.caption}
                   </figcaption>
                 )}
@@ -939,7 +905,7 @@ function QuoteSection({ section, study }: { section: any; study: CaseStudy }) {
             <span className="block text-[18px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
               {section.name}
             </span>
-            <span className="mt-1 block text-[12px] font-semibold uppercase tracking-[0.2em]" style={{ color: study.accent, fontFamily: "Geist, sans-serif" }}>
+            <span className="mt-1 block text-[14px] font-semibold uppercase tracking-[0.2em]" style={{ color: study.accent, fontFamily: "Geist, sans-serif" }}>
               {section.role}
             </span>
           </figcaption>

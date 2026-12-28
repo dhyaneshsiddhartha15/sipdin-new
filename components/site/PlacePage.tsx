@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import { BODY, CallToAction, MainButton, MsmeNote, PageHead, Points, Questions, Rows, Split, TextLink, type Point, type Question, type Row } from "@/components/site/Parts";
 import { GOOGLE_REVIEWS_URL, whatsappUrl } from "@/lib/site";
@@ -26,6 +27,7 @@ export default function PlacePage({ place, work }: { place: Place; work: ReactNo
     <>
       <Navbar />
       <ServiceJsonLd name={place.title} description={place.description} path={place.path} areas={[place.city, "Uttarakhand"]} />
+      <BreadcrumbJsonLd trail={[[place.city, place.path]]} />
       <main className="bg-bg text-fg" style={BODY}>
         <PageHead title={place.title} text={place.text}>
           <MainButton href={chat}>Get a free check</MainButton>

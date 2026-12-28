@@ -14,7 +14,9 @@ const COLUMNS = [
     title: "Websites and CRM",
     links: [
       { name: "Business website", href: "/services/web-development" },
+      { name: "Hotel website", href: "/hotel-website-design" },
       { name: "Online store", href: "/services/ecommerce-development" },
+      { name: "Website cost", href: "/website-development-cost-in-india" },
       { name: "AI and automation", href: "/sidpin-ai" },
       { name: "Sidpin CRM", href: "https://sidpin.com" },
     ],

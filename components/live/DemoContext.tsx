@@ -30,11 +30,12 @@ export function track(event: string, kind: DemoKind) {
 const Context = createContext<Demo | null>(null);
 const PAUSE = 6500;
 
-export function DemoProvider({ children }: { children: ReactNode }) {
-  const [kind, setKindState] = useState<DemoKind>("hotel");
+/** `only` keeps the page on one kind of business and stops the samples changing by themselves. */
+export function DemoProvider({ children, only }: { children: ReactNode; only?: DemoKind }) {
+  const [kind, setKindState] = useState<DemoKind>(only ?? "hotel");
   const [typed, setTypedState] = useState("");
   /** Letters of the example name shown so far, while the page types it by itself. */
-  const [shown, setShown] = useState(DEMO_SITES.hotel.example.length);
+  const [shown, setShown] = useState(DEMO_SITES[only ?? "hotel"].example.length);
   const touched = useRef(false);
   const counted = useRef(false);
 
@@ -42,7 +43,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const asked = new URLSearchParams(window.location.search);
-      const type = DEMO_ORDER.find((k) => k === asked.get("type"));
+      const type = only ? undefined : DEMO_ORDER.find((k) => k === asked.get("type"));
       const business = asked.get("name")?.trim();
       if (!type && !business) return;
       touched.current = true;
@@ -53,11 +54,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       if (business) setTypedState(business.slice(0, 32));
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [only]);
 
   // Until the visitor takes over, show one business after another.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (only || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer = 0;
     let at = 0;
     const next = () => {
@@ -81,7 +82,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     };
     timer = window.setTimeout(next, PAUSE);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [only]);
 
   const setKind = useCallback((k: DemoKind) => {
     touched.current = true;
@@ -110,7 +111,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       setKind,
       setTyped,
       chat: whatsappUrl(
-        `Namaste Sidpin Digital, I made a sample website on your homepage and want a real one.\nBusiness name: ${own ? name : ""}\nType: ${site.label}\nCity:`,
+        `Namaste Sidpin Digital, I made a sample website on your page and want a real one.\nBusiness name: ${own ? name : ""}\nType: ${site.label}\nCity:`,
       ),
     };
   }, [kind, typed, shown, setKind, setTyped]);

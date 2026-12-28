@@ -22,7 +22,7 @@ export default function SolarEnquiryForm() {
   }
 
   const input = "mt-1.5 w-full rounded-xl border border-[#d6dae4] bg-white px-4 py-3 text-[16px] text-[#1a1a1a] outline-none focus-visible:ring-2 focus-visible:ring-[#2a3ce8]";
-  const label = "block text-[14px] font-medium text-[#1a1a1a]";
+  const label = "block text-[16px] font-medium text-[#1a1a1a]";
 
   if (state === "sent") {
     return (
@@ -52,7 +52,7 @@ export default function SolarEnquiryForm() {
       <button type="submit" disabled={state === "sending"} className="mt-6 w-full rounded-full bg-[#2a3ce8] px-6 py-4 text-[16px] font-semibold text-white disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Get my free check"}
       </button>
-      <p className="mt-3 text-center text-[13px] text-[#4a4a4a]">We only use your details to contact you about this.</p>
+      <p className="mt-3 text-center text-[15px] text-[#4a4a4a]">We only use your details to contact you about this.</p>
     </form>
   );
 }

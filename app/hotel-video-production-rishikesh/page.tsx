@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { Play } from "lucide-react";
+import FilmPlayer from "@/components/home/FilmPlayer";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+import { RAGA_FILMS } from "@/lib/films";
 
 /** /hotel-video-production-rishikesh — video shoots for hotels, homestays and retreats. */
 
 const URL = "https://www.sidpin.digital/hotel-video-production-rishikesh";
 const DESCRIPTION =
-  "Films, reels and photos for hotels, homestays and retreats in Rishikesh, Haridwar and Dehradun. Shoots start at ₹18,000. See our work for Raga on the Ganges.";
+  "Hotel videography, reels and photos for hotels, homestays and retreats in Rishikesh, Haridwar and Dehradun. Shoots start at ₹18,000. See our work for Raga on the Ganges.";
 
 export const metadata: Metadata = {
-  title: "Hotel Video Production in Rishikesh | Sidpin Digital",
+  title: "Hotel Videography in Rishikesh and Uttarakhand | Sidpin Digital",
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
@@ -72,18 +77,18 @@ const FAQ = [
   { q: "Can you post the videos for us too?", a: "Yes. Monthly social media and ads are separate services. Ask us and we will quote them separately." },
 ];
 
-function Film({ id, title }: { id: string; title: string }) {
+/** Shows the picture first. YouTube loads only when somebody presses play, so the page opens fast. */
+function Film({ film }: { film: (typeof RAGA_FILMS)[number] }) {
   return (
-    <div className="aspect-video overflow-hidden rounded-2xl bg-black">
-      <iframe
-        className="h-full w-full border-0"
-        src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
-        title={title}
-        loading="lazy"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        allowFullScreen
-      />
-    </div>
+    <FilmPlayer id={film.id} title={film.title} className="group block w-full text-start">
+      <span className="relative block overflow-hidden rounded-[24px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={film.image} alt={film.alt} width={1280} height={720} className="aspect-video w-full object-cover" />
+        <span className="absolute bottom-5 start-5 grid h-16 w-16 place-items-center rounded-full bg-white text-[#0d1738] transition-colors duration-200 group-hover:bg-[#eef2ff]">
+          <Play size={22} fill="currentColor" aria-hidden />
+        </span>
+      </span>
+    </FilmPlayer>
   );
 }
 
@@ -104,6 +109,8 @@ export default function HotelVideoPage() {
   return (
     <>
       <Navbar />
+      <ServiceJsonLd name="Hotel videography" description={DESCRIPTION} path="/hotel-video-production-rishikesh" areas={["Rishikesh", "Haridwar", "Dehradun", "Uttarakhand"]} />
+      <BreadcrumbJsonLd trail={[["Hotels and travel", "/hotel-travel-marketing-agency"], ["Hotel films", "/hotel-video-production-rishikesh"]]} />
       <main className="bg-bg text-fg" style={BODY}>
         <section className="mx-auto max-w-[1120px] px-6 pb-16 pt-32 md:px-10 md:pb-24 md:pt-40">
           <h1 className="max-w-4xl text-[40px] font-semibold leading-[1.06] tracking-tight md:text-[64px]" style={HEAD}>
@@ -116,7 +123,7 @@ export default function HotelVideoPage() {
             <WhatsAppLink>Ask for a date</WhatsAppLink>
           </div>
           <div className="mt-12">
-            <Film id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" />
+            <Film film={RAGA_FILMS[0]} />
             <p className="mt-3 text-[15px] text-fg-2">Raga on the Ganges, a resort near Rishikesh. 1 minute 9 seconds.</p>
           </div>
         </section>
@@ -154,7 +161,7 @@ export default function HotelVideoPage() {
             </dl>
           </div>
           <div className="lg:pt-3">
-            <Film id="C_1qnbg2_0w" title="Raga on the Ganges, rooms and gardens" />
+            <Film film={RAGA_FILMS[1]} />
             <p className="mt-3 text-[15px] text-fg-2">A shorter film for the same resort. 45 seconds.</p>
           </div>
         </section>
@@ -195,7 +202,7 @@ export default function HotelVideoPage() {
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">We will tell you which videos are missing from your page. That check is free.</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <WhatsAppLink light>Message us on WhatsApp</WhatsAppLink>
-              <a href="tel:+917453869244" className="text-[17px] font-semibold text-white underline-offset-4 hover:underline">Call +91 74538 69244</a>
+              <a href="tel:+917453869244" className="inline-flex min-h-[44px] items-center text-[17px] font-semibold text-white underline-offset-4 hover:underline">Call +91 74538 69244</a>
             </div>
           </div>
         </section>

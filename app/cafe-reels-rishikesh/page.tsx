@@ -117,7 +117,7 @@ export default function CafeReelsPage() {
               <p className="mt-3 text-[16px] text-white/80">Pay once. No monthly contract.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#ffd84a] px-7 py-4 text-[16px] font-semibold text-[#0d1738]">Check shoot dates</a>
-                <a href="#book" className="text-[17px] font-semibold underline underline-offset-4">Pay online</a>
+                <a href="#book" className="inline-flex min-h-[44px] items-center text-[17px] font-semibold underline underline-offset-4">Pay online</a>
               </div>
             </div>
             <ol className="grid grid-cols-3 gap-3 md:gap-5">
@@ -127,7 +127,7 @@ export default function CafeReelsPage() {
                     {r.art}
                   </svg>
                   <h2 className="mt-4 text-[17px] font-semibold md:text-[20px]" style={HEAD}>{r.title}</h2>
-                  <p className="mt-1 text-[14px] leading-snug text-white/75 md:text-[15px]">{r.text}</p>
+                  <p className="mt-1 text-[16px] leading-snug text-white/75 md:text-[15px]">{r.text}</p>
                 </li>
               ))}
             </ol>
@@ -152,7 +152,7 @@ export default function CafeReelsPage() {
             <p className="mt-5 text-[16px] leading-relaxed">Agree a shoot date with us first, then pay here.</p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 flex w-full justify-center rounded-full bg-white px-6 py-4 text-[16px] font-semibold text-[#0d1738]">Check dates on WhatsApp</a>
             <a href={PAY_URL} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-full justify-center rounded-full border-2 border-white px-6 py-4 text-[16px] font-semibold">Pay {PRICE}</a>
-            <p className="mt-5 text-[14px] leading-relaxed">
+            <p className="mt-5 text-[16px] leading-relaxed">
               Opens Razorpay&apos;s secure page: UPI, cards and net banking. See the{" "}
               <Link href="/refund-policy" className="font-semibold underline underline-offset-2">Cancellation and Refund Policy</Link>.
             </p>
@@ -163,7 +163,7 @@ export default function CafeReelsPage() {
           <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.5fr]">
             <div>
               <h2 className="text-[32px] font-semibold leading-[1.1] tracking-tight md:text-[48px]" style={HEAD}>Before you book</h2>
-              <a href="tel:+917453869244" className="mt-5 inline-block text-[17px] font-semibold text-brand">Call +91 74538 69244</a>
+              <a href="tel:+917453869244" className="mt-3 inline-flex min-h-[44px] items-center text-[17px] font-semibold text-brand">Call +91 74538 69244</a>
             </div>
             <dl className="divide-y divide-line border-y border-line">
               {FAQ.map((f) => (

@@ -91,9 +91,9 @@ export default function PayPage() {
         <Split title="Questions about a payment" text="Send us the invoice number and we will check it.">
           <Questions items={FAQ} />
           <div className="mt-8 text-[17px] leading-relaxed">
-            <a href={PHONE_URL} className="font-semibold text-brand underline-offset-4 hover:underline">{PHONE_INTERNATIONAL}</a>
+            <a href={PHONE_URL} className="inline-flex min-h-[44px] items-center font-semibold text-brand underline-offset-4 hover:underline">{PHONE_INTERNATIONAL}</a>
             <br />
-            <a href={`mailto:${EMAIL}`} className="font-semibold text-brand underline-offset-4 hover:underline">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center font-semibold text-brand underline-offset-4 hover:underline">{EMAIL}</a>
           </div>
           <div className="mt-4 flex flex-wrap gap-x-8">
             <TextLink href="/refund-policy">Refund Policy</TextLink>

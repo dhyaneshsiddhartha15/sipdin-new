@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const DIRECTIONS =
   "https://www.google.com/maps?daddr=First+Floor,+Birla+Farm,+Haripur+Kalan,+Haridwar,+Motichur+Range,+Uttarakhand+249205";
 
-const LINK = "text-[20px] font-semibold underline-offset-4 hover:underline";
+const LINK = "inline-flex min-h-[44px] items-center text-[20px] font-semibold underline-offset-4 hover:underline";
 
 export default function ContactPage() {
   return (
@@ -28,26 +28,26 @@ export default function ContactPage() {
               Tell us about your business
             </h1>
             <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-fg-2">
-              WhatsApp is the quickest way to reach us. If you prefer, fill in the form and we will call you.
+              WhatsApp is the quickest way to reach us. Fill in what you like here, and it opens as a message ready to send.
             </p>
             <dl className="mt-10 border-b border-line">
               <div className="border-t border-line py-5">
                 <dt className="text-[16px] text-fg-2">WhatsApp</dt>
-                <dd className="mt-1">
+                <dd>
                   <a href={whatsappUrl("Namaste Sidpin Digital,")} target="_blank" rel="noopener noreferrer" className={LINK} style={HEAD}>{PHONE_INTERNATIONAL}</a>
                 </dd>
               </div>
               <div className="border-t border-line py-5">
                 <dt className="text-[16px] text-fg-2">Call</dt>
-                <dd className="mt-1"><a href={PHONE_URL} className={LINK} style={HEAD}>{PHONE_INTERNATIONAL}</a></dd>
+                <dd><a href={PHONE_URL} className={LINK} style={HEAD}>{PHONE_INTERNATIONAL}</a></dd>
               </div>
               <div className="border-t border-line py-5">
                 <dt className="text-[16px] text-fg-2">Email</dt>
-                <dd className="mt-1"><a href={`mailto:${EMAIL}`} className={`${LINK} break-all`} style={HEAD}>{EMAIL}</a></dd>
+                <dd><a href={`mailto:${EMAIL}`} className={`${LINK} break-all`} style={HEAD}>{EMAIL}</a></dd>
               </div>
             </dl>
           </div>
-          <ContactForm />
+          <ContactForm canSend={Boolean(process.env.SMTP_USER && process.env.SMTP_PASS)} />
         </section>
 
         <section className="bg-surface-2">

@@ -10,12 +10,14 @@ export function generateStaticParams() {
   return getAllServices().map((service) => ({ slug: service.slug }));
 }
 
-/** Search titles that name the area we serve. Other services use their page heading. */
+/** One main Google search per page. Volumes were checked on 28 December 2026. Other services use their page heading. */
 const SEARCH_TITLES: Record<string, string> = {
   "video-production": "Video Production in Haridwar & Rishikesh",
-  "web-development": "Website Design & Development in Haridwar",
-  "social-media-management": "Social Media Management in Haridwar",
-  ppc: "Google & Meta Ads in Haridwar",
+  "web-development": "Website Development Company, Dehradun and Haridwar",
+  "social-media-management": "Social Media Marketing Packages and Management",
+  "social-media-marketing": "Facebook and Instagram Ads Agency, Uttarakhand",
+  ppc: "Google Ads for Hotels and Local Businesses",
+  seo: "SEO Company in Dehradun, Haridwar and Rishikesh",
 };
 
 export async function generateMetadata({

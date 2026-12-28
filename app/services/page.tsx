@@ -30,6 +30,7 @@ const MARKETING: Row[] = [
 
 const WEBSITES: Row[] = [
   { name: "Business website", what: "Up to 6 pages, with WhatsApp and Google Maps.", price: "From ₹15,000", href: "/services/web-development" },
+  { name: "Hotel website", what: "Rooms, prices and one clear way to book with you. See a sample with your hotel's name.", price: "From ₹15,000", href: "/hotel-website-design" },
   { name: "Online store", what: "Your products, online payment and delivery set up.", price: "From ₹35,000", href: "/services/ecommerce-development" },
   { name: "Websites for Dubai and Qatar", what: "In English, or in English and Arabic, priced in dirhams.", price: "From AED 2,499", href: "/dubai-qatar-website-development" },
   { name: "Sidpin CRM", what: "Our own app for enquiries, bookings, bills and follow-ups.", price: "Free plan, then from ₹999 a month", href: CRM_URL },

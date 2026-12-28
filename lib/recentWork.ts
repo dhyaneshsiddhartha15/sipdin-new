@@ -214,7 +214,7 @@ const RECENT_WORK: RecentWork[] = [
     youtubeUploadsId: "UUfOvNAZqsw3vMDVVrARhD4Q",
     youtubeUrl: "https://youtube.com/@ragarishikesh",
     films: RAGA_FILMS,
-    posters: ["/poster/raga-rishkes.jpeg"],
+    posters: ["/poster/raga-rishkes.webp"],
   },
 ];
 

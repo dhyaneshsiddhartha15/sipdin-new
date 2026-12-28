@@ -123,9 +123,12 @@ export function Points({ items, numbered = false }: { items: Point[]; numbered?:
 
 export type Question = { q: string; a: string };
 
+/** Questions that open on a tap. The same words go to search engines, so keep one block on a page. */
 export function Questions({ items }: { items: Question[] }) {
+  const data = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <div className="border-b border-line">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
       {items.map((f) => (
         <details key={f.q} className="group border-t border-line">
           <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[19px] font-semibold leading-snug [&::-webkit-details-marker]:hidden" style={HEAD}>

@@ -10,6 +10,8 @@ export type ServiceExtra = {
   text?: string;
   price?: string;
   work?: { href: string; image: string; name: string };
+  /** Pages that go deeper into one part of this service. */
+  more?: { href: string; name: string }[];
 };
 
 const RAGA = { href: "/case-studies", image: "/film/raga-valley.webp", name: "Raga on the Ganges, resort film" };
@@ -28,6 +30,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     text: "We design and build websites for shops, institutes, hotels and service companies. They open fast on a phone, answer the questions customers ask, and make it simple to call, book or message you.",
     price: "From ₹15,000 in India and AED 2,499 in Dubai and Qatar",
     work: DOHA,
+    more: [{ href: "/website-development-cost-in-india", name: "Work out your website price" }, { href: "/hotel-website-design", name: "Websites for hotels" }],
   },
   "ecommerce-development": {
     title: "Online stores people can trust",
@@ -47,6 +50,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
   "social-media-management": {
     title: "Your social media, planned and posted every month",
     text: "We plan the month, film or design what is needed, write the captions, post on time and answer simple questions. You see the full plan and approve it first.",
+    price: "₹49,999 a month with one shoot day, 8 reels, 4 photo posts, ads and Sidpin CRM. Smaller plans are quoted after a call",
   },
   "social-media-marketing": {
     title: "Facebook and Instagram ads that bring enquiries",
@@ -79,8 +83,14 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     text: "Design that looks like one brand everywhere, on the phone, on paper and on the shop wall.",
     work: YOGI_POSTER,
   },
-  "ai-development": { work: SOLBIT },
-  "ai-chatbot": { work: SOLBIT },
-  "ai-saas": { work: SOLBIT },
+  "marketing-automation": {
+    title: "Follow-up that happens on time, by itself",
+    text: "Most sales are lost quietly, because nobody wrote back. We set up reminders and messages that go out on time and stop as soon as the customer replies.",
+  },
+  "ai-chatbot": {
+    title: "A chat assistant that answers when you cannot",
+    text: "It replies on WhatsApp or your website from a list of facts you approve, takes the details and hands over to you.",
+    work: SOLBIT,
+  },
 };
 

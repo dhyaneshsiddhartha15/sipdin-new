@@ -31,11 +31,14 @@ const DATA = {
   sameAs: ["https://www.instagram.com/sidpindigital/"],
 };
 
+/** The name Google shows above the page address. */
+const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Sidpin Digital", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#organization` } };
+
 export default function OrganizationJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(DATA).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([DATA, WEBSITE]).replace(/</g, "\\u003c") }}
     />
   );
 }

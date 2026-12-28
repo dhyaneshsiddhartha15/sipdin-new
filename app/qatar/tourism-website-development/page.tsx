@@ -10,7 +10,7 @@ import { EMAIL, whatsappUrl } from "@/lib/site";
 const WHATSAPP_URL = whatsappUrl("Hello Sidpin Digital, I run a tourism or transport business in Qatar and would like a free website check.");
 
 export const metadata: Metadata = {
-  title: "Tourism Website Development in Qatar | Tour & Safari Booking Websites | Sidpin Digital",
+  title: "Tourism Website Development in Qatar | Sidpin Digital",
   description:
     "Booking websites for tour operators, desert safari, transport and DMC companies in Doha and across Qatar. Built by Sidpin Digital, the team behind the Dohabus platform.",
   alternates: { canonical: "/qatar/tourism-website-development" },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Tourism Website Development in Qatar | Sidpin Digital",
     description:
       "Mobile-first booking websites for Qatar tour operators, desert safari and transport companies. See our Dohabus project.",
-    images: ["/case-study/Doha-bus/1.jpg"],
+    images: ["/case-study/Doha-bus/1.webp"],
   },
 };
 

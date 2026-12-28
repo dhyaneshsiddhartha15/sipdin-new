@@ -16,7 +16,7 @@ const CASE_STUDY = {
   title: "Rudradharma – Building a Transparent Spiritual E-Commerce Brand",
   description: "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and META campaigns hitting 10–12× ROAS.",
   accent: "#E08A34",
-  logo: "/logos/15.png",
+  logo: "/logos/15.webp",
 
   // Project Information
   industry: "E-Commerce / Spiritual Wellness",
@@ -188,7 +188,7 @@ function HeroSection() {
               titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="inline-block rounded-full border border-[#E08A34]/30 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E08A34]">
+            <span className="inline-block rounded-full border border-[#E08A34]/30 px-4 py-2 text-[14px] font-semibold uppercase tracking-[0.25em] text-[#E08A34]">
               {CASE_STUDY.tag}
             </span>
             <h1 className="mt-6 text-[32px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A] md:text-[48px] lg:text-[56px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -205,7 +205,7 @@ function HeroSection() {
                   <div className="text-[28px] font-bold leading-none text-[#E08A34]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-[12px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <div className="mt-1 text-[14px] font-medium uppercase tracking-wider text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
                     {stat.label}
                   </div>
                 </div>
@@ -222,7 +222,7 @@ function HeroSection() {
             }`}
           >
             <img
-              src="/case-study/rudradharma-6.png"
+              src="/case-study/rudradharma-6.webp"
               alt="Rudradharma Spiritual E-Commerce"
               className="h-full w-full object-cover"
               style={{ minHeight: "400px" }}
@@ -247,7 +247,7 @@ function LogoSection() {
         }`}
       >
         <img
-          src="/case-study/rudradharma.png"
+          src="/case-study/rudradharma.webp"
           alt="Rudradharma"
           className="mx-auto h-auto w-full max-w-[1100px] object-contain pb-16"
         />
@@ -274,7 +274,7 @@ function ProjectInfoSection() {
               key={item.label}
               className="rounded-2xl border border-[#E08A34]/10 bg-white p-6 transition-all duration-300 hover:shadow-lg hover:shadow-[#E08A34]/5"
             >
-              <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
+              <div className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#888888]" style={{ fontFamily: "Inter, sans-serif" }}>
                 {item.label}
               </div>
               <div className="mt-3 text-[15px] font-medium leading-snug text-[#1A1A1A]" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -377,7 +377,7 @@ function GallerySection() {
   return (
     <div data-gallery-section>
       <FixedImagePanel
-        src="/case-study/rudradharma-layout.png"
+        src="/case-study/rudradharma-layout.webp"
         alt="Rudradharma Layout"
         aspectRatio={1366 / 1079}
         grayscaleUntilHover
@@ -548,7 +548,7 @@ function QuoteSection() {
             <div className="text-[18px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
               {CASE_STUDY.quote.name}
             </div>
-            <div className="mt-1 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E08A34]" style={{ fontFamily: "Inter, sans-serif" }}>
+            <div className="mt-1 text-[14px] font-semibold uppercase tracking-[0.2em] text-[#E08A34]" style={{ fontFamily: "Inter, sans-serif" }}>
               {CASE_STUDY.quote.role}
             </div>
           </figcaption>
@@ -597,7 +597,7 @@ function BrandIdentitySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E08A34]" style={{ fontFamily: "Inter, sans-serif" }}>
+          <span className="inline-block text-[14px] font-semibold uppercase tracking-[0.3em] text-[#E08A34]" style={{ fontFamily: "Inter, sans-serif" }}>
             Brand Identity
           </span>
           <h2 className="mt-6 text-[36px] md:text-[48px] font-bold leading-[1.1] tracking-tight text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -623,7 +623,7 @@ function BrandIdentitySection() {
                 paletteVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Color Palette
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -644,8 +644,8 @@ function BrandIdentitySection() {
                     />
                     {/* Color info */}
                     <div>
-                      <div className="text-[12px] font-medium text-[#1A1A1A]">{color.name}</div>
-                      <div className="text-[11px] text-[#888888] font-mono">{color.hex}</div>
+                      <div className="text-[14px] font-medium text-[#1A1A1A]">{color.name}</div>
+                      <div className="text-[14px] text-[#888888] font-mono">{color.hex}</div>
                     </div>
                   </div>
                 ))}
@@ -659,7 +659,7 @@ function BrandIdentitySection() {
                 typographyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Typography
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -671,7 +671,7 @@ function BrandIdentitySection() {
                 <div className="space-y-6">
                   {/* Primary typeface */}
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-2">Primary Typeface</div>
                     <div className="text-[24px] text-[#1A1A1A] leading-relaxed" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                       Aa Bb Cc Dd
                     </div>
@@ -685,7 +685,7 @@ function BrandIdentitySection() {
 
                   {/* Typography hierarchy */}
                   <div className="pt-6 border-t border-[#F5F5F5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-3">Typography Hierarchy</div>
                     <div className="space-y-3">
                       <div className="text-[32px] font-bold text-[#1A1A1A]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         Heading
@@ -714,7 +714,7 @@ function BrandIdentitySection() {
                 logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 Logo & Brand Mark
               </h3>
               <p className="text-[14px] text-[#666666] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -724,7 +724,7 @@ function BrandIdentitySection() {
               {/* Logo display */}
               <div className="bg-white rounded-xl p-8 border border-[#E5E5E5] flex items-center justify-center min-h-[200px]">
                 <img
-                  src="/logos/15.png"
+                  src="/logos/15.webp"
                   alt="Rudradharma Logo"
                   className="h-24 w-auto object-contain"
                 />
@@ -735,7 +735,7 @@ function BrandIdentitySection() {
             <div className={`transition-all duration-1000 delay-500 ${
               logoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#1A1A1A] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
                 UI Elements & Accents
               </h3>
 
@@ -743,21 +743,21 @@ function BrandIdentitySection() {
               <div className="space-y-4">
                 {/* Buttons */}
                 <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                  <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
+                  <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Button Style</div>
                   <div className="flex flex-wrap gap-3">
-                    <button className="px-6 py-3 bg-[#E08A34] text-white text-[14px] font-semibold rounded-lg hover:bg-[#c47828] transition-colors">
+                    <span className="inline-block px-6 py-3 bg-[#E08A34] text-white text-[14px] font-semibold rounded-lg">
                       Primary Action
-                    </button>
-                    <button className="px-6 py-3 bg-white text-[#E08A34] text-[14px] font-semibold rounded-lg border-2 border-[#E08A34] hover:bg-[#E08A34] hover:text-white transition-colors">
+                    </span>
+                    <span className="inline-block px-6 py-3 bg-white text-[#E08A34] text-[14px] font-semibold rounded-lg border-2 border-[#E08A34]">
                       Secondary
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Iconography & Borders */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Iconography</div>
                     <div className="flex gap-4">
                       <div className="w-10 h-10 rounded-full bg-[#E08A34]/10 flex items-center justify-center">
                         <svg className="w-5 h-5 text-[#E08A34]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -770,16 +770,16 @@ function BrandIdentitySection() {
                         </svg>
                       </div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Minimal line icons with orange accents</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Minimal line icons with orange accents</div>
                   </div>
 
                   <div className="bg-white rounded-xl p-6 border border-[#E5E5E5]">
-                    <div className="text-[11px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
+                    <div className="text-[14px] uppercase tracking-[0.15em] text-[#888888] mb-4">Borders & Shapes</div>
                     <div className="space-y-2">
                       <div className="h-8 rounded-lg border-2 border-[#E08A34]/20"></div>
                       <div className="h-8 rounded-full border-2 border-[#E08A34]/30"></div>
                     </div>
-                    <div className="text-[12px] text-[#666666] mt-3">Soft rounded corners with warm borders</div>
+                    <div className="text-[14px] text-[#666666] mt-3">Soft rounded corners with warm borders</div>
                   </div>
                 </div>
               </div>
@@ -798,7 +798,7 @@ function BrandIdentitySection() {
 
 // === APP SCREENS FOR THE SHOWCASE GALLERY ===
 const RUDRADHARMA_SCREENS = [
-  '/case-study/1.png',
+  '/case-study/1.webp',
   '/case-study/2.png',
   '/case-study/3.png',
   '/case-study/4.png',
@@ -872,7 +872,7 @@ function RudradharmaAppGallerySection() {
             headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E08A34] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
+          <h3 className="text-[14px] font-semibold uppercase tracking-[0.2em] text-[#E08A34] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
             Product Gallery
           </h3>
           <p className="text-[14px] text-[#666666] mb-12 max-w-2xl mx-auto" style={{ fontFamily: "Inter, sans-serif" }}>

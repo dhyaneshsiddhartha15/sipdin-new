@@ -13,6 +13,8 @@ const PAGES = [
   "/services",
   "/case-studies",
   "/pricing",
+  "/website-development-cost-in-india",
+  "/hotel-website-design",
   "/contact",
   "/sidpin-ai",
   "/digital-marketing-haridwar",

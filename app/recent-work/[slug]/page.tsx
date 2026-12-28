@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import RecentWorkDetail from "@/components/recent-work/RecentWorkDetail";
 import { getAllRecentWork, getRecentWorkBySlug } from "@/lib/recentWork";
 
@@ -28,6 +29,7 @@ export default async function RecentWorkPage({ params }: { params: Promise<{ slu
   return (
     <>
       <Navbar />
+      <BreadcrumbJsonLd trail={[["Our work", "/case-studies"], [work.brand, `/recent-work/${slug}`]]} />
       <RecentWorkDetail work={work} />
       <Footer />
     </>

@@ -14,7 +14,7 @@ const PAGE: Industry = {
     title: "What we do for you",
     text: "Choose one part or the whole journey, from the first search to the day your guest arrives.",
     rows: [
-      { name: "Website", what: "Rooms or tours, dates and prices, with enquiry or online booking.", href: "/services/web-development" },
+      { name: "Website", what: "Rooms or tours, dates and prices, with enquiry or online booking.", href: "/hotel-website-design" },
       { name: "Films and photos", what: "The arrival, the room, the food and the view, shot by our own team.", href: "/hotel-video-production-rishikesh" },
       { name: "Google Maps and search", what: "Your listing, photos and reviews in order, so nearby travellers find you.", href: "/services/seo" },
       { name: "Meta and Google ads", what: "Shown in the cities and countries your guests travel from.", href: "/services/social-media-marketing" },

@@ -15,7 +15,7 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
       </div>
       <div className="p-6 md:p-8">
         <span
-          className="inline-block rounded bg-surface-2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-fg-2"
+          className="inline-block rounded bg-surface-2 px-2.5 py-1 text-[14px] font-semibold uppercase tracking-[0.2em] text-fg-2"
           style={{ fontFamily: "Geist, sans-serif" }}
         >
           {study.tag}

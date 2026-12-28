@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import Films from "@/components/site/Films";
 import type { Film } from "@/lib/films";
@@ -29,6 +30,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
     <>
       <Navbar />
       <ServiceJsonLd name={page.title} description={page.description} path={page.path} areas={["Rishikesh", "Uttarakhand", "India", "United Arab Emirates", "Qatar"]} />
+      <BreadcrumbJsonLd trail={[[page.title, page.path]]} />
       <main className="bg-bg text-fg" style={BODY}>
         <section className="relative isolate overflow-hidden bg-[#0d1738] text-white">
           <picture>

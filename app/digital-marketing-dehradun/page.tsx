@@ -7,8 +7,8 @@ const PLACE: Place = {
   city: "Dehradun",
   path: "/digital-marketing-dehradun",
   description:
-    "Websites, online stores, ads and films for shops, institutes and brands in Dehradun. See our work for Camera Market Dehradun and RITM. Websites from ₹15,000.",
-  title: "Websites, ads and films for Dehradun businesses",
+    "Digital marketing, websites and films for shops, institutes and brands in Dehradun. See our work for Camera Market Dehradun and RITM. Websites from ₹15,000.",
+  title: "Digital marketing and websites for Dehradun businesses",
   text: "For shops, institutes, clinics and brands that want more than an Instagram page. We have built an online store for a Dehradun camera shop and a website for a Dehradun hotel management institute.",
   services: {
     title: "What Dehradun businesses ask us for",
@@ -39,7 +39,7 @@ const PLACE: Place = {
 };
 
 export const metadata: Metadata = {
-  title: "Website Development and Digital Marketing in Dehradun | Sidpin Digital",
+  title: "Digital Marketing Company in Dehradun | Sidpin Digital",
   description: PLACE.description,
   alternates: { canonical: PLACE.path },
 };
