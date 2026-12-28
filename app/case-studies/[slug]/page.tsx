@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CaseStudyDetail, { PAPER_BG } from "@/components/case-studies/CaseStudyDetail";
 import RudradharmaCaseStudy from "@/components/case-studies/RudradharmaCaseStudy";
 import DohabusCaseStudy from "@/components/case-studies/DohabusCaseStudy";
 import RITMCaseStudy from "@/components/case-studies/RITMCaseStudy";
@@ -10,7 +9,7 @@ import CameraMarketCaseStudy from "@/components/case-studies/CameraMarketCaseStu
 import WafeeqCaseStudy from "@/components/case-studies/WafeeqCaseStudy";
 import SolbitCaseStudy from "@/components/case-studies/SolbitCaseStudy";
 import PremiumCaseStudy from "@/components/case-studies/PremiumCaseStudy";
-import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
+import { Rows, Split } from "@/components/site/Parts";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/caseStudies";
 
 export function generateStaticParams() {
@@ -37,12 +36,12 @@ export default async function CaseStudyPage({
   const study = getCaseStudyBySlug(slug);
   if (!study) notFound();
 
-  const more = getAllCaseStudies().filter((s) => s.slug !== slug);
+  const more = getAllCaseStudies().filter((s) => s.slug !== slug).slice(0, 4);
 
   return (
     <>
       <Navbar />
-      <main>
+      <main className="bg-bg text-fg">
         {/* Rudradharma, Dohabus, RITM, and Camera Market use custom layouts with Brand Identity sections, others use premium layout */}
         {slug === "rudradharma-spiritual-ecommerce" ? (
           <RudradharmaCaseStudy />
@@ -60,21 +59,10 @@ export default async function CaseStudyPage({
           <PremiumCaseStudy study={study} />
         )}
 
-        {/* More case studies */}
         {more.length > 0 && (
-          <section style={PAPER_BG}>
-            <div className="mx-auto max-w-[1500px] px-[24px] pb-28 md:px-[40px]">
-              {/* Light text: this strip sits on the dark do.jpg artwork. */}
-              <h2 className="mb-8 text-[28px] font-semibold text-white md:text-[36px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                More Case Studies
-              </h2>
-              <div className="grid gap-8 md:grid-cols-2">
-                {more.map((s) => (
-                  <CaseStudyCard key={s.slug} study={s} />
-                ))}
-              </div>
-            </div>
-          </section>
+          <Split title="More work" text="Other websites and stores we have built.">
+            <Rows rows={more.map((m) => ({ name: m.product, what: m.tag, href: `/case-studies/${m.slug}` }))} />
+          </Split>
         )}
       </main>
       <Footer />

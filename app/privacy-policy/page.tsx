@@ -16,7 +16,6 @@ export default function PrivacyPolicyPage() {
     <>
       <Navbar />
       <PolicyPage
-        eyebrow="Legal"
         title="Privacy Policy"
         effective={PRIVACY_EFFECTIVE}
         intro={PRIVACY_INTRO}

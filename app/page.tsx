@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import HomePage from "@/components/home/HomePage";
+import FilmHomePage from "@/components/home/FilmHomePage";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function Page() {
-  return <HomePage />;
+  return <FilmHomePage />;
 }

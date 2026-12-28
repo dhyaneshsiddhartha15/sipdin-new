@@ -7,7 +7,7 @@ import type { PolicySection } from "@/components/policy/PolicyPage";
 export const TERMS_EFFECTIVE = "Effective December 9, 2026";
 
 export const TERMS_INTRO =
-  "These Terms of Service (\"Terms\") apply when you use sidpin.digital, contact us, or buy any service from SidPin Digital (\"SidPin\", \"we\", \"us\"), a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688), at 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India.";
+  "These Terms of Service (\"Terms\") apply when you use sidpin.digital, contact us, or buy any service from Sidpin Digital (\"Sidpin\", \"we\", \"us\"), a micro enterprise registered with the Ministry of MSME, Government of India (Udyam Registration No. UDYAM-UK-05-0104688), at 1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India.";
 
 export const TERMS_SECTIONS: PolicySection[] = [
   {
@@ -21,15 +21,15 @@ export const TERMS_SECTIONS: PolicySection[] = [
     id: "our-services",
     title: "Our services",
     body: [
-      { type: "p", text: "SidPin provides creative production (videography, cinematography, brand films, reels, photography and post-production), digital marketing (social media management, content strategy, SEO and performance marketing), website and technology solutions (business websites, e-commerce, web applications, CRM and automation) and branding and design." },
-      { type: "p", text: "The exact work for each project is set out in a written proposal approved by both you and SidPin. If anything in a proposal is different from these Terms, the proposal applies for that project." },
+      { type: "p", text: "Sidpin provides creative production (videography, cinematography, brand films, reels, photography and post-production), digital marketing (social media management, content strategy, SEO and performance marketing), website and technology solutions (business websites, e-commerce, web applications, CRM and automation) and branding and design." },
+      { type: "p", text: "The exact work for each project is set out in a written proposal approved by both you and Sidpin. If anything in a proposal is different from these Terms, the proposal applies for that project." },
     ],
   },
   {
     id: "enquiries-and-our-ai-assistant",
     title: "Enquiries and our AI assistant",
     body: [
-      { type: "p", text: "We use an AI assistant to reply to enquiries on WhatsApp. The assistant gives general information only. Prices, timelines and scope are binding only when they are in a written proposal approved by SidPin. You can ask to talk to a member of our team at any time." },
+      { type: "p", text: "We use an AI assistant to reply to enquiries on WhatsApp. The assistant gives general information only. Prices, timelines and scope are binding only when they are in a written proposal approved by Sidpin. You can ask to talk to a member of our team at any time." },
     ],
   },
   {
@@ -93,8 +93,8 @@ export const TERMS_SECTIONS: PolicySection[] = [
     body: [
       { type: "ul", items: [
         "When you have paid in full, you own the final deliverables listed in the proposal.",
-        "Until full payment, all work remains SidPin's property and may not be used.",
-        "SidPin keeps ownership of its own tools, templates, code libraries, methods and unused raw footage, unless the proposal says otherwise. You receive the right to use any of these that are part of your final deliverables.",
+        "Until full payment, all work remains Sidpin's property and may not be used.",
+        "Sidpin keeps ownership of its own tools, templates, code libraries, methods and unused raw footage, unless the proposal says otherwise. You receive the right to use any of these that are part of your final deliverables.",
         "We show your work in our portfolio or case studies only with your permission.",
       ] },
     ],
@@ -136,7 +136,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
     id: "limitation-of-liability",
     title: "Limitation of liability",
     body: [
-      { type: "p", text: "To the extent permitted by law, SidPin's total liability for any claim related to a project is limited to the amount you paid for that project. We are not liable for indirect losses, such as loss of profit or business, or for problems caused by third-party platforms and services." },
+      { type: "p", text: "To the extent permitted by law, Sidpin's total liability for any claim related to a project is limited to the amount you paid for that project. We are not liable for indirect losses, such as loss of profit or business, or for problems caused by third-party platforms and services." },
     ],
   },
   {

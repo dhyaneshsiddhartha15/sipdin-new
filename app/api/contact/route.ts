@@ -88,10 +88,10 @@ export async function POST(req: Request) {
     });
 
     const mailOptions = {
-      from: `"SIDPIN Website" <${SMTP_USER}>`, // Gmail requires the authenticated user as the sender
+      from: `"Sidpin Digital Website" <${SMTP_USER}>`, // Gmail requires the authenticated user as the sender
       to: MAIL_TO || SMTP_USER,
       replyTo: replyTo || undefined,
-      subject: `[SIDPIN] ${formType}`,
+      subject: `[Sidpin Digital] ${formType}`,
       text: textBody,
       html: htmlBody,
     };
