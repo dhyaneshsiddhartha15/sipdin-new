@@ -55,9 +55,10 @@ export const RISHIKESH_BUSINESSES: RishikeshBusiness[] = [
       list: [["Anna, March", "Reply today"], ["David, retreat", "Booked"], ["Meera, 100-hour", "Fees sent"]],
     },
     proof: {
-      name: "Hith Yoga and Panchbhoot Yog",
-      what: "Two yoga brands whose social media we have worked on.",
+      name: "Yog Adhyayan, Hith Yoga and Panchbhoot Yog",
+      what: "A yoga school and two yoga brands we have worked with.",
       logos: [
+        { src: "/logos/wall/vacation.webp", alt: "Yog Adhyayan Yoga School logo" },
         { src: "/work/hith-yoga.jpg", alt: "Hith Yoga logo" },
         { src: "/work/panchbhoot-yog.jpg", alt: "Panchbhoot Yog logo" },
       ],

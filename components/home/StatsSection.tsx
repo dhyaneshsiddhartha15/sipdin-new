@@ -1,8 +1,9 @@
 import { Award, Building2, Rocket, Star } from "lucide-react";
+import { REVIEW_COUNT } from "@/lib/reviews";
 
-/** Use only numbers we can prove. Update the review count from the Google Business Profile. */
+/** Use only numbers we can prove. The review count is in lib/reviews.ts. */
 const stats = [
-  { icon: Star, value: "40", label: "Google reviews, rated 5.0" },
+  { icon: Star, value: String(REVIEW_COUNT), label: "Google reviews, rated 5.0" },
   { icon: Rocket, value: "50+", label: "Projects delivered" },
   { icon: Award, value: "3+", label: "Years of excellence" },
   { icon: Building2, value: "25+", label: "Industries served" },

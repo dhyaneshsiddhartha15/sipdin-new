@@ -21,7 +21,7 @@ export default function ServiceTestimonialWall() {
           label="Testimonial"
           title="See What"
           accent="Clients Say"
-          intro="Real feedback from businesses we've helped grow. From higher-quality leads to increased revenue, our clients' results speak for themselves."
+          intro="Short parts of public Google reviews. You can read each one in full on Google."
         />
       </div>
 

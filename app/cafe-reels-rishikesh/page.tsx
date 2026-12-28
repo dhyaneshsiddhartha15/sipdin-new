@@ -143,7 +143,7 @@ export default function CafeReelsPage() {
               ))}
             </ul>
             <p className="mt-6 text-[16px] leading-relaxed text-fg-2">
-              Sidpin Digital is a video and marketing company at Haripur Kalan, between Haridwar and Rishikesh. We are rated 5.0 from 40 Google reviews (December 2026).
+              Sidpin Digital is a video and marketing company at Haripur Kalan, between Haridwar and Rishikesh. We are rated 5.0 from 39 Google reviews (December 2026).
             </p>
           </div>
           <div className="h-fit rounded-[32px] bg-[#4169e1] p-8 text-white md:p-10">

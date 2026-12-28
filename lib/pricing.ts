@@ -310,29 +310,6 @@ export const PERKS: string[] = [
   "Free consultation before project",
 ];
 
-export type Testimonial = { quote: string; name: string; role: string };
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "Sidpin took our 70-year Rudraksha legacy online with complete authenticity. Our sales and customer trust have never been stronger.",
-    name: "Avish Bansal",
-    role: "Rudradharma",
-  },
-  {
-    quote:
-      "On a lean budget they delivered a website that competes with global hospitality brands. Prospective students notice the difference.",
-    name: "Shubham Rayal",
-    role: "Raboche Institute of Technology & Management",
-  },
-  {
-    quote:
-      "Our brand finally looks as strong as our training. Enquiries went up the moment the new site went live.",
-    name: "Ankit Rawat",
-    role: "AG Fitness",
-  },
-];
-
 export type Included = { title: string; body: string; icon: string };
 
 export const INCLUDED: Included[] = [

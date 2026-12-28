@@ -4,12 +4,14 @@
  * compare). Per-service copy stays in `lib/services.ts`.
  */
 
+import { REVIEW_COUNT } from "./reviews";
+
 export type StatItem = { value: string; label: string };
 
 /** Headline numbers shown in the hero row and the hero dashboard mockup. */
 export const SERVICE_STATS: StatItem[] = [
   { value: "50+", label: "projects" },
-  { value: "40", label: "Google reviews" },
+  { value: String(REVIEW_COUNT), label: "Google reviews" },
   { value: "5.0", label: "Google rating" },
 ];
 
