@@ -10,15 +10,13 @@
  * existing /public assets. The original IntegrationHero is left intact.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Boxes,
   Search,
   Palette,
   Bot,
   Database,
-  Sparkles,
-  Megaphone,
   Clapperboard,
   Play,
   Pause,
@@ -102,28 +100,6 @@ const SLIDES: Slide[] = [
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=2000&q=80",
   },
   {
-    key: "branding",
-    eyebrowKey: "hero.design.eyebrow",
-    titleKey: "hero.design.title",
-    subtitleKey: "hero.design.subtitle",
-    ctaKey: "hero.design.cta",
-    href: "/case-studies",
-    tabKey: "hero.design.tab",
-    Icon: Sparkles,
-    image: "/expertise/graphic-design.jpg",
-  },
-  {
-    key: "marketing",
-    eyebrowKey: "hero.seo.eyebrow",
-    titleKey: "hero.seo.title",
-    subtitleKey: "hero.seo.subtitle",
-    ctaKey: "hero.seo.cta",
-    href: "/services",
-    tabKey: "hero.seo.tab",
-    Icon: Megaphone,
-    image: "/expertise/seo.jpg",
-  },
-  {
     key: "video",
     eyebrowKey: "hero.video.eyebrow",
     titleKey: "hero.video.title",
@@ -146,24 +122,22 @@ export default function AdobeStyleHero() {
   const next = () => setActive((i) => (i + 1) % SLIDES.length);
   const slide = SLIDES[active];
 
-  // Keep the active tab visible when the tab row overflows (tablet widths).
-  // Scroll ONLY the row's horizontal overflow — scrollIntoView here would also
-  // yank the window back to the hero every time the slide auto-advances.
-  const tabRowRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Load a background only when its slide is on screen or comes next.
+  const [loaded, setLoaded] = useState<number[]>([0]);
   useEffect(() => {
-    const row = tabRowRef.current;
-    const tab = tabRefs.current[active];
-    if (!row || !tab) return;
-    const pad = 16;
-    const left = tab.offsetLeft;
-    const right = left + tab.offsetWidth;
-    if (left - pad < row.scrollLeft) {
-      row.scrollTo({ left: Math.max(0, left - pad), behavior: "smooth" });
-    } else if (right + pad > row.scrollLeft + row.clientWidth) {
-      row.scrollTo({ left: right - row.clientWidth + pad, behavior: "smooth" });
-    }
+    const timer = window.setTimeout(() => {
+      const upcoming = (active + 1) % SLIDES.length;
+      setLoaded((l) => [...new Set([...l, active, upcoming])]);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [active]);
+
+  // Visitors who asked their device for less motion get still slides.
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setPlaying(false), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <section
@@ -195,7 +169,7 @@ export default function AdobeStyleHero() {
           style={{ opacity: i === active ? 1 : 0 }}
           aria-hidden={i !== active}
         >
-          {s.video && i === active ? (
+          {!loaded.includes(i) && i !== active ? null : s.video && i === active ? (
             <video
               className="h-full w-full object-cover"
               autoPlay
@@ -213,40 +187,41 @@ export default function AdobeStyleHero() {
         </div>
       ))}
 
-      {/* Legibility overlays */}
+      {/* Legibility overlays. A phone has no empty side for the words, so the picture is darker there. */}
+      <div className="absolute inset-0 bg-[#05070d]/60 lg:hidden" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
       {/* Content */}
       <div
-        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-6 md:px-20"
-        style={{ minHeight: "100svh", paddingTop: "clamp(120px, 16vh, 200px)", paddingBottom: "40px" }}
+        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col px-6 pb-8 pt-[108px] md:px-20 md:pt-[clamp(120px,16vh,200px)]"
       >
         {/* Headline (left) + integration grid (right) */}
-        <div className="flex flex-1 items-center gap-10">
+        <div className="flex flex-1 items-start gap-10 lg:items-center">
           <div key={slide.key} className="hero-content max-w-[720px] flex-1">
             <span
-              className="mb-5 block text-[11px] font-semibold uppercase tracking-[0.35em] text-white/80"
+              className="mb-3 block text-[14px] font-semibold uppercase tracking-[0.14em] text-white/85"
               style={{ fontFamily: "Geist, sans-serif" }}
             >
               {t(slide.eyebrowKey)}
             </span>
-            <h1 className="font-semibold leading-[1.08] tracking-tight text-white" style={{ fontSize: "clamp(38px, 5.2vw, 68px)" }}>
+            {/* On phones the text keeps the same height on every slide, so the buttons below never jump. */}
+            <h1 className="min-h-[3.3em] text-[clamp(28px,8.9vw,44px)] font-semibold leading-[1.1] tracking-tight text-white md:min-h-0 md:text-[clamp(44px,5.2vw,68px)] md:leading-[1.08]">
               {t(slide.titleKey)}
             </h1>
             <p
-              className="mt-6 max-w-[560px] text-white/85"
-              style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(15px, 1.3vw, 19px)", lineHeight: 1.7 }}
+              className="mt-3 min-h-[4.5em] max-w-[560px] text-[clamp(16px,1.3vw,19px)] leading-[1.5] text-white/90 max-[359px]:min-h-[6em] md:mt-6 md:min-h-0 md:leading-[1.7]"
+              style={{ fontFamily: "Inter, sans-serif" }}
             >
               {t(slide.subtitleKey)}
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4 md:mt-9">
               <a
                 href={slide.href}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-black transition-transform duration-300 hover:scale-[1.04] hover:bg-white/90"
+                className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-black transition-transform duration-300 hover:scale-[1.04] hover:bg-white/90"
               >
                 {t(slide.ctaKey)}
-                <ArrowRight size={18} strokeWidth={2.5} />
+                <ArrowRight size={18} strokeWidth={2.5} className="rtl:rotate-180" aria-hidden />
               </a>
             </div>
           </div>
@@ -259,12 +234,10 @@ export default function AdobeStyleHero() {
           )}
         </div>
 
-        {/* Bottom tab carousel — pb clears the absolute stats bar on lg+;
-            below lg stats flow in normal document order, so padding is tighter */}
-        <div className="pt-8 pb-6 lg:pt-12 lg:pb-24">
+        {/* Service picker: a grid on phones and tablets so nothing is cut off, one row on wide screens */}
+        <div className="relative pb-8 pt-6 md:pt-8 lg:pt-12">
           <div
-            ref={tabRowRef}
-            className="flex items-stretch gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-2.5 xl:flex xl:items-stretch"
           >
             {SLIDES.map((s, i) => {
               const isActive = i === active;
@@ -272,59 +245,48 @@ export default function AdobeStyleHero() {
               return (
                 <button
                   key={s.key}
-                  ref={(el) => { tabRefs.current[i] = el; }}
                   type="button"
-                  onClick={() => setActive(i)}
+                  onClick={() => { setActive(i); setPlaying(false); }}
                   aria-current={isActive ? "true" : undefined}
                   className={[
-                    "group relative flex min-w-[150px] flex-1 flex-col justify-between overflow-hidden rounded-xl border px-4 pt-3.5 pb-3 text-left backdrop-blur-md transition-colors",
+                    "relative flex min-h-[48px] cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl border px-3.5 py-1.5 text-start rtl:gap-2 rtl:px-3 md:rtl:px-4 transition-colors duration-200 md:min-h-[56px] md:px-4 xl:min-h-[64px] xl:flex-1",
                     isActive
-                      ? "border-white/70 bg-white text-black shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
-                      : "border-white/15 bg-white/10 text-white/80 hover:bg-white/20",
+                      ? "border-white bg-white text-black"
+                      : "border-white/20 bg-[#1b202c]/90 text-white/90 hover:bg-[#2a3040]",
                   ].join(" ")}
                 >
-                  <span className="flex items-center gap-2">
-                    <TabIcon size={18} strokeWidth={2} className={isActive ? "text-[#4169e1]" : "text-white/70"} />
-                    <span className="text-[13px] font-semibold" style={{ fontFamily: "Geist, sans-serif" }}>
-                      {t(s.tabKey)}
-                    </span>
+                  <TabIcon size={18} strokeWidth={2} className={`shrink-0 ${isActive ? "text-[#4169e1]" : "text-white/75"}`} aria-hidden />
+                  <span className="text-[14px] font-semibold leading-tight rtl:text-[13px] md:text-[15px] md:rtl:text-[15px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+                    {t(s.tabKey)}
                   </span>
 
-                  {/* Progress underline (drives auto-advance on the active tab) */}
-                  <span className="mt-3 block h-[3px] w-full overflow-hidden rounded-full bg-black/10">
-                    {isActive && (
-                      <span
-                        key={active}
-                        onAnimationEnd={next}
-                        className="block h-full rounded-full bg-[#4169e1]"
-                        style={{
-                          width: 0,
-                          animation: `heroProgress ${SLIDE_MS}ms linear forwards`,
-                          animationPlayState: playing ? "running" : "paused",
-                        }}
-                      />
-                    )}
-                  </span>
+                  {/* Progress line: moves to the next service when it is full. A tap stops it. */}
+                  {isActive && (
+                    <span
+                      key={active}
+                      onAnimationEnd={next}
+                      className="absolute bottom-0 start-0 h-[3px] bg-[#4169e1]"
+                      style={playing ? { width: 0, animation: `heroProgress ${SLIDE_MS}ms linear forwards` } : { width: "100%" }}
+                      aria-hidden
+                    />
+                  )}
                 </button>
               );
             })}
 
-            {/* Play / pause */}
+            {/* Play / pause. On phones it sits on the left, so the right corner stays free for WhatsApp. */}
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause" : "Play"}
-              className="ml-1 grid h-11 w-11 shrink-0 place-items-center self-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+              aria-label={playing ? "Stop changing services" : "Show services one by one"}
+              className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center self-center rounded-full border border-white/25 bg-[#1b202c]/90 text-white transition-colors duration-200 hover:bg-[#2a3040] rtl:col-start-2 rtl:justify-self-end md:rtl:col-start-3 xl:ms-1"
             >
               {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
             </button>
           </div>
         </div>
 
-        {/* Stats Section — flows below tabs below lg, compact overlay bar on lg+ */}
-        <div className="relative z-20 mb-2 lg:absolute lg:bottom-0 lg:left-0 lg:right-0 lg:mb-6">
-          <StatsSection />
-        </div>
+        <StatsSection />
       </div>
     </section>
   );

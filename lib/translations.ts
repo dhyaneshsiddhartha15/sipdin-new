@@ -143,7 +143,7 @@ export const translations = {
 
     "hero.crm.eyebrow": "CRM & Sales",
     "hero.crm.title": "Turn every lead into a lasting customer.",
-    "hero.crm.subtitle": "Track leads, manage pipelines, and nurture relationships — a single CRM that keeps your sales team organized and your customers coming back.",
+    "hero.crm.subtitle": "Track leads, manage pipelines and nurture relationships in one CRM that keeps your sales team organized.",
     "hero.crm.cta": "Explore CRM",
     "hero.crm.tab": "CRM",
 

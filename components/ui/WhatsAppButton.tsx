@@ -19,7 +19,7 @@ export default function WhatsAppButton() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-[95] flex flex-col items-end gap-4">
+    <div className="fixed bottom-5 right-5 z-[95] sm:bottom-6 sm:right-6 flex flex-col items-end gap-4">
       {/* Chat panel */}
       {open && (
         <div className="wa-panel-in w-[330px] max-w-[calc(100vw-48px)] rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.4)] bg-white dark:bg-[#0F1626] border border-black/5 dark:border-[#243049]">
@@ -60,7 +60,7 @@ export default function WhatsAppButton() {
             </span>
             <span className="flex flex-col">
               <span className="font-['Hanken_Grotesk'] text-[17px] font-bold text-[#111111] dark:text-[#EEF2FB]">
-                SIDPIN Business Head
+                Sidpin Digital
               </span>
               <span className="font-['Inter'] text-[13px] text-[#666] dark:text-[#AAB4C9]">
                 Sales &amp; Support
@@ -76,36 +76,22 @@ export default function WhatsAppButton() {
         </div>
       )}
 
-      {/* Pill button */}
+      {/* Round button; the words show only on large screens, where they cover nothing */}
       <button
         type="button"
         suppressHydrationWarning
         onClick={() => setOpen((o) => !o)}
         aria-label="Chat with Sidpin Digital on WhatsApp"
         aria-expanded={open}
-        className="group relative flex items-center gap-3 rounded-full bg-[#25D366] pl-4 pr-6 py-3.5 cursor-pointer shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
+        className="relative flex h-14 w-14 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#25D366] [@media(min-width:1440px)_and_(min-height:780px)]:w-auto [@media(min-width:1440px)_and_(min-height:780px)]:pl-4 [@media(min-width:1440px)_and_(min-height:780px)]:pr-6 shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
       >
-        <span className="absolute inset-0 rounded-full bg-[#25D366] wa-pulse -z-10" />
-        <WaIcon size={24} />
-        <span className="font-['Inter'] text-[15px] font-semibold text-white whitespace-nowrap">
+        <WaIcon size={26} />
+        <span dir="ltr" className="font-['Inter'] hidden whitespace-nowrap text-[15px] font-semibold text-white [@media(min-width:1440px)_and_(min-height:780px)]:block">
           Hi, how can I help?
         </span>
       </button>
 
       <style>{`
-        .wa-pulse {
-          animation: waPulse 2.2s ease-out infinite;
-        }
-        @keyframes waPulse {
-          0% {
-            transform: scale(1);
-            opacity: 0.55;
-          }
-          70%, 100% {
-            transform: scale(1.35);
-            opacity: 0;
-          }
-        }
         .wa-panel-in {
           animation: waPanelIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
           transform-origin: bottom right;

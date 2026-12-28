@@ -1,172 +1,26 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import {
-  Rocket,
-  Award,
-  Building2,
-  Star,
-} from "lucide-react";
+import { Award, Building2, Rocket, Star } from "lucide-react";
 
 /** Use only numbers we can prove. Update the review count from the Google Business Profile. */
 const stats = [
-  {
-    icon: Star,
-    color: "#22C55E",
-    value: 40,
-    suffix: "",
-    label: "Google Reviews, Rated 5.0",
-    description: "From our Google Business Profile, December 2026",
-  },
-  {
-    icon: Rocket,
-    color: "#6E8CFF",
-    value: 50,
-    suffix: "+",
-    label: "Projects Delivered",
-    description: "Across digital marketing, web development, and creative design",
-  },
-  {
-    icon: Award,
-    color: "#A78BFA",
-    value: 3,
-    suffix: "+",
-    label: "Years of Excellence",
-    description: "Building digital products and marketing systems that work",
-  },
-  {
-    icon: Building2,
-    color: "#EC4899",
-    value: 25,
-    suffix: "+",
-    label: "Industries Served",
-    description: "From hospitality to education, healthcare to retail",
-  },
+  { icon: Star, value: "40", label: "Google reviews, rated 5.0" },
+  { icon: Rocket, value: "50+", label: "Projects delivered" },
+  { icon: Award, value: "3+", label: "Years of excellence" },
+  { icon: Building2, value: "25+", label: "Industries served" },
 ];
 
-/* Counts 0 -> value when scrolled into view */
-function CountUp({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    let raf = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const duration = 1400;
-        let start: number | null = null;
-        const tick = (t: number) => {
-          if (start === null) start = t;
-          const p = Math.min(1, (t - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setDisplay(Math.round(value * eased));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
-  return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
-  );
-}
-
-/* Compact animated icon with drawing effect */
-function AnimatedIcon({
-  Icon,
-  color,
-  delay,
-}: {
-  Icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>;
-  color: string;
-  delay: number;
-}) {
-  return (
-    <span className="relative block w-10 h-10 shrink-0" aria-hidden="true">
-      <Icon size={40} strokeWidth={1.2} className="absolute inset-0 text-[#C3CFE8]" />
-      <span
-        className="stat-draw absolute inset-0 block"
-        style={{ "--stat-delay": `${delay}ms` } as React.CSSProperties}
-      >
-        <Icon size={40} strokeWidth={1.3} style={{ color }} />
-      </span>
-    </span>
-  );
-}
-
+/** Four quiet facts under the hero. On large screens the right side stays free for the WhatsApp button. */
 export default function StatsSection() {
   return (
-    <section className="bg-transparent py-3 px-6 md:px-12">
-      <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-0">
-        {stats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className="flex items-center gap-3 px-2 py-2 lg:relative lg:px-3"
-          >
-            {/* Vertical divider on desktop only (not after last item) */}
-            {i < stats.length - 1 && (
-              <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 h-8 w-px bg-[#D1DCE8]" />
-            )}
-
-            {/* Icon */}
-            <AnimatedIcon Icon={stat.icon} color={stat.color} delay={i * 600} />
-
-            {/* Content */}
-            <div className="min-w-0">
-              <div className="font-['Hanken_Grotesk'] text-xl font-bold leading-none" style={{ color: stat.color }}>
-                <CountUp value={stat.value} suffix={stat.suffix} />
-              </div>
-              <div className="font-['Hanken_Grotesk'] text-sm font-semibold text-white/90 leading-tight mt-1">
-                {stat.label}
-              </div>
-            </div>
+    <dl className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-white/15 pt-6 font-['Hanken_Grotesk'] lg:grid-cols-4 lg:gap-x-8 lg:border-0 min-[1440px]:pr-[200px] lg:pt-0 min-[1800px]:pr-0">
+      {stats.map(({ icon: Icon, value, label }) => (
+        <div key={label} className="flex items-start gap-3">
+          <Icon size={24} strokeWidth={1.75} className="mt-0.5 shrink-0 text-[#8FA8FF]" aria-hidden />
+          <div className="flex min-w-0 flex-col-reverse">
+            <dt className="mt-1 text-[15px] leading-snug text-white/85">{label}</dt>
+            <dd className="text-[24px] font-semibold leading-none text-white">{value}</dd>
           </div>
-        ))}
-      </div>
-
-      <style>{`
-        .stat-draw svg,
-        .stat-draw svg * {
-          stroke-dasharray: 90;
-          stroke-dashoffset: 90;
-        }
-        .stat-draw svg * {
-          animation: statDraw 4.5s linear infinite;
-          animation-delay: var(--stat-delay, 0ms);
-        }
-        @keyframes statDraw {
-          0% {
-            stroke-dashoffset: 90;
-          }
-          50% {
-            stroke-dashoffset: 0;
-          }
-          100% {
-            stroke-dashoffset: -90;
-          }
-        }
-        .line-clamp-2 {
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
-    </section>
+        </div>
+      ))}
+    </dl>
   );
 }
