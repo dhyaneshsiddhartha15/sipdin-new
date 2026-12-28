@@ -8,9 +8,9 @@ import WebsiteCompare from "@/components/pricing/WebsiteCompare";
 import { CRM_URL, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Prices for Films, Ads and Websites | Sidpin Digital",
+  title: "Website, Ads and Film Prices | Sidpin Digital",
   description:
-    "What Sidpin Digital charges: hotel films from ₹18,000, Cafe Reel Pack ₹6,999, ads managed for ₹18,000 a month, websites from ₹15,000 in India and AED 2,499 in Dubai and Qatar.",
+    "What Sidpin Digital charges: websites from ₹15,000 in India and AED 2,499 in Dubai and Qatar, online stores from ₹35,000, ads managed for ₹18,000 a month, films from ₹18,000.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -50,14 +50,6 @@ export default function PricingPage() {
           text="The prices we can put on a page are here. For anything else you get a fixed quote in writing before work begins."
         />
 
-        <Split tint title="Films" text="One-time prices for shoots in Haridwar, Rishikesh and Dehradun.">
-          <Rows rows={FILMS} />
-        </Split>
-
-        <Split title="Every month" text="Services that need steady work to be useful.">
-          <Rows rows={MONTHLY} />
-        </Split>
-
         <section id="websites" className="scroll-mt-28 bg-surface-2">
           <div className={`${WRAP} py-16 md:py-24`}>
             <h2 className={H2} style={HEAD}>Websites</h2>
@@ -75,6 +67,14 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
+
+        <Split title="Every month" text="Services that need steady work to be useful.">
+          <Rows rows={MONTHLY} />
+        </Split>
+
+        <Split tint title="Films" text="One-time prices for shoots in Haridwar, Rishikesh and Dehradun.">
+          <Rows rows={FILMS} />
+        </Split>
 
         <Split title="How you pay" text="Clear steps, so there are no surprises on either side.">
           <Points items={PAYING} numbered />

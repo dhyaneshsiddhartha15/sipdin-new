@@ -20,8 +20,8 @@ const FOUNDERS = [
 const QUESTIONS = [
   { title: "Who are you?", text: "What you do, how you do it, and what your best customers say about you." },
   { title: "What do you want to happen?", text: "More bookings, more calls, better guests, or a new place that nobody knows yet." },
-  { title: "Who should see it?", text: "A family from Delhi and a yoga student from Germany need two different films." },
-  { title: "What happens after they find you?", text: "If nobody answers the phone or the website is slow, a good film is wasted. We look at that too." },
+  { title: "Who should see it?", text: "A family from Delhi and a yoga student from Germany need two different pages, ads and films." },
+  { title: "What happens after they find you?", text: "If nobody answers the phone or the website is slow, good marketing is wasted. We look at that too." },
 ];
 
 export default function AboutPage() {

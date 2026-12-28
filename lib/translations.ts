@@ -15,6 +15,8 @@ export const translations = {
     "nav.services": "Services",
     "nav.caseStudies": "Case Studies",
     "nav.pricing": "Pricing",
+    "nav.websites": "Websites",
+    "nav.films": "Films",
     "nav.hotelFilms": "Hotel films",
     "nav.cafeReels": "Cafe reels",
     "nav.work": "Work",
@@ -22,6 +24,13 @@ export const translations = {
     "nav.whatsapp": "WhatsApp us",
 
     // Homepage first screen
+    "live.title": "Type your name. See your website.",
+    "live.subtitle": "This is a quick sample. We design the real one for you, then bring people to it.",
+    "live.name": "Your business name",
+    "live.kind": "Type of business",
+    "live.cta": "Build mine",
+    "live.work": "See websites we built",
+
     "home.title": "Films that make people want to visit",
     "home.subtitle": "Sidpin Digital makes films, reels and ads for hotels, yoga schools, cafes and travel businesses in Uttarakhand.",
     "home.cta": "Get a free video check",
@@ -167,6 +176,8 @@ export const translations = {
     "nav.services": "الخدمات",
     "nav.caseStudies": "دراسات الحالة",
     "nav.pricing": "التسعير",
+    "nav.websites": "المواقع",
+    "nav.films": "الأفلام",
     "nav.hotelFilms": "أفلام الفنادق",
     "nav.cafeReels": "ريلز المقاهي",
     "nav.work": "أعمالنا",
@@ -174,6 +185,13 @@ export const translations = {
     "nav.whatsapp": "راسلنا على واتساب",
 
     // Homepage first screen
+    "live.title": "اكتب اسم نشاطك وشاهد موقعك",
+    "live.subtitle": "هذا نموذج سريع. نصمم لك الموقع الحقيقي، ثم نجلب إليه الزوار.",
+    "live.name": "اسم نشاطك التجاري",
+    "live.kind": "نوع النشاط",
+    "live.cta": "ابنوا موقعي",
+    "live.work": "شاهد مواقع بنيناها",
+
     "home.title": "أفلام تجعل الناس يرغبون في زيارتك",
     "home.subtitle": "تصنع Sidpin Digital الأفلام والريلز والإعلانات للفنادق ومدارس اليوغا والمقاهي وشركات السفر في أوتاراخند.",
     "home.cta": "اطلب مراجعة مجانية لفيديوهاتك",

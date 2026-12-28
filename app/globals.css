@@ -654,3 +654,8 @@ a {
 .animate-gallery-scroll:hover {
   animation-play-state: paused;
 }
+
+/* English blocks inside an Arabic page keep arrows pointing the English way. */
+[dir="rtl"] [dir="ltr"] .rtl\:rotate-180 {
+  rotate: none;
+}

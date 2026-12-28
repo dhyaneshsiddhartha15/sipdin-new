@@ -39,9 +39,9 @@ const dancingScript = Dancing_Script({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Video, Marketing & Websites in Haridwar | Sidpin Digital",
+  title: "Websites, Ads and CRM | Sidpin Digital, Haridwar",
   description:
-    "Creative studio near Haridwar and Rishikesh. Brand films and reels, Google and Meta ads, social media and websites that bring enquiries.",
+    "Websites and online stores, Google and Meta ads, Sidpin CRM and films for growing businesses. Near Haridwar and Rishikesh.",
   openGraph: { siteName: "Sidpin Digital", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
   verification: {

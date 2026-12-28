@@ -19,12 +19,12 @@ export type MegaMenuColumn = {
  */
 export const servicesMenuColumns: MegaMenuColumn[] = [
   {
-    name: "Films",
+    name: "Websites and CRM",
     items: [
-      { name: "Hotel films", description: "Hotels, homestays and retreats", href: "/hotel-video-production-rishikesh", icon: BedDouble },
-      { name: "Cafe Reel Pack", description: "3 reels for ₹6,999", href: "/cafe-reels-rishikesh", icon: Coffee },
-      { name: "Brand and product films", description: "Shoots for any business", href: "/services/video-production", icon: Clapperboard },
-      { name: "Video editing", description: "Your footage, finished", href: "/services/video-editing", icon: Film },
+      { name: "Business website", description: "From ₹15,000", href: "/services/web-development", icon: Globe },
+      { name: "Online store", description: "Shopify and custom stores", href: "/services/ecommerce-development", icon: ShoppingBag },
+      { name: "Dubai and Qatar", description: "Websites priced in dirhams", href: "/dubai-qatar-website-development", icon: Languages },
+      { name: "Sidpin CRM", description: "Enquiries, bookings and bills", href: "https://sidpin.com", icon: UsersRound },
     ],
   },
   {
@@ -37,12 +37,12 @@ export const servicesMenuColumns: MegaMenuColumn[] = [
     ],
   },
   {
-    name: "Websites and CRM",
+    name: "Films",
     items: [
-      { name: "Business website", description: "From ₹15,000", href: "/services/web-development", icon: Globe },
-      { name: "Online store", description: "Shopify and custom stores", href: "/services/ecommerce-development", icon: ShoppingBag },
-      { name: "Dubai and Qatar", description: "Websites priced in dirhams", href: "/dubai-qatar-website-development", icon: Languages },
-      { name: "Sidpin CRM", description: "Enquiries, bookings and bills", href: "https://sidpin.com", icon: UsersRound },
+      { name: "Hotel films", description: "Hotels, homestays and retreats", href: "/hotel-video-production-rishikesh", icon: BedDouble },
+      { name: "Cafe Reel Pack", description: "3 reels for ₹6,999", href: "/cafe-reels-rishikesh", icon: Coffee },
+      { name: "Brand and product films", description: "Shoots for any business", href: "/services/video-production", icon: Clapperboard },
+      { name: "Video editing", description: "Your footage, finished", href: "/services/video-editing", icon: Film },
     ],
   },
 ];

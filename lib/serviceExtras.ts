@@ -3,6 +3,8 @@
  * and one piece of real work. A service without a published price says so. Never guess one.
  */
 
+import { APP_PRICE, CUSTOM_CRM_PRICE } from "./websitePrices";
+
 export type ServiceExtra = {
   title?: string;
   text?: string;
@@ -31,13 +33,13 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     price: "From ₹35,000 in India and AED 4,999 in Dubai and Qatar",
     work: RUDRA,
   },
-  "app-development": { title: "Mobile apps for Android and iPhone", work: WAFEEQ },
+  "app-development": { title: "Mobile apps for Android and iPhone", price: `From ${APP_PRICE.india} in India and ${APP_PRICE.gulf} in Dubai and Qatar`, work: WAFEEQ },
   "ui-ux-design": { title: "Design for apps and websites", work: WAFEEQ },
   "software-development": { title: "Software made for the way you work", work: SOLBIT },
   "crm-solutions": {
     title: "A CRM so no enquiry is forgotten",
     text: "Most businesses can start with Sidpin CRM, our own app for enquiries, bookings, bills and follow-ups. If you need something it does not do, we build it for you.",
-    price: "Sidpin CRM has a free plan, then from ₹999 a month",
+    price: `Sidpin CRM is free to start, then from ₹999 a month. A custom CRM starts at ${CUSTOM_CRM_PRICE.india}`,
     work: SOLBIT,
   },
   "social-media-management": {

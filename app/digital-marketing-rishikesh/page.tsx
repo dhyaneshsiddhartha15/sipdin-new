@@ -8,13 +8,14 @@ const PLACE: Place = {
   city: "Rishikesh",
   path: "/digital-marketing-rishikesh",
   description:
-    "Films, reels, social media and ads for hotels, yoga schools, cafes and rafting companies in Rishikesh and Tapovan. Hotel films from ₹18,000, Cafe Reel Pack ₹6,999.",
-  title: "Films and digital marketing in Rishikesh",
-  text: "For hotels, yoga schools, cafes and adventure companies in Rishikesh, Tapovan and along the Ganga. We film your place, put it in front of the right travellers and make it easy for them to book.",
+    "Websites, ads, reels and films for hotels, yoga schools, cafes and rafting companies in Rishikesh and Tapovan. Websites from ₹15,000, hotel films from ₹18,000.",
+  title: "Websites, ads and films for Rishikesh businesses",
+  text: "For hotels, yoga schools, cafes and adventure companies in Rishikesh, Tapovan and along the Ganga. We build your website, bring the right travellers to it, and film your place so they want to come.",
   services: {
     title: "What Rishikesh businesses ask us for",
-    text: "People choose Rishikesh with their eyes. So here we begin with the film.",
+    text: "Travellers choose Rishikesh with their eyes, then look for a way to reach you. So the website and the film work together.",
     rows: [
+      { name: "Business website", what: "Rooms, courses or trips, with WhatsApp and Google Maps.", price: "From ₹15,000", href: "/services/web-development" },
       { name: "Hotel and retreat films", what: "One main film, reels and photos, shot around your guests.", price: "From ₹18,000", href: "/hotel-video-production-rishikesh" },
       { name: "Cafe Reel Pack", what: "One visit of up to 2 hours, 3 reels with captions.", price: "₹6,999", href: "/cafe-reels-rishikesh" },
       { name: "Social media for yoga schools", what: "Teachers, classes and daily life, planned and posted for the whole month.", price: "Quote after a call", href: "/services/social-media-management" },
@@ -40,7 +41,7 @@ const PLACE: Place = {
 };
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency in Rishikesh, Films and Reels | Sidpin Digital",
+  title: "Website Design and Digital Marketing in Rishikesh | Sidpin Digital",
   description: PLACE.description,
   alternates: { canonical: PLACE.path },
 };

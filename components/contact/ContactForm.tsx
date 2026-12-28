@@ -4,7 +4,7 @@ import { useState } from "react";
 import { sendForm } from "@/lib/sendForm";
 import { whatsappUrl } from "@/lib/site";
 
-const NEEDS = ["Film or reels", "Social media", "Ads", "Google and Maps", "Website", "Online store", "Something else"];
+const NEEDS = ["Website", "Online store", "Ads", "Google and Maps", "Social media", "Film or reels", "CRM", "Something else"];
 
 const FIELD =
   "mt-2 min-h-[54px] w-full rounded-2xl border border-line bg-bg px-4 text-[17px] text-fg outline-none transition-colors duration-200 hover:border-fg/40 focus-visible:border-[#4169e1] focus-visible:ring-2 focus-visible:ring-[#4169e1]/30";

@@ -18,10 +18,10 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navLinks = useMemo<{ nameKey: TranslationKey; href: string }[]>(() => [
-    { nameKey: "nav.hotelFilms", href: "/hotel-video-production-rishikesh" },
-    { nameKey: "nav.cafeReels", href: "/cafe-reels-rishikesh" },
-    { nameKey: "nav.work", href: "/case-studies" },
+    { nameKey: "nav.websites", href: "/services/web-development" },
     { nameKey: "nav.services", href: "/services" },
+    { nameKey: "nav.work", href: "/case-studies" },
+    { nameKey: "nav.films", href: "/hotel-video-production-rishikesh" },
     { nameKey: "nav.pricing", href: "/pricing" },
     { nameKey: "nav.about", href: "/about" },
   ], []);
@@ -64,7 +64,7 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/services"
-                  ? pathname.startsWith("/services")
+                  ? pathname.startsWith("/services") && pathname !== "/services/web-development"
                   : pathname === link.href;
               const isServices = link.href === "/services";
               return (

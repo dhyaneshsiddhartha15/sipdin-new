@@ -3,12 +3,12 @@ import { EMAIL, GOOGLE_REVIEWS_URL, UDYAM_NUMBER, UDYAM_PORTAL } from "@/lib/sit
 
 const COLUMNS = [
   {
-    title: "Films",
+    title: "Websites and CRM",
     links: [
-      { name: "Hotel films", href: "/hotel-video-production-rishikesh" },
-      { name: "Cafe Reel Pack", href: "/cafe-reels-rishikesh" },
-      { name: "Brand and product films", href: "/services/video-production" },
-      { name: "Video editing", href: "/services/video-editing" },
+      { name: "Business website", href: "/services/web-development" },
+      { name: "Online store", href: "/services/ecommerce-development" },
+      { name: "AI and automation", href: "/sidpin-ai" },
+      { name: "Sidpin CRM", href: "https://sidpin.com" },
     ],
   },
   {
@@ -21,12 +21,12 @@ const COLUMNS = [
     ],
   },
   {
-    title: "Websites and CRM",
+    title: "Films",
     links: [
-      { name: "Business website", href: "/services/web-development" },
-      { name: "Online store", href: "/services/ecommerce-development" },
-      { name: "AI and automation", href: "/sidpin-ai" },
-      { name: "Sidpin CRM", href: "https://sidpin.com" },
+      { name: "Hotel films", href: "/hotel-video-production-rishikesh" },
+      { name: "Cafe Reel Pack", href: "/cafe-reels-rishikesh" },
+      { name: "Brand and product films", href: "/services/video-production" },
+      { name: "Video editing", href: "/services/video-editing" },
     ],
   },
   {

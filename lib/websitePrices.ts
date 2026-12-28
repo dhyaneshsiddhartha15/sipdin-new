@@ -56,3 +56,7 @@ export const WEBSITE_PLANS: WebsitePlan[] = [
 ];
 
 export const STORE_PRICE: Record<Market, string> = { india: "₹35,000", gulf: "AED 4,999" };
+
+/** One starting price each, used on every page. The old pages showed three different ones. */
+export const APP_PRICE: Record<Market, string> = { india: "₹2,00,000", gulf: "AED 16,999" };
+export const CUSTOM_CRM_PRICE: Record<Market, string> = { india: "₹2,50,000", gulf: "AED 34,999" };

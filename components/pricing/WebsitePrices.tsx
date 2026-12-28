@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { HEAD } from "@/components/site/Parts";
-import { STORE_PRICE, WEBSITE_PLANS, type Market } from "@/lib/websitePrices";
+import { APP_PRICE, CUSTOM_CRM_PRICE, STORE_PRICE, WEBSITE_PLANS, type Market } from "@/lib/websitePrices";
 
 const GULF_ZONES = ["Asia/Dubai", "Asia/Qatar", "Asia/Riyadh", "Asia/Kuwait", "Asia/Bahrain", "Asia/Muscat"];
 const never = () => () => {};
@@ -56,7 +56,7 @@ export default function WebsitePrices({ only }: { only?: Market }) {
       </div>
 
       <p className="mt-7 max-w-[64ch] text-[16px] leading-relaxed text-fg-2">
-        One-time prices. Online stores start at <span className="font-semibold text-fg">{STORE_PRICE[market]}</span>. Apps and custom software are quoted after a call.
+        One-time prices. Online stores start at <span className="font-semibold text-fg">{STORE_PRICE[market]}</span>, mobile apps at <span className="font-semibold text-fg">{APP_PRICE[market]}</span> and a CRM built only for you at <span className="font-semibold text-fg">{CUSTOM_CRM_PRICE[market]}</span>.
         {market === "gulf" && " For Qatar we can write the quote in Qatari riyals."}
       </p>
     </div>

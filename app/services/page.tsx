@@ -3,12 +3,12 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { BODY, CallToAction, MainButton, PageHead, Points, Rows, Split, TextLink, type Row } from "@/components/site/Parts";
-import { CRM_URL, VIDEO_CHECK_URL, whatsappUrl } from "@/lib/site";
+import { CRM_URL, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Films, Marketing and Websites | Services | Sidpin Digital",
+  title: "Websites, Ads, CRM and Films | Services | Sidpin Digital",
   description:
-    "Hotel films, reels, social media, Meta and Google ads, SEO, websites and online stores for businesses in Haridwar, Rishikesh, Dehradun, Dubai and Qatar, with prices.",
+    "Websites and online stores, Meta and Google ads, SEO, Sidpin CRM and films for businesses in Haridwar, Rishikesh, Dehradun, Dubai and Qatar, with prices.",
   alternates: { canonical: "/services" },
 };
 
@@ -58,19 +58,13 @@ export default function ServicesPage() {
       <Navbar />
       <main className="bg-bg text-fg" style={BODY}>
         <PageHead
-          title="Start with a film. Add the rest when you need it."
-          text="Most clients come to us for a film or reels. Then they need people to see it, and a website that turns interest into a booking. Choose one thing or all three."
+          title="Start with a website. Grow from there."
+          text="A website gives people a place to trust you. Ads bring them there, Sidpin CRM makes sure nobody is forgotten, and our films make it look like nobody else's. Choose one thing or all of it."
         >
-          <MainButton href={VIDEO_CHECK_URL}>Get a free video check</MainButton>
+          <MainButton href="/">See a sample of your website</MainButton>
           <TextLink href="/pricing">See all prices</TextLink>
         </PageHead>
 
-        <Split tint title="Films" text="Films, reels and photos that show your place or product as it really is, on a good day.">
-          <Rows rows={FILMS} />
-        </Split>
-        <Split title="Marketing" text="So the right people see it, and you know what each enquiry cost you.">
-          <Rows rows={MARKETING} />
-        </Split>
         <Split tint title="Websites and CRM" text="So people can book, buy or message you, and nobody is forgotten.">
           <Rows rows={WEBSITES} />
           <p className="mt-8 text-[16px] leading-relaxed text-fg-2">
@@ -82,6 +76,12 @@ export default function ServicesPage() {
               </span>
             ))}
           </p>
+        </Split>
+        <Split title="Marketing" text="So the right people see it, and you know what each enquiry cost you.">
+          <Rows rows={MARKETING} />
+        </Split>
+        <Split tint title="Films" text="Films, reels and photos that show your place or product as it really is, on a good day.">
+          <Rows rows={FILMS} />
         </Split>
         <Split title="How it works">
           <Points items={STEPS} numbered />

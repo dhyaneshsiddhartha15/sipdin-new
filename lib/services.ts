@@ -45,7 +45,7 @@ export const serviceCategories: ServiceCategory[] = [
         aboutLabel: "Web Development",
         aboutTitle: "A website your local customers can use in seconds",
         aboutText:
-          "Most people searching for a business in Haridwar or Rishikesh are on a phone and want one thing quickly: what you offer, where you are, and how to call or WhatsApp you. We build websites that load fast on mobile data, show that information clearly, and are set up for Google from day one, with proper page titles, a sitemap and a link to your Google Business Profile. Sidpin is also a video and photography studio, so we can shoot your rooms, food, products or team, and your website shows your real business instead of stock photos.",
+          "Most people searching for a business in Haridwar or Rishikesh are on a phone and want one thing quickly: what you offer, where you are, and how to call or WhatsApp you. We build websites that load fast on mobile data, show that information clearly, and are set up for Google from day one, with proper page titles, a sitemap and a link to your Google Business Profile. Sidpin Digital is also a video and photography studio, so we can shoot your rooms, food, products or team, and your website shows your real business instead of stock photos.",
         offeringsTitle: "What We Build",
         offerings: [
           { title: "Business Websites", description: "Who you are, what you do, where you are and how to reach you." },
@@ -62,7 +62,7 @@ export const serviceCategories: ServiceCategory[] = [
           { question: "How long does it take to build a website?", answer: "A standard business website takes 2–4 weeks. Larger websites or custom web applications typically take 6–10 weeks depending on scope and features." },
           { question: "Will my website work on mobile devices?", answer: "Yes. Every website we build is fully responsive and tested across phones, tablets, and desktops to ensure a seamless experience everywhere." },
           { question: "Will my website show up on Google?", answer: "We set up every website so Google can read it properly: page titles and descriptions, a sitemap, fast loading and a link to your Google Business Profile. Nobody can honestly guarantee a ranking; ongoing SEO is a separate service." },
-          { question: "Can you shoot photos and video for the website?", answer: "Yes. Video and photography are our main work, so we can shoot your property, products or team for the site. This is planned and quoted separately, based on what you need." },
+          { question: "Can you shoot photos and video for the website?", answer: "Yes. We started as filmmakers, so we can shoot your property, products or team for the site. This is planned and quoted separately, based on what you need." },
           { question: "Do you provide maintenance after launch?", answer: "Yes. We offer maintenance plans covering updates, backups, security monitoring, and content changes so your website stays fast and secure." },
         ],
       },
