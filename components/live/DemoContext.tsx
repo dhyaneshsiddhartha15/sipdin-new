@@ -38,6 +38,23 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const touched = useRef(false);
   const counted = useRef(false);
 
+  // A link can arrive with the business already filled in: /?type=hotel&name=Ganga+View
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const asked = new URLSearchParams(window.location.search);
+      const type = DEMO_ORDER.find((k) => k === asked.get("type"));
+      const business = asked.get("name")?.trim();
+      if (!type && !business) return;
+      touched.current = true;
+      if (type) {
+        setKindState(type);
+        setShown(DEMO_SITES[type].example.length);
+      }
+      if (business) setTypedState(business.slice(0, 32));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Until the visitor takes over, show one business after another.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
