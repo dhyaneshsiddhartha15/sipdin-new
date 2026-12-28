@@ -2,6 +2,8 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+import Films from "@/components/site/Films";
+import type { Film } from "@/lib/films";
 import OfferBand from "@/components/site/OfferBand";
 import { BODY, CallToAction, H2, HEAD, Points, Questions, Rows, Split, TextLink, WRAP, type Point, type Question, type Row } from "@/components/site/Parts";
 import { START_PROJECT_URL } from "@/lib/offer";
@@ -15,6 +17,8 @@ export type Industry = {
   title: string;
   text: string;
   work: { href: string; image: string; alt: string; name: string; what: string }[];
+  /** Films that play on the page. */
+  films?: Film[];
   services: { title: string; text: string; rows: Row[] };
   advice: { title: string; text: string; items: Point[] };
   questions: Question[];
@@ -59,6 +63,12 @@ export default function IndustryPage({ page }: { page: Industry }) {
               </li>
             ))}
           </ul>
+          {page.films && (
+            <>
+              <h3 className="mt-16 text-[26px] font-semibold leading-tight tracking-[-0.02em] md:mt-24" style={HEAD}>Press play</h3>
+              <Films films={page.films} className="mt-8" />
+            </>
+          )}
         </section>
 
         <Split tint title={page.services.title} text={page.services.text}>

@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Play } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import FilmPlayer from "@/components/home/FilmPlayer";
 import { BODY, CallToAction, H2, HEAD, PageHead, Rows, Split, WRAP, type Row } from "@/components/site/Parts";
+import Films from "@/components/site/Films";
+import { HIMALAYAN_YOGI_FILMS, RAGA_FILMS } from "@/lib/films";
 import { getAllRecentWork } from "@/lib/recentWork";
 import { VIDEO_CHECK_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Work: Films, Social Media and Websites | Sidpin Digital",
   description:
-    "Films for Raga on the Ganges, social media for yoga schools and shops, and websites for Dohabus, Rudradharma, Camera Market Dehradun and more.",
+    "Films for A Himalayan Yogi and Raga on the Ganges, social media for yoga schools and shops, and websites for Dohabus, Rudradharma, Camera Market Dehradun and more.",
   alternates: { canonical: "/case-studies" },
 };
-
-const FILMS = [
-  { id: "5jEn7CBPMf0", image: "/film/raga-valley.webp", alt: "The Ganga running through a valley near Rishikesh", title: "Raga on the Ganges, resort film", note: "1 minute 9 seconds" },
-  { id: "C_1qnbg2_0w", image: "/film/raga-steps.webp", alt: "Three people meditating on stone steps beside the Ganga", title: "Raga on the Ganges, rooms and gardens", note: "45 seconds" },
-];
 
 const SITES = [
   { slug: "rudradharma-spiritual-ecommerce", image: "rudradharma", name: "Rudradharma", what: "Online store for a Rudraksha shop, with product photos and Meta ads" },
@@ -54,21 +49,7 @@ export default function CaseStudiesPage() {
 
         <section className={`${WRAP} pb-16 md:pb-24`} aria-labelledby="films">
           <h2 id="films" className={H2} style={HEAD}>Films</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {FILMS.map((f) => (
-              <FilmPlayer key={f.id} id={f.id} title={f.title} className="group block w-full text-start">
-                <span className="relative block overflow-hidden rounded-[24px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.image} alt={f.alt} width={1280} height={720} className="aspect-video w-full object-cover" />
-                  <span className="absolute bottom-5 start-5 grid h-14 w-14 place-items-center rounded-full bg-white text-[#0b1226] transition-colors duration-200 group-hover:bg-[#eef2ff]">
-                    <Play size={20} fill="currentColor" aria-hidden />
-                  </span>
-                </span>
-                <span className="mt-4 block text-[20px] font-semibold leading-snug" style={HEAD}>{f.title}</span>
-                <span className="mt-0.5 block text-[16px] text-fg-2">{f.note}</span>
-              </FilmPlayer>
-            ))}
-          </div>
+          <Films films={[...HIMALAYAN_YOGI_FILMS, ...RAGA_FILMS]} className="mt-10" />
         </section>
 
         <section className="bg-surface-2" aria-labelledby="websites">

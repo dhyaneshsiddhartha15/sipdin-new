@@ -1,4 +1,4 @@
-import FilmPlayer from "@/components/home/FilmPlayer";
+import Films from "@/components/site/Films";
 import { BODY, CallToAction, HEAD, MainButton, PageHead, Rows, Split, TextLink, WRAP } from "@/components/site/Parts";
 import { getAllRecentWork, type RecentWork } from "@/lib/recentWork";
 import { VIDEO_CHECK_URL } from "@/lib/site";
@@ -6,7 +6,6 @@ import { VIDEO_CHECK_URL } from "@/lib/site";
 /** A social media client: who they are, their real channel, their artwork and their words. */
 export default function RecentWorkDetail({ work }: { work: RecentWork }) {
   const others = getAllRecentWork().filter((w) => w.slug !== work.slug);
-  const isRaga = work.slug === "raga-rishikesh";
 
   return (
     <main className="bg-bg text-fg" style={BODY}>
@@ -29,12 +28,8 @@ export default function RecentWorkDetail({ work }: { work: RecentWork }) {
           ))}
         </dl>
 
-        {isRaga ? (
-          <FilmPlayer id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" className="group mt-12 block w-full text-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/film/raga-valley.webp" alt="The Ganga running through a valley near Rishikesh" width={1280} height={720} className="aspect-video w-full rounded-[28px] object-cover" />
-            <span className="mt-4 block text-[18px] font-semibold transition-colors duration-200 group-hover:text-brand" style={HEAD}>Play the resort film</span>
-          </FilmPlayer>
+        {work.films ? (
+          <Films films={work.films} className="mt-12" />
         ) : work.youtubeUploadsId ? (
           <div className="mt-12 aspect-video overflow-hidden rounded-[28px] bg-black">
             <iframe

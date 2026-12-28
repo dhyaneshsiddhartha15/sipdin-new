@@ -22,7 +22,7 @@ const TITLE = `${H2} md:!text-[72px] md:!leading-[1]`;
 const CLIENTS = [
   { file: "10", name: "Panchbhoot Yatra" },
   { file: "9", name: "Panchbhoot Yog" },
-  { file: "20", name: "Himalayan Yogi" },
+  { file: "20", name: "A Himalayan Yogi" },
   { file: "3", name: "Yes Retreat" },
   { file: "vacation", name: "Yog Adhyayan Yoga School" },
   { file: "25", name: "Mazri Grant Resort" },
@@ -35,10 +35,10 @@ const CLIENTS = [
 ];
 
 const WORK = [
-  { href: "/case-studies/rudradharma-spiritual-ecommerce", image: "rudradharma", name: "Rudradharma", what: "Online store and Meta ads for a rudraksha house from 1953" },
-  { href: "/case-studies/ritm-hospitality-institute-website", image: "ritm", name: "Raboche Institute of Technology & Management", what: "Website for a hospitality institute" },
-  { href: "/case-studies/akhil-bhartiya-shri-shyam-akhada-parishad", image: "shri-shyam", name: "Akhil Bhartiya Shri Shyam Akhada Parishad", what: "Website for a spiritual organisation in Haridwar" },
-  { href: "/case-studies/wafeeq-inclusive-digital-learning", image: "wafeeq", name: "Wafeeq", what: "Learning platform for Deaf and hard-of-hearing learners" },
+  { href: "/recent-work/himalayan-yogi", image: "/film/neelkanth.webp", alt: "A Himalayan Yogi speaking to a group of hikers in a forest", name: "A Himalayan Yogi", what: "Films, reels and posters for a spiritual teacher in Rishikesh" },
+  { href: "/case-studies/rudradharma-spiritual-ecommerce", image: "/work/sites/rudradharma.webp", alt: "Home page of the Rudradharma website", name: "Rudradharma", what: "Online store and Meta ads for a rudraksha house from 1953" },
+  { href: "/case-studies/ritm-hospitality-institute-website", image: "/work/sites/ritm.webp", alt: "Home page of the Raboche Institute of Technology & Management website", name: "Raboche Institute of Technology & Management", what: "Website for a hospitality institute" },
+  { href: "/case-studies/akhil-bhartiya-shri-shyam-akhada-parishad", image: "/work/sites/shri-shyam.webp", alt: "Home page of the Akhil Bhartiya Shri Shyam Akhada Parishad website", name: "Akhil Bhartiya Shri Shyam Akhada Parishad", what: "Website for a spiritual organisation in Haridwar" },
 ];
 
 const PLACES = [
@@ -114,7 +114,7 @@ export default function CompanyHome() {
               </Card>
               <Card n={2} color="#9a4219" title="The campaign" text="Posters, reels and ads made for the people who would really travel to you, in the countries they live in." href="/services/social-media-marketing" link="About our ads">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/home/campaign.webp" alt="Poster we designed for Himalayan Yogi" width={1280} height={795} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-right" />
+                <img src="/home/campaign.webp" alt="Poster we designed for A Himalayan Yogi" width={1280} height={795} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-right" />
               </Card>
               <Card n={3} color="#0d1738" title="The follow-up" text="Every enquiry goes into Sidpin CRM, our own app. Your team sees who to call back today and who arrives tomorrow." href={CRM_URL} link="Open Sidpin CRM">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -136,7 +136,7 @@ export default function CompanyHome() {
                     <Link href={w.href} className="group block">
                       <span className="block overflow-hidden rounded-[24px] border border-line bg-white">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/work/sites/${w.image}.webp`} alt={`Home page of the ${w.name} website`} width={1120} height={630} loading="lazy" className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+                        <img src={w.image} alt={w.alt} width={1120} height={630} loading="lazy" className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
                       </span>
                       <span className="mt-5 block text-[26px] font-semibold leading-tight tracking-[-0.02em] transition-colors duration-200 group-hover:text-brand" style={HEAD}>{w.name}</span>
                       <span className="mt-1 block text-[17px] text-fg-2">{w.what}</span>

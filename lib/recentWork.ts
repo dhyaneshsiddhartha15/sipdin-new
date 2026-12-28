@@ -4,6 +4,8 @@
  * Content is based on real Sidpin client Instagram pages.
  */
 
+import { HIMALAYAN_YOGI_FILMS, RAGA_FILMS, type Film } from "./films";
+
 export type RecentWork = {
   slug: string;
   brand: string;
@@ -25,6 +27,8 @@ export type RecentWork = {
   youtubeUploadsId?: string;
   /** YouTube channel URL (human-facing link). */
   youtubeUrl?: string;
+  /** Films that play on the page, in place of the channel's latest videos. */
+  films?: Film[];
   /** Real poster / creative artwork paths for the "Our Creative Work" gallery. */
   posters?: string[];
 };
@@ -54,6 +58,7 @@ const RECENT_WORK: RecentWork[] = [
     },
     youtubeUploadsId: "UUfOvNAZqsw3vMDVVrARhD4Q",
     youtubeUrl: "https://youtube.com/@ragarishikesh",
+    films: RAGA_FILMS,
     posters: ["/poster/raga-rishkes.jpeg"],
   },
   {
@@ -142,7 +147,7 @@ const RECENT_WORK: RecentWork[] = [
     heroTitle: "From the Himalayas.",
     heroTitleAccent: "To the World.",
     intro:
-      "A personal-brand campaign for a Himalayan yoga teacher — cinematic reels and consistent storytelling around his teaching.",
+      "Films, reels and posters for a spiritual teacher in Rishikesh, made around his talks, his walks and his retreats.",
     productLine: "Authentic Himalayan yoga & meditation.",
     accent: "#68D391",
     gradient: ["#173a2c", "#0b1a13"],
@@ -153,6 +158,7 @@ const RECENT_WORK: RecentWork[] = [
     },
     youtubeUploadsId: "UUVItwzgfjYiKipWtTZWzIrA",
     youtubeUrl: "https://youtube.com/@advaityogbhushan",
+    films: HIMALAYAN_YOGI_FILMS,
     posters: ["/poster/himalay-yogi.jpeg", "/poster/omkara.jpeg"],
   },
 ];
