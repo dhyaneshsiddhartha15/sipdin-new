@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { sendForm } from "@/lib/sendForm";
+import { whatsappUrl } from "@/lib/site";
 
 const NEEDS = ["Film or reels", "Social media", "Ads", "Google and Maps", "Website", "Online store", "Something else"];
 
@@ -12,6 +13,8 @@ const FIELD =
 export default function ContactForm() {
   const [needs, setNeeds] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  /** What the visitor typed, kept so a failed message can still reach us on WhatsApp. */
+  const [backup, setBackup] = useState("");
 
   const toggle = (n: string) => setNeeds((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
 
@@ -21,14 +24,16 @@ export default function ContactForm() {
     const data = new FormData(form);
     const value = (k: string) => String(data.get(k) ?? "").trim();
     setStatus("sending");
-    const res = await sendForm("Website enquiry", {
+    const fields = {
       Name: value("name"),
       "Phone or WhatsApp": value("phone"),
       Email: value("email"),
       "Business and city": value("business"),
       Needs: needs.join(", "),
       Message: value("message"),
-    });
+    };
+    setBackup(Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"));
+    const res = await sendForm("Website enquiry", fields);
     if (res.ok) {
       setStatus("sent");
       setNeeds([]);
@@ -95,7 +100,12 @@ export default function ContactForm() {
       <p role="status" className="mt-4 text-[16px] leading-relaxed">
         {status === "sent" && "Thank you. Your message has reached us and we will call or write to you."}
         {status === "error" && (
-          <span className="text-[#b3261e] dark:text-[#ff9b94]">Sorry, the form could not be sent. Please message us on WhatsApp at 74538 69244.</span>
+          <span className="text-[#b3261e] dark:text-[#ff9b94]">
+            Sorry, the form could not be sent.{" "}
+            <a href={whatsappUrl(backup)} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              Send the same message on WhatsApp
+            </a>
+          </span>
         )}
       </p>
     </form>
