@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Puzzle } from "lucide-react";
 import EnquiryReady from "@/components/contact/EnquiryReady";
 import { buildEnquiry, openChat, type Enquiry } from "@/lib/enquiry";
 
@@ -33,13 +34,7 @@ export default function CustomSolutionForm() {
         aria-hidden="true"
         className="absolute -top-16 -left-10 w-4 h-4 rounded-full bg-[#1D6FF2]"
       />
-      <span
-        aria-hidden="true"
-        className="absolute -top-20 right-2 material-symbols-outlined text-[#1D6FF2] text-[96px] rotate-12 select-none"
-        style={{ fontVariationSettings: "'FILL' 1" }}
-      >
-        extension
-      </span>
+      <Puzzle aria-hidden size={92} fill="currentColor" className="absolute -top-20 right-2 rotate-12 text-[#1D6FF2]" />
       <span
         aria-hidden="true"
         className="absolute top-1/2 -right-8 w-2 h-2 rounded-full bg-[#F0813C]"

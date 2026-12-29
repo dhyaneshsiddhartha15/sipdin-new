@@ -6,6 +6,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
+import FilmPlayer from "./FilmPlayer";
 import { FILMS } from "@/lib/clientWork";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
@@ -20,13 +21,7 @@ export default function Films({ dark = false }: { dark?: boolean }) {
         <article key={film.id}>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
             {playingId === film.id ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0`}
-                title={`Film for ${film.name}`}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
+              <FilmPlayer id={film.id} image={film.image} name={film.name} />
             ) : (
               <button type="button" onClick={() => setPlayingId(film.id)} aria-label={`Play the film for ${film.name}`} className="group absolute inset-0 cursor-pointer">
                 <Image src={film.image} alt={film.alt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

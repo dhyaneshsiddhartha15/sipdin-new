@@ -35,6 +35,10 @@ export default function CookieConsent() {
     try {
       localStorage.setItem(STORAGE_KEY, value);
     } catch {}
+    // "Decline" really switches measuring and advertising cookies off.
+    if (value === "declined") {
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+    }
     setVisible(false);
   };
 
@@ -44,7 +48,7 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="cookie-slide-up fixed bottom-5 left-5 right-[92px] z-[90] rounded-2xl border border-white/10 bg-[#0C1424] px-5 py-3.5 font-['Inter'] text-white shadow-[0_18px_44px_rgba(0,0,0,0.35)] sm:right-auto sm:max-w-[560px]"
+      className="float-note cookie-slide-up fixed bottom-5 left-5 right-[92px] z-[90] rounded-2xl border border-white/10 bg-[#0C1424] px-5 py-3.5 font-['Inter'] text-white shadow-[0_18px_44px_rgba(0,0,0,0.35)] sm:right-auto sm:max-w-[560px]"
     >
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         <p className="text-[15px] leading-snug text-white/85">
