@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllCaseStudies } from "@/lib/caseStudies";
-import { getAllRecentWork } from "@/lib/recentWork";
+import { getAllCaseStudies, workPath } from "@/lib/caseStudies";
 import { getAllServices } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
@@ -29,8 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...PAGES,
     ...getAllServices().map((s) => `/services/${s.slug}`),
-    ...getAllCaseStudies().map((c) => `/case-studies/${c.slug}`),
-    ...getAllRecentWork().map((w) => `/recent-work/${w.slug}`),
+    ...getAllCaseStudies().map(workPath),
   ];
   return paths.map((path) => ({ url: path === "/" ? SITE_URL : `${SITE_URL}${path}` }));
 }
