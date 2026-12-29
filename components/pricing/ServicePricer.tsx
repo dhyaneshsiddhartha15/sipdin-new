@@ -355,8 +355,9 @@ const neverChanges = () => () => {};
 
 const ORDER = ["website", "ecommerce", "app", "crm", "3d-website"];
 
-export default function ServicePricer({ defaultService = "website" }: { defaultService?: string }) {
-  const [serviceKey, setServiceKey] = useState(defaultService);
+/** Give `only` on a service page, where the visitor has already chosen the service. */
+export default function ServicePricer({ defaultService = "website", only }: { defaultService?: string; only?: PricedService }) {
+  const [serviceKey, setServiceKey] = useState<string>(only ?? defaultService);
   const ownRegion = useSyncExternalStore(neverChanges, regionFromClock, () => "india" as RegionKey);
   const [chosenRegion, setChosenRegion] = useState<RegionKey | null>(null);
   const [categoryKey, setCategoryKey] = useState<CategoryKey>("business");
@@ -387,6 +388,7 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
     // The plans are written in English, so they read left to right on the Arabic page too.
     <div className="relative" dir="ltr" lang="en">
       {/* 1. One easy question */}
+      {!only && (
       <div role="group" aria-labelledby="pricer-need">
         <p id="pricer-need" className="text-[17px] font-semibold text-white" style={HEAD}>
           What do you need?
@@ -416,9 +418,10 @@ export default function ServicePricer({ defaultService = "website" }: { defaultS
           })}
         </div>
       </div>
+      )}
 
       {/* 2. Two details that change the price */}
-      <div className="mt-5 grid grid-cols-2 gap-3 md:max-w-[560px]">
+      <div className={`${only ? "" : "mt-5 "}grid grid-cols-2 gap-3 md:max-w-[560px]`}>
         <Dropdown label="Your business" value={categoryKey} onChange={(v) => setCategoryKey(v as CategoryKey)}>
           {CATEGORIES.map((c) => (
             <option key={c.key} value={c.key} className="bg-[#0d0d15] text-white">

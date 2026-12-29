@@ -13,14 +13,6 @@ export function generateStaticParams() {
   return getAllServices().map((service) => ({ slug: service.slug }));
 }
 
-/** Search titles that name the area we serve. Other services use their page heading. */
-const SEARCH_TITLES: Record<string, string> = {
-  "video-production": "Video Production in Haridwar & Rishikesh",
-  "web-development": "Website Development in Haridwar",
-  "social-media-management": "Social Media Management in Haridwar",
-  ppc: "Google & Meta Ads in Haridwar",
-};
-
 export async function generateMetadata({
   params,
 }: {
@@ -30,7 +22,7 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service | Sidpin Digital" };
   return {
-    title: `${SEARCH_TITLES[slug] ?? service.heroTitle} | Sidpin Digital`,
+    title: `${service.search} | Sidpin Digital`,
     description: service.description,
     alternates: { canonical: `/services/${slug}` },
   };

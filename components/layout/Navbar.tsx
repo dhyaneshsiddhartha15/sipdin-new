@@ -99,7 +99,7 @@ export default function Navbar() {
                         <div className="grid grid-cols-3 gap-x-6 gap-y-8">
                           {servicesMenuColumns.map((col) => (
                             <div key={col.name}>
-                              <p className="mb-3 px-2 font-['Inter'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B1226]/40">
+                              <p className="mb-3 px-2 font-['Inter'] text-[15px] font-semibold text-[#4169E1]">
                                 {col.name}
                               </p>
                               <div className="flex flex-col">
@@ -115,10 +115,10 @@ export default function Navbar() {
                                         <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                                       </span>
                                       <span className="min-w-0">
-                                        <span className="block font-['Inter'] text-[13.5px] font-semibold text-[#0B1226]">
+                                        <span className="block font-['Inter'] text-[15px] font-semibold text-[#0B1226]">
                                           {item.name}
                                         </span>
-                                        <span className="block font-['Inter'] text-[11.5px] leading-snug text-[#0B1226]/50">
+                                        <span className="block font-['Inter'] text-[13px] leading-snug text-[#0B1226]/70">
                                           {item.description}
                                         </span>
                                       </span>
@@ -145,14 +145,14 @@ export default function Navbar() {
                                 </span>
                                 <span className="min-w-0">
                                   <span className="flex items-baseline gap-2">
-                                    <span className="font-['Inter'] text-[14px] font-semibold text-[#0B1226]">
+                                    <span className="font-['Inter'] text-[15px] font-semibold text-[#0B1226]">
                                       {promo.title}
                                     </span>
-                                    <span className="font-['Inter'] text-[11px] font-semibold text-[#4169E1]">
+                                    <span className="font-['Inter'] text-[13px] font-semibold text-[#4169E1]">
                                       {promo.audience}
                                     </span>
                                   </span>
-                                  <span className="block font-['Inter'] text-[11.5px] leading-snug text-[#0B1226]/50">
+                                  <span className="block font-['Inter'] text-[13px] leading-snug text-[#0B1226]/70">
                                     {promo.description}
                                   </span>
                                 </span>
@@ -173,10 +173,10 @@ export default function Navbar() {
             <ThemeToggle className="!h-12 !w-12 !border-[#4169E1]/20 !bg-[#4169E1]/10 !text-[#4169E1] hover:!border-[#4169E1]/50 hover:!text-[#4169E1]" />
             <LanguageSwitcher />
             <a
-              href="mailto:hello@sidpin.com"
+              href="/contact"
               className="hidden items-center rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
             >
-              hello@sidpin.com
+              {t("nav.email")}
             </a>
 
             {/* Mobile menu toggle */}
@@ -221,13 +221,13 @@ export default function Navbar() {
                           <a
                             href="/services"
                             onClick={() => setMenuOpen(false)}
-                            className="block rounded-xl px-4 py-3 font-['Inter'] text-[14px] text-[#0B1226]/70 hover:bg-[#4169E1]/10"
+                            className="block rounded-xl px-4 py-3 font-['Inter'] text-[16px] font-semibold text-[#0B1226]/85 hover:bg-[#4169E1]/10"
                           >
                             {t("nav.allServices")}
                           </a>
                           {servicesMenuColumns.map((col) => (
                             <div key={col.name}>
-                              <p className="px-4 pb-1 pt-3 font-['Inter'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B1226]/40">
+                              <p className="px-4 pb-1 pt-3 font-['Inter'] text-[15px] font-semibold text-[#4169E1]">
                                 {col.name}
                               </p>
                               {col.items.map((item) => {
@@ -237,7 +237,7 @@ export default function Navbar() {
                                     key={item.name}
                                     href={item.href}
                                     onClick={() => setMenuOpen(false)}
-                                    className="flex items-center gap-3 rounded-xl px-4 py-2.5 font-['Inter'] text-[14px] text-[#0B1226]/75 hover:bg-[#4169E1]/10"
+                                    className="flex min-h-[46px] items-center gap-3 rounded-xl px-4 font-['Inter'] text-[16px] text-[#0B1226]/85 hover:bg-[#4169E1]/10"
                                   >
                                     <Icon className="h-[16px] w-[16px] shrink-0 text-[#4169E1]" strokeWidth={1.75} />
                                     {item.name}
@@ -269,10 +269,10 @@ export default function Navbar() {
                 );
               })}
               <a
-                href="mailto:hello@sidpin.com"
+                href="/contact"
                 className="mt-4 rounded-full bg-[#4169E1] px-6 py-3.5 text-center font-['Inter'] text-[15px] font-medium text-white"
               >
-                hello@sidpin.com
+                {t("nav.email")}
               </a>
             </div>
           </div>
