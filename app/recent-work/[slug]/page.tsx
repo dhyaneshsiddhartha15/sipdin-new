@@ -2,33 +2,36 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import RecentWorkDetail from "@/components/recent-work/RecentWorkDetail";
-import { getAllRecentWork, getRecentWorkBySlug } from "@/lib/recentWork";
+import WorkStory from "@/components/work/WorkStory";
+import { getAllCaseStudies, getCaseStudy, workPath } from "@/lib/caseStudies";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllRecentWork().map((w) => ({ slug: w.slug }));
+  return getAllCaseStudies().filter((study) => study.base === "recent-work").map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const work = getRecentWorkBySlug(slug);
-  if (!work) return { title: "Recent Work | Sidpin Digital" };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const study = getCaseStudy("recent-work", (await params).slug);
+  if (!study) return { title: "Our work | Sidpin Digital" };
+  const image = study.picture?.src ?? study.film?.image;
   return {
-    title: `${work.brand} — Social Media Campaign | Sidpin Digital`,
-    description: work.intro,
-    alternates: { canonical: `/recent-work/${slug}` },
+    title: study.seo.title,
+    description: study.seo.description,
+    alternates: { canonical: workPath(study) },
+    openGraph: { title: study.seo.title, description: study.seo.description, url: workPath(study), ...(image ? { images: [image] } : {}) },
   };
 }
 
-export default async function RecentWorkPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const work = getRecentWorkBySlug(slug);
-  if (!work) notFound();
-
+export default async function WorkPage({ params }: Props) {
+  const study = getCaseStudy("recent-work", (await params).slug);
+  if (!study) notFound();
   return (
     <>
       <Navbar />
-      <RecentWorkDetail work={work} />
+      <WorkStory study={study} />
       <Footer />
     </>
   );

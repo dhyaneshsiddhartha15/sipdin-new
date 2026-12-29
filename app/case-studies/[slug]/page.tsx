@@ -2,81 +2,36 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CaseStudyDetail, { PAPER_BG } from "@/components/case-studies/CaseStudyDetail";
-import RudradharmaCaseStudy from "@/components/case-studies/RudradharmaCaseStudy";
-import DohabusCaseStudy from "@/components/case-studies/DohabusCaseStudy";
-import RITMCaseStudy from "@/components/case-studies/RITMCaseStudy";
-import CameraMarketCaseStudy from "@/components/case-studies/CameraMarketCaseStudy";
-import WafeeqCaseStudy from "@/components/case-studies/WafeeqCaseStudy";
-import SolbitCaseStudy from "@/components/case-studies/SolbitCaseStudy";
-import PremiumCaseStudy from "@/components/case-studies/PremiumCaseStudy";
-import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
-import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/caseStudies";
+import WorkStory from "@/components/work/WorkStory";
+import { getAllCaseStudies, getCaseStudy, workPath } from "@/lib/caseStudies";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllCaseStudies().map((study) => ({ slug: study.slug }));
+  return getAllCaseStudies().filter((study) => study.base === "case-studies").map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const study = getCaseStudyBySlug(slug);
-  if (!study) return { title: "Case Study | Sidpin Digital" };
-  return { title: `${study.title} | Sidpin Digital`, description: study.description, alternates: { canonical: `/case-studies/${slug}` } };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const study = getCaseStudy("case-studies", (await params).slug);
+  if (!study) return { title: "Our work | Sidpin Digital" };
+  const image = study.picture?.src ?? study.film?.image;
+  return {
+    title: study.seo.title,
+    description: study.seo.description,
+    alternates: { canonical: workPath(study) },
+    openGraph: { title: study.seo.title, description: study.seo.description, url: workPath(study), ...(image ? { images: [image] } : {}) },
+  };
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const study = getCaseStudyBySlug(slug);
+export default async function WorkPage({ params }: Props) {
+  const study = getCaseStudy("case-studies", (await params).slug);
   if (!study) notFound();
-
-  const more = getAllCaseStudies().filter((s) => s.slug !== slug);
-
   return (
     <>
       <Navbar />
-      <main>
-        {/* Rudradharma, Dohabus, RITM, and Camera Market use custom layouts with Brand Identity sections, others use premium layout */}
-        {slug === "rudradharma-spiritual-ecommerce" ? (
-          <RudradharmaCaseStudy />
-        ) : slug === "dohabus-qatar-tourism-platform" ? (
-          <DohabusCaseStudy study={study} />
-        ) : slug === "ritm-hospitality-institute-website" ? (
-          <RITMCaseStudy study={study} />
-        ) : slug === "camera-market-dehradun-photography-e-commerce" ? (
-          <CameraMarketCaseStudy study={study} />
-        ) : slug === "wafeeq-inclusive-digital-learning" ? (
-          <WafeeqCaseStudy study={study} />
-        ) : slug === "solbit-crm-ai-business-os" ? (
-          <SolbitCaseStudy study={study} />
-        ) : (
-          <PremiumCaseStudy study={study} />
-        )}
-
-        {/* More case studies */}
-        {more.length > 0 && (
-          <section style={PAPER_BG}>
-            <div className="mx-auto max-w-[1500px] px-[24px] pb-28 md:px-[40px]">
-              {/* Light text: this strip sits on the dark do.jpg artwork. */}
-              <h2 className="mb-8 text-[28px] font-semibold text-white md:text-[36px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                More Case Studies
-              </h2>
-              <div className="grid gap-8 md:grid-cols-2">
-                {more.map((s) => (
-                  <CaseStudyCard key={s.slug} study={s} />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-      </main>
+      <WorkStory study={study} />
       <Footer />
     </>
   );
