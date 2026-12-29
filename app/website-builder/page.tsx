@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer";
 import WebsiteBuilder from "@/components/builder/WebsiteBuilder";
 import Faq from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
+import Ways from "@/components/ready/Ways";
+import { buildEnquiry } from "@/lib/enquiry";
 import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
 import { rupees } from "@/lib/money";
 import { READY } from "@/lib/readySites";
@@ -49,7 +51,7 @@ export default function WebsiteBuilderPage() {
             <p className="mt-4 max-w-[700px] text-[18px] leading-relaxed text-fg-2 md:text-[20px]" style={BODY}>
               Type your name and pick a design. Building is free. Pay {rupees(READY.own)} once when you want to take it with you, as code or for WordPress.
             </p>
-            <div className="mt-9 md:mt-12"><WebsiteBuilder /></div>
+            <div id="designs" className="mt-9 scroll-mt-28 md:mt-12"><WebsiteBuilder /></div>
           </div>
         </section>
 
@@ -80,12 +82,20 @@ export default function WebsiteBuilderPage() {
           </div>
         </section>
 
-        <section className={`bg-bg ${PAD}`}>
+        <section id="prices" className={`scroll-mt-16 bg-bg ${PAD}`}>
+          <div className={WRAP}>
+            <h2 className={`${H2} text-fg`} style={HEAD}>Do it yourself, or let us do it</h2>
+            <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>If you move up within a year, we take what you paid off the bigger price.</p>
+            <div className="mt-7 md:mt-10"><Ways builder="#designs" ask={buildEnquiry("Namaste Sidpin Digital, I want a website made only for me.", { "Name and city": " " }).chat} /></div>
+          </div>
+        </section>
+
+        <section className={`bg-surface ${PAD}`}>
           <div className={WRAP}>
             <div className="lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
               <div>
                 <h2 className={`${H2} text-fg`} style={HEAD}>Fair questions</h2>
-                <Link href="/services/web-development" className={`mt-3 inline-flex min-h-[48px] items-center text-[17px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>A website made only for you, from {planPrice("website", 0)}</Link>
+                <Link href="/services/web-development" className={`mt-3 inline-flex min-h-[48px] items-center text-[17px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>Websites made only for you, from {planPrice("website", 0)}</Link>
               </div>
               <div className="mt-6 lg:mt-0"><Faq items={FAQ} /></div>
             </div>

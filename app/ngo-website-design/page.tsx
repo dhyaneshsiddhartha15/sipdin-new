@@ -6,10 +6,13 @@ import Footer from "@/components/layout/Footer";
 import Faq, { type FaqItem } from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import { BLUE, BODY, BUTTON, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
+import TryDesign from "@/components/ready/TryDesign";
 import CrmFlow from "@/components/work/CrmFlow";
 import StudyCard from "@/components/work/StudyCard";
 import { getCaseStudy, SHELTER_STEPS } from "@/lib/caseStudies";
 import { buildEnquiry } from "@/lib/enquiry";
+import { rupees } from "@/lib/money";
+import { READY } from "@/lib/readySites";
 import { planPrice } from "@/lib/servicePrices";
 import { sharePicture, sharing } from "@/lib/share";
 
@@ -63,11 +66,11 @@ const PRICES = [
   },
   {
     name: "A simple website",
-    price: `From ${planPrice("website", 0)}`,
+    price: `From ${rupees(READY.own)}`,
     text: "For an NGO that needs a proper page to show people. You pay once.",
-    gets: ["Up to 6 pages, for phones and computers", "Your UPI code and bank details for donations", "Domain and hosting for the first year"],
-    label: "Compare website plans",
-    href: "/services/web-development",
+    gets: [`${rupees(READY.own)} if you make it yourself in our website builder`, `From ${planPrice("website", 0)} if we design it for you, with up to 6 pages`, "Your own UPI code for donations"],
+    label: "Start in the builder",
+    href: "/website-builder?design=ngo",
   },
   {
     name: "A website run from the app",
@@ -206,6 +209,20 @@ export default function NgoPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className={`bg-[#F6F1EA] dark:bg-[#14110B] ${PAD}`}>
+          <div className={WRAP}>
+            <h2 className={`${H2} max-w-[820px] text-fg`} style={HEAD}>
+              See one with your NGO&apos;s name on it
+            </h2>
+            <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
+              A finished website with a page for each animal and donations by UPI. For a school, a kitchen or a health project, change the words and the photos.
+            </p>
+            <div className="mt-8 md:mt-12">
+              <TryDesign design="ngo" yours="Your NGO" />
+            </div>
           </div>
         </section>
 

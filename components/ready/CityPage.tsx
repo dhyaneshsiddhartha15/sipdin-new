@@ -24,8 +24,8 @@ export default function CityPage({ city }: { city: City }) {
   const advice = adviceFor(city);
   const message = `Namaste Sidpin Digital, ${own?.ask ?? "I need a website"} in ${city.name}.\nName of my business: \nWhat I run: `;
   const prices = own?.prices ?? [
-    { name: "Ready-made, one page", price: rupees(READY.own), text: "Your name, photos and prices in a finished design.", href: "/ready-websites" },
-    { name: "Ready-made, up to 5 pages", price: rupees(READY.full), text: "With your own .in address and Google setup.", href: "/ready-websites" },
+    { name: "You make it in our builder", price: rupees(READY.own), text: "A finished design. You change every text, photo and price.", href: "/website-builder" },
+    { name: "Ready-made, filled in by us", price: rupees(READY.full), text: "Up to 5 pages, with your own .in address and Google setup.", href: "/website-builder" },
     { name: "Made for you, up to 6 pages", price: planPrice("website", 0), text: "A design nobody else has.", href: "/services/web-development" },
     { name: "Made for you, up to 15 pages", price: planPrice("website", 1), text: "With a blog and more work for Google.", href: "/services/web-development" },
   ];
@@ -59,7 +59,7 @@ export default function CityPage({ city }: { city: City }) {
                   See what it costs
                 </a>
               ) : (
-                <Link href="/ready-websites" className={`${BUTTON} border border-fg/35 text-fg hover:border-fg`} style={HEAD}>
+                <Link href="/website-builder" className={`${BUTTON} border border-fg/35 text-fg hover:border-fg`} style={HEAD}>
                   See your name on a design
                 </Link>
               )}
@@ -140,8 +140,8 @@ export default function CityPage({ city }: { city: City }) {
                 </Link>
               )}
               {own && (
-                <Link href="/ready-websites" className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
-                  Ready-made websites from {rupees(READY.own)}
+                <Link href="/website-builder" className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
+                  Make your own website for {rupees(READY.own)}
                 </Link>
               )}
               {samePlace(city).map((other) => (

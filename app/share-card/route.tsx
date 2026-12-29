@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { tidy } from "@/components/ready/share";
 import { rupees } from "@/lib/money";
-import { getNiche, NICHES, READY } from "@/lib/readySites";
+import { getSample, READY, SAMPLES } from "@/lib/readySites";
 
 /**
  * /share-card?design=cafe&name=…&place=… — the picture WhatsApp shows when a ready-made design is sent.
@@ -26,7 +26,7 @@ async function photo(id: string) {
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
-  const niche = getNiche(query.get("design") ?? "") ?? NICHES[0];
+  const niche = getSample(query.get("design") ?? "") ?? SAMPLES[0];
   // The lettering has no Hindi. A name in Hindi gets the card without a name, never an empty one.
   const read = (key: string) => {
     const text = tidy(query.get(key) ?? "").trim();

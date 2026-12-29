@@ -72,7 +72,7 @@ export const CITIES: City[] = [
     kinds: [
       { title: "A shop", text: "Products with price and stock, online payment, and a shop that is open at night too.", label: "Online stores", href: "/services/ecommerce-development" },
       { title: "An institute or a school", text: "Courses side by side, in English and Hindi, with enquiries on WhatsApp.", label: "Websites made for you", href: "/services/web-development" },
-      { title: "A hotel or a cafe", text: "Rooms or menu, prices, photos and the way there.", label: "Ready-made designs", href: "/ready-websites" },
+      { title: "A hotel or a cafe", text: "Rooms or menu, prices, photos and the way there.", label: "Ready-made designs", href: "/website-builder" },
       { title: "A gym", text: "Fees, batches, trainers and a trial day.", label: "Gym websites", href: "/gym-website-design" },
     ],
     areas: "Rajpur Road, Clement Town, Prem Nagar, Sahastradhara Road, Doiwala, Mussoorie and Haripur Kalan",

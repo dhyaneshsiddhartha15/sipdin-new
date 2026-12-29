@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 /** Fixed prices for ready-made websites, films and ads. AI and software prices stay on their own pages. */
 const FIXED = [
-  { name: "Ready-made website, one page", price: "₹2,499", text: "A finished design with your name, photos and prices. See it before you pay.", href: "/ready-websites" },
-  { name: "Ready-made website, up to 5 pages", price: "₹6,999", text: "The same designs with your own .in address and Google search setup.", href: "/ready-websites" },
+  { name: "Your own website, made in our builder", price: "₹2,499", text: "Change every text, photo and price yourself, then download it. Trying it is free.", href: "/website-builder" },
+  { name: "The same website, filled in by us", price: "₹6,999", text: "You send photos and prices. With your own .in address and Google search setup.", href: "/website-builder" },
   { name: "Cafe Reel Pack", price: "₹6,999", text: "One shoot of up to 2 hours at your cafe and 3 finished reels.", href: "/cafe-reels-rishikesh" },
   { name: "Homestay film", price: "From ₹18,000", text: "Half a day, up to 5 rooms. One film and 3 reels.", href: "/hotel-video-production-rishikesh" },
   { name: "Hotel film", price: "From ₹35,000", text: "One full day. One film, 6 reels and 20 photos.", href: "/hotel-video-production-rishikesh" },

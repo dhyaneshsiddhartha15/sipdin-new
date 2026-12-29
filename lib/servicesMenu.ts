@@ -40,7 +40,7 @@ export const servicesMenuColumns: MegaMenuColumn[] = [
 ];
 
 export const servicesMenuPromos: MegaMenuPromo[] = [
-  { title: "Ready-made websites", audience: "From ₹2,499", description: "See one with your own name on it", href: "/ready-websites", icon: PanelsTopLeft },
+  { title: "Website builder", audience: "₹2,499 once", description: "Make your own website and take it with you", href: "/website-builder", icon: PanelsTopLeft },
   { title: "Hotel videos", audience: "From ₹18,000", description: "A film, reels and photos of your property", href: "/hotel-video-production-rishikesh", icon: Hotel },
   { title: "Cafe Reel Pack", audience: "₹6,999", description: "One shoot at your cafe, 3 finished reels", href: "/cafe-reels-rishikesh", icon: Coffee },
   { title: "All prices", audience: "", description: "Compare every plan before you call", href: "/pricing", icon: BadgeIndianRupee },

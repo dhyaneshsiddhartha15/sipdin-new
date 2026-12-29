@@ -37,8 +37,8 @@ export default function MiniSite({ design, name = "", place = "", ratio = 0.66, 
   }, [design, near, text]);
 
   return (
-    <div ref={box} aria-hidden className="relative w-full overflow-hidden rounded-[inherit] bg-[#e4e7ee]" style={{ aspectRatio: `${1 / ratio}` }}>
-      {doc && width > 0 && <iframe title="" tabIndex={-1} sandbox="" srcDoc={doc} loading="lazy" className="pointer-events-none absolute left-0 top-0 origin-top-left border-0" style={{ width: full, height: full * ratio, transform: `scale(${width / full})` }} />}
+    <div ref={box} aria-hidden className="relative w-full overflow-hidden bg-[#e4e7ee]" style={{ aspectRatio: `${1 / ratio}` }}>
+      {doc && width > 0 && <iframe title="" tabIndex={-1} sandbox="" srcDoc={doc} className="pointer-events-none absolute left-0 top-0 origin-top-left border-0" style={{ width: full, height: full * ratio, transform: `scale(${width / full})` }} />}
     </div>
   );
 }

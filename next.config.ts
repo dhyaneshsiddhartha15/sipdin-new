@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/recent-work/camera-market-dehradun", destination: "/case-studies/camera-market-dehradun-photography-e-commerce", permanent: true },
       { source: "/dubai-qatar-website-development", destination: "/qatar/tourism-website-development", permanent: true },
       // The one-page offer became the website people make themselves.
+      { source: "/ready-websites", destination: "/website-builder", permanent: true },
       { source: "/buy/ready-one-page", destination: "/buy/your-own-website", permanent: true },
       { source: "/recent-work", destination: "/case-studies", permanent: true },
     ];

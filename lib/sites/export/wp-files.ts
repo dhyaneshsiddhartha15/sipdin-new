@@ -283,6 +283,12 @@ add_action( 'wp_ajax_nopriv_site_enquiry', 'sidpin_site_enquiry' );
 
 /* ---------- Appearance: Website setup and Website details ---------- */
 
+/** Another website from the same builder may have been here before. */
+function sidpin_site_ready() {
+	$details = sidpin_site_json( 'details' );
+	return get_option( 'sidpin_site_pages' ) && get_option( 'sidpin_site_id' ) === $details['id'];
+}
+
 add_action(
 	'admin_menu',
 	function () {
@@ -294,7 +300,7 @@ add_action(
 add_action(
 	'after_switch_theme',
 	function () {
-		if ( ! get_option( 'sidpin_site_pages' ) ) {
+		if ( ! sidpin_site_ready() ) {
 			set_transient( 'sidpin_site_open', 1, 60 );
 		}
 	}
@@ -357,7 +363,7 @@ function sidpin_site_setup_page() {
 		$done = true;
 	}
 	$content = sidpin_site_json( 'content' );
-	$ready   = (bool) get_option( 'sidpin_site_pages' );
+	$ready   = (bool) sidpin_site_ready();
 	echo '<div class="wrap"><h1>Website setup</h1>';
 	if ( $done || $ready ) {
 		echo '<p>' . ( $done ? 'Your website is ready.' : 'This website was already set up.' ) . '</p><p><a class="button button-primary" href="' . esc_url( home_url( '/' ) ) . '">Open the website</a> <a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">Edit pages</a> <a class="button" href="' . esc_url( admin_url( 'themes.php?page=site-details' ) ) . '">Phone, address and prices</a></p>';
@@ -374,8 +380,10 @@ function sidpin_site_setup_page() {
 function sidpin_site_import() {
 	$content = sidpin_site_json( 'content' );
 	$details = sidpin_site_json( 'details' );
-	foreach ( (array) get_option( 'sidpin_site_pages', array() ) as $old ) {
-		wp_trash_post( $old );
+	if ( sidpin_site_ready() ) {
+		foreach ( (array) get_option( 'sidpin_site_pages', array() ) as $old ) {
+			wp_trash_post( $old );
+		}
 	}
 	if ( ! get_option( 'permalink_structure' ) ) {
 		global $wp_rewrite;
@@ -386,7 +394,7 @@ function sidpin_site_import() {
 	update_option( 'blogdescription', $details['line'] );
 	$map = array();
 	foreach ( $content['pages'] as $page ) {
-		$map[ $page['slug'] ] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page['title'], 'post_name' => $page['slug'], 'menu_order' => $page['order'], 'post_content' => '' ) );
+		$map[ $page['slug'] ] = wp_insert_post( array( 'post_type' => 'page', 'comment_status' => 'closed', 'post_status' => 'publish', 'post_title' => $page['title'], 'post_name' => $page['slug'], 'menu_order' => $page['order'], 'post_content' => '' ) );
 	}
 	foreach ( $content['posts'] as $post ) {
 		$map[ $post['slug'] ] = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $post['title'], 'post_name' => $post['slug'], 'post_date' => $post['date'], 'post_excerpt' => $post['excerpt'], 'post_content' => $post['content'] ) );
@@ -395,6 +403,7 @@ function sidpin_site_import() {
 		}
 	}
 	update_option( 'sidpin_site_pages', $map );
+	update_option( 'sidpin_site_id', $details['id'] );
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $map['home'] );
 	/* This is the theme's own HTML, with forms and icons that WordPress would remove for some users. */
