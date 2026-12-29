@@ -4,7 +4,7 @@
 
 import type { PolicySection } from "@/components/policy/PolicyPage";
 
-export const PRIVACY_EFFECTIVE = "Effective December 9, 2026";
+export const PRIVACY_EFFECTIVE = "Effective December 30, 2026";
 
 export const PRIVACY_INTRO =
   "This Privacy Policy explains how SidPin Digital (\"SidPin\", \"we\", \"us\") collects, uses, shares and protects your personal data when you visit sidpin.digital, contact us on WhatsApp or any other channel, or use our services.";
@@ -153,6 +153,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Cookies",
     body: [
       { type: "p", text: "Our website uses cookies to make it work properly and to understand how visitors use it. You can block or delete cookies in your browser settings. Some parts of the website may not work correctly without them." },
+      { type: "p", text: "We use Google Analytics and Microsoft Clarity to count visits and to see how the website is used: the pages opened, the scrolling, the buttons pressed, and the link or campaign that brought you here." },
     ],
   },
   {

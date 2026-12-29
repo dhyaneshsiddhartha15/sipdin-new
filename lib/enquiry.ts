@@ -6,6 +6,8 @@
  * phones block windows that open later.
  */
 
+import { track } from "@/lib/track";
+
 const WHATSAPP_NUMBER = "917453869244";
 export const CALL_URL = "tel:+917453869244";
 export const CALL_LABEL = "+91 74538 69244";
@@ -33,4 +35,5 @@ export function buildEnquiry(opening: string, fields: Record<string, string>): E
 
 export function openChat(enquiry: Enquiry) {
   window.open(enquiry.chat, "_blank", "noopener,noreferrer");
+  track("enquiry_started", { on_page: location.pathname });
 }

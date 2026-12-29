@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       { source: "/ready-websites", destination: "/website-builder", permanent: true },
       { source: "/buy/ready-one-page", destination: "/buy/your-own-website", permanent: true },
       { source: "/recent-work", destination: "/case-studies", permanent: true },
+      // A link made for one organisation we write to, such as /for/new-vision. It opens the Wafeeq story and
+      // shows in Google Analytics and Clarity which organisation opened it. Use small letters, numbers and dashes.
+      {
+        source: "/for/:org([a-z0-9-]{2,40})",
+        destination: "/case-studies/wafeeq-inclusive-digital-learning?utm_source=pitch&utm_medium=email&utm_campaign=academy&utm_content=:org",
+        permanent: false,
+      },
     ];
   },
 };
