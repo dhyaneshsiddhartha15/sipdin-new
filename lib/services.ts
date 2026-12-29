@@ -63,11 +63,12 @@ export const serviceCategories: ServiceCategory[] = [
           { title: "Enquiries on WhatsApp", text: "A visitor taps once and the message reaches your phone." },
           { title: "It belongs to you", text: "The domain, the design and the text are yours after the final payment." },
         ],
-        work: ["panchbhootYatra", "dohabus", "ritm", "agFitness"],
+        work: ["panchbhootYatra", "dohabus", "rescue", "agFitness"],
         price: { kind: "plans", service: "website" },
         faqs: [
           { q: "How long does it take?", a: "Most business websites take 2 to 4 weeks. A website with bookings or payments takes longer. You get the date in writing before we start." },
           { q: "What do you need from me?", a: "Your logo, photos, prices and contact details. If you don't have good photos or text, we can make them for you." },
+          { q: "Do you make websites for NGOs?", a: "Yes. For NGOs and animal shelters we also connect the website to an app, so one person can keep it up to date from a phone. See the Rescue by Anuj project above." },
           { q: "Can I change it myself later?", a: "Yes, from the Business plan. We show you how to change text, photos and prices." },
           { q: "What happens after it goes live?", a: "Support is included for the time written in your plan. After that you can take a monthly care plan or pay only when you need something." },
         ],
@@ -375,7 +376,7 @@ export const serviceCategories: ServiceCategory[] = [
           { title: "Bills in seconds", text: "A booking or order becomes a bill without typing it again." },
           { title: "Your team sees only its part", text: "You decide who can see what." },
         ],
-        work: ["solbit"],
+        work: ["rescue", "solbit"],
         price: { kind: "plans", service: "crm", start: "Free to start" },
         faqs: [
           { q: "Which one do I need?", a: "Most small teams need Sidpin CRM. It is free to start, and paid plans begin at ₹999 a month. Choose a custom CRM only if your work doesn't fit a ready app." },
