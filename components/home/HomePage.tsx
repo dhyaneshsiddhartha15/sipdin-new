@@ -1,6 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { getAllCaseStudies } from "@/lib/caseStudies";
 import AdobeStyleHero from "@/components/home/AdobeStyleHero";
 import ClientLogos from "@/components/home/ClientLogos";
 import OurWork from "@/components/home/OurWork";
@@ -25,7 +24,7 @@ export default function HomePage() {
     <>
       <Navbar />
       <main>
-        <AdobeStyleHero projects={getAllCaseStudies().length} />
+        <AdobeStyleHero />
         <ClientLogos />
         <OurWork />
         <RishikeshSystem />

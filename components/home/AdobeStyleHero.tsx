@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import IntegrationGrid from "./IntegrationGrid";
 import Link from "next/link";
-import StatsSection from "@/components/home/StatsSection";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { TranslationKey } from "@/lib/translations";
 
@@ -115,7 +114,7 @@ const SLIDES: Slide[] = [
 
 const SLIDE_MS = 6000;
 
-export default function AdobeStyleHero({ projects }: { projects: number }) {
+export default function AdobeStyleHero() {
   const { t } = useLocale();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -249,7 +248,7 @@ export default function AdobeStyleHero({ projects }: { projects: number }) {
         </div>
 
         {/* Service picker: a grid on phones and tablets so nothing is cut off, one row on wide screens */}
-        <div className="relative pb-8 pt-6 md:pt-8 lg:pt-12">
+        <div className="relative pb-4 pt-6 md:pt-8 lg:pb-[72px] lg:pt-12">
           <div
             className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-2.5 xl:flex xl:items-stretch"
           >
@@ -291,8 +290,6 @@ export default function AdobeStyleHero({ projects }: { projects: number }) {
             {pauseButton("hidden xl:grid xl:ms-1")}
           </div>
         </div>
-
-        <StatsSection projects={projects} />
       </div>
     </section>
   );
