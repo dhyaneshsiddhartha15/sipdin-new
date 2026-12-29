@@ -14,7 +14,7 @@ import type { Site } from "@/lib/sites/types";
 import { phoneDigits, plain } from "@/lib/sites/util";
 import { INPUT, MAINB, QUIET } from "./Fields";
 import { review, type Note } from "./review";
-import { payPage, sendSite, type Money, type What } from "./server";
+import { payPage, sendSite, wake, type Money, type What } from "./server";
 import { loadPhotos, pack, photos, saveSite, usedPhotos } from "./store";
 import { codeFits, keepCode, markAsked, openLock, wasAsked, type Lock } from "./unlock";
 import Window from "./Window";
@@ -70,6 +70,8 @@ export default function GetWebsite({ site, back, onClose, onFix }: { site: Site;
     setLock({ open: now.open, money: now.money });
     return now;
   }, [site.id, site.design]);
+
+  useEffect(wake, []);
 
   /* `back` is what was just paid for: UPI sometimes needs a few seconds before Razorpay knows it. */
   useEffect(() => {
