@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import Demo from "@/components/ready/Demo";
+import Sample from "@/components/ready/Sample";
 import { tidy } from "@/components/ready/share";
-import { getNiche, NICHES } from "@/lib/readySites";
+import { getSample, SAMPLES } from "@/lib/readySites";
 import { sharing } from "@/lib/share";
 
 /** Full-size samples. They stay out of Google: the page about the design is the one to find. */
@@ -11,11 +11,11 @@ import { sharing } from "@/lib/share";
 type Props = { params: Promise<{ design: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => NICHES.map(({ key }) => ({ design: key }));
+export const generateStaticParams = () => SAMPLES.map(({ key }) => ({ design: key }));
 
 /** The link can carry the name of a business. Then the title and the picture on WhatsApp show that name. */
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const niche = getNiche((await params).design);
+  const niche = getSample((await params).design);
   if (!niche) return {};
   const query = await searchParams;
   const read = (key: string) => tidy(typeof query[key] === "string" ? query[key] : "").trim();
@@ -27,13 +27,13 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 export default async function DemoPage({ params }: Props) {
-  const niche = getNiche((await params).design);
+  const niche = getSample((await params).design);
   if (!niche) notFound();
   return (
     <main dir="ltr" lang="en" className="flex-1">
       <h1 className="sr-only">Sample website: {niche.name}</h1>
       <Suspense fallback={<p className="grid min-h-screen place-items-center text-[18px] text-fg-2">Loading your sample…</p>}>
-        <Demo design={niche.key} />
+        <Sample design={niche.key} />
       </Suspense>
     </main>
   );

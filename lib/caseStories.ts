@@ -161,11 +161,11 @@ export const ANSWERS: Record<string, Answers> = {
 export type Start = { price: string; time: string; first: string };
 
 const CHECK = "Send us your website or Instagram on WhatsApp. We tell you what is missing. That check is free.";
-const website = `A website made for you is ${planPrice("website", 1)} for up to 15 pages. Ready-made ones start at ${rupees(READY.onePage)}.`;
+const website = `A website made for you is ${planPrice("website", 1)} for up to 15 pages. Ready-made ones start at ${rupees(READY.own)}.`;
 
 /** By service, for a reader who wants something similar. */
 const START: Record<string, Start> = {
-  "/services/web-development": { price: website, time: "2 to 4 weeks for most websites. A ready-made one takes 3 to 7 working days.", first: CHECK },
+  "/services/web-development": { price: website, time: "2 to 4 weeks for most websites. One you make in our builder can be ready the same day.", first: CHECK },
   "/ngo-website-design": { price: `A website starts at ${planPrice("website", 0)}. Run from the app like this one, it is priced after we talk.`, time: "You get the date in writing before we start.", first: CHECK },
   "/services/ecommerce-development": { price: `An online store is ${planPrice("ecommerce", 0)} with up to 50 products.`, time: "You get the opening date in writing before we start.", first: "Send us five product photos and your prices on WhatsApp. We tell you which plan fits." },
   "/services/app-development": { price: `An app starts at ${planPrice("app", 0)}. A platform of this size is priced after we talk.`, time: "The smallest app takes 6 to 8 weeks.", first: "Tell us in two lines who will use it and what they should be able to do." },
@@ -177,8 +177,8 @@ const START: Record<string, Start> = {
 
 /** Work that is bigger than a standard plan says so. */
 const SPECIAL: Record<string, Partial<Start>> = {
-  "panchbhoot-yatra-travel-website": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.onePage)}. A trip planner and customer login like these are priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with a planner or bookings takes longer." },
-  "dohabus-qatar-tourism-platform": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.onePage)}. Online booking like this is priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with bookings takes longer." },
+  "panchbhoot-yatra-travel-website": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.own)}. A trip planner and customer login like these are priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with a planner or bookings takes longer." },
+  "dohabus-qatar-tourism-platform": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.own)}. Online booking like this is priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with bookings takes longer." },
 };
 
 const OFFER: Record<WorkGroup, { title: string; text: string }> = {
@@ -202,8 +202,8 @@ const CLOSER: Record<string, { title: string; text: string; design?: { label: st
   "hith-yoga": { title: "Do you run a yoga studio?", text: CHECK_OFFER("a new student"), design: { label: "See your studio's name on a yoga website", href: "/yoga-website-design" } },
   "akhil-bhartiya-shri-shyam-akhada-parishad": { title: "Do you run a trust, a temple or an ashram?", text: CHECK_OFFER("a devotee"), design: { label: "Websites for trusts and NGOs", href: "/ngo-website-design" } },
   "trimurti-photography-wedding-website": { title: "Are you a photographer?", text: CHECK_OFFER("a couple") },
-  "rudradharma-spiritual-ecommerce": { title: "Do you want to sell your products online?", text: CHECK_OFFER("a buyer") },
-  "camera-market-dehradun-photography-e-commerce": { title: "Is your shop only open in the day?", text: CHECK_OFFER("a buyer") },
+  "rudradharma-spiritual-ecommerce": { title: "Do you want to sell your products online?", text: CHECK_OFFER("a buyer"), design: { label: "See your shop's name on a website", href: "/shop-website-design" } },
+  "camera-market-dehradun-photography-e-commerce": { title: "Is your shop only open in the day?", text: CHECK_OFFER("a buyer"), design: { label: "See your shop's name on a website", href: "/shop-website-design" } },
 };
 
 export const designFor = (study: CaseStudy) => CLOSER[study.slug]?.design;

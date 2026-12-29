@@ -22,8 +22,8 @@ export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alte
 const link = `font-semibold underline underline-offset-4 ${LINK}`;
 
 const PRICES = [
-  { name: "One page, ready-made design", price: rupees(READY.onePage), get: "Your name, photos and prices in a finished design. WhatsApp, call and map buttons.", href: "/ready-websites" },
-  { name: "Up to 5 pages, ready-made design", price: rupees(READY.full), get: "The same designs with more pages, a .in address for the first year and Google setup.", href: "/ready-websites" },
+  { name: "You make it, in our website builder", price: rupees(READY.own), get: "A finished design where you change every text, photo and price. Download it as code or for WordPress.", href: "/website-builder" },
+  { name: "Up to 5 pages, filled in by us", price: rupees(READY.full), get: "The same designs with your things put in, a .in address for the first year and Google setup.", href: "/website-builder" },
   { name: "Up to 6 pages, made for you", price: planPrice("website", 0), get: "A design of your own, contact form, basic Google setup.", href: "/services/web-development" },
   { name: "Up to 15 pages, made for you", price: planPrice("website", 1), get: "Pages you can edit, a blog, business email and more work for Google.", href: "/services/web-development" },
   { name: "With bookings or payments", price: planPrice("website", 2), get: "Online payment, booking, customer login, more languages.", href: "/services/web-development" },
@@ -40,7 +40,7 @@ const REASONS = [
 const YEARLY = [
   { name: "Web address (.in)", price: "About ₹900 a year", text: "The first year is often much cheaper. Look at the price of year two." },
   { name: "Web address (.com)", price: "About ₹1,500 a year", text: "The same rule: the offer is for year one only." },
-  { name: "Hosting and small changes, ready-made", price: `${rupees(READY.onePageYear)} or ${rupees(READY.fullYear)}`, text: "One page, or up to 5 pages with the .in address included." },
+  { name: "Our hosting for a ready-made design", price: `${rupees(READY.ownYear)} or ${rupees(READY.fullYear)}`, text: "The one you made yourself, or the one we filled in, with its .in address." },
   { name: "Payment company", price: "A part of each sale", text: "Only if people pay online. It is taken from the sale, not billed to you." },
 ];
 
@@ -54,12 +54,12 @@ const ASK = [
 ];
 
 const QUESTIONS: FaqItem[] = [
-  { q: "How much does a one-page website cost in India?", a: <>With us, {rupees(READY.onePage)} in a <Link href="/ready-websites" className={link}>ready-made design</Link>, with hosting for the first year. If you want a page designed only for you, plans start at {planPrice("website", 0)}.</> },
+  { q: "How much does a one-page website cost in India?", a: <>With us, {rupees(READY.own)} if you make it yourself in our <Link href="/website-builder" className={link}>website builder</Link>. If we design it only for you, plans start at {planPrice("website", 0)}.</> },
   { q: "How much does a small business website cost?", a: <>For most small businesses, between {rupees(READY.full)} and {planPrice("website", 1)}. The lower price is a ready design with your content. The higher one is made for you, with up to 15 pages and work for Google.</> },
-  { q: "Why do some companies offer a website for under ₹3,000?", a: "It is possible when the design is ready and you send all photos and text. Ours works the same way. Ask what year two costs, and whether the address is in your name. That is where cheap offers become expensive." },
+  { q: "Why do some companies offer a website for under ₹3,000?", a: "It is possible when the design is ready and you put in the photos and text yourself. Ours works the same way. Ask what year two costs, and whether the address is in your name. That is where cheap offers become expensive." },
   { q: "Is GST added to these prices?", a: "Not to ours. Sidpin Digital is not registered for GST at present. Many other companies add 18%, so compare the final amounts." },
   { q: "Can I make a website for free?", a: "Yes. Google Business Profile is free and every local business should have one. Free website builders work too, usually with their name in your address. When you want your own address and look, start paying." },
-  { q: "Which is cheaper, WordPress or a ready-made website?", a: `A ready-made one, if you don't need to edit it yourself. The same design on WordPress starts at ${rupees(READY.wordpress)}, and then you can change every word on your own.` },
+  { q: "Which is cheaper, WordPress or a ready-made website?", a: `They can cost the same. Our builder gives you a WordPress theme for ${rupees(READY.own)}, if you install it yourself. If we install it and fill it in, it starts at ${rupees(READY.wordpress)}. WordPress hosting is extra.` },
 ];
 
 export default function WebsiteCostPage() {

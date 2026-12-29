@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { tidy } from "@/components/ready/share";
 import { rupees } from "@/lib/money";
-import { getNiche, NICHES, READY } from "@/lib/readySites";
+import { getSample, READY, SAMPLES } from "@/lib/readySites";
 
 /**
  * /share-card?design=cafe&name=…&place=… — the picture WhatsApp shows when a ready-made design is sent.
@@ -26,7 +26,7 @@ async function photo(id: string) {
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
-  const niche = getNiche(query.get("design") ?? "") ?? NICHES[0];
+  const niche = getSample(query.get("design") ?? "") ?? SAMPLES[0];
   // The lettering has no Hindi. A name in Hindi gets the card without a name, never an empty one.
   const read = (key: string) => {
     const text = tidy(query.get(key) ?? "").trim();
@@ -37,7 +37,7 @@ export async function GET(request: Request) {
   const reels = query.get("for") === "reels";
   const [font, picture] = await Promise.all([readFile(join(process.cwd(), "assets/hanken-grotesk-600.ttf")), photo(niche.photo)]);
   const title = name || (reels ? "Three reels for your cafe" : niche.name);
-  const line = name ? `${place ? `${place}. ` : ""}Your website could look like this.` : reels ? "One visit, 2 hours. Rs 6,999." : `See your own name on it. From ${rupees(READY.onePage).replace("₹", "Rs ")}.`;
+  const line = name ? `${place ? `${place}. ` : ""}Your website could look like this.` : reels ? "One visit, 2 hours. Rs 6,999." : `See your own name on it. From ${rupees(READY.own).replace("₹", "Rs ")}.`;
   const card = new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#0A0F24", color: "#fff", fontFamily: "Hanken Grotesk" }}>

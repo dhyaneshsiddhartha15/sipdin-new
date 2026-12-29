@@ -78,8 +78,8 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
           <ServicePricer only={price.service} />
           {price.service === "website" && (
             <p className="mt-8 max-w-[760px] text-[18px] leading-relaxed text-white/90 md:text-[20px]" style={BODY}>
-              Too much for now? A ready-made website starts at ₹2,499.{" "}
-              <Link href="/ready-websites" className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4">
+              Too much for now? Make your own in our website builder for ₹2,499.{" "}
+              <Link href="/website-builder" className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4">
                 See one with your own name on it
               </Link>
             </p>

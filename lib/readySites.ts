@@ -1,22 +1,23 @@
 /**
- * Ready-made websites: one finished design per kind of business, sold at a fixed price.
+ * Ready-made website designs, one for each kind of business. People change them in the website builder.
  *
- * Prices were set on 29 December 2026. The one-page price only works if a website takes us under two hours,
- * so the limits (one page, 12 photos, one round of changes) belong to the price. Change numbers here only.
+ * Prices were set on 29 December 2026. ₹2,499 works because the customer fills in the website and we do almost nothing.
+ * When we fill it in, it is ₹6,999, and the limits (5 pages, 40 photos, two rounds of changes) belong to that price.
+ * Change numbers here only.
  */
 
 import { rupees } from "./money";
 
 export const READY = {
-  onePage: 2499,
-  onePageYear: 1499,
+  own: 2499,
+  ownYear: 1499,
   full: 6999,
   fullYear: 2999,
   wordpress: 9999,
   shopify: 14999,
 };
 
-export type DesignKey = "stay" | "cafe" | "yoga" | "gym" | "travel";
+export type DesignKey = "stay" | "cafe" | "yoga" | "gym" | "travel" | "ngo" | "shop" | "clinic";
 
 export type Niche = {
   key: DesignKey;
@@ -39,7 +40,10 @@ export type Niche = {
   faq?: { q: string; a: string }[];
 };
 
-const from = rupees(READY.onePage);
+/** What a sample needs: its name, its picture and the page about it. */
+export type Sample = Pick<Niche, "key" | "path" | "name" | "yours" | "photo" | "photoAlt">;
+
+const from = rupees(READY.own);
 
 export const NICHES: Niche[] = [
   {
@@ -95,7 +99,7 @@ export const NICHES: Niche[] = [
     workTitle: "Local businesses we work for",
     bigger: ["Online orders with payment", "More than one branch", "Table booking with times", "A blog and work for Google"],
     also: { text: "Need photos and reels of the food first? One visit, 3 finished reels, ₹6,999.", label: "See the Cafe Reel Pack", href: "/cafe-reels-rishikesh" },
-    faq: [{ q: "Can people order and pay on it?", a: "On the ready-made design they order on WhatsApp and pay you as usual. If you want an online basket with payment, that is a bigger website and we give you a price." }],
+    faq: [{ q: "Can people order and pay on it?", a: "They put dishes in a basket and send you one order on WhatsApp. You can show your UPI code there. Card payment with a receipt needs a server, and we can add it." }],
   },
   {
     key: "yoga",
@@ -133,7 +137,7 @@ export const NICHES: Niche[] = [
     photoAlt: "A woman lifting a barbell above her head, seen from behind",
     seo: {
       title: `Gym Website Design from ${from}, See Yours Now | Sidpin Digital`,
-      description: `See a finished gym website with your own name on it. Fees, batches, trainers, photos and trial bookings on your WhatsApp. Ready-made from ${from}.`,
+      description: `See a finished gym website with your own name on it. Fees, batches, trainers, photos and trial bookings on your WhatsApp. From ${from}.`,
     },
     title: "A gym website that shows the fees first",
     intro: `People compare a few gyms and join one. When the fees are missing, they may just call the next one. Type your gym's name and see it on a finished design. From ${from}.`,
@@ -160,7 +164,7 @@ export const NICHES: Niche[] = [
     photoAlt: "A green Himalayan valley with snow peaks",
     seo: {
       title: `Travel Website Design from ${from}, See Yours Now`,
-      description: `See a finished tour and travel website with your own name on it. Trips with days and prices, day-by-day plans and WhatsApp enquiries. Ready-made from ${from}.`,
+      description: `See a finished tour and travel website with your own name on it. Trips with days and prices, day-by-day plans and WhatsApp enquiries. From ${from}.`,
     },
     title: "A travel website that sells the trip before the call",
     intro: `When the days, the price and the plan are on the page, people call to book and not to ask. Type your company's name and see it on a finished design. From ${from}.`,
@@ -178,16 +182,76 @@ export const NICHES: Niche[] = [
     bigger: ["More than ten trips, with search", "Online advance payment", "Customer login and trip papers", "Work for Google, trip by trip"],
     also: { text: "A company in Doha sells its tours on a website we made, with online booking.", label: "Read that story", href: "/case-studies/dohabus-qatar-tourism-platform" },
   },
+  {
+    key: "shop",
+    path: "/shop-website-design",
+    name: "Shops and makers",
+    yours: "Your Shop",
+    photo: "1577576223085-3eb295cd414f",
+    photoAlt: "Handmade cups and bowls on a pink table",
+    seo: {
+      title: `Small Shop Website Design from ${from}, with WhatsApp Orders`,
+      description: `See a finished shop website with your own name on it. Products with prices, a basket, orders on WhatsApp and payment by UPI. From ${from}.`,
+    },
+    title: "A shop website that takes the order on WhatsApp",
+    intro: `For a boutique, a bakery, a pottery studio or a gift shop. People fill a basket, and you get one message with everything in it. Type your shop's name and see it. From ${from}.`,
+    reasons: {
+      title: "What a buyer wants before ordering",
+      rows: [
+        { title: "The price, on the photo", text: "When the price is missing, most people don't ask. They scroll on." },
+        { title: "Close photos", text: "The size, the back, the colour in daylight. Three honest photos do more than a long text." },
+        { title: "How it reaches them", text: "Delivery time, delivery cost, and what happens if it breaks." },
+        { title: "An easy way to pay", text: "Your UPI code with the order. They pay you directly, and nobody keeps a part of it." },
+      ],
+    },
+    work: [["case-studies", "rishikesh-pottery-studio-brand"], ["case-studies", "camera-market-dehradun-photography-e-commerce"], ["case-studies", "rudradharma-spiritual-ecommerce"]],
+    workTitle: "Shops and makers we work for",
+    bigger: ["Card payment with an automatic receipt", "More than 50 products, with stock", "Courier labels and tracking", "Discount codes and customer accounts"],
+    also: { text: "Many products, or payment by card? Then a Shopify store is the better choice.", label: "See online stores", href: "/services/ecommerce-development" },
+    faq: [{ q: "Can people pay on it?", a: "By UPI, with your own QR code. The money goes straight to you. Card payment and automatic receipts need an online store." }],
+  },
+  {
+    key: "clinic",
+    path: "/clinic-website-design",
+    name: "Clinics and doctors",
+    yours: "Your Clinic",
+    photo: "1758691463000-08b98131daf3",
+    photoAlt: "A doctor explaining something on a tablet",
+    seo: {
+      title: `Clinic & Doctor Website Design from ${from} | Sidpin Digital`,
+      description: `See a finished clinic website with your own name on it. Doctors, timings, services with prices and appointments on WhatsApp. From ${from}.`,
+    },
+    title: "A clinic website that answers before the phone rings",
+    intro: `When does the doctor sit? What does a visit cost? Where do I park? Put it on one page and your reception gets quieter. Type your clinic's name and see it. From ${from}.`,
+    reasons: {
+      title: "What a patient looks for",
+      rows: [
+        { title: "Who the doctor is", text: "Degrees, registration number, languages and a real photo. People choose a person, not a building." },
+        { title: "Days and hours", text: "For each doctor, so nobody comes on the wrong day." },
+        { title: "The cost of a visit", text: "A clear number for the first visit takes away the biggest worry." },
+        { title: "An appointment in one tap", text: "The day, the time and the name are already written in the message." },
+      ],
+    },
+    work: [["case-studies", "ag-fitness-gym-website"], ["case-studies", "wafeeq-inclusive-digital-learning"], ["case-studies", "ritm-hospitality-institute-website"]],
+    workTitle: "Local businesses and services we built for",
+    bigger: ["Live appointment slots", "Patient login and reports", "Online payment for a visit", "Several branches or departments"],
+    faq: [{ q: "What may a doctor not put on a website?", a: "Medical councils in India have rules about advertising. Promises of a cure, before and after photos and patient reviews can be a problem. Please check with your council. The design works without them." }, { q: "Is patient information safe?", a: "The website stores nothing. The appointment request goes to your WhatsApp. Ask patients not to send reports or medical details in the form." }],
+  },
 ];
 
+/** NGOs have a page of their own, with a different offer. */
+const NGO: Sample = { key: "ngo", path: "/ngo-website-design", name: "NGOs and shelters", yours: "Your NGO", photo: "1658337921250-10578c1372fa", photoAlt: "A happy dog in front of a yellow wall" };
+
 export const getNiche = (key: string) => NICHES.find((niche) => niche.key === key);
+export const SAMPLES: Sample[] = [...NICHES, NGO];
+export const getSample = (key: string) => SAMPLES.find((sample) => sample.key === key);
 
 /** Questions every owner asks, whatever the business. */
 export const READY_FAQ: { q: string; a: string }[] = [
-  { q: "What do I pay next year?", a: `${rupees(READY.onePageYear)} for the one-page website and ${rupees(READY.fullYear)} for the full one, with its .in address. That covers hosting, security and small changes. If you stop, the website goes offline. Your web address, text and photos stay yours.` },
-  { q: "Is the web address mine?", a: "Yes. It is registered in your name. The full website includes a .in address for the first year. With the one-page website you can start on a free address, or connect one that you buy." },
-  { q: "Will other businesses have the same design?", a: "They can choose the same layout. Your photos, colours, prices and words make it yours. If nobody else may have it, choose the website made only for you." },
+  { q: "How much can I change?", a: "Everything: text, photos, prices, colours, letters, the order of the sections and the pages. You click on it and write. Looking and trying costs nothing." },
+  { q: "What do I get for the money?", a: `For ${rupees(READY.own)} you download the website you made, as clean code for any hosting and as a WordPress theme. Or we host it for the first year, and then it is ${rupees(READY.ownYear)} a year. If we fill it in for you, it is ${rupees(READY.full)}, with a .in address.` },
+  { q: "Will other businesses have the same design?", a: "They can start from the same one. Your photos, colours, prices and words make it yours. If nobody else may have it, choose the website made only for you." },
   { q: "Will it come first on Google?", a: "Not by itself, and nobody can promise that. People who search your name should find it, and it gives your Google listing a proper page. To be found by people who don't know you yet, a website needs more pages and monthly work." },
-  { q: "Can I change a price or a photo later?", a: "Send it to us on WhatsApp. Four small changes a year are included. If you want to change things yourself, choose the WordPress version." },
-  { q: "I already have a website. Can I use this design?", a: "Yes, in most cases. Send us the link. We tell you if your platform allows it and what it costs." },
+  { q: "Can I change a price or a photo later?", a: "Yes. In the builder, and then you download it again. In WordPress, on your own dashboard. If we host it, send it to us on WhatsApp: four small changes a year are included." },
+  { q: "I already have a website. Can I use this design?", a: "On WordPress, yes: it installs as a new theme, and your old pages stay. On other platforms, send us the link and we tell you what is possible." },
 ];

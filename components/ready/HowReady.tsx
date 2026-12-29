@@ -3,10 +3,10 @@
 import { BODY, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
 
 const STEPS = [
-  { who: "You", title: "Type your name on the design", text: "Pick the colours and look at it full size on your phone." },
-  { who: "You", title: "Send your things on WhatsApp", text: "Photos, prices, address and hours. We send you a short list, so nothing is forgotten." },
-  { who: "We", title: "Put it all in and show you", text: "You get a private link. If something is wrong, tell us and we change it." },
-  { who: "We", title: "Put it online", text: "On your web address, with your Google listing linked to it. You get a message when it is live." },
+  { who: "You", title: "Type your name on the design", text: "Open every page and try it, on your phone too." },
+  { who: "You", title: "Change what you like", text: "Tap a text, a photo or a price and put in yours. Or send us everything on WhatsApp and we do it." },
+  { who: "You", title: "Look it over", text: "A list shows what is still a sample: the phone, the prices, the story." },
+  { who: "You or we", title: "Put it online", text: "Download it for WordPress or any hosting, or let us host it on your address." },
 ];
 
 export default function HowReady() {

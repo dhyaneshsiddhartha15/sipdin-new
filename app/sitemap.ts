@@ -21,7 +21,7 @@ const PAGES = [
   "/cafe-reels-rishikesh",
   "/solar-enquiries",
   "/ngo-website-design",
-  "/ready-websites",
+  "/website-builder",
   "/website-cost-in-india",
   "/privacy-policy",
   "/terms",
