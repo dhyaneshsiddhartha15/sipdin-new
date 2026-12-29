@@ -111,17 +111,25 @@ export default function ContactSplit() {
 
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-between w-full px-[24px] pb-10 pt-32 md:px-[64px] lg:pb-14 lg:pt-40">
-          <h1 className="font-['Hanken_Grotesk'] text-[40px] md:text-[64px] font-bold leading-[1.1] text-[#101528] dark:text-white max-w-xl">
-            Have a project? <br />
-            We would love <br />
-            to help.
-          </h1>
-          <a
-            href="mailto:hello@sidpin.com"
-            className="font-['Inter'] text-[#101528]/75 hover:text-[#101528] dark:text-white/80 dark:hover:text-white transition-colors text-[17px] mt-6 inline-flex min-h-[44px] items-center self-start"
-          >
-            hello@sidpin.com
-          </a>
+          <div>
+            <h1 className="max-w-xl text-balance font-['Hanken_Grotesk'] text-[40px] font-semibold leading-[1.06] tracking-tight text-[#101528] md:text-[64px] dark:text-white">
+              Tell us what you need
+            </h1>
+            <p className="mt-4 max-w-[420px] font-['Inter'] text-[18px] leading-relaxed text-[#101528] md:text-[20px] dark:text-white">
+              The first talk is free. You get an honest answer, a price in writing and no pressure.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3 font-['Hanken_Grotesk'] text-[17px] font-semibold">
+            <a href={buildEnquiry("Hello Sidpin Digital, I would like to talk about my business.", {}).chat} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center rounded-full bg-[#101528] px-6 text-white transition-opacity duration-200 hover:opacity-90 dark:bg-white dark:text-[#101528]">
+              WhatsApp
+            </a>
+            <a href={CALL_URL} className="inline-flex min-h-[52px] items-center rounded-full bg-white/85 px-6 text-[#101528] transition-colors duration-200 hover:bg-white">
+              Call
+            </a>
+            <a href="mailto:sidpindigital@gmail.com" className="inline-flex min-h-[52px] items-center rounded-full bg-white/85 px-6 text-[#101528] transition-colors duration-200 hover:bg-white">
+              Email
+            </a>
+          </div>
         </div>
       </div>
 
@@ -217,7 +225,7 @@ export default function ContactSplit() {
 
     {/* Map band */}
     <section className="bg-surface dark:bg-[#0a0a0f]">
-      <div className="mx-auto max-w-[1400px] px-[24px] md:px-[56px] pb-24">
+      <div className="mx-auto max-w-[1400px] px-[24px] md:px-[56px] pb-24 pt-14 md:pt-20">
         <div className="flex flex-col gap-3 mb-8">
           <div className="flex items-center gap-3 text-fg">
             <MapPin size={20} strokeWidth={2.2} className="text-[#4169E1]" />
@@ -225,7 +233,7 @@ export default function ContactSplit() {
               Visit our office
             </h2>
           </div>
-          <p className="font-['Inter'] text-[15px] text-fg-2 max-w-xl">
+          <p className="font-['Inter'] text-[17px] leading-relaxed text-fg-2 max-w-xl">
             1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan,
             Rishikesh, Dehradun, Uttarakhand 249205, India
           </p>
@@ -244,7 +252,7 @@ export default function ContactSplit() {
           href="https://www.google.com/maps?daddr=First+Floor,+Birla+Farm,+Haripur+Kalan,+Haridwar,+Motichur+Range,+Uttarakhand+249205"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 font-['Inter'] text-[15px] font-medium text-[#4169E1] hover:underline"
+          className="mt-4 inline-flex min-h-[48px] items-center gap-2 font-['Inter'] text-[17px] font-semibold text-[#4169E1] hover:underline"
         >
           Get directions
           <span aria-hidden="true">→</span>
