@@ -165,6 +165,7 @@ function fmt(n: number, region: Region) {
 }
 
 function priceFor(base: number, mult: number, region: Region) {
+  if (mult === 1) return base; // the listed price, so it matches the plan tables exactly
   return Math.round((base * mult) / region.step) * region.step;
 }
 

@@ -11,7 +11,7 @@ export type PricedService = "website" | "ecommerce" | "app" | "crm" | "3d-websit
 type Three = [number, number, number];
 
 export const SERVICE_PRICES: Record<PricedService, Record<PriceRegion, Three>> = {
-  website: { india: [15000, 25000, 40000], gulf: [2500, 7000, 18000], usa: [1000, 3000, 7000] },
+  website: { india: [15000, 29999, 40000], gulf: [2500, 7000, 18000], usa: [1000, 3000, 7000] },
   ecommerce: { india: [35000, 55000, 110000], gulf: [5000, 13000, 28000], usa: [2500, 6500, 14000] },
   app: { india: [150000, 350000, 800000], gulf: [17000, 40000, 85000], usa: [9000, 22000, 47000] },
   crm: { india: [250000, 550000, 1200000], gulf: [35000, 90000, 240000], usa: [19000, 45000, 95000] },
