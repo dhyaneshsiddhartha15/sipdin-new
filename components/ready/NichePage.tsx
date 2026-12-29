@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import Faq from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import ReviewStrip from "@/components/shared/ReviewStrip";
@@ -24,6 +25,7 @@ export default function NichePage({ niche }: { niche: Niche }) {
   return (
     <>
       <Navbar />
+      <ServiceJsonLd name={`${niche.name}: website design`} description={niche.seo.description} path={niche.path} from={READY.onePage} />
       <main dir="ltr" lang="en">
         <section className="bg-bg pb-[64px] pt-[124px] md:pb-[120px] md:pt-[164px]">
           <div className={WRAP}>
