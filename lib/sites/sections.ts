@@ -82,7 +82,7 @@ const hero: Draw = (c, d, s) => {
   if (v === "arch") return w(`<div class="ht">${words}</div><div class="ar">${top}${each(more, (m, i) => pic(c, `imgs.${i}`, m, 700, `a${i}`))}</div>`) + (find ? w(find, "fw") : "") + (facts ? w(facts) : "");
   if (v === "poster") return `<div class="awn" aria-hidden="true"></div>${w(`<div class="ht">${words}</div><div class="dish">${top}${tx(c, "span", "badge", d.badge, "bdg", "Badge")}</div>`)}${d.run ? `<div class="run" aria-hidden="true"><p${mark(c, "run")}>${rich(d.run)}</p><p>${rich(d.run)}</p><p>${rich(d.run)}</p><p>${rich(d.run)}</p></div>` : ""}`;
   if (v === "round") return w(`<div class="sun">${top}</div><div class="ht">${words}</div>${facts}`);
-  if (v === "type") return `<div class="big" style="--n:${Math.max(3, plain(d.big).length)}">${tx(c, "p", "big", d.big, "bw", "BIG WORD")}</div><div class="cut">${top}</div>${w(`<div class="ht">${words}</div>${facts}`)}`;
+  if (v === "type") return `<div class="big" style="--n:${Math.max(3, plain(d.big).length)}">${tx(c, "p", "big", d.big, "bw", "BIG WORD")}</div><div class="cut">${top}</div><div class="w" style="--n:${Math.max(3, plain(d.big).length)}"><div class="ht">${words}</div>${facts}</div>`;
   if (v === "seam") return w(`<div class="ht">${words}${facts}</div><div class="sm-ph">${top}</div>`);
   return w(`<div class="ht">${words}${facts}</div><div class="sp"><div class="spp">${top}</div>${d.cardTitle || c.mode === "edit" ? `<div class="fl">${icon(d.cardIcon ?? "calendar", 26)}<div>${tx(c, "p", "cardTitle", d.cardTitle, "flt", "Card title")}${tx(c, "p", "cardText", d.cardText, "sm", "Card text")}</div></div>` : ""}</div>`) + (find ? w(find, "fw") : "");
 };

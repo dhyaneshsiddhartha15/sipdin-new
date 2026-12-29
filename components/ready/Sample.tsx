@@ -12,8 +12,6 @@ import { frame } from "@/lib/sites/frame";
 import { CSS, drawSheet, pageData, themeCss } from "@/lib/sites/page";
 import { builderPath, tidy } from "./share";
 
-const DOC = frame(false);
-
 export default function Sample({ design }: { design: DesignKey }) {
   const query = useSearchParams();
   const sample = getSample(design)!;
@@ -21,11 +19,13 @@ export default function Sample({ design }: { design: DesignKey }) {
   const place = tidy(query.get("place") ?? "").trim();
   const site = useMemo(() => newSite(design, name || sample.yours, place), [design, name, place, sample.yours]);
   const box = useRef<HTMLIFrameElement>(null);
+  const font = site.theme.font;
   const [slug, setSlug] = useState("home");
   const [ready, setReady] = useState(false);
   const find = useRef<object | undefined>(undefined);
   /* The window opens only when this page already listens to it. */
   const [here, setHere] = useState(false);
+  const doc = useMemo(() => (here ? frame(false, font, `${location.origin}/fonts/sites/`) : ""), [font, here]);
 
   useEffect(() => {
     const hear = (event: MessageEvent) => {
@@ -56,7 +56,7 @@ export default function Sample({ design }: { design: DesignKey }) {
   return (
     <div className="fixed inset-0 z-[90] flex flex-col bg-white">
       {!ready && <p className="absolute inset-x-0 top-[40%] text-center text-[18px] text-[#3c4150]">Opening the sample…</p>}
-      {here ? <iframe ref={box} title={`Sample website: ${name || sample.yours}`} sandbox="allow-scripts allow-popups allow-forms allow-modals allow-popups-to-escape-sandbox" srcDoc={DOC} className="min-h-0 w-full flex-1 border-0" /> : <div className="flex-1" />}
+      {here ? <iframe ref={box} title={`Sample website: ${name || sample.yours}`} sandbox="allow-scripts allow-popups allow-forms allow-modals allow-popups-to-escape-sandbox" srcDoc={doc} className="min-h-0 w-full flex-1 border-0" /> : <div className="flex-1" />}
       <div className="border-t border-black/10 bg-white text-[#0A0F24]" style={{ fontFamily: "Inter, sans-serif" }}>
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2.5 md:px-8">
           <Link href={sample.path} className="inline-flex min-h-[50px] items-center text-[16px] font-semibold underline underline-offset-4">Back<span className="hidden sm:inline">&nbsp;to prices</span></Link>

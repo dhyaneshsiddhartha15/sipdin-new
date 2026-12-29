@@ -109,7 +109,8 @@ export default function Builder({ start, onExit }: { start: Site; onExit: () => 
   const want = useRef<{ select?: string; find?: object }>({});
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const mode = preview ? "view" : "edit";
-  const doc = useMemo(() => frame(!preview), [preview]);
+  const [firstFont] = useState(start.theme.font);
+  const doc = useMemo(() => frame(!preview, firstFont, `${location.origin}/fonts/sites/`), [preview, firstFont]);
 
   useEffect(() => {
     const el = box.current;
