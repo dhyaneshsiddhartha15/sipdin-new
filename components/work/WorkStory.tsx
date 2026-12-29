@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import FinalStep from "@/components/shared/FinalStep";
 import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
 import { moreWork, type CaseStudy } from "@/lib/caseStudies";
+import CrmFlow from "./CrmFlow";
 import Film from "./Film";
 import StudyCard from "./StudyCard";
 
@@ -34,7 +35,7 @@ function Links({ study, dark = false }: { study: CaseStudy; dark?: boolean }) {
 export default function WorkStory({ study }: { study: CaseStudy }) {
   const { picture, film } = study;
   const tall = picture && picture.w / picture.h < 1.4;
-  const panel = { backgroundColor: study.tile ?? `color-mix(in srgb, ${study.colour} 20%, transparent)` };
+  const panel = study.panel ? { background: study.panel } : { backgroundColor: study.tile ?? `color-mix(in srgb, ${study.colour} 20%, transparent)` };
   const ending = Boolean(study.result || study.review);
   return (
     <main dir="ltr" lang="en">
@@ -57,7 +58,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
             {film ? (
               <Film {...film} name={study.name} />
             ) : picture ? (
-              <div className={`overflow-hidden rounded-2xl md:rounded-3xl ${tall ? "" : "px-4 pt-6 md:px-14 md:pt-14"}`} style={panel}>
+              <div className={`relative overflow-hidden rounded-2xl md:rounded-3xl ${tall ? "" : study.heroPhone ? "px-4 pt-6 sm:pe-0 md:ps-12 md:pt-14" : "px-4 pt-6 md:px-14 md:pt-14"}`} style={panel}>
                 <Image
                   src={picture.src}
                   alt={picture.alt}
@@ -65,8 +66,18 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
                   height={picture.h}
                   priority
                   sizes="(max-width: 1200px) 100vw, 1120px"
-                  className={tall ? "mx-auto max-h-[720px] w-full object-cover md:w-auto md:object-contain" : "h-auto w-full rounded-t-lg md:rounded-t-2xl"}
+                  className={tall ? "mx-auto max-h-[720px] w-full object-cover md:w-auto md:object-contain" : `h-auto w-full rounded-t-lg md:rounded-t-2xl ${study.heroPhone ? "sm:w-[76%]" : ""}`}
                 />
+                {study.heroPhone && (
+                  <Image
+                    src={study.heroPhone.src}
+                    alt={study.heroPhone.alt}
+                    width={study.heroPhone.w}
+                    height={study.heroPhone.h}
+                    sizes="230px"
+                    className="absolute end-4 top-[24%] hidden h-auto w-[21%] rounded-[20px] border-4 border-[#14161c] shadow-[0_24px_50px_-18px_rgba(60,30,0,0.6)] sm:block md:end-8 md:rounded-[30px] md:border-[6px]"
+                  />
+                )}
               </div>
             ) : null}
           </div>
@@ -119,6 +130,49 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
+      {study.crm && (
+        <section className={`bg-[#F6F1EA] dark:bg-[#14110B] ${PAD}`}>
+          <div className={WRAP}>
+            <h2 className={`${H2} text-fg`} style={HEAD}>
+              {study.crm.title}
+            </h2>
+            <p className="mt-3 max-w-[660px] text-[18px] leading-relaxed text-fg-2 md:text-[20px]" style={BODY}>
+              {study.crm.text}
+            </p>
+            <CrmFlow steps={study.crm.steps} note={study.crm.note} />
+          </div>
+        </section>
+      )}
+
+      {study.answers && (
+        <section className={`bg-surface ${PAD}`}>
+          <div className={`${WRAP} ${GRID}`}>
+            <h2 className={`${H2} text-fg`} style={HEAD}>
+              {study.answers.title}
+            </h2>
+            <div className="mt-6 lg:mt-2">
+              <dl className="border-t border-line">
+                {study.answers.rows.map((row) => (
+                  <div key={row.ask} className="border-b border-line py-5">
+                    <dt className="text-[22px] font-semibold leading-tight text-fg md:text-[25px]" style={HEAD}>
+                      &ldquo;{row.ask}&rdquo;
+                    </dt>
+                    <dd className="mt-2 text-[17px] leading-relaxed text-fg-2 md:text-[18px]" style={BODY}>
+                      {row.answer}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {study.answers.note && (
+                <p className="mt-5 text-[16px] leading-relaxed text-fg-2" style={BODY}>
+                  {study.answers.note}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {(study.phones || study.wide || study.swatches) && (
         <section className={`bg-bg ${PAD}`}>
           <div className={WRAP}>
@@ -144,7 +198,14 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
               </ul>
             )}
             {study.wide?.map((shot) => (
-              <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(max-width: 1200px) 100vw, 1120px" className={`mt-6 h-auto w-full rounded-xl border border-line md:mt-8 md:rounded-2xl ${shot.w / shot.h < 1.2 ? "mx-auto md:max-w-[760px]" : ""}`} />
+              <figure key={shot.src} className="mt-6 md:mt-8">
+                <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(max-width: 1200px) 100vw, 1120px" className={`h-auto w-full rounded-xl border border-line md:rounded-2xl ${shot.w / shot.h < 1.2 ? "mx-auto md:max-w-[760px]" : ""}`} />
+                {shot.caption && (
+                  <figcaption className="mt-3 text-[16px] leading-relaxed text-fg-2" style={BODY}>
+                    {shot.caption}
+                  </figcaption>
+                )}
+              </figure>
             ))}
           </div>
         </section>

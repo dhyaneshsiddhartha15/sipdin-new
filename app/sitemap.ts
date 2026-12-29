@@ -18,6 +18,7 @@ const PAGES = [
   "/hotel-video-production-rishikesh",
   "/cafe-reels-rishikesh",
   "/solar-enquiries",
+  "/ngo-website-design",
   "/privacy-policy",
   "/terms",
   "/refund-policy",

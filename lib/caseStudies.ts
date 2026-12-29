@@ -4,7 +4,8 @@
  * Pictures live in /public/work/cs. To add a project, add one entry here; the pages, the list and the sitemap follow.
  */
 
-export type Shot = { src: string; w: number; h: number; alt: string };
+export type Shot = { src: string; w: number; h: number; alt: string; caption?: string };
+export type CrmStep = { where: string; title: string; text: string; shot: Shot };
 export type WorkGroup = "travel" | "faith" | "shops" | "software";
 
 export type CaseStudy = {
@@ -30,6 +31,13 @@ export type CaseStudy = {
   phones?: Shot[];
   wide?: Shot[];
   swatches?: { name: string; hex: string }[];
+  /** A phone placed over the first picture, and the background behind both. */
+  heroPhone?: Shot;
+  panel?: string;
+  /** How Sidpin CRM runs this website, in three steps. */
+  crm?: { title: string; text: string; steps: CrmStep[]; note: string };
+  /** Questions people ask the client, and where the answer is now. */
+  answers?: { title: string; rows: { ask: string; answer: string }[]; note?: string };
   result?: string;
   /** Words from the client's public Google review. */
   review?: { quote: string; name: string };
@@ -48,6 +56,30 @@ export const WORK_GROUPS: { key: WorkGroup; title: string }[] = [
 ];
 
 const pic = (name: string, w: number, h: number, alt: string): Shot => ({ src: `/work/cs/${name}.webp`, w, h, alt });
+
+/** The real app with a sample shelter, so no client's private records are shown. */
+const app = (name: string, h: number, alt: string): Shot => ({ src: `/ngo/${name}.webp`, w: 560, h, alt });
+
+export const SHELTER_STEPS: CrmStep[] = [
+  {
+    where: "In the app",
+    title: "Write two lines",
+    text: "Choose the animal, say how it is today and add a photo. Add the bill if there is one.",
+    shot: app("ngo-step-1", 1212, "Sidpin CRM on a phone: a new update for a dog called Bhura, marked as recovering, with the words Put his foot down today for the first time"),
+  },
+  {
+    where: "On the website",
+    title: "The page changes",
+    text: "The animal's status, its diary and the money still needed are up to date within a minute.",
+    shot: app("ngo-step-2", 1212, "The same dog's page on a shelter website, now marked as recovering, with the money raised so far and a button to help"),
+  },
+  {
+    where: "Back in the app",
+    title: "Check the donation",
+    text: "The donor pays the shelter's own UPI ID. See it in your bank, then tap Money received. The receipt and thank-you are ready.",
+    shot: app("ngo-step-3", 1212, "A donation in Sidpin CRM waiting to be checked, with a button that says Money received"),
+  },
+];
 
 const WEBSITE = { label: "Websites: plans and prices", href: "/services/web-development" };
 const STORE = { label: "Online stores: plans and prices", href: "/services/ecommerce-development" };
@@ -218,31 +250,60 @@ const CASE_STUDIES: CaseStudy[] = [
     base: "case-studies",
     slug: "rescue-by-anuj-animal-rescue-website",
     name: "Rescue by Anuj",
-    what: "Animal rescue website with a page for each animal",
+    what: "Animal rescue website, run from Sidpin CRM",
     group: "faith",
-    title: "A page, a record and a diary for every rescued animal",
-    intro: "Anuj helps injured street animals in Rishikesh. We built a website where you can follow one animal and help that one.",
+    title: "Every rescued animal has its own page, run from one phone",
+    intro: "Anuj rescues injured street animals in Rishikesh. We designed his website and connected it to Sidpin CRM, so a photo and two lines become the animal's page.",
     seo: {
-      title: "Rescue by Anuj, Rishikesh: animal rescue website | Sidpin Digital",
-      description: "How we built rescuebyanuj.org for an animal rescuer in Rishikesh: a page with a medical record and diary for each animal, donations, adoption and first aid.",
+      title: "Rescue by Anuj, Rishikesh: website and CRM for an animal rescuer | Sidpin Digital",
+      description: "How we built rescuebyanuj.org for an animal rescuer in Rishikesh and connected it to Sidpin CRM: a page and diary for each animal, donations and rescue reports.",
     },
-    colour: "#FF8A34",
-    picture: pic("rescue-1", 1600, 956, "Rescue by Anuj home page: Anuj holding a puppy above the hills of Rishikesh"),
+    colour: "#FFB73A",
+    panel: "linear-gradient(160deg,#FFD471 0%,#FFB73A 100%)",
+    picture: { src: "/work/rescue/home.webp", w: 1600, h: 956, alt: "Rescue by Anuj home page: Anuj holding a dog in front of green hills, with the words He stops" },
+    heroPhone: { src: "/work/rescue/m-animal.webp", w: 560, h: 1212, alt: "The page of a rescued dog on a phone, with its number RBA-004 and the word Released" },
+    facts: [
+      { value: "13", label: "animals with a page of their own in the first week" },
+      { value: "₹21", label: "looks after one dog for a day, and the home page shows it" },
+      { value: "1 minute", label: "from an update on the phone to the website" },
+    ],
     need: "People want to help, but they ask fair questions. Which animal? What happened to it? Where does the money go? A social media page can't answer that for every animal.",
     made: [
-      { title: "A page for each animal", text: "Each animal has a number, photos, a medical record and a diary, from the rescue to the day it is well." },
-      { title: "Giving to one animal", text: "You can give to all of them, or to the one you are following. The page shows what your amount covers." },
-      { title: "Report an injured animal", text: "A short form for people who find one, and first aid to give until help comes." },
-      { title: "Updates without a developer", text: "Anuj adds animals, photos and diary notes himself from Sidpin CRM, and the website changes." },
+      { title: "A page for each animal", text: "Each animal has a number on a brass tag, photos, a medical record and a diary, from the rescue to the day it is well." },
+      { title: "Giving you can picture", text: "Move the slider and the dogs light up: this is how many your amount looks after for a day. You can also give to one animal." },
+      { title: "Report an injured animal", text: "A short form with a photo and the place, and first aid to give until help comes." },
+      { title: "Help without money", text: "Adopt, give a few hours, or send blankets and supplies." },
+      { title: "An open book", text: "A page for bills and donations, with a photo of each bill, as they are recorded." },
     ],
+    crm: {
+      title: "Sidpin CRM runs the website",
+      text: "There is no website editor to learn and no developer to call. What Anuj adds goes into one app on the phone, and the website reads it from there.",
+      steps: SHELTER_STEPS,
+      note: "This is the real app, shown with a sample shelter. Anuj's own records stay private: phone numbers, emails and PAN never go to the website.",
+    },
+    answers: {
+      title: "What this takes off his hands",
+      rows: [
+        { ask: "How is that dog now?", answer: "The dog's own page says it, with its status and diary. Anuj sends one link." },
+        { ask: "Where does my money go?", answer: "The page shows what an amount covers. Bills and donations go into the open book." },
+        { ask: "There is an injured dog here.", answer: "The form asks for the photo and the place at once, and the report arrives in the app with a phone number and a map link." },
+        { ask: "Can I adopt, or come and help?", answer: "Everyone who asks is in one list, with who has replied and what comes next." },
+      ],
+      note: "The website is new, from December 2026. We will write about donations here when there are real numbers.",
+    },
     phones: [
-      pic("rescue-m1", 560, 1212, "Rescue by Anuj home page on a phone"),
-      pic("rescue-m2", 560, 1212, "The page of one rescued dog on a phone, marked as released"),
-      pic("rescue-m3", 560, 1212, "The donation page on a phone, asking where you are giving from"),
+      { src: "/work/rescue/m-home.webp", w: 560, h: 1212, alt: "Rescue by Anuj home page on a phone" },
+      { src: "/work/rescue/m-donate.webp", w: 560, h: 1212, alt: "The donation page on a phone, asking where you are giving from" },
+      { src: "/work/rescue/m-report.webp", w: 560, h: 1212, alt: "The page to report an injured animal, on a phone" },
     ],
-    wide: [pic("rescue-2", 1600, 956, "The page of a rescued dog with its four steps from rescue to release and its medical record")],
+    wide: [
+      { src: "/work/rescue/yard.webp", w: 1500, h: 1125, alt: "A yard full of small dogs. 28 of them are lit up for a gift of 600 rupees", caption: "₹600 looks after 28 dogs for a day. Move the slider and more of them light up." },
+      { src: "/work/rescue/steps.webp", w: 1500, h: 771, alt: "Four small scenes: you send the place, Anuj treats it, it gets a number, it finds its place", caption: "From the street to safety, in four steps anyone understands." },
+      { src: "/work/rescue/animal.webp", w: 1500, h: 896, alt: "The page of a rescued dog with Anuj, a brass tag, four steps from rescue to release and its medical record", caption: "RBA-004, found with a bad wound. Well again after 25 days." },
+    ],
     links: [{ label: "Visit rescuebyanuj.org", href: "https://rescuebyanuj.org" }],
-    service: WEBSITE,
+    offer: { title: "Do you run a shelter or an NGO too?", text: "Send us your Instagram or website. We look at it the way a donor would and tell you what is missing. That check is free." },
+    service: { label: "Websites for NGOs and shelters", href: "/ngo-website-design" },
   },
   {
     base: "case-studies",

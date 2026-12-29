@@ -44,7 +44,7 @@ export default function OurProductsPage() {
                   Free to start, then from ₹999 a month
                 </p>
                 <p className="mt-3 text-[17px] leading-relaxed text-fg-2" style={BODY}>
-                  Choose this first. You can start today, and it already knows yoga schools, hotels, cafes, tours, gyms, shops and more.
+                  Choose this first. You can start today, and it already knows yoga schools, hotels, cafes, tours, gyms, shops and animal shelters.
                 </p>
                 <a href="https://sidpin.com/signup?plan=free" target="_blank" rel="noopener" className={`${BUTTON} ${BLUE} mt-6 w-full sm:w-auto`} style={HEAD}>
                   Start free

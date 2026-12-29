@@ -25,6 +25,7 @@ const COLUMNS = [
       { name: "Hotel videos", href: "/hotel-video-production-rishikesh" },
       { name: "Cafe reels", href: "/cafe-reels-rishikesh" },
       { name: "Solar enquiries", href: "/solar-enquiries" },
+      { name: "NGO websites", href: "/ngo-website-design" },
       { name: "Tour websites, Qatar", href: "/qatar/tourism-website-development" },
     ],
   },
