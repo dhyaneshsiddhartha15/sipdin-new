@@ -14,6 +14,7 @@ import WorkCard from "@/components/work/WorkCard";
 import ServicePricer from "@/components/pricing/ServicePricer";
 import { WORK } from "@/lib/clientWork";
 import { buildEnquiry } from "@/lib/enquiry";
+import { NICHES } from "@/lib/readySites";
 import { REVIEW_COUNT, REVIEW_RATING, REVIEWS_URL } from "@/lib/reviews";
 import type { Service, ServiceCategory } from "@/lib/services";
 import Faq from "@/components/shared/Faq";
@@ -78,6 +79,17 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
                 See one with your own name on it
               </Link>
             </p>
+          )}
+          {price.service === "website" && (
+            <ul className="mt-4 flex flex-wrap gap-2.5" aria-label="Websites by kind of business">
+              {NICHES.map((niche) => (
+                <li key={niche.key}>
+                  <Link href={niche.path} className="inline-flex min-h-[48px] items-center rounded-full border border-white/45 px-5 text-[16px] font-medium text-white transition-colors duration-200 hover:border-white" style={HEAD}>
+                    {niche.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </section>
