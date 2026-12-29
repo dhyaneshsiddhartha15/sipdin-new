@@ -24,7 +24,7 @@ type Props = {
 // Public Google reviews, from lib/reviews.ts.
 const TESTIMONIALS = clientReviews.slice(0, 3).map(({ quote, name, role }) => ({ quote, name, brand: role }));
 
-// Real figures already shown in StatsSection — kept consistent, not invented.
+// Real figures, not invented.
 const TRUST_CAPSULES = [
   "50+ Projects Delivered",
   "5.0 Google Rating",
