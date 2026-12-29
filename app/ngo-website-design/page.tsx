@@ -11,11 +11,12 @@ import StudyCard from "@/components/work/StudyCard";
 import { getCaseStudy, SHELTER_STEPS } from "@/lib/caseStudies";
 import { buildEnquiry } from "@/lib/enquiry";
 import { planPrice } from "@/lib/servicePrices";
+import { sharePicture, sharing } from "@/lib/share";
 
 /** /ngo-website-design — websites and Sidpin CRM for NGOs, trusts and animal shelters. */
 
 const URL = "https://www.sidpin.digital/ngo-website-design";
-const TITLE = "NGO Website Design, with Donations Run from Your Phone | Sidpin Digital";
+const TITLE = "NGO Website Design, with Donations Run from Your Phone";
 const DESCRIPTION =
   "Websites for NGOs, trusts and animal shelters in India. Show people where their money goes, and keep it up to date from an app on your phone. See a real one.";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, images: ["/work/rescue/home.webp"] },
+  openGraph: sharing({ title: TITLE, description: DESCRIPTION }, "/ngo-website-design", sharePicture("/work/rescue/home.webp")),
 };
 
 const MESSAGE = "Namaste Sidpin Digital, I am with an NGO.\nName: \nCity: \nWhat we do: \nInstagram or website: ";

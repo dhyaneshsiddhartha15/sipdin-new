@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { CityChips } from "@/components/shared/CityLinks";
 import FinalStep from "@/components/shared/FinalStep";
 import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
 import { answersFor, designFor, offerFor, startFor } from "@/lib/caseStories";
-import { moreWork, type CaseStudy } from "@/lib/caseStudies";
+import { moreWork, workPath, type CaseStudy } from "@/lib/caseStudies";
+import { pageName, pagesShowing } from "@/lib/cities";
 import CrmFlow from "./CrmFlow";
 import Film from "./Film";
 import StudyCard from "./StudyCard";
@@ -44,6 +47,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
   const design = designFor(study);
   return (
     <main dir="ltr" lang="en">
+      <BreadcrumbJsonLd trail={[{ name: "Our work", path: "/case-studies" }, { name: study.name, path: workPath(study) }]} />
       <section className="bg-bg pb-[56px] pt-[112px] md:pb-[88px] md:pt-[152px]">
         <div className={WRAP}>
           <Link href="/case-studies" className="inline-flex min-h-[44px] items-center gap-2 text-[16px] font-medium text-fg-2 hover:text-fg" style={BODY}>
@@ -267,6 +271,10 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
                 {next.label}
               </Link>
             ))}
+          </div>
+
+          <div className="mt-10 empty:hidden md:mt-14">
+            <CityChips title="More like this, near you" links={pagesShowing(study.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
           </div>
 
           <h2 className="mt-12 text-[28px] font-semibold tracking-tight text-fg md:mt-20 md:text-[36px]" style={HEAD}>

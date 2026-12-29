@@ -8,6 +8,7 @@ import { BLUE, BODY, BUTTON, H1, H2, HEAD, PAD, WRAP } from "@/components/shared
 import Film from "@/components/work/Film";
 import { BUY_ITEMS, buyPath, rupees } from "@/lib/buy";
 import { buildEnquiry } from "@/lib/enquiry";
+import { sharePicture, sharing } from "@/lib/share";
 
 /** /hotel-video-production-rishikesh — video shoots for hotels, homestays and retreats. Prices live in lib/buy.ts. */
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: "Hotel Video Production in Rishikesh | Sidpin Digital",
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: "Hotel Video Production in Rishikesh | Sidpin Digital", description: DESCRIPTION, url: URL, images: ["/work/home/raga-on-the-ganges-film.webp"] },
+  openGraph: sharing({ title: "Hotel Video Production in Rishikesh | Sidpin Digital", description: DESCRIPTION }, "/hotel-video-production-rishikesh", sharePicture("/work/home/raga-on-the-ganges-film.webp")),
 };
 
 const MESSAGE = "Hello Sidpin Digital, I want a video shoot for my property.\nProperty name: \nCity: \nNumber of rooms: ";

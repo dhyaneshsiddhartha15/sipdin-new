@@ -1,8 +1,9 @@
+import { HOURS_FOR_SEARCH } from "@/lib/office";
+import { REVIEWS_URL } from "@/lib/reviews";
 import { SITE_URL } from "@/lib/site";
 
 /** Business details for search engines. Keep in step with the Google Business Profile. */
-const DATA = {
-  "@context": "https://schema.org",
+const OFFICE = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#organization`,
   name: "Sidpin Digital",
@@ -20,9 +21,29 @@ const DATA = {
     postalCode: "249205",
     addressCountry: "IN",
   },
-  areaServed: ["Haridwar", "Rishikesh", "Dehradun", "Uttarakhand", "India"],
-  sameAs: ["https://www.instagram.com/sidpindigital/"],
+  hasMap: REVIEWS_URL,
+  openingHoursSpecification: HOURS_FOR_SEARCH,
+  priceRange: "₹₹",
+  founder: ["Gautam", "Preeti", "Anand Siddhartha"].map((name) => ({ "@type": "Person", name })),
+  knowsAbout: ["Digital marketing", "Website design", "Video production", "Social media management", "Google Ads", "Search engine optimisation", "Branding", "CRM software"],
+  areaServed: ["Rishikesh", "Haridwar", "Dehradun", "Uttarakhand", "India", "Qatar", "United Arab Emirates"],
+  sameAs: [
+    "https://www.instagram.com/sidpindigital/",
+    "https://www.linkedin.com/company/sidpindigital",
+    "https://www.facebook.com/p/SidPin-Digital-Ads-Branding-61569971203136/",
+  ],
 };
+
+const WEBSITE = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Sidpin Digital",
+  alternateName: "Sidpin",
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
+const DATA = { "@context": "https://schema.org", "@graph": [OFFICE, WEBSITE] };
 
 export default function OrganizationJsonLd() {
   return (

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { sharing } from "@/lib/share";
 
 /** /cafe-reels-rishikesh — one fixed-price reel shoot for cafes, paid on Razorpay. */
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  openGraph: sharing({ title: TITLE, description: DESCRIPTION }, "/cafe-reels-rishikesh", "/share-card?design=cafe&for=reels"),
 };
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };

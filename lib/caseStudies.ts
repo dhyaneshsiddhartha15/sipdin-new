@@ -98,7 +98,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A travel website where pilgrims plan the whole yatra",
     intro: "Panchbhoot Yatra, near Rishikesh, takes people to Char Dham, Kumbh and across Uttarakhand. We built the website they plan and book from.",
     seo: {
-      title: "Panchbhoot Yatra: travel website with trip planner | Sidpin Digital",
+      title: "Panchbhoot Yatra: travel website with trip planner",
       description: "How we built panchbhootyatra.com for a yatra company near Rishikesh: 31 packages, a trip planner with a route map, customer login and one list for every enquiry.",
     },
     colour: "#A13424",
@@ -134,7 +134,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "One website for every tour in Doha",
     intro: "Dohabus has run sightseeing buses in Qatar since 2013. We built the website where visitors find a tour and book it.",
     seo: {
-      title: "Dohabus Qatar: tour website with online booking | Sidpin Digital",
+      title: "Dohabus Qatar: tour website with online booking",
       description: "How we designed and built the Dohabus website in Qatar: city tours, desert safaris and transfers in one place, with online booking that works on a phone.",
     },
     colour: "#F4C400",
@@ -173,7 +173,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Showing a riverside resort the way it feels",
     intro: "Raga on the Ganges sits beside the river near Rishikesh. We film it, and we look after its Instagram, Facebook and YouTube.",
     seo: {
-      title: "Raga on the Ganges, Rishikesh: resort film and social media | Sidpin Digital",
+      title: "Raga on the Ganges, Rishikesh: resort film and social media",
       description: "The film and social media work we do for Raga on the Ganges, a riverside resort near Rishikesh.",
     },
     colour: "#3E7A5A",
@@ -200,7 +200,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A hospitality institute that parents can trust at first look",
     intro: "RITM in Dehradun trains chefs, baristas and hotel staff. We built a website that explains six courses to students and their parents.",
     seo: {
-      title: "RITM Dehradun: hospitality institute website | Sidpin Digital",
+      title: "RITM Dehradun: hospitality institute website",
       description: "How we built the RITM website in Dehradun on a modest budget: six courses that are easy to compare, English and Hindi, and WhatsApp enquiries.",
     },
     colour: "#0E8A80",
@@ -229,7 +229,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Quiet films for a teacher from the Himalayas",
     intro: "Shri Advait Yogbhushan Ji teaches yoga and meditation in Rishikesh. We film his teaching and make the reels and posters for his page.",
     seo: {
-      title: "A Himalayan Yogi: films for a spiritual teacher in Rishikesh | Sidpin Digital",
+      title: "A Himalayan Yogi: films for a spiritual teacher in Rishikesh",
       description: "Films, reels and posters we make for A Himalayan Yogi, a yoga and meditation teacher in Rishikesh.",
     },
     colour: "#C98A3A",
@@ -255,7 +255,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Every rescued animal has its own page, run from one phone",
     intro: "Anuj rescues injured street animals in Rishikesh. We designed his website and connected it to Sidpin CRM, so a photo and two lines become the animal's page.",
     seo: {
-      title: "Rescue by Anuj, Rishikesh: website and CRM for an animal rescuer | Sidpin Digital",
+      title: "Rescue by Anuj, Rishikesh: animal rescue website and CRM",
       description: "How we built rescuebyanuj.org for an animal rescuer in Rishikesh and connected it to Sidpin CRM: a page and diary for each animal, donations and rescue reports.",
     },
     colour: "#FFB73A",
@@ -314,7 +314,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A calm home online for a trust and its five ashrams",
     intro: "Akhil Bhartiya Shri Shyam Akhada Parishad is a spiritual and service organisation based in Haridwar. We designed and built its website.",
     seo: {
-      title: "Shri Shyam Akhada Parishad, Haridwar: website for a spiritual trust | Sidpin Digital",
+      title: "Shri Shyam Akhada Parishad, Haridwar: spiritual trust website",
       description: "How we designed and built the website of a spiritual trust in Haridwar: its story, five ashrams, service work, gallery and events in one place.",
     },
     colour: "#C2410C",
@@ -370,7 +370,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Old yoga, explained for today",
     intro: "Panchbhoot Yog teaches yoga through the five elements. We plan and make its posts, reels and videos.",
     seo: {
-      title: "Panchbhoot Yog: social media for a yoga brand | Sidpin Digital",
+      title: "Panchbhoot Yog: social media for a yoga brand",
       description: "The Instagram, Facebook and YouTube work we do for Panchbhoot Yog, a yoga brand built on the five elements.",
     },
     colour: "#7C5CBF",
@@ -417,7 +417,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A Rudraksha shop from 1953, now open online",
     intro: "Rudradharma sold Nepali Rudraksha from one shop for 70 years. We built the online store, photographed the beads and ran the ads.",
     seo: {
-      title: "Rudradharma: online store, product photos and ads | Sidpin Digital",
+      title: "Rudradharma: online store, product photos and ads",
       description: "How we took a Rudraksha shop from 1953 online: a Shopify store with 500+ products, photos of every bead and Meta ads with a 10 to 12 times return.",
     },
     colour: "#E08A34",
@@ -482,7 +482,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A wedding studio's work, ready for couples anywhere",
     intro: "Trimurti Photography has covered weddings in Haridwar since 2004. We made the logo and brand, and a website for couples in India and abroad.",
     seo: {
-      title: "Trimurti Photography, Haridwar: logo and wedding website | Sidpin Digital",
+      title: "Trimurti Photography, Haridwar: logo and wedding website",
       description: "How we built the brand and website of a wedding studio in Haridwar: portfolio, films, saved favourites and calls booked in the couple's own time zone.",
     },
     colour: "#B03A5B",
@@ -516,7 +516,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Giving a pottery studio one look, made from clay",
     intro: "Rishikesh Pottery Studio in Tapovan teaches people to work with clay. We wrote its brand guide, and we make its Instagram and posters.",
     seo: {
-      title: "Rishikesh Pottery Studio: brand guide and Instagram | Sidpin Digital",
+      title: "Rishikesh Pottery Studio: brand guide and Instagram",
       description: "The brand guide, colours, posters and Instagram work we do for a pottery studio in Tapovan, Rishikesh.",
     },
     colour: "#C45F56",
@@ -547,7 +547,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "One letter, a needle and a thread",
     intro: "Dharohar Dhaagon Ki (धरोहर धागों की) means “heritage of threads”. We gave this women's clothing boutique its logo, colours and signs in one week.",
     seo: {
-      title: "Dharohar Dhaagon Ki: logo and brand for a boutique | Sidpin Digital",
+      title: "Dharohar Dhaagon Ki: logo and brand for a boutique",
       description: "How we designed the logo, colours, labels and shop sign of a women's clothing boutique in one week, from the Hindi letter ध.",
     },
     colour: "#B58350",
@@ -601,7 +601,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "Five small changes to a busy online store",
     intro: "A large online perfume and beauty store sold well, but shoppers had to work too hard. We changed five things without rebuilding the store.",
     seo: {
-      title: "Online store improvements for a perfume and beauty store | Sidpin Digital",
+      title: "Online store improvements for a perfume and beauty store",
       description: "Five changes we made to an online perfume and beauty store so shoppers can compare, choose and pay with less effort.",
     },
     colour: "#D6336C",
@@ -624,8 +624,8 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "A school for sign language, in your pocket",
     intro: "Wafeeq teaches sign language online, in Arabic and English. We built the website, the app and the dashboards behind it.",
     seo: {
-      title: "Wafeeq: sign language learning platform and app | Sidpin Digital",
-      description: "How we built Wafeeq, an online academy for sign language: lessons, live classes, booking, payments and certificates. Best Digital Experience, Qatar Digital Business Award 2025.",
+      title: "Wafeeq: sign language learning platform and app",
+      description: "How we built Wafeeq, an online academy for sign language, with lessons, live classes and certificates. Best Digital Experience, Qatar 2025.",
     },
     colour: "#7C5CE0",
     picture: pic("wafeeq-1", 1600, 761, "Wafeeq home page with the words Learn sign languages, connect without limits"),
@@ -667,7 +667,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: "One screen for leads, messages and bills",
     intro: "SOLBiT is for companies that lose customers between WhatsApp, email and spreadsheets. We designed and built it, first for businesses in Qatar.",
     seo: {
-      title: "SOLBiT CRM: business software we designed and built | Sidpin Digital",
+      title: "SOLBiT CRM: business software we designed and built",
       description: "How we designed and built SOLBiT CRM: one inbox for WhatsApp, Instagram and email, lead scoring, automatic follow-ups, invoices and nine kinds of business.",
     },
     colour: "#0D9488",

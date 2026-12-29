@@ -2,19 +2,28 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Demo from "@/components/ready/Demo";
+import { tidy } from "@/components/ready/share";
 import { getNiche, NICHES } from "@/lib/readySites";
+import { sharing } from "@/lib/share";
 
 /** Full-size samples. They stay out of Google: the page about the design is the one to find. */
 
-type Props = { params: Promise<{ design: string }> };
+type Props = { params: Promise<{ design: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => NICHES.map(({ key }) => ({ design: key }));
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** The link can carry the name of a business. Then the title and the picture on WhatsApp show that name. */
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const niche = getNiche((await params).design);
   if (!niche) return {};
-  return { title: `Sample website: ${niche.name} | Sidpin Digital`, description: "A finished website design with your own name on it.", robots: { index: false, follow: true }, alternates: { canonical: niche.path } };
+  const query = await searchParams;
+  const read = (key: string) => tidy(typeof query[key] === "string" ? query[key] : "").trim();
+  const name = read("name");
+  const title = name ? `${name}: a website made ready for you` : `Sample website: ${niche.name} | Sidpin Digital`;
+  const description = name ? "Open it to see your name on a finished website. A sample by Sidpin Digital." : "A finished website design with your own name on it.";
+  const card = new URLSearchParams({ design: niche.key, ...(name && { name }), ...(read("place") && { place: read("place") }) });
+  return { title, description, openGraph: sharing({ title, description }, name ? `/ready-websites/${niche.key}?${new URLSearchParams({ name, ...(read("place") && { place: read("place") }) })}` : `/ready-websites/${niche.key}`, `/share-card?${card}`), robots: { index: false, follow: true }, alternates: { canonical: niche.path } };
 }
 
 export default async function DemoPage({ params }: Props) {

@@ -29,11 +29,10 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
               type="button"
               onClick={() => setLanguage(l.key)}
               aria-pressed={isActive}
-              className="w-11 rounded-full text-[13px] font-bold leading-none"
+              className={`w-11 rounded-full text-[13px] font-bold leading-none ${isActive ? "text-white" : "text-[#1F2DB8] dark:text-[#A9BBFF]"}`}
               style={{
                 paddingBlock: "0.45rem",
-                background: isActive ? "#4169E1" : "transparent",
-                color: isActive ? "#ffffff" : "#4169E1",
+                background: isActive ? "#2F55D4" : "transparent",
                 boxShadow: isActive ? "0 2px 8px rgba(65,105,225,0.45)" : "none",
               }}
             >

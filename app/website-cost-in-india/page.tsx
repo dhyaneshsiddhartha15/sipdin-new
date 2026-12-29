@@ -9,14 +9,15 @@ import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles"
 import { rupees } from "@/lib/money";
 import { READY } from "@/lib/readySites";
 import { planPrice } from "@/lib/servicePrices";
+import { sharing } from "@/lib/share";
 
 /** /website-cost-in-india — an honest price guide with our own prices. Domain prices were checked on 29 December 2026. */
 
 const URL = "https://www.sidpin.digital/website-cost-in-india";
-const TITLE = "Website Cost in India 2027: Real Prices from ₹2,499 | Sidpin Digital";
-const DESCRIPTION = "What a website costs in India, with real prices: one page, small business, booking website and online store. Yearly costs, and six questions to ask before you pay.";
+const TITLE = "Website Cost in India 2027: Real Prices from ₹2,499";
+const DESCRIPTION = "Website design prices in India for one page, a small business, bookings and an online store. With yearly costs and six questions to ask first.";
 
-export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alternates: { canonical: URL }, openGraph: { title: TITLE, description: DESCRIPTION, url: URL, type: "article" } };
+export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alternates: { canonical: URL }, openGraph: sharing({ title: TITLE, description: DESCRIPTION }, "/website-cost-in-india") };
 
 const link = `font-semibold underline underline-offset-4 ${LINK}`;
 

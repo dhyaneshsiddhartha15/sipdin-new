@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCaseStudies, workPath } from "@/lib/caseStudies";
-import { getAllServices } from "@/lib/services";
-import { CITIES, MARKETING_CITIES } from "@/lib/cities";
+import { serviceCategories } from "@/lib/services";
+import { LOCAL_PAGES } from "@/lib/cities";
 import { NICHES } from "@/lib/readySites";
 import { SITE_URL } from "@/lib/site";
 
@@ -34,8 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...PAGES,
     ...NICHES.map((niche) => niche.path),
-    ...[...CITIES, ...MARKETING_CITIES].map((city) => city.path),
-    ...getAllServices().map((s) => `/services/${s.slug}`),
+    ...LOCAL_PAGES.map((page) => page.path),
+    // The services we list on /services. The others stay open, but Google should spend its time on these first.
+    ...serviceCategories.filter((category) => !category.hidden).flatMap((category) => category.services).map((s) => `/services/${s.slug}`),
     ...getAllCaseStudies().map(workPath),
   ];
   return paths.map((path) => ({ url: path === "/" ? SITE_URL : `${SITE_URL}${path}` }));

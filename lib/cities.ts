@@ -1,11 +1,15 @@
-/** Local pages. One only where we have real work to show in or around that city. */
+/** Local pages: one per service and city, and only where we have real work to show in or around that city. */
 
 import { planPrice } from "@/lib/servicePrices";
 
 export type City = {
   path: string;
   name: string;
+  /** What the page is about, in the words people search with. */
+  service: "Website design" | "Digital marketing" | "Video production";
   seo: { title: string; description: string };
+  /** Picture shown when the page is shared. */
+  share?: string;
   title: string;
   intro: string;
   work: ["case-studies" | "recent-work", string][];
@@ -14,8 +18,12 @@ export type City = {
   kindsTitle: string;
   /** Named in the questions of the website pages. */
   areas?: string;
-  /** Set on the marketing pages. The website pages use the website prices and questions. */
-  marketing?: {
+  /** Set on the marketing and video pages. The website pages share their prices and questions. */
+  own?: {
+    /** First line of the WhatsApp message. */
+    ask: string;
+    /** Shows our films, which play on the page. */
+    films?: boolean;
     prices: { name: string; price: string; text: string; href: string }[];
     from: number;
     result?: { number: string; text: string };
@@ -28,9 +36,11 @@ export const CITIES: City[] = [
   {
     path: "/website-design-rishikesh",
     name: "Rishikesh",
+    service: "Website design",
+    share: "/work/cs/yatra-1.webp",
     seo: {
       title: "Website Design in Rishikesh, from ₹2,499 | Sidpin Digital",
-      description: "Websites for hotels, yoga schools, cafes and travel companies in Rishikesh. See local work, clear prices and your own name on a finished design. Office at Haripur Kalan.",
+      description: "Websites for hotels, yoga schools, cafes and travel companies in Rishikesh. See local work, clear prices and your own name on a finished design.",
     },
     title: "Website design in Rishikesh, by a team you can meet",
     intro: "Our office is at Haripur Kalan, between Haridwar and Rishikesh. We can come to your place, see it, film it and build the website. Ready-made from ₹2,499, made for you from ₹15,000.",
@@ -48,9 +58,11 @@ export const CITIES: City[] = [
   {
     path: "/website-design-dehradun",
     name: "Dehradun",
+    service: "Website design",
+    share: "/work/cs/camera-1.webp",
     seo: {
       title: "Website Design in Dehradun, with Clear Prices | Sidpin Digital",
-      description: "Websites and online stores for institutes, shops, hotels and gyms in Dehradun. See RITM and Camera Market Dehradun, with prices from ₹2,499 and one team you can meet.",
+      description: "Websites and online stores for institutes, shops, hotels and gyms in Dehradun. See our work for RITM and Camera Market Dehradun. From ₹2,499.",
     },
     title: "Website design in Dehradun, with work you can check",
     intro: "We built the website of the hospitality institute RITM and the online store of Camera Market Dehradun. Open both, then talk to us. Ready-made from ₹2,499, made for you from ₹15,000.",
@@ -65,6 +77,28 @@ export const CITIES: City[] = [
     ],
     areas: "Rajpur Road, Clement Town, Prem Nagar, Sahastradhara Road, Doiwala, Mussoorie and Haripur Kalan",
   },
+  {
+    path: "/website-design-haridwar",
+    name: "Haridwar",
+    service: "Website design",
+    share: "/work/cs/trimurti-1.webp",
+    seo: {
+      title: "Website Design in Haridwar, from ₹2,499 | Sidpin Digital",
+      description: "Websites for hotels, ashrams, yatra companies, clinics and studios in Haridwar. See two we built here, with clear prices. Office at Haripur Kalan.",
+    },
+    title: "Website design in Haridwar, from a team close by",
+    intro: "We built the websites of Trimurti Photography and Shri Shyam Akhada Parishad in Haridwar. Look at both, then come and sit with us. Ready-made from ₹2,499, made for you from ₹15,000.",
+    workTitle: "Our work in Haridwar and nearby",
+    work: [["case-studies", "trimurti-photography-wedding-website"], ["case-studies", "akhil-bhartiya-shri-shyam-akhada-parishad"], ["case-studies", "panchbhoot-yatra-travel-website"]],
+    kindsTitle: "What do you run here?",
+    kinds: [
+      { title: "A hotel, guest house or dharamshala", text: "Rooms, the rate for normal and snan days, and the way to the ghat from the station.", label: "Hotel websites", href: "/hotel-website-design" },
+      { title: "An ashram, a temple or a trust", text: "Your story, your service work and your events, with a safe way to give.", label: "Websites for trusts and NGOs", href: "/ngo-website-design" },
+      { title: "A yatra or taxi company", text: "Every route with its days and its price, and an enquiry that arrives with the dates.", label: "Travel websites", href: "/travel-website-design" },
+      { title: "A clinic, a shop or a studio", text: "What you do, when you are open and one tap to call. A shop can sell online too.", label: "Websites made for you", href: "/services/web-development" },
+    ],
+    areas: "Har Ki Pauri, Ranipur More, Jwalapur, Kankhal, SIDCUL, Bhupatwala, Raiwala and Haripur Kalan",
+  },
 ];
 
 const ADS = { name: "Google or Meta ads", price: "₹18,000 a month", text: "Ads, an enquiry page, tracking and a weekly check. You pay the ad money yourself.", href: "/services/ppc" };
@@ -78,9 +112,10 @@ export const MARKETING_CITIES: City[] = [
   {
     path: "/digital-marketing-haridwar",
     name: "Haridwar",
+    service: "Digital marketing",
     seo: {
       title: "Digital Marketing Company in Haridwar | Sidpin Digital",
-      description: "Google Maps, websites, ads and films for hotels, ashrams, clinics, shops and contractors in Haridwar. Office at Haripur Kalan. Websites from ₹2,499, ads ₹18,000 a month.",
+      description: "Google Maps, websites, ads and films for hotels, ashrams, clinics and shops in Haridwar. 5.0 on Google. Websites from ₹2,499, ads ₹18,000 a month.",
     },
     title: "Digital marketing for businesses in Haridwar",
     intro: "We help hotels, ashrams, clinics, shops and contractors get found on Google and get more calls. Our office is at Haripur Kalan, just outside the city, so you can come and sit with us.",
@@ -93,7 +128,8 @@ export const MARKETING_CITIES: City[] = [
       { title: "An ashram or a trust", text: "Your story, your service work and your events in one place people can trust.", label: "Websites for trusts and NGOs", href: "/ngo-website-design" },
       { title: "A yatra or taxi company", text: "Every route with its days and its price, and an enquiry that arrives with the dates.", label: "Travel websites", href: "/travel-website-design" },
     ],
-    marketing: {
+    own: {
+      ask: "I want more customers",
       from: 2499,
       result: { number: "213 calls", text: "In 5 months for Nautiyal Drilling Co., a borewell contractor in Rishikesh and Haridwar. They came from its Google listing, not from ads." },
       prices: [
@@ -123,9 +159,11 @@ export const MARKETING_CITIES: City[] = [
   {
     path: "/digital-marketing-rishikesh",
     name: "Rishikesh",
+    service: "Digital marketing",
+    share: "/work/home/raga-on-the-ganges-film.webp",
     seo: {
-      title: "Digital Marketing Agency in Rishikesh, Films and Reels | Sidpin Digital",
-      description: "Films, reels, social media and ads for hotels, yoga schools, cafes and rafting companies in Rishikesh and Tapovan. Hotel films from ₹18,000, three cafe reels ₹6,999.",
+      title: "Digital Marketing Agency in Rishikesh | Sidpin Digital",
+      description: "Films, reels, social media and ads for hotels, yoga schools, cafes and rafting companies in Rishikesh and Tapovan. Three cafe reels for ₹6,999.",
     },
     title: "Films and digital marketing in Rishikesh",
     intro: "People choose Rishikesh with their eyes. We film your hotel, school, cafe or camp, put it in front of the right travellers and make it easy for them to book.",
@@ -138,7 +176,8 @@ export const MARKETING_CITIES: City[] = [
       { title: "A cafe", text: "One visit of up to 2 hours, three reels with captions.", label: "Cafe Reel Pack", href: "/cafe-reels-rishikesh" },
       { title: "Rafting, camping or treks", text: "Ads in the cities your guests come from, and a page that answers price and safety first.", label: "Instagram and Facebook ads", href: "/services/social-media-marketing" },
     ],
-    marketing: {
+    own: {
+      ask: "I want more customers",
       from: 6999,
       prices: [
         { name: "Hotel and homestay films", price: "From ₹18,000", text: "Half a day, up to 5 rooms. One film and 3 reels.", href: "/hotel-video-production-rishikesh" },
@@ -168,6 +207,8 @@ export const MARKETING_CITIES: City[] = [
   {
     path: "/digital-marketing-dehradun",
     name: "Dehradun",
+    service: "Digital marketing",
+    share: "/work/cs/camera-1.webp",
     seo: {
       title: "Digital Marketing Company in Dehradun | Sidpin Digital",
       description: "Online stores, websites, ads and films for shops, institutes, clinics and brands in Dehradun. See our work for Camera Market Dehradun and RITM, with prices.",
@@ -183,7 +224,8 @@ export const MARKETING_CITIES: City[] = [
       { title: "A clinic or a local service", text: "Your Google Maps listing, reviews and one clear page for each treatment or service.", label: "Google Maps and search", href: "/services/seo" },
       { title: "A brand or a factory", text: "Product films, photos and a design people recognise.", label: "Films and photos", href: "/services/video-production" },
     ],
-    marketing: {
+    own: {
+      ask: "I want more customers",
       from: 15000,
       prices: [
         MADE("Up to 6 pages with WhatsApp and Google Maps."),
@@ -212,16 +254,117 @@ export const MARKETING_CITIES: City[] = [
   },
 ];
 
-const haridwar = MARKETING_CITIES[0].marketing!.advice;
+/** Films. Rishikesh first, because our own films are from here. Add a city when we have filmed two projects there. */
+export const VIDEO_CITIES: City[] = [
+  {
+    path: "/video-production-rishikesh",
+    name: "Rishikesh",
+    service: "Video production",
+    share: "/work/home/raga-on-the-ganges-film.webp",
+    seo: {
+      title: "Video Production Company in Rishikesh | Sidpin Digital",
+      description: "Hotel films, reels, brand films and drone shots in Rishikesh and Tapovan. Watch our films for Raga on the Ganges and A Himalayan Yogi. From ₹6,999.",
+    },
+    title: "Video production in Rishikesh, from three reels to a full film",
+    intro: "We film hotels, teachers, cafes and brands in Rishikesh, Tapovan and beside the Ganga. Watch two of our films first. Then tell us what you would like people to feel about your place.",
+    workTitle: "Watch our films",
+    work: [["recent-work", "raga-rishikesh"], ["recent-work", "himalayan-yogi"]],
+    kindsTitle: "What shall we film?",
+    kinds: [
+      { title: "A hotel, homestay or retreat", text: "One film of the rooms, the food and the river, and reels from the same day.", label: "Hotel films", href: "/hotel-video-production-rishikesh" },
+      { title: "A cafe or a restaurant", text: "One visit of up to 2 hours and three finished reels.", label: "Cafe Reel Pack", href: "/cafe-reels-rishikesh" },
+      { title: "A yoga school or a teacher", text: "Real classes, clear words and captions, so students abroad understand you.", label: "Films and social media", href: "/services/social-media-management" },
+      { title: "A brand, a product or a story", text: "An idea first, then the shoot, the sound and the colour.", label: "All films and reels", href: "/services/video-production" },
+    ],
+    own: {
+      ask: "I need a film or reels",
+      films: true,
+      from: 6999,
+      prices: [
+        { name: "Cafe Reel Pack", price: "₹6,999", text: "One shoot of up to 2 hours and 3 finished reels.", href: "/cafe-reels-rishikesh" },
+        { name: "Hotel and homestay films", price: "From ₹18,000", text: "Half a day, up to 5 rooms. One film and 3 reels.", href: "/hotel-video-production-rishikesh" },
+        { name: "Brand film or documentary", price: "After we talk", text: "Priced from your idea, in writing, before the shoot.", href: "/services/video-production" },
+        { name: "Editing only", price: "After a sample", text: "You send the footage, we send back the finished video.", href: "/services/video-editing" },
+      ],
+      advice: {
+        title: "Ask any film team these four things",
+        text: "Us too. The answers tell you more than a showreel.",
+        items: [
+          { title: "Can I see one full film?", text: "A showreel is the best two seconds of many projects. A full film shows if they can tell a story." },
+          { title: "Who comes on the day?", text: "Ask for the names, how many people, and how much room they need around your guests." },
+          { title: "What do I get at the end?", text: "How many videos, in which shapes, with captions or without, and how many rounds of changes." },
+          { title: "Is the music allowed?", text: "Music without a licence can be muted or taken down on Instagram and YouTube." },
+        ],
+      },
+      questions: [
+        { q: "Can you fly a drone here?", a: "Only where it is allowed and safe. Some places near the river need permission, so we check first and promise nothing before that." },
+        { q: "Which places do you cover?", a: "Rishikesh, Tapovan, Laxman Jhula, Haridwar and Dehradun, with no travel charge. For places further away, travel and stay are in the quote." },
+        { q: "How long does it take?", a: "Reels are ready in a few days. A brand film usually takes 2 to 4 weeks from the idea to the final film." },
+        { q: "Do I have to be on camera?", a: "No, but people trust a face. We make it easy, and you approve everything before it goes out." },
+        { q: "Can you also post the videos and run ads?", a: "Yes, as separate services. The same team does it, so the film is made for the place where people will see it." },
+      ],
+    },
+  },
+];
+
+const haridwar = MARKETING_CITIES[0].own!.advice;
 
 /** The Ardh Kumbh dates were announced by the mela office: 14 January to 20 April 2027. */
 export const adviceFor = (city: City, today = new Date()) =>
-  city.name === "Haridwar" && city.marketing && today < KUMBH_ENDS
+  city.name === "Haridwar" && city.own && today < KUMBH_ENDS
     ? { ...haridwar, title: "Before the Ardh Kumbh fills the city", text: "It runs from 14 January to 20 April 2027. You can do these four things today, without paying anyone." }
-    : city.marketing?.advice;
+    : city.own?.advice;
 
-export const getCity = (name: string) => CITIES.find((city) => city.name === name)!;
-export const getMarketingCity = (name: string) => MARKETING_CITIES.find((city) => city.name === name)!;
+/** Every local page we have. */
+export const LOCAL_PAGES = [...MARKETING_CITIES, ...CITIES, ...VIDEO_CITIES];
 
-/** The other page we have for the same city. */
-export const otherPage = (city: City) => (city.marketing ? CITIES : MARKETING_CITIES).find((other) => other.name === city.name);
+export const getLocalPage = (path: string) => LOCAL_PAGES.find((page) => page.path === path)!;
+export const pageName = (page: City) => `${page.service} in ${page.name}`;
+
+/** The other pages we have for the same city. */
+export const samePlace = (page: City) => LOCAL_PAGES.filter((other) => other.name === page.name && other.path !== page.path);
+
+/** Local pages that show this project. */
+export const pagesShowing = (slug: string) => LOCAL_PAGES.filter((page) => page.work.some(([, shown]) => shown === slug));
+
+/** Our three cities and what we do in each. Rishikesh comes first. */
+export const PLACES: { name: string; text: string; links: { label: string; href: string }[] }[] = [
+  {
+    name: "Rishikesh",
+    text: "Hotels, yoga schools, cafes, rafting and treks, from Tapovan to Muni Ki Reti.",
+    links: [
+      { label: "Video production", href: "/video-production-rishikesh" },
+      { label: "Digital marketing", href: "/digital-marketing-rishikesh" },
+      { label: "Website design", href: "/website-design-rishikesh" },
+      { label: "Hotel films", href: "/hotel-video-production-rishikesh" },
+    ],
+  },
+  {
+    name: "Haridwar",
+    text: "Hotels, ashrams, clinics, shops and contractors. Our office is close by, at Haripur Kalan.",
+    links: [
+      { label: "Digital marketing", href: "/digital-marketing-haridwar" },
+      { label: "Website design", href: "/website-design-haridwar" },
+      { label: "Google Maps and search", href: "/services/seo" },
+      { label: "Films and reels", href: "/services/video-production" },
+    ],
+  },
+  {
+    name: "Dehradun",
+    text: "Shops, institutes, clinics and brands, from Rajpur Road to Clement Town.",
+    links: [
+      { label: "Digital marketing", href: "/digital-marketing-dehradun" },
+      { label: "Website design", href: "/website-design-dehradun" },
+      { label: "Online stores", href: "/services/ecommerce-development" },
+      { label: "Google and Meta ads", href: "/services/ppc" },
+    ],
+  },
+];
+
+/** Local pages that belong to a service page. */
+export function pagesForService(slug: string) {
+  if (/^(web-development|ecommerce-development|ui-ux-design)$/.test(slug)) return CITIES;
+  if (/^(social-media-management|social-media-marketing|seo|ppc)$/.test(slug)) return MARKETING_CITIES;
+  if (/^(video-production|video-editing)$/.test(slug)) return VIDEO_CITIES;
+  return [];
+}

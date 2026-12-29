@@ -21,6 +21,10 @@ import Faq from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import ReviewStrip from "@/components/shared/ReviewStrip";
 import WhyUs from "@/components/shared/WhyUs";
+import { CityChips } from "@/components/shared/CityLinks";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
+import { pageName, pagesForService } from "@/lib/cities";
 import { BODY, BUTTON as MAIN_BUTTON, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
 import StartPrice from "./StartPrice";
 
@@ -161,6 +165,8 @@ export default function ServiceDetail({ service, category }: { service: Service;
 
   return (
     <main dir="ltr" lang="en">
+      <ServiceJsonLd name={service.name} description={service.description} path={`/services/${service.slug}`} area={["Haridwar", "Rishikesh", "Dehradun", "Uttarakhand", "India"]} />
+      <BreadcrumbJsonLd trail={[{ name: "Services", path: "/services" }, { name: service.name, path: `/services/${service.slug}` }]} />
       {/* What it is, what it costs, one clear button */}
       <section className="bg-bg pb-[56px] pt-[112px] md:pb-[88px] md:pt-[168px]">
         <div className={`${WRAP} grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16`}>
@@ -287,7 +293,11 @@ export default function ServiceDetail({ service, category }: { service: Service;
             <FinalStep message={`Hello Sidpin Digital, I would like to know more about ${service.ask}.\nWhat I run: `} />
           </div>
 
-          <div className="mt-12 md:mt-16">
+          <div className="mt-12 empty:hidden md:mt-16">
+            <CityChips title="In your city" links={pagesForService(service.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
+          </div>
+
+          <div className="mt-10">
             <h2 className="text-[22px] font-semibold text-fg md:text-[26px]" style={HEAD}>
               People also ask us for
             </h2>

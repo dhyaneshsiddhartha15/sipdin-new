@@ -16,14 +16,14 @@ import { planPrice } from "@/lib/servicePrices";
  */
 
 export const metadata: Metadata = {
-  title: "Tourism Website Development in Qatar | Tour & Safari Booking Websites | Sidpin Digital",
+  title: "Tourism Website Development in Qatar | Sidpin Digital",
   description:
-    "Booking websites for tour operators, desert safari and transport companies in Doha and across Qatar. Built by Sidpin Digital, the team behind the Dohabus website.",
+    "Booking websites for tour operators, desert safari and transport companies in Doha and across Qatar, by the team behind the Dohabus website.",
   alternates: { canonical: "/qatar/tourism-website-development" },
   openGraph: {
     title: "Tourism Website Development in Qatar | Sidpin Digital",
     description: "Booking websites for Qatar tour operators, desert safari and transport companies. See our Dohabus project.",
-    images: ["/work/cs/dohabus-1.webp"],
+    images: ["/share/dohabus-1.jpg"],
   },
 };
 
