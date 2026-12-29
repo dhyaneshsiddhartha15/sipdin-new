@@ -362,7 +362,7 @@ function Dropdown({
 const neverChanges = () => () => {};
 
 /** Plans with one clear price can be bought online, in India and for any normal business. See lib/buy.ts. */
-const BUY_ONLINE: Partial<Record<PricedService, string>> = { website: "/buy/website-starter", ecommerce: "/buy/online-store-starter" };
+const BUY_ONLINE: Partial<Record<PricedService, string[]>> = { website: ["/buy/website-starter", "/buy/website-business"], ecommerce: ["/buy/online-store-starter"] };
 
 const ORDER = ["website", "ecommerce", "app", "crm", "3d-website"];
 
@@ -516,7 +516,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
                 index={i}
                 open={i === plan}
                 href={linkFor(tier, prices[i])}
-                buy={i === 0 && regionKey === "india" && category.key === "business" ? BUY_ONLINE[service.key] : undefined}
+                buy={regionKey === "india" && category.key === "business" ? BUY_ONLINE[service.key]?.[i] : undefined}
               />
             ))}
           </motion.div>
