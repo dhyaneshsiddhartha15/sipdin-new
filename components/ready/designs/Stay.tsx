@@ -14,7 +14,7 @@ export const STAY_LOOKS: Look[] = [
 const ROOMS = [
   { id: "1727706572437-4fcda0cbd66f", name: "Attic room", text: "A big bed under the roof, for two", price: "₹2,800" },
   { id: "1797675889930-bd72b34957b5", name: "Valley room", text: "Glass doors and your own balcony, for two", price: "₹3,600" },
-  { id: "1795460024710-9bc66a4258ce", name: "Family room", text: "Two beds and a sitting corner, for four", price: "₹4,500" },
+  { id: "1795460024710-9bc66a4258ce", name: "Wooden room", text: "A wide bed and space for an extra one, for three", price: "₹4,200" },
 ];
 const DAY = [
   { time: "6:30 am", text: "Tea on the balcony while the clouds lift" },
@@ -51,7 +51,7 @@ export default function Stay({ name, place, look }: DesignProps) {
       </header>
 
       <div className="relative z-10 -mt-14 px-5 @3xl:px-12">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-black/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] @3xl:grid-cols-[1fr_1fr_1fr_1.2fr]">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#D5DAE0] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] @3xl:grid-cols-[1fr_1fr_1fr_1.2fr]">
           {[["Arrive", "Fri 15 Jan"], ["Leave", "Sun 17 Jan"], ["Guests", "2 adults"]].map(([label, value], i) => (
             <div key={label} className={`bg-white px-5 py-4 ${i === 2 ? "col-span-2 @3xl:col-span-1" : ""}`}>
               <p className="text-[14px] opacity-75">{label}</p>

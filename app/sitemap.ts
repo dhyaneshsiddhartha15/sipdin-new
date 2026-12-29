@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCaseStudies, workPath } from "@/lib/caseStudies";
 import { getAllServices } from "@/lib/services";
+import { CITIES } from "@/lib/cities";
 import { NICHES } from "@/lib/readySites";
 import { SITE_URL } from "@/lib/site";
 
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...PAGES,
     ...NICHES.map((niche) => niche.path),
+    ...CITIES.map((city) => city.path),
     ...getAllServices().map((s) => `/services/${s.slug}`),
     ...getAllCaseStudies().map(workPath),
   ];
