@@ -6,6 +6,8 @@
  * already filled in. When an item gets a Razorpay page of its own, put that address in `payUrl`.
  */
 
+import { rupees } from "./money";
+import { READY } from "./readySites";
 import { SERVICE_PRICES } from "./servicePrices";
 
 const RAZORPAY_PAGE = "https://pages.razorpay.com/pl_UANngp3wBCAafd/view";
@@ -30,9 +32,31 @@ export type BuyItem = {
   page?: string;
 };
 
-export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+export { rupees };
 
 export const BUY_ITEMS: BuyItem[] = [
+  {
+    slug: "ready-one-page",
+    name: "Ready-made website, one page",
+    group: "Websites and stores",
+    price: READY.onePage,
+    line: "A finished design with your name, photos and prices. For hotels, cafes, yoga schools, gyms and travel companies.",
+    gets: ["One long page in the design you pick, in your colours", "Up to 12 of your photos, and your text and prices", "WhatsApp, call and Google Maps buttons", "Hosting for 1 year, on a free address or your own", "Ready in 3 working days after we have your photos and text", "One round of changes"],
+    notIncluded: `Writing, photography, extra pages, online payments and your own web address. After the first year it costs ${rupees(READY.onePageYear)} a year.`,
+    afterPayment: "We send you a short list on WhatsApp: photos, text, prices, address and hours.",
+    more: { label: "See the designs with your name", href: "/ready-websites" },
+  },
+  {
+    slug: "ready-full-website",
+    name: "Ready-made website, up to 5 pages",
+    group: "Websites and stores",
+    price: READY.full,
+    line: "The same finished designs with more pages, your own .in address and Google search setup.",
+    gets: ["Up to 5 pages in the design you pick, in your colours", "Up to 40 of your photos, and your text and prices", "An enquiry form that opens on your WhatsApp", "Your own .in address and hosting for 1 year", "Page titles and Google Search Console set up", "Ready in 7 working days after we have your photos and text", "Two rounds of changes"],
+    notIncluded: `Writing, photography and online payments. After the first year it costs ${rupees(READY.fullYear)} a year, with the .in address.`,
+    afterPayment: "We send you a short list on WhatsApp: photos, text, prices, address and hours.",
+    more: { label: "See the designs with your name", href: "/ready-websites" },
+  },
   {
     slug: "website-starter",
     name: "Website Starter",

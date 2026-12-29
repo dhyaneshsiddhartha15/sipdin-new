@@ -152,7 +152,8 @@ img[data-wait] {
 @keyframes menu-drop {
   from { opacity: 0; transform: translateY(-10px); }
 }
-html[data-menu="open"] .float-note {
+html[data-menu="open"] .float-note,
+body:has([data-demo]) .float-note {
   visibility: hidden;
 }
 

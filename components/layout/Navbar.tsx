@@ -141,7 +141,7 @@ export default function Navbar() {
                         </div>
 
                         {/* Promo row */}
-                        <div className="mt-6 grid grid-cols-3 gap-6 border-t border-[#0B1226]/10 pt-6">
+                        <div className="mt-6 grid grid-cols-4 gap-5 border-t border-[#0B1226]/10 pt-6">
                           {servicesMenuPromos.map((promo) => {
                             const Icon = promo.icon;
                             return (

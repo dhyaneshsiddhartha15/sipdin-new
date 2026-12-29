@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCaseStudies, workPath } from "@/lib/caseStudies";
 import { getAllServices } from "@/lib/services";
+import { NICHES } from "@/lib/readySites";
 import { SITE_URL } from "@/lib/site";
 
 /** Add new public pages here so search engines can find them. */
@@ -19,6 +20,8 @@ const PAGES = [
   "/cafe-reels-rishikesh",
   "/solar-enquiries",
   "/ngo-website-design",
+  "/ready-websites",
+  "/website-cost-in-india",
   "/privacy-policy",
   "/terms",
   "/refund-policy",
@@ -29,6 +32,7 @@ const PAGES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...PAGES,
+    ...NICHES.map((niche) => niche.path),
     ...getAllServices().map((s) => `/services/${s.slug}`),
     ...getAllCaseStudies().map(workPath),
   ];

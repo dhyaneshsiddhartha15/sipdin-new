@@ -22,6 +22,8 @@ const COLUMNS = [
   {
     title: "Popular",
     links: [
+      { name: "Ready-made websites", href: "/ready-websites" },
+      { name: "Website prices in India", href: "/website-cost-in-india" },
       { name: "Hotel videos", href: "/hotel-video-production-rishikesh" },
       { name: "Cafe reels", href: "/cafe-reels-rishikesh" },
       { name: "Solar enquiries", href: "/solar-enquiries" },

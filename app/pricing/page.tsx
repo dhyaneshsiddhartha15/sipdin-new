@@ -13,12 +13,14 @@ import { serviceCategories } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Website Plans and Pricing | Sidpin Digital",
   description:
-    "Websites from ₹15,000, online stores from ₹35,000, ads from ₹18,000 a month, hotel shoots from ₹18,000 and cafe reels for ₹6,999. See what you get for each price.",
+    "Ready-made websites from ₹2,499, websites made for you from ₹15,000, online stores from ₹35,000, ads from ₹18,000 a month, hotel shoots from ₹18,000 and cafe reels for ₹6,999. See what you get for each price.",
   alternates: { canonical: "/pricing" },
 };
 
-/** Fixed prices for films and ads. AI and software prices stay on their own pages. */
+/** Fixed prices for ready-made websites, films and ads. AI and software prices stay on their own pages. */
 const FIXED = [
+  { name: "Ready-made website, one page", price: "₹2,499", text: "A finished design with your name, photos and prices. See it before you pay.", href: "/ready-websites" },
+  { name: "Ready-made website, up to 5 pages", price: "₹6,999", text: "The same designs with your own .in address and Google search setup.", href: "/ready-websites" },
   { name: "Cafe Reel Pack", price: "₹6,999", text: "One shoot of up to 2 hours at your cafe and 3 finished reels.", href: "/cafe-reels-rishikesh" },
   { name: "Homestay film", price: "From ₹18,000", text: "Half a day, up to 5 rooms. One film and 3 reels.", href: "/hotel-video-production-rishikesh" },
   { name: "Hotel film", price: "From ₹35,000", text: "One full day. One film, 6 reels and 20 photos.", href: "/hotel-video-production-rishikesh" },

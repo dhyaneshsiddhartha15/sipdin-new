@@ -19,6 +19,7 @@ import type { Service, ServiceCategory } from "@/lib/services";
 import Faq from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import ReviewStrip from "@/components/shared/ReviewStrip";
+import WhyUs from "@/components/shared/WhyUs";
 import { BODY, BUTTON as MAIN_BUTTON, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
 import StartPrice from "./StartPrice";
 
@@ -70,6 +71,14 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
             Choose your business to see your price. You get the exact amount in writing before any work starts.
           </p>
           <ServicePricer only={price.service} />
+          {price.service === "website" && (
+            <p className="mt-8 max-w-[760px] text-[18px] leading-relaxed text-white/90 md:text-[20px]" style={BODY}>
+              Too much for now? A ready-made website starts at ₹2,499.{" "}
+              <Link href="/ready-websites" className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4">
+                See one with your own name on it
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     );
@@ -245,6 +254,8 @@ export default function ServiceDetail({ service, category }: { service: Service;
       )}
 
       <Prices service={service} chat={chat} />
+
+      <WhyUs />
 
       <ReviewStrip />
 
