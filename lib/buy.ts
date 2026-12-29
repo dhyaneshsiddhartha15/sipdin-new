@@ -45,6 +45,17 @@ export const BUY_ITEMS: BuyItem[] = [
     more: { label: "Compare all website plans", href: "/services/web-development" },
   },
   {
+    slug: "website-business",
+    name: "Business Website",
+    group: "Websites and stores",
+    price: SERVICE_PRICES.website.india[1],
+    line: "For a growing business that wants more enquiries, with up to 15 pages you can edit yourself.",
+    gets: ["Up to 15 pages you can edit yourself", "Advanced Google search setup (SEO)", "Blog and business email (5 inboxes)", "Enquiries come straight to your WhatsApp", "Domain and premium hosting for 1 year", "30 days of priority support"],
+    notIncluded: "Online booking, online payments and custom features. Clinics, schools, hotels and real estate usually need these, so ask us first and we suggest the right plan. After the first year, you pay for the domain, hosting and email.",
+    afterPayment: "We send you a short list of what we need: your logo, photos, text and contact details. Then we plan the pages together.",
+    more: { label: "Compare all website plans", href: "/services/web-development" },
+  },
+  {
     slug: "online-store-starter",
     name: "Online Store Starter",
     group: "Websites and stores",
