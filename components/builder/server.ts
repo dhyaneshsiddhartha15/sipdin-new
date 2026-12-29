@@ -25,6 +25,9 @@ async function ask<T>(body: object, again = true): Promise<Answer<T>> {
   }
 }
 
+/** The server sleeps when nobody needs it. Waking it when the window opens saves people a wait after they press Pay. */
+export const wake = () => { fetch(SERVER).catch(() => {}); };
+
 /* ---------- Payment ---------- */
 
 export type What = "own" | "full";
