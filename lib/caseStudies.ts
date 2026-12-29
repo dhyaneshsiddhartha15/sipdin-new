@@ -34,6 +34,8 @@ export type CaseStudy = {
   /** Words from the client's public Google review. */
   review?: { quote: string; name: string };
   links?: { label: string; href: string }[];
+  /** A last step made for this reader. Without it, the page uses the usual one. */
+  offer?: { title: string; text: string };
   /** The service that fits a reader who wants the same. */
   service: { label: string; href: string };
 };
@@ -562,7 +564,7 @@ const CASE_STUDIES: CaseStudy[] = [
     intro: "Wafeeq teaches sign language online, in Arabic and English. We built the website, the app and the dashboards behind it.",
     seo: {
       title: "Wafeeq: sign language learning platform and app | Sidpin Digital",
-      description: "How we built Wafeeq, an online academy for sign language: lessons, live classes, a sign dictionary, practice with the camera and dashboards for teachers and companies.",
+      description: "How we built Wafeeq, an online academy for sign language: lessons, live classes, booking, payments and certificates. Best Digital Experience, Qatar Digital Business Award 2025.",
     },
     colour: "#7C5CE0",
     picture: pic("wafeeq-1", 1600, 761, "Wafeeq home page with the words Learn sign languages, connect without limits"),
@@ -573,10 +575,13 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
     need: "Most online courses are made for people who hear. Captions help, but for many Deaf learners sign language is the first language, not written text. And nobody tells you when your sign is wrong.",
     made: [
-      { title: "Lessons and live classes", text: "Recorded courses, live sessions with teachers, quizzes and certificates." },
+      { title: "Lessons and live classes", text: "Learners sign in, follow recorded courses at their own pace, or book an hour with a teacher." },
+      { title: "Payments", text: "Courses and classes are paid online. Teachers see what they earned and ask for their money there." },
+      { title: "Certificates people can check", text: "After the quizzes, each certificate has its own link and QR code, so an employer can see that it is real." },
+      { title: "Training for companies", text: "A company gets a proper invoice in English or Arabic and pays with a link, without making an account." },
       { title: "A sign dictionary", text: "Search a sign by letter, by subject or by country, and watch it." },
       { title: "Practice with the camera", text: "Make the sign and get a score. The check runs on the learner's own device, and the video is never uploaded." },
-      { title: "Dashboards", text: "Teachers see their students and earnings. Companies pay for their staff. The Wafeeq team runs everything from one place." },
+      { title: "A screen for each person", text: "Learners see their progress, and teachers see their classes. The Wafeeq team approves courses, payments and teachers from one place." },
     ],
     phones: [
       pic("wafeeq-m1", 560, 1213, "Wafeeq app home screen with lessons and progress"),
@@ -584,7 +589,12 @@ const CASE_STUDIES: CaseStudy[] = [
       pic("wafeeq-m3", 560, 1213, "The A to Z of signs in the Wafeeq app"),
     ],
     wide: [pic("wafeeq-2", 1600, 753, "Camera practice in the Wafeeq dashboard on a computer")],
-    links: [{ label: "Visit wafeeq.com", href: "https://wafeeq.com" }],
+    result: "Wafeeq won Best Digital Experience at the Qatar Digital Business Award 2025.",
+    links: [
+      { label: "Visit wafeeq.com", href: "https://wafeeq.com" },
+      { label: "See the list of winners", href: "https://qna.org.qa/en/News-Area/News/2025-10/22/mcit-announces-winners-of-9th-edition-of-qatar-digital-business-award-2025" },
+    ],
+    offer: { title: "Do you teach? Have an academy under your own name", text: "Your teachers, your courses and your brand, with lessons, live classes, booking, payments and certificates. Tell us what you teach." },
     service: APP,
   },
   {

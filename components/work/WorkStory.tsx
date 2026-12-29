@@ -175,7 +175,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
 
       <section className={`bg-bg ${PAD}`}>
         <div className={WRAP}>
-          <FinalStep title="Want something like this for your business?" text="Tell us what you run. The first talk is free." message={`Hello Sidpin Digital, I saw your work for ${study.name} and would like something similar.\nWhat I run: `} />
+          <FinalStep title={study.offer?.title ?? "Want something like this for your business?"} text={study.offer?.text ?? "Tell us what you run. The first talk is free."} message={`Hello Sidpin Digital, I saw your work for ${study.name} and would like something similar.\nWhat I run: `} />
           <Link href={study.service.href} className={`mt-5 inline-flex min-h-[48px] items-center gap-1.5 text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
             {study.service.label}
           </Link>
