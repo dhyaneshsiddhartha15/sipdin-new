@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import Script from "next/script";
+import Tracking from "@/components/analytics/Tracking";
 import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import CookieConsent from "@/components/ui/CookieConsent";
 import LoadingSignals from "@/components/ui/LoadingSignals";
@@ -72,6 +73,7 @@ export default function RootLayout({
           <CookieConsent />
           <LoadingSignals />
           <WhatsAppButton />
+          <Tracking />
         </LocaleProvider>
       </body>
     </html>
