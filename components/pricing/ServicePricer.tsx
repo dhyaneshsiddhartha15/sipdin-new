@@ -249,7 +249,7 @@ function PlanCard({
               {tier.name}
             </h3>
             {hi && (
-              <span className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#0b0a14]" style={HEAD}>
+              <span className="rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-[#0b0a14]" style={HEAD}>
                 We suggest this
               </span>
             )}
@@ -482,7 +482,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
                   {tier.desc}
                 </span>
                 {tier.featured && (
-                  <span className="mt-2.5 inline-block rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#0b0a14]" style={HEAD}>
+                  <span className="mt-2.5 inline-block rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-[#0b0a14]" style={HEAD}>
                     We suggest this
                   </span>
                 )}

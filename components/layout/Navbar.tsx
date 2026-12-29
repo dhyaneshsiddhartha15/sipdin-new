@@ -1,34 +1,42 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import MobileMenu, { type NavLink } from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { servicesMenuColumns, servicesMenuPromos } from "@/lib/servicesMenu";
 import { useLocale } from "@/contexts/LocaleContext";
-import type { TranslationKey } from "@/lib/translations";
+
+const NAV_LINKS: NavLink[] = [
+  { nameKey: "nav.home", href: "/" },
+  { nameKey: "nav.about", href: "/about" },
+  { nameKey: "nav.services", href: "/services" },
+  { nameKey: "nav.caseStudies", href: "/case-studies" },
+  { nameKey: "nav.pricing", href: "/pricing" },
+  { nameKey: "nav.studio", href: "/services/video-production" },
+  { nameKey: "nav.sidpinAi", href: "/sidpin-ai" },
+];
 
 export default function Navbar() {
   const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const pathname = usePathname();
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // `external` links point off-site and open in a new tab.
-  const navLinks = useMemo<{ nameKey: TranslationKey; href: string; external?: boolean }[]>(() => [
-    { nameKey: "nav.home", href: "/" },
-    { nameKey: "nav.about", href: "/about" },
-    { nameKey: "nav.services", href: "/services" },
-    { nameKey: "nav.caseStudies", href: "/case-studies" },
-    // { nameKey: "nav.products", href: "/our-products" }, // hidden for now
-    { nameKey: "nav.pricing", href: "/pricing" },
-    { nameKey: "nav.studio", href: "/services/video-production" },
-    { nameKey: "nav.sidpinAi", href: "/sidpin-ai" },
-  ], []);
+  // Escape closes the services menu for people who use a keyboard.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setServicesOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [servicesOpen]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5 pointer-events-none">
+    <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5 pointer-events-none">
       <style>{`
         @keyframes nav-pop {
           0% { transform: translateY(0); }
@@ -48,21 +56,21 @@ export default function Navbar() {
           }}
         >
           {/* Logo circle — Sidpin Digital mark */}
-          <a
+          <Link
             href="/"
             aria-label="Sidpin Digital home"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#4169E1]/20 transition-transform duration-300 hover:rotate-[15deg]"
           >
             <img
               src="/logo-mark.png"
-              alt="Sidpin Digital"
+              alt=""
               className="h-7 w-7 object-contain"
             />
-          </a>
+          </Link>
 
           {/* Center links */}
           <div className="hidden items-center gap-9 lg:flex">
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/services"
                   ? pathname.startsWith("/services")
@@ -75,11 +83,13 @@ export default function Navbar() {
                   className={isServices ? "static" : "relative"}
                   onMouseEnter={() => isServices && setServicesOpen(true)}
                   onMouseLeave={() => isServices && setServicesOpen(false)}
+                  onFocus={() => isServices && setServicesOpen(true)}
+                  onBlur={(event) => isServices && !event.currentTarget.contains(event.relatedTarget) && setServicesOpen(false)}
+                  onClick={(event) => isServices && (event.target as Element).closest("a") && setServicesOpen(false)}
                 >
-                  <a
+                  <Link
                     href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
+                    aria-current={pathname === link.href ? "page" : undefined}
                     className={`nav-pill-link inline-block py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${
                       isSidpinAi
                         ? "text-[#4169E1] hover:text-[#2E4FB8]"
@@ -89,7 +99,7 @@ export default function Navbar() {
                     }`}
                   >
                     {t(link.nameKey)}
-                  </a>
+                  </Link>
 
                   {/* Services mega-menu */}
                   {isServices && servicesOpen && (
@@ -106,7 +116,7 @@ export default function Navbar() {
                                 {col.items.map((item) => {
                                   const Icon = item.icon;
                                   return (
-                                    <a
+                                    <Link
                                       key={item.name}
                                       href={item.href}
                                       className="group flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#4169E1]/[0.06]"
@@ -122,7 +132,7 @@ export default function Navbar() {
                                           {item.description}
                                         </span>
                                       </span>
-                                    </a>
+                                    </Link>
                                   );
                                 })}
                               </div>
@@ -135,7 +145,7 @@ export default function Navbar() {
                           {servicesMenuPromos.map((promo) => {
                             const Icon = promo.icon;
                             return (
-                              <a
+                              <Link
                                 key={promo.title}
                                 href={promo.href}
                                 className="group flex items-start gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-[#4169E1]/[0.06]"
@@ -156,7 +166,7 @@ export default function Navbar() {
                                     {promo.description}
                                   </span>
                                 </span>
-                              </a>
+                              </Link>
                             );
                           })}
                         </div>
@@ -172,111 +182,28 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle className="!h-12 !w-12 !border-[#4169E1]/20 !bg-[#4169E1]/10 !text-[#4169E1] hover:!border-[#4169E1]/50 hover:!text-[#4169E1]" />
             <LanguageSwitcher />
-            <a
+            <Link
               href="/contact"
               className="hidden items-center rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
             >
               {t("nav.email")}
-            </a>
+            </Link>
 
             {/* Mobile menu toggle */}
             <button
               type="button"
-              aria-label="Toggle menu"
-              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((open) => !open)}
               className="grid h-12 w-12 place-items-center rounded-full bg-[#4169E1]/10 text-[#4169E1] lg:hidden"
             >
-              <span className="material-symbols-outlined text-[22px]">
-                {menuOpen ? "close" : "menu"}
-              </span>
+              {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu panel */}
-        {menuOpen && (
-          <div className="mt-3 rounded-3xl bg-white p-6 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_24px_60px_-16px_rgba(11,18,38,0.25)] lg:hidden">
-            <div className="flex flex-col">
-              {navLinks.map((link) => {
-                const isServices = link.href === "/services";
-                if (isServices) {
-                  return (
-                    <div key={link.nameKey}>
-                      <button
-                        type="button"
-                        onClick={() => setMobileServicesOpen((v) => !v)}
-                        className="flex w-full items-center justify-between py-4 font-['Inter'] text-[16px] font-medium text-[#0B1226]/85"
-                      >
-                        {t("nav.services")}
-                        <span
-                          className={`material-symbols-outlined text-[20px] transition-transform duration-300 ${
-                            mobileServicesOpen ? "rotate-180" : ""
-                          }`}
-                        >
-                          expand_more
-                        </span>
-                      </button>
-                      {mobileServicesOpen && (
-                        <div className="mb-2 rounded-2xl bg-[#4169E1]/[0.06] p-2">
-                          <a
-                            href="/services"
-                            onClick={() => setMenuOpen(false)}
-                            className="block rounded-xl px-4 py-3 font-['Inter'] text-[16px] font-semibold text-[#0B1226]/85 hover:bg-[#4169E1]/10"
-                          >
-                            {t("nav.allServices")}
-                          </a>
-                          {servicesMenuColumns.map((col) => (
-                            <div key={col.name}>
-                              <p className="px-4 pb-1 pt-3 font-['Inter'] text-[15px] font-semibold text-[#4169E1]">
-                                {col.name}
-                              </p>
-                              {col.items.map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                  <a
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={() => setMenuOpen(false)}
-                                    className="flex min-h-[46px] items-center gap-3 rounded-xl px-4 font-['Inter'] text-[16px] text-[#0B1226]/85 hover:bg-[#4169E1]/10"
-                                  >
-                                    <Icon className="h-[16px] w-[16px] shrink-0 text-[#4169E1]" strokeWidth={1.75} />
-                                    {item.name}
-                                  </a>
-                                );
-                              })}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
-                return (
-                  <a
-                    key={link.nameKey}
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={
-                      link.href === "/sidpin-ai"
-                        ? "py-4 font-['Inter'] text-[16px] font-medium text-[#4169E1]"
-                        : "py-4 font-['Inter'] text-[16px] font-medium text-[#0B1226]/85 hover:text-[#0B1226]"
-                    }
-                  >
-                    {t(link.nameKey)}
-                  </a>
-                );
-              })}
-              <a
-                href="/contact"
-                className="mt-4 rounded-full bg-[#4169E1] px-6 py-3.5 text-center font-['Inter'] text-[15px] font-medium text-white"
-              >
-                {t("nav.email")}
-              </a>
-            </div>
-          </div>
-        )}
+        {menuOpen && <MobileMenu links={NAV_LINKS} pathname={pathname} onClose={closeMenu} />}
       </div>
     </nav>
   );

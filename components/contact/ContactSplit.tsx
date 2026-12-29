@@ -238,11 +238,12 @@ export default function ContactSplit() {
             Rishikesh, Dehradun, Uttarakhand 249205, India
           </p>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-line shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">
+          <p className="absolute inset-0 grid place-items-center text-[17px] text-fg-2">Loading the map…</p>
           <iframe
             title="Sidpin Digital office location"
             src="https://maps.google.com/maps?q=First%20Floor%2C%20Birla%20Farm%2C%20Haripur%20Kalan%2C%20Haridwar%2C%20Motichur%20Range%2C%20Uttarakhand%20249205&z=15&output=embed"
-            className="block w-full h-[380px] md:h-[460px] border-0"
+            className="relative block w-full h-[380px] md:h-[460px] border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

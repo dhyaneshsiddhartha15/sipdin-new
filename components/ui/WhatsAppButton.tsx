@@ -19,20 +19,20 @@ export default function WhatsAppButton() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-[95] sm:bottom-6 sm:right-6 flex flex-col items-end gap-4">
+    <div className="float-note fixed bottom-5 right-5 z-[95] sm:bottom-6 sm:right-6 flex flex-col items-end gap-4">
       {/* Chat panel */}
       {open && (
         <div className="wa-panel-in w-[330px] max-w-[calc(100vw-48px)] rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.4)] bg-white dark:bg-[#0F1626] border border-black/5 dark:border-[#243049]">
           {/* Header */}
-          <div className="relative bg-[#4169E1] px-6 py-6 text-center">
+          <div className="relative bg-[#4169E1] px-12 py-6 text-center">
             <button
               type="button"
               suppressHydrationWarning
               onClick={() => setOpen(false)}
               aria-label="Close WhatsApp chat panel"
-              className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="absolute top-1 right-1 w-11 h-11 rounded-full hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
             >
-              <X size={15} />
+              <X size={20} aria-hidden />
             </button>
             <p className="font-['Inter'] text-[15px] leading-relaxed text-white font-medium">
               Hello! Our team is available on WhatsApp to answer your questions.
@@ -56,17 +56,13 @@ export default function WhatsAppButton() {
                   className="w-9 h-9 object-contain"
                 />
               </span>
-              <span className="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 rounded-full bg-[#22C55E] border-2 border-white dark:border-[#0F1626]" />
             </span>
             <span className="flex flex-col">
               <span className="font-['Hanken_Grotesk'] text-[17px] font-bold text-[#111111] dark:text-[#EEF2FB]">
                 Sidpin Digital
               </span>
-              <span className="font-['Inter'] text-[13px] text-[#666] dark:text-[#AAB4C9]">
+              <span className="font-['Inter'] text-[14px] text-[#555] dark:text-[#AAB4C9]">
                 Sales &amp; Support
-              </span>
-              <span className="font-['Inter'] text-[12px] text-[#22C55E] mt-1">
-                Available
               </span>
             </span>
             <span className="ml-auto">

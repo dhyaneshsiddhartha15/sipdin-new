@@ -64,7 +64,7 @@ export default function PolicyPage({
           }}
         />
         <div className="relative mx-auto max-w-[1120px] px-[24px] md:px-[40px]">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.4em] text-white/60" style={{ fontFamily: "Geist, sans-serif" }}>
+          <span className="text-[14px] font-semibold uppercase tracking-[0.4em] text-white/60" style={{ fontFamily: "Geist, sans-serif" }}>
             {eyebrow}
           </span>
           <h1 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-tight text-white md:text-[62px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
@@ -82,7 +82,7 @@ export default function PolicyPage({
           {/* Sticky section nav */}
           <aside className="hidden lg:block">
             <nav className="sticky top-28">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9a9a9a]" style={{ fontFamily: "Geist, sans-serif" }}>
+              <p className="mb-4 text-[14px] font-semibold uppercase tracking-[0.28em] text-[#9a9a9a]" style={{ fontFamily: "Geist, sans-serif" }}>
                 On this page
               </p>
               <ul className="space-y-1">

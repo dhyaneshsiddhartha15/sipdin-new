@@ -104,8 +104,67 @@
   --font-label: "Geist", sans-serif;
 }
 
-* {
+html {
   scroll-behavior: smooth;
+}
+
+/* Every tap gives an answer at once. */
+main a:active,
+main button:active,
+main summary:active {
+  opacity: 0.7;
+}
+
+/* Loading signals: the line at the top, the turning ring, and pictures still on their way. */
+.page-bar {
+  animation: page-bar 9s cubic-bezier(0.1, 0.8, 0.2, 1) 80ms both;
+}
+@keyframes page-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.94); }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+img[data-wait] {
+  color: transparent !important;
+  background-color: rgba(65, 105, 225, 0.12);
+  animation: img-wait 0.9s ease-in-out infinite alternate;
+}
+@keyframes img-wait {
+  from { background-color: rgba(65, 105, 225, 0.07); }
+  to { background-color: rgba(65, 105, 225, 0.2); }
+}
+
+/* The menu on phones. While it is open, the floating buttons step aside. */
+.menu-fade {
+  animation: menu-fade 200ms ease-out both;
+}
+.menu-drop {
+  animation: menu-drop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes menu-fade {
+  from { opacity: 0; }
+}
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+html[data-menu="open"] .float-note {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .menu-fade,
+  .menu-drop,
+  img[data-wait] {
+    animation: none;
+  }
 }
 
 body {

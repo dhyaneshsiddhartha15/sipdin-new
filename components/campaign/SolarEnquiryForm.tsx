@@ -46,7 +46,7 @@ export default function SolarEnquiryForm() {
       <button type="submit" className="mt-6 min-h-[54px] w-full cursor-pointer rounded-full bg-[#4169e1] px-6 text-[16px] font-semibold text-white hover:bg-[#3557c4]">
         Get my free check on WhatsApp
       </button>
-      <p className="mt-3 text-center text-[13px] text-[#4a4a4a]">We only use your details to contact you about this.</p>
+      <p className="mt-3 text-center text-[14px] text-[#4a4a4a]">We only use your details to contact you about this.</p>
     </form>
   );
 }

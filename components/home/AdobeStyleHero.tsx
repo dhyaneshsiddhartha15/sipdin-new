@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import IntegrationGrid from "./IntegrationGrid";
+import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
 import { useLocale } from "@/contexts/LocaleContext";
 import type { TranslationKey } from "@/lib/translations";
@@ -114,7 +115,7 @@ const SLIDES: Slide[] = [
 
 const SLIDE_MS = 6000;
 
-export default function AdobeStyleHero() {
+export default function AdobeStyleHero({ projects }: { projects: number }) {
   const { t } = useLocale();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -138,6 +139,17 @@ export default function AdobeStyleHero() {
     const timer = window.setTimeout(() => setPlaying(false), 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  const pauseButton = (show: string) => (
+    <button
+      type="button"
+      onClick={() => setPlaying((p) => !p)}
+      aria-label={playing ? "Stop changing services" : "Show services one by one"}
+      className={`h-12 w-12 shrink-0 cursor-pointer place-items-center self-center rounded-full border border-white/25 bg-[#1b202c]/90 text-white transition-colors duration-200 hover:bg-[#2a3040] ${show}`}
+    >
+      {playing ? <Pause size={16} fill="currentColor" aria-hidden /> : <Play size={16} fill="currentColor" aria-hidden />}
+    </button>
+  );
 
   return (
     <section
@@ -216,13 +228,15 @@ export default function AdobeStyleHero() {
               {t(slide.subtitleKey)}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4 md:mt-9">
-              <a
+              <Link
                 href={slide.href}
                 className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-black transition-transform duration-300 hover:scale-[1.04] hover:bg-white/90"
               >
                 {t(slide.ctaKey)}
                 <ArrowRight size={18} strokeWidth={2.5} className="rtl:rotate-180" aria-hidden />
-              </a>
+              </Link>
+              {/* Below wide screens the pause button sits here, so it never stands alone in its own row. */}
+              {pauseButton("grid xl:hidden")}
             </div>
           </div>
 
@@ -274,19 +288,11 @@ export default function AdobeStyleHero() {
               );
             })}
 
-            {/* Play / pause. On phones it sits on the left, so the right corner stays free for WhatsApp. */}
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Stop changing services" : "Show services one by one"}
-              className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center self-center rounded-full border border-white/25 bg-[#1b202c]/90 text-white transition-colors duration-200 hover:bg-[#2a3040] rtl:col-start-2 rtl:justify-self-end md:rtl:col-start-3 xl:ms-1"
-            >
-              {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-            </button>
+            {pauseButton("hidden xl:grid xl:ms-1")}
           </div>
         </div>
 
-        <StatsSection />
+        <StatsSection projects={projects} />
       </div>
     </section>
   );
