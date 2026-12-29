@@ -29,6 +29,12 @@ export default function FinalStep({
           Call {CALL_LABEL}
         </a>
       </div>
+      <p className="mt-3 text-[16px]" style={BODY}>
+        Or write to{" "}
+        <a href="mailto:sidpindigital@gmail.com" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+          sidpindigital@gmail.com
+        </a>
+      </p>
     </div>
   );
 }

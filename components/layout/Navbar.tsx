@@ -15,7 +15,7 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const pathname = usePathname();
 
-  // `external` links point off-site (Studio lives on sidpin.media) and open in a new tab.
+  // `external` links point off-site and open in a new tab.
   const navLinks = useMemo<{ nameKey: TranslationKey; href: string; external?: boolean }[]>(() => [
     { nameKey: "nav.home", href: "/" },
     { nameKey: "nav.about", href: "/about" },
@@ -23,7 +23,7 @@ export default function Navbar() {
     { nameKey: "nav.caseStudies", href: "/case-studies" },
     // { nameKey: "nav.products", href: "/our-products" }, // hidden for now
     { nameKey: "nav.pricing", href: "/pricing" },
-    { nameKey: "nav.studio", href: "https://sidpin.media", external: true },
+    { nameKey: "nav.studio", href: "/services/video-production" },
     { nameKey: "nav.sidpinAi", href: "/sidpin-ai" },
   ], []);
 
