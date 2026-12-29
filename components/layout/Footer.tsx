@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CITIES } from "@/lib/cities";
+import { CITIES, MARKETING_CITIES } from "@/lib/cities";
 import { CALL_LABEL, CALL_URL } from "@/lib/enquiry";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
@@ -82,9 +82,9 @@ export default function Footer() {
               </a>
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-5 text-[16px] text-white/85" style={BODY}>
-              {CITIES.map((city) => (
+              {[...MARKETING_CITIES, ...CITIES].map((city) => (
                 <Link key={city.path} href={city.path} className="inline-flex min-h-[44px] items-center underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  Websites in {city.name}
+                  {city.marketing ? "Marketing" : "Websites"} in {city.name}
                 </Link>
               ))}
             </p>
