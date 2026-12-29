@@ -42,8 +42,8 @@ export async function GET(request: Request) {
     (
       <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#0A0F24", color: "#fff", fontFamily: "Hanken Grotesk" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {picture && <img src={picture} alt="" width={SIZE.width} height={SIZE.height} style={{ position: "absolute", inset: 0, objectFit: "cover" }} />}
-        <div style={{ position: "absolute", inset: 0, display: "flex", background: "linear-gradient(180deg, rgba(10,15,36,0.25) 0%, rgba(10,15,36,0.86) 78%)" }} />
+        {picture && <img src={picture} alt="" width={SIZE.width} height={SIZE.height} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />}
+        <div style={{ position: "absolute", top: 0, left: 0, ...SIZE, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(10,15,36,0.45) 0%, rgba(10,15,36,0.3) 30%, rgba(10,15,36,0.9) 78%)" }} />
         <div style={{ position: "absolute", left: 64, right: 64, bottom: 60, display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: title.length > 22 ? 78 : 108, lineHeight: 1.04, letterSpacing: "-0.025em" }}>{title}</div>
           <div style={{ marginTop: 20, fontSize: 40, lineHeight: 1.25, color: "rgba(255,255,255,0.92)" }}>{line}</div>

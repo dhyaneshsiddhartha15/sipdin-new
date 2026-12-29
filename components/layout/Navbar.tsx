@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import MobileMenu, { type NavLink } from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -27,13 +27,55 @@ export default function Navbar() {
   const pathname = usePathname();
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Escape closes the services menu for people who use a keyboard.
+  /**
+   * The services menu opens under the mouse and on a click. It never closes by surprise:
+   * a mouse that slips off has a moment to come back, and after a click it stays open until
+   * the visitor chooses a page, clicks elsewhere, clicks "Services" again or presses Escape.
+   */
+  const servicesBox = useRef<HTMLDivElement>(null);
+  const servicesButton = useRef<HTMLButtonElement>(null);
+  const clicked = useRef(false);
+  const leaving = useRef(0);
+
+  const showServices = () => {
+    window.clearTimeout(leaving.current);
+    setServicesOpen(true);
+  };
+  const hideServices = useCallback(() => {
+    window.clearTimeout(leaving.current);
+    clicked.current = false;
+    setServicesOpen(false);
+  }, []);
+  const mouseLeft = () => {
+    window.clearTimeout(leaving.current);
+    if (!clicked.current) leaving.current = window.setTimeout(hideServices, 350);
+  };
+  const clickServices = () => {
+    if (servicesOpen && clicked.current) return hideServices();
+    clicked.current = true;
+    showServices();
+  };
+
   useEffect(() => {
     if (!servicesOpen) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setServicesOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      hideServices();
+      servicesButton.current?.focus();
+    };
+    const onPress = (event: PointerEvent) => !servicesBox.current?.contains(event.target as Node) && hideServices();
+    // The cookie note and the WhatsApp button step aside while the menu is open (see globals.css).
+    const root = document.documentElement;
+    root.dataset.menu = "open";
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [servicesOpen]);
+    document.addEventListener("pointerdown", onPress);
+    return () => {
+      delete root.dataset.menu;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPress);
+    };
+  }, [servicesOpen, hideServices]);
+  useEffect(() => () => window.clearTimeout(leaving.current), []);
 
   return (
     <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5 pointer-events-none">
@@ -81,30 +123,52 @@ export default function Navbar() {
                 <div
                   key={link.nameKey}
                   className={isServices ? "static" : "relative"}
-                  onMouseEnter={() => isServices && setServicesOpen(true)}
-                  onMouseLeave={() => isServices && setServicesOpen(false)}
-                  onFocus={() => isServices && setServicesOpen(true)}
-                  onBlur={(event) => isServices && !event.currentTarget.contains(event.relatedTarget) && setServicesOpen(false)}
-                  onClick={(event) => isServices && (event.target as Element).closest("a") && setServicesOpen(false)}
+                  {...(isServices && {
+                    ref: servicesBox,
+                    onPointerEnter: (event: React.PointerEvent) => event.pointerType === "mouse" && showServices(),
+                    onPointerLeave: (event: React.PointerEvent) => event.pointerType === "mouse" && mouseLeft(),
+                    // Tab out of the last link closes the menu. A click on empty space inside it does not.
+                    onBlur: (event: React.FocusEvent) => event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && hideServices(),
+                    onClick: (event: React.MouseEvent) => (event.target as Element).closest("a") && hideServices(),
+                  })}
                 >
-                  <Link
-                    href={link.href}
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    className={`nav-pill-link inline-block py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${
-                      isSidpinAi
-                        ? "text-[#4169E1] hover:text-[#2E4FB8]"
-                        : isActive
-                        ? "text-[#0B1226]"
-                        : "text-[#0B1226]/70 hover:text-[#0B1226]"
-                    }`}
-                  >
-                    {t(link.nameKey)}
-                  </Link>
+                  {isServices ? (
+                    <button
+                      ref={servicesButton}
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-controls="services-menu"
+                      onClick={clickServices}
+                      className={`nav-pill-link inline-flex cursor-pointer items-center gap-1 py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${isActive || servicesOpen ? "text-[#0B1226]" : "text-[#0B1226]/70 hover:text-[#0B1226]"}`}
+                    >
+                      {t(link.nameKey)}
+                      <ChevronDown size={16} aria-hidden className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      aria-current={pathname === link.href ? "page" : undefined}
+                      className={`nav-pill-link inline-block py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${
+                        isSidpinAi
+                          ? "text-[#4169E1] hover:text-[#2E4FB8]"
+                          : isActive
+                          ? "text-[#0B1226]"
+                          : "text-[#0B1226]/70 hover:text-[#0B1226]"
+                      }`}
+                    >
+                      {t(link.nameKey)}
+                    </Link>
+                  )}
 
                   {/* Services mega-menu */}
                   {isServices && servicesOpen && (
-                    <div className="absolute left-1/2 top-full z-50 w-[min(1180px,calc(100vw-2rem))] -translate-x-1/2 pt-4">
-                      <div className="rounded-[24px] bg-white p-7 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_28px_70px_-16px_rgba(11,18,38,0.28)]">
+                    <div id="services-menu" className="absolute left-1/2 top-full z-50 -mt-2.5 w-[min(1180px,calc(100vw-2rem))] -translate-x-1/2 pt-[26px]">
+                      <div className="max-h-[calc(100dvh-124px)] overflow-y-auto overscroll-contain rounded-[24px] bg-white p-7 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_28px_70px_-16px_rgba(11,18,38,0.28)]">
+                        <Link href="/services" className="group mb-5 flex min-h-[44px] w-fit items-center gap-2 rounded-xl px-2 font-['Inter'] text-[17px] font-semibold text-[#0B1226]">
+                          All services
+                          <ArrowRight size={18} aria-hidden className="text-[#4169E1] transition-transform duration-200 group-hover:translate-x-1" />
+                        </Link>
+
                         {/* Category columns */}
                         <div className="grid grid-cols-3 gap-x-6 gap-y-8">
                           {servicesMenuColumns.map((col) => (
@@ -154,11 +218,11 @@ export default function Navbar() {
                                   <Icon className="h-[19px] w-[19px]" strokeWidth={1.75} />
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="flex items-baseline gap-2">
+                                  <span className="flex flex-wrap items-baseline gap-x-2">
                                     <span className="font-['Inter'] text-[15px] font-semibold text-[#0B1226]">
                                       {promo.title}
                                     </span>
-                                    <span className="font-['Inter'] text-[13px] font-semibold text-[#4169E1]">
+                                    <span className="whitespace-nowrap font-['Inter'] text-[13px] font-semibold text-[#4169E1]">
                                       {promo.audience}
                                     </span>
                                   </span>
