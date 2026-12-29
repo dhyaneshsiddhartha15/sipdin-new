@@ -1,216 +1,114 @@
+import Image from "next/image";
 import Link from "next/link";
-import { TrendingUp, Code2, Palette, Zap, MapPin, Phone } from "lucide-react";
+import { CALL_LABEL, CALL_URL } from "@/lib/enquiry";
 
-const columns = [
+const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
+const BODY = { fontFamily: "Inter, sans-serif" };
+
+const COLUMNS = [
   {
-    icon: TrendingUp,
-    title: "Digital Marketing",
-    bgClass: "bg-[#4169E1]",
-    hoverClass: "hover:bg-[#2E4FB8]",
+    title: "Services",
     links: [
-      { name: "SEO", href: "/services/seo" },
-      { name: "PPC Advertising", href: "/services/ppc" },
-      { name: "Meta Ads", href: "/services/social-media-marketing" },
-      { name: "Social Media Management", href: "/services/social-media-management" },
+      { name: "Films and reels", href: "/services/video-production" },
+      { name: "Social media", href: "/services/social-media-management" },
+      { name: "Websites", href: "/services/web-development" },
+      { name: "Online stores", href: "/services/ecommerce-development" },
+      { name: "Google search (SEO)", href: "/services/seo" },
+      { name: "Google Ads", href: "/services/ppc" },
+      { name: "CRM", href: "/services/crm-solutions" },
+      { name: "All services", href: "/services" },
     ],
   },
   {
-    icon: Code2,
-    title: "Development",
-    bgClass: "bg-[#2E4FB8]",
-    hoverClass: "hover:bg-[#24409A]",
+    title: "Popular",
     links: [
-      { name: "Web Development", href: "/services/web-development" },
-      { name: "App Development", href: "/services/app-development" },
-      { name: "E-commerce Development", href: "/services/ecommerce-development" },
+      { name: "Hotel videos", href: "/hotel-video-production-rishikesh" },
+      { name: "Cafe reels", href: "/cafe-reels-rishikesh" },
+      { name: "Solar enquiries", href: "/solar-enquiries" },
+      { name: "Tour websites, Qatar", href: "/qatar/tourism-website-development" },
     ],
   },
   {
-    icon: Palette,
-    title: "Design & Content",
-    bgClass: "bg-[#6E8CFF]",
-    hoverClass: "hover:bg-[#5677E8]",
+    title: "Company",
     links: [
-      { name: "UI/UX Design", href: "/services/ui-ux-design" },
-      { name: "Graphic Designing", href: "/services/graphic-designing" },
-      { name: "Video Editing", href: "/services/video-editing" },
+      { name: "Our work", href: "/case-studies" },
+      { name: "Pricing", href: "/pricing" },
+      { name: "About us", href: "/about" },
+      { name: "Contact", href: "/contact" },
+      { name: "Pay an invoice", href: "/pay" },
     ],
   },
 ];
 
-const otherServices = {
-  icon: Zap,
-  title: "Automation & Cloud",
-  links: [
-    { name: "Marketing Automation", href: "/services/marketing-automation" },
-    { name: "CRM Solutions", href: "/services/marketing-automation" },
-    { name: "Managed Cloud", href: "/services/managed-cloud" },
-  ],
-};
-
-const locations = [
-  { code: "in", country: "India" },
-  { code: "us", country: "United States" },
-  { code: "ae", country: "UAE" },
-  { code: "ca", country: "Canada" },
-  { code: "qa", country: "Qatar" },
-  { code: "eg", country: "Egypt" },
+const LEGAL = [
+  { name: "Privacy", href: "/privacy-policy" },
+  { name: "Terms", href: "/terms" },
+  { name: "Refunds", href: "/refund-policy" },
+  { name: "Fair usage", href: "/fair-usage-policy" },
+  { name: "Delivery", href: "/shipping-delivery-policy" },
 ];
+
+const linkClass = "inline-flex min-h-[44px] items-center text-[16px] text-white/85 transition-colors duration-200 hover:text-white md:min-h-[38px]";
 
 export default function Footer() {
   return (
-    <footer className="w-full">
-      {/* Global offices strip — placed at the top of the footer for visibility (existing blocks unchanged) */}
-      <div className="bg-[#0C1424] px-[40px] md:px-[64px] py-[36px]">
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
-          {locations.map((loc) => (
-            <div
-              key={loc.country}
-              className="flex items-center gap-2.5 rounded-lg bg-white/[0.04] px-3.5 py-5 ring-1 ring-white/10"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`https://flagcdn.com/w80/${loc.code}.png`}
-                alt={`${loc.country} flag`}
-                loading="lazy"
-                className="h-5 w-[28px] shrink-0 rounded-sm object-cover ring-1 ring-white/15"
-              />
-              <p className="font-['Hanken_Grotesk'] text-[13px] font-bold text-white">
-                {loc.country}
-              </p>
-            </div>
-          ))}
-        </div>
+    <footer dir="ltr" lang="en" className="w-full bg-[#0C1424] text-white">
+      {/* The four brand blues, from the logo */}
+      <div aria-hidden className="grid h-2 grid-cols-4">
+        <span className="bg-[#2E4FB8]" />
+        <span className="bg-[#4169E1]" />
+        <span className="bg-[#6E8CFF]" />
+        <span className="bg-[#DCE6FF]" />
       </div>
 
-      {/* Top row — three brand-blue link blocks */}
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        {columns.map((col) => (
-          <div
-            key={col.title}
-            className={`${col.bgClass} px-[40px] md:px-[64px] py-[56px] md:py-[72px] min-h-[310px]`}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <col.icon size={20} color="#ffffff" strokeWidth={2.4} />
-              <h5 className="font-['Hanken_Grotesk'] text-[20px] font-bold text-white">
-                {col.title}
-              </h5>
+      <div className="mx-auto max-w-[1200px] px-[20px] pb-28 pt-12 md:px-[40px] md:pb-14 md:pt-16">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
+          <div>
+            <Image src="/logo-full-white.png" alt="Sidpin Digital" width={132} height={36} className="h-9 w-auto object-contain" />
+            <address className="mt-5 max-w-[320px] text-[16px] not-italic leading-relaxed text-white/80" style={BODY}>
+              1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India
+            </address>
+            <div className="mt-3 flex flex-col items-start" style={BODY}>
+              <a href={CALL_URL} className="inline-flex min-h-[44px] items-center text-[17px] font-semibold hover:underline">
+                {CALL_LABEL}
+              </a>
+              <a href="mailto:sidpindigital@gmail.com" className="inline-flex min-h-[44px] items-center text-[17px] font-semibold hover:underline">
+                sidpindigital@gmail.com
+              </a>
             </div>
-            <ul className="space-y-1">
-              {col.links.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className={`${col.hoverClass} inline-block font-['Inter'] text-[14.5px] text-white px-2.5 py-2 -ml-2.5 rounded-[3px] transition-colors duration-200`}
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-        ))}
-      </div>
 
-      {/* Bottom row — soft periwinkle block + deep navy CTA block */}
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        <div className="bg-[#DCE6FF] dark:bg-[#141D33] px-[40px] md:px-[64px] py-[56px] md:py-[72px] min-h-[310px]">
-          <div className="flex items-center gap-3 mb-8">
-            <otherServices.icon
-              size={20}
-              strokeWidth={2.4}
-              className="text-[#16223F] dark:text-[#DBE4FB]"
-            />
-            <h5 className="font-['Hanken_Grotesk'] text-[20px] font-bold text-[#16223F] dark:text-[#DBE4FB]">
-              {otherServices.title}
-            </h5>
-          </div>
-          <ul className="space-y-1">
-            {otherServices.links.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className="inline-block font-['Inter'] text-[14.5px] text-[#16223F] dark:text-[#DBE4FB] px-2.5 py-2 -ml-2.5 rounded-[3px] hover:bg-[#4169E1]/15 dark:hover:bg-[#6E8CFF]/15 transition-colors duration-200"
-                >
-                  {link.name}
-                </Link>
-              </li>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
+            {COLUMNS.map((column) => (
+              <div key={column.title} className="first:row-span-2 md:first:row-span-1">
+                <h2 className="text-[18px] font-semibold" style={HEAD}>
+                  {column.title}
+                </h2>
+                <ul className="mt-2" style={BODY}>
+                  {column.links.map((link) => (
+                    <li key={link.name}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </nav>
         </div>
 
-        <div className="md:col-span-2 bg-[#0C1424] px-[40px] md:px-[64px] py-[56px] md:py-[72px] min-h-[310px]">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
-            <div className="max-w-[420px]">
-              <h4 className="font-['Hanken_Grotesk'] text-[24px] md:text-[27px] font-bold text-white leading-snug mb-5">
-                Do you want to increase your sales and reach your goals?
-              </h4>
-              <p className="font-['Inter'] text-[14.5px] text-white/85 leading-relaxed mb-8">
-                Schedule a free, no-obligation conversation with one of our
-                experts to quickly improve the results of your business.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-block bg-[#4169E1] text-white font-['Inter'] text-[15px] px-7 py-3.5 rounded-[3px] hover:bg-[#2E4FB8] transition-colors duration-200"
-              >
-                Book a conversation
+        <div className="mt-10 border-t border-white/15 pt-5 text-[14px] text-white/75 md:flex md:items-center md:justify-between md:gap-8" style={BODY}>
+          <p className="leading-relaxed">
+            © 2026 Sidpin Digital. MSME registered, Udyam No. UDYAM-UK-05-0104688
+          </p>
+          <nav aria-label="Policies" className="mt-1 flex flex-wrap gap-x-5 md:mt-0">
+            {LEGAL.map((link) => (
+              <Link key={link.name} href={link.href} className="inline-flex min-h-[44px] items-center hover:text-white">
+                {link.name}
               </Link>
-            </div>
-
-            {/* Brand contact + copyright */}
-            <div className="flex flex-col gap-5 lg:max-w-[340px]">
-              <img
-                src="/logo-full-white.png"
-                alt="Sidpin Digital"
-                className="h-8 w-auto object-contain self-start"
-              />
-              <div className="flex items-start gap-3 max-w-sm">
-                <MapPin size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-[#6E8CFF]" />
-                <address className="font-['Inter'] text-[14px] not-italic text-white/70 leading-relaxed">
-                  1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan,
-                  <br className="hidden sm:block" /> Rishikesh, Dehradun, Uttarakhand 249205, India
-                </address>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone size={18} strokeWidth={2} className="shrink-0 text-[#6E8CFF]" />
-                <a
-                  href="tel:+917453869244"
-                  className="font-['Inter'] text-[14px] text-white/70 hover:text-white transition-colors"
-                >
-                  074538 69244
-                </a>
-              </div>
-              <p className="font-['Inter'] text-[13px] text-white/60 pt-3 border-t border-white/10">
-                © 2026 Sidpin Digital. All rights reserved.
-                <br />
-                Udyam Reg. No. UDYAM-UK-05-0104688
-                <br />
-                <a href="mailto:sidpindigital@gmail.com" className="hover:text-white transition-colors">
-                  sidpindigital@gmail.com
-                </a>
-              </p>
-              <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1 font-['Inter'] text-[13px] text-white/60">
-                <Link href="/privacy-policy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-                <Link href="/fair-usage-policy" className="hover:text-white transition-colors">
-                  Fair Usage Policy
-                </Link>
-                <Link href="/pay" className="hover:text-white transition-colors">
-                  Pay an Invoice
-                </Link>
-                <Link href="/refund-policy" className="hover:text-white transition-colors">
-                  Refund Policy
-                </Link>
-                <Link href="/shipping-delivery-policy" className="hover:text-white transition-colors">
-                  Shipping &amp; Delivery
-                </Link>
-              </nav>
-            </div>
-          </div>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

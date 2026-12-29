@@ -1,846 +1,729 @@
-export type Offering = {
-  title: string;
-  description: string;
-};
+/**
+ * Every word on the service pages. Write for a busy owner of a hotel, shop or yoga school:
+ * short sentences, what they get, no promises about results (see /terms).
+ *
+ * Prices for websites, online stores, apps and custom CRMs live in lib/servicePrices.ts.
+ */
 
-export type Faq = {
-  question: string;
-  answer: string;
-};
+import type { WorkKey } from "./clientWork";
+import type { PricedService } from "./servicePrices";
+
+export type ServicePrice =
+  /** The price tool, for services with three fixed plans. */
+  | { kind: "plans"; service: PricedService; start?: string }
+  /** Fixed starting prices, listed. A row can link to its own page. */
+  | { kind: "list"; note: string; /** Price shown at the top, when the first row alone would mislead. */ start?: string; rows: { name: string; price: string; text: string; href?: string }[] }
+  /** No public price: say how the price is made. */
+  | { kind: "ask"; text: string };
 
 export type Service = {
   slug: string;
+  /** Short name for menus, lists and messages. */
   name: string;
-  heroTitle: string;
-  tagline: string;
+  /** Title in Google results. */
+  search: string;
+  /** Text under the title in Google results. */
   description: string;
-  intro: string;
-  aboutLabel: string;
-  aboutTitle: string;
-  aboutText: string;
-  offeringsTitle: string;
-  offerings: Offering[];
-  faqIntro: string;
-  faqs: Faq[];
+  title: string;
+  line: string;
+  /** Ends the WhatsApp message "I would like to know more about …". */
+  ask: string;
+  image?: { src: string; alt: string };
+  gets: { title: string; text: string }[];
+  /** Real work for this service. Leave out when we have none to show. */
+  work?: WorkKey[];
+  films?: boolean;
+  price: ServicePrice;
+  faqs: { q: string; a: string }[];
 };
 
-export type ServiceCategory = {
-  name: string;
-  services: Service[];
-};
+export type ServiceCategory = { name: string; text: string; services: Service[]; /** Pages stay open, but the Services page does not list them. */ hidden?: boolean };
+
+const MONTHLY = "The price depends on how much you want us to do each month. Tell us on WhatsApp and you get it in writing. No work starts before you agree.";
+const ADVICE = "The first call is free. If you need more, we agree the questions, the time and the price in writing before we start.";
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    name: "Design & Development Services",
+    name: "Websites and apps",
+    text: "So people can find you, trust you and buy.",
     services: [
       {
         slug: "web-development",
-        name: "Web Development",
-        heroTitle: "Web Development Services",
-        tagline: "Websites engineered for speed, trust, and conversions",
-        description:
-          "We design and develop fast, secure, SEO-ready websites that turn visitors into customers and support your business objectives.",
-        intro:
-          "From planning and design to development and launch, we ensure a smooth process that results in a scalable website tailored to your users and market.",
-        aboutLabel: "Web Development",
-        aboutTitle: "Building digital experiences that perform",
-        aboutText:
-          "Your website is your hardest-working salesperson. We build modern, responsive websites with clean code, fast load times, and conversion-focused layouts — engineered to rank on search engines and built to scale with your business.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "Business Websites", description: "Professional corporate websites that establish credibility and communicate your brand story clearly." },
-          { title: "Landing Pages", description: "High-converting landing pages designed for campaigns, lead generation, and product launches." },
-          { title: "Web Applications", description: "Custom web apps with dashboards, portals, and business logic tailored to your workflows." },
-          { title: "CMS Websites", description: "Easy-to-manage websites so your team can update content without touching code." },
-          { title: "Website Redesigns", description: "Modernize outdated websites with improved design, performance, and mobile experience." },
-          { title: "Performance Optimization", description: "Speed audits, Core Web Vitals fixes, and technical tuning for faster load times." },
+        name: "Websites",
+        search: "Website Development in Haridwar",
+        description: "Business websites for Haridwar, Rishikesh and Dehradun from ₹15,000. Quick on phones, ready for Google, with enquiries on your WhatsApp.",
+        title: "Websites that bring you enquiries",
+        line: "We design and build your website, set it up for Google and send every enquiry to your WhatsApp.",
+        ask: "a website",
+        image: { src: "/clients/panchbhoot-yatra.webp", alt: "The Panchbhoot Yatra travel website we built" },
+        gets: [
+          { title: "Pages that answer customers", text: "What you do, what it costs, where you are and how to book." },
+          { title: "Made for phones first", text: "Most people will open it on a phone, so that is where we start." },
+          { title: "Ready for Google", text: "Clear titles, quick pages and a Google Maps link, so people nearby can find you." },
+          { title: "Enquiries on WhatsApp", text: "A visitor taps once and the message reaches your phone." },
+          { title: "It belongs to you", text: "The domain, the design and the text are yours after the final payment." },
         ],
-        faqIntro:
-          "Our web development solutions are built to solve real business challenges with fast, secure, and scalable websites. From planning and design to development and launch, we help you build a web presence that delivers results.",
+        work: ["panchbhootYatra", "dohabus", "ritm", "agFitness"],
+        price: { kind: "plans", service: "website" },
         faqs: [
-          { question: "How long does it take to build a website?", answer: "A standard business website takes 2–4 weeks. Larger websites or custom web applications typically take 6–10 weeks depending on scope and features." },
-          { question: "Will my website work on mobile devices?", answer: "Yes. Every website we build is fully responsive and tested across phones, tablets, and desktops to ensure a seamless experience everywhere." },
-          { question: "Is SEO included in web development?", answer: "All our websites are built SEO-ready — clean structure, fast load times, proper meta tags, and schema. Ongoing SEO campaigns are available as a separate service." },
-          { question: "Do you provide maintenance after launch?", answer: "Yes. We offer maintenance plans covering updates, backups, security monitoring, and content changes so your website stays fast and secure." },
-        ],
-      },
-      {
-        slug: "app-development",
-        name: "App Development",
-        heroTitle: "Mobile App Development Services",
-        tagline: "Native and cross-platform apps that drive real engagement",
-        description:
-          "We design and develop high-performance mobile applications for iOS and Android. Our apps are built for speed, security, and seamless user experiences that drive real business outcomes.",
-        intro:
-          "From concept and design to development and store launch, we ensure a smooth process that results in scalable, user-friendly apps tailored to your market and business goals.",
-        aboutLabel: "Mobile App Development",
-        aboutTitle: "Apps users keep coming back to",
-        aboutText:
-          "A great app is more than code — it's the experience users have every day. We build native and cross-platform mobile applications focused on performance, intuitive interfaces, and measurable business results — from customer portals to full product platforms.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "iOS & Android Apps", description: "Native performance on both platforms with shared codebase for efficiency." },
-          { title: "Cross-Platform Apps", description: "React Native and Flutter apps that run beautifully on iOS and Android." },
-          { title: "Business & Utility Apps", description: "Tools that streamline operations, bookings, and customer management." },
-          { title: "E-commerce Mobile Apps", description: "Shopping experiences with secure payments, push notifications, and order tracking." },
-          { title: "Social & Content Apps", description: "Apps with real-time features, media sharing, and community engagement." },
-          { title: "App Redesigns & Upgrades", description: "Modernize existing apps with improved UX, performance, and new features." },
-        ],
-        faqIntro:
-          "Our mobile app development focuses on performance, user experience, and business results. From technical architecture to store submission and ongoing support, we build apps that users keep and businesses rely on.",
-        faqs: [
-          { question: "Do you build for both iOS and Android?", answer: "Yes. We build native and cross-platform apps that deliver excellent performance on both platforms from a single efficient codebase." },
-          { question: "How long does app development take?", answer: "Most apps take 8–16 weeks from concept to store submission. Complex apps with integrations or custom features may take longer." },
-          { question: "Will you handle App Store and Play Store submission?", answer: "Yes. We manage the entire submission process including screenshots, descriptions, compliance, and technical requirements for both stores." },
-          { question: "Do you provide maintenance and updates?", answer: "Yes. We offer ongoing support including bug fixes, OS version updates, performance monitoring, and feature enhancements after launch." },
-        ],
-      },
-      {
-        slug: "ui-ux-design",
-        name: "UI/UX Design",
-        heroTitle: "UI/UX Design Services",
-        tagline: "Interfaces that feel effortless and convert better",
-        description:
-          "We design user interfaces and experiences that improve usability, retention, and customer engagement across web and mobile products.",
-        intro:
-          "Every screen is designed with intent — reducing friction, guiding users to action, and making your product a pleasure to use.",
-        aboutLabel: "Experience Design",
-        aboutTitle: "Design that works as good as it looks",
-        aboutText:
-          "Good design is invisible — users just get where they want to go. We combine research, wireframing, and visual design to craft interfaces that lower drop-offs and raise conversions.",
-        offeringsTitle: "What We Design",
-        offerings: [
-          { title: "UX Research & Audits", description: "Usability audits and user research that uncover friction points and opportunities." },
-          { title: "Wireframes & Prototypes", description: "Clickable prototypes that validate flows before a single line of code is written." },
-          { title: "Web & App UI Design", description: "Pixel-perfect, consistent interface design systems for web and mobile products." },
-          { title: "Design Systems", description: "Reusable component libraries that keep your product consistent as it scales." },
-          { title: "Conversion Optimization", description: "Data-driven design improvements to landing pages and funnels that lift conversions." },
-          { title: "Interaction Design", description: "Micro-interactions and motion that make products feel responsive and alive." },
-        ],
-        faqIntro:
-          "Our design process is grounded in how real users think and behave. From research to polished UI, we design experiences that keep users engaged and drive measurable results.",
-        faqs: [
-          { question: "What tools do you design in?", answer: "We primarily work in Figma, delivering organized files, components, and developer-ready specs your team can build from directly." },
-          { question: "Do you redesign existing products?", answer: "Yes. We audit your current product, identify usability issues, and redesign it while preserving what already works for your users." },
-          { question: "How do you measure design success?", answer: "We define metrics up front — conversion rate, task completion, retention — and validate designs against them through testing and analytics." },
-          { question: "Can you work with our developers?", answer: "Absolutely. We hand off clean specs, assets, and design tokens, and stay available during development to ensure faithful implementation." },
+          { q: "How long does it take?", a: "Most business websites take 2 to 4 weeks. A website with bookings or payments takes longer. You get the date in writing before we start." },
+          { q: "What do you need from me?", a: "Your logo, photos, prices and contact details. If you don't have good photos or text, we can make them for you." },
+          { q: "Can I change it myself later?", a: "Yes, from the Business plan. We show you how to change text, photos and prices." },
+          { q: "What happens after it goes live?", a: "Support is included for the time written in your plan. After that you can take a monthly care plan or pay only when you need something." },
         ],
       },
       {
         slug: "ecommerce-development",
-        name: "E-commerce Development",
-        heroTitle: "E-commerce Development Services",
-        tagline: "High-converting stores engineered for revenue growth",
-        description:
-          "We build online stores engineered for repeat purchases and revenue growth — fast product pages, frictionless checkout, and everything in between.",
-        intro:
-          "From catalog architecture to payment integration and post-purchase automation, we build stores that sell around the clock.",
-        aboutLabel: "E-commerce Architecture",
-        aboutTitle: "Stores built to sell, not just to exist",
-        aboutText:
-          "An online store is a revenue machine — every second of load time and every extra checkout step costs sales. We engineer commerce experiences that maximize conversion and customer lifetime value.",
-        offeringsTitle: "What We Deliver",
-        offerings: [
-          { title: "Custom Online Stores", description: "Branded storefronts with fast browsing, rich product pages, and smooth checkout." },
-          { title: "Payment & Shipping Integration", description: "Secure payment gateways, shipping providers, and tax setup for smooth operations." },
-          { title: "Product Catalog Architecture", description: "Scalable category and filter structures that help customers find products fast." },
-          { title: "Store Migrations", description: "Move platforms without losing SEO rankings, order history, or customer data." },
-          { title: "Conversion Rate Optimization", description: "Checkout and product page improvements that turn more visitors into buyers." },
-          { title: "Marketing Integrations", description: "Email flows, abandoned-cart recovery, and analytics wired into your store." },
+        name: "Online stores",
+        search: "Online Store Development (Shopify) in Haridwar",
+        description: "Online stores from ₹35,000, with UPI and card payments, shipping and stock. We built the stores of Rudradharma and Camera Market Dehradun.",
+        title: "Online stores that are easy to buy from",
+        line: "We build your store, add your products, connect UPI and cards, and show you how to run it.",
+        ask: "an online store",
+        image: { src: "/work/home/rudradharma.webp", alt: "The Rudradharma online store we built" },
+        gets: [
+          { title: "Product pages that explain", text: "Clear photos, price, size and delivery, so people don't have to ask first." },
+          { title: "UPI, cards and net banking", text: "The money goes straight to your own payment account." },
+          { title: "Stock, shipping and tax", text: "Set up before you open, so your first order goes smoothly." },
+          { title: "Coupons and reviews", text: "Give people a reason to buy now and to come back." },
+          { title: "Training for you", text: "We show you how to add a product, pack an order and see your sales." },
         ],
-        faqIntro:
-          "Our e-commerce solutions focus on the metrics that matter — conversion rate, average order value, and repeat purchases. We build stores that grow revenue, not just process orders.",
+        work: ["rudradharma", "cameraMarket"],
+        price: { kind: "plans", service: "ecommerce" },
         faqs: [
-          { question: "Which e-commerce platforms do you work with?", answer: "We build on modern stacks and popular platforms alike, recommending the best fit based on your catalog size, budget, and growth plans." },
-          { question: "Can you migrate my existing store?", answer: "Yes. We handle full migrations — products, customers, orders, and SEO redirects — with zero downtime for your business." },
-          { question: "Do you integrate payment gateways for India?", answer: "Yes. We integrate Razorpay, PayU, Stripe, UPI, and international gateways with proper security and compliance." },
-          { question: "How do you improve store conversions?", answer: "We optimize page speed, simplify checkout, add trust signals, and set up abandoned-cart recovery — typically lifting conversion significantly within weeks." },
+          { q: "Do I have to use Shopify?", a: "No. Shopify is the easiest to run yourself, so we suggest it for most shops. If another system fits you better, we will tell you why." },
+          { q: "Are there other costs?", a: "Shopify charges a monthly fee and payment companies take a small part of each sale. You pay these to them directly, and we explain them before you start." },
+          { q: "Can you move my old store?", a: "Yes. We move your products, customers and orders, and send your old links to the new pages." },
+          { q: "Will you help me get sales?", a: "Yes, with ads, Google and social media. These are separate services, so you only pay for what you need." },
+        ],
+      },
+      {
+        slug: "app-development",
+        name: "Mobile apps",
+        search: "Mobile App Development Services",
+        description: "Android and iPhone apps from ₹1,50,000, with login, a dashboard and help with the Play Store. You own the code.",
+        title: "Mobile apps your customers will use",
+        line: "We design and build your app, the system behind it and a dashboard where you run everything.",
+        ask: "a mobile app",
+        image: { src: "/work/home/wafeeq.webp", alt: "Wafeeq, the sign language learning platform we built" },
+        gets: [
+          { title: "Android, or Android and iPhone", text: "Start with one, or build for both together." },
+          { title: "A dashboard for you", text: "See users, orders and payments, and change things without a developer." },
+          { title: "Login, payments and messages", text: "Only the parts your business needs." },
+          { title: "Help with the stores", text: "We help you put it on the Play Store and the App Store." },
+          { title: "The code is yours", text: "If you leave us one day, you take everything with you." },
+        ],
+        work: ["wafeeq", "solbit"],
+        price: { kind: "plans", service: "app" },
+        faqs: [
+          { q: "Do I really need an app?", a: "Maybe not. If people use you once or twice a year, a good website is cheaper and enough. An app makes sense when they come back every week. We will tell you honestly." },
+          { q: "How long does it take?", a: "The smallest plan takes 6 to 8 weeks. A larger app takes 3 to 4 months. You see it as we build it." },
+          { q: "What does it cost to run?", a: "Google and Apple charge for a store account, and the server has a monthly cost. We tell you these before you start." },
+          { q: "What if something breaks later?", a: "Help after launch is included for the time written in your plan. After that you can take a care plan." },
+        ],
+      },
+      {
+        slug: "ui-ux-design",
+        name: "App and website design",
+        search: "UI/UX Design Services",
+        description: "Website and app screens that people understand at once. You see and click every screen before anyone writes code.",
+        title: "Screens people understand at once",
+        line: "We plan and design every screen of your website or app before anyone writes code, while changes are still quick and cheap.",
+        ask: "website or app design",
+        image: { src: "/work/home/dohabus.webp", alt: "The Dohabus website we designed" },
+        gets: [
+          { title: "A look at what you have", text: "We use your website or app like a customer and show you where people get stuck." },
+          { title: "A plan of every step", text: "Fewer screens and fewer taps from opening it to buying or booking." },
+          { title: "A design you can click", text: "Try it on your own phone before it is built." },
+          { title: "Colours, letters and buttons", text: "One clear style, so everything looks like your brand." },
+          { title: "Files for your developer", text: "Your own team can build it, or we can." },
+        ],
+        work: ["wafeeq", "dohabus", "solbit"],
+        price: { kind: "ask", text: "The price depends on how many screens you need. Send us the idea or your current app and you get a price in writing." },
+        faqs: [
+          { q: "Can you improve what I already have?", a: "Yes. We keep what your customers already know and change the parts that make them leave." },
+          { q: "Do you only design, or also build?", a: "Both. You can take the design to your own developer or let us build it." },
+          { q: "What do you design in?", a: "Mostly in Figma. You get the files, and they are yours." },
         ],
       },
     ],
   },
   {
-    name: "Social Media Services",
+    name: "Social media and ads",
+    text: "So people see you again and again.",
     services: [
       {
         slug: "social-media-management",
-        name: "Social Media Management",
-        heroTitle: "Social Media Management Services",
-        tagline: "We grow brands across all platforms",
-        description:
-          "Strategic content, community engagement, and data-driven growth. We manage your social presence so you can focus on running your business.",
-        intro:
-          "From content calendars to community management and monthly reporting, we run your social channels like a growth engine.",
-        aboutLabel: "Social Media Management",
-        aboutTitle: "Consistent presence, compounding growth",
-        aboutText:
-          "Social media rewards consistency. We plan, create, publish, and engage on your behalf — building real audiences with organic strategies backed by analytics, not vanity metrics.",
-        offeringsTitle: "What We Manage",
-        offerings: [
-          { title: "Content Strategy & Calendars", description: "Monthly content plans aligned with your brand voice, campaigns, and goals." },
-          { title: "Content Creation", description: "Posts, reels, stories, and carousels designed and written to stop the scroll." },
-          { title: "Community Management", description: "Comment and DM responses that build trust and keep your audience engaged." },
-          { title: "Profile Optimization", description: "Bios, highlights, and page setups optimized for discovery and conversions." },
-          { title: "Growth Campaigns", description: "Organic growth tactics, collaborations, and hashtag strategies that build real followings." },
-          { title: "Analytics & Reporting", description: "Monthly reports tracking followers, engagement, reach, and what to do next." },
+        name: "Social media",
+        search: "Social Media Management in Haridwar",
+        description: "We plan, shoot, design and post for you on Instagram, Facebook and YouTube every month. You approve everything first.",
+        title: "Your social media, done for you every month",
+        line: "We plan, shoot, design and post on Instagram, Facebook and YouTube. You approve everything before it goes out.",
+        ask: "social media management",
+        image: { src: "/clients/a-himalayan-yogi.webp", alt: "A film made for A Himalayan Yogi" },
+        gets: [
+          { title: "A plan for the month", text: "What we post, on which day and why. You see it first." },
+          { title: "Reels, photos and designs", text: "Shot at your place by our own team, not taken from the internet." },
+          { title: "Captions people read", text: "In English, Hindi or both, written for your customers." },
+          { title: "Comments and messages", text: "We answer the simple ones and pass real enquiries to you." },
+          { title: "A report you understand", text: "What worked, what didn't and what we change next month." },
         ],
-        faqIntro:
-          "Every brand has its own voice, audience, and goals on social media. We create tailored strategies that build brand awareness, increase engagement, and turn followers into loyal customers across all major platforms.",
+        films: true,
+        work: ["pottery", "cameraMarket", "agFitness"],
+        price: { kind: "ask", text: MONTHLY },
         faqs: [
-          { question: "Which platforms do you manage?", answer: "Instagram, Facebook, LinkedIn, YouTube, and X (Twitter). We recommend the mix that fits your audience rather than spreading thin everywhere." },
-          { question: "How many posts per month do you create?", answer: "Plans typically range from 12 to 30 posts per month including reels, carousels, and stories — tailored to your goals and budget." },
-          { question: "How soon will I see growth?", answer: "Engagement improves within the first month; meaningful follower and lead growth typically shows within 60–90 days of consistent execution." },
-          { question: "Do I need to approve content before posting?", answer: "Yes. You review the monthly calendar in advance, request changes, and approve everything before it goes live." },
+          { q: "How many posts do I get?", a: "Usually 12 to 30 a month, with reels, posts and stories. A few good ones are better than one every day that nobody watches." },
+          { q: "How soon will I see growth?", a: "Give it 2 to 3 months of regular posting. We can't promise a number of followers, but you see the report every month." },
+          { q: "Do I have to be on camera?", a: "No, but people trust a face. We make it easy, and we can film your place, your team and your customers too." },
+          { q: "Can I stop?", a: "Yes, with 30 days' written notice. Your accounts and your content stay with you." },
         ],
       },
       {
         slug: "social-media-marketing",
-        name: "Social Media Marketing",
-        heroTitle: "Social Media Marketing Services",
-        tagline: "Paid social campaigns that turn attention into revenue",
-        description:
-          "We plan and run paid social campaigns across every major platform — engineered for qualified leads, sales, and measurable return on ad spend.",
-        intro:
-          "Audience research, creative production, campaign management, and optimization — a complete paid social system under one roof.",
-        aboutLabel: "Social Media Marketing",
-        aboutTitle: "Every platform, one growth strategy",
-        aboutText:
-          "Each platform has its own audience and ad playbook. We match your offer to the right channels and creatives, then optimize relentlessly toward cost per lead and return on ad spend.",
-        offeringsTitle: "Platforms We Run Ads On",
-        offerings: [
-          { title: "Instagram & Facebook Ads", description: "Full-funnel Meta campaigns for awareness, lead generation, and conversions." },
-          { title: "LinkedIn Ads", description: "B2B campaigns targeting decision-makers by role, industry, and company." },
-          { title: "YouTube Ads", description: "Video campaigns on the world's biggest video platform for storytelling and reach." },
-          { title: "Google Ads", description: "Search and display campaigns capturing high-intent buyers at the moment they search." },
-          { title: "Remarketing Campaigns", description: "Re-engage visitors and warm audiences to recover lost conversions." },
-          { title: "Creative & Ad Copy", description: "Scroll-stopping ad creatives and copy tested and iterated for performance." },
+        name: "Facebook and Instagram ads",
+        search: "Facebook and Instagram Ads in Haridwar",
+        description: "Facebook and Instagram ads from ₹18,000 a month plus ad spend. We make the ads, run them and show you which ad brought which enquiry.",
+        title: "Facebook and Instagram ads that bring enquiries",
+        line: "We make the ads, show them to the right people near you and send the enquiries to your WhatsApp.",
+        ask: "Facebook and Instagram ads",
+        image: { src: "/work/home/camera-market-dehradun.webp", alt: "Camera Market Dehradun, one of the businesses we market" },
+        gets: [
+          { title: "Ads made from your real work", text: "Your place, your product, your prices. No stock photos." },
+          { title: "The right people", text: "By area, age and interest, and people who already visited you online." },
+          { title: "An easy way to reply", text: "One tap opens WhatsApp, a call or a short form." },
+          { title: "A check every week", text: "We stop the weak ads and put the money on the good ones." },
+          { title: "Your own ad account", text: "You pay Meta directly and you see every rupee." },
         ],
-        faqIntro:
-          "Our paid social campaigns are built on audience research, strong creative, and continuous optimization — designed to deliver qualified leads and measurable return on every rupee spent.",
+        work: ["rudradharma", "cameraMarket"],
+        price: {
+          kind: "list",
+          note: "Ad money is separate. You pay it straight to Meta from your own account.",
+          rows: [{ name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report." }],
+        },
         faqs: [
-          { question: "What budget do I need to start?", answer: "We run effective campaigns starting from modest budgets. We recommend a starting ad spend based on your industry and goals, then scale what works." },
-          { question: "How do you measure campaign success?", answer: "We track cost per lead, conversion rate, and return on ad spend — with transparent dashboards so you always know what your money is doing." },
-          { question: "Do you create the ad creatives too?", answer: "Yes. Ad design, video edits, and copywriting are all included — creative quality is the biggest lever in paid social performance." },
-          { question: "How long before campaigns become profitable?", answer: "Most campaigns exit the learning phase within 1–2 weeks. Expect meaningful optimization gains within the first 30–45 days." },
+          { q: "How much should I spend on ads?", a: "We suggest starting with about ₹500 a day. When we know what an enquiry costs you, we decide together if you should spend more." },
+          { q: "How soon do enquiries come?", a: "Ads can bring enquiries soon after they start. The first weeks show us what works, so expect it to get better after that." },
+          { q: "Do you promise a number of enquiries?", a: "No, and be careful of anyone who does. It depends on your area, price and season. You see the exact spend and enquiries every week." },
+          { q: "Can I stop after a month?", a: "Yes. After 30 days you decide whether to continue." },
         ],
       },
     ],
   },
   {
-    name: "SEO & PPC Services",
+    name: "Google search and ads",
+    text: "So people who are already looking find you.",
     services: [
       {
         slug: "seo",
-        name: "SEO Services",
-        heroTitle: "Search Engine Optimization Services",
-        tagline: "Rank higher, get found, grow organic traffic",
-        description:
-          "Technical SEO, authority building, and keyword growth strategy — including AI-ready search visibility for the way people search today.",
-        intro:
-          "We build sustainable organic growth systems: technical foundations, content that ranks, and authority that compounds over time.",
-        aboutLabel: "Search Optimization",
-        aboutTitle: "Organic traffic that compounds",
-        aboutText:
-          "Paid traffic stops when you stop paying. SEO compounds — every ranking you earn keeps working for you. We combine technical excellence with content strategy to win searches that matter to your revenue.",
-        offeringsTitle: "What We Optimize",
-        offerings: [
-          { title: "Technical SEO", description: "Site speed, crawlability, indexing, and Core Web Vitals — the foundation of rankings." },
-          { title: "Keyword Strategy", description: "Research-driven keyword maps targeting terms your buyers actually search." },
-          { title: "On-Page SEO", description: "Optimized titles, content structure, internal linking, and schema markup." },
-          { title: "Content SEO", description: "Blog and landing page content engineered to rank and convert." },
-          { title: "Local SEO", description: "Google Business Profile optimization and local rankings for location-based businesses." },
-          { title: "Authority Building", description: "Quality backlink acquisition and digital PR that build lasting domain authority." },
+        name: "Google search (SEO)",
+        search: "SEO Services in Haridwar, Rishikesh and Dehradun",
+        description: "Help customers find you on Google Search and Maps. We fix your website and Google listing and show you the report every month.",
+        title: "Get found on Google when people look for what you sell",
+        line: "We fix your website and your Google Maps listing, so people nearby find you without you paying for every click.",
+        ask: "Google search (SEO)",
+        gets: [
+          { title: "The words customers use", text: "We find what people really type before they book or buy." },
+          { title: "Your Google Maps listing", text: "Correct details, good photos, the right category and more reviews from real customers." },
+          { title: "A website Google can read", text: "Quick pages, clear titles and no broken links." },
+          { title: "New pages that answer", text: "Useful pages about your services and your area, written in plain words." },
+          { title: "A report every month", text: "Where you stand, what we did and what comes next." },
         ],
-        faqIntro:
-          "Our SEO campaigns are built for sustainable, long-term growth — technical foundations, content that answers real search intent, and authority that keeps compounding.",
+        price: { kind: "ask", text: MONTHLY },
         faqs: [
-          { question: "How long does SEO take to show results?", answer: "Initial improvements show in 6–8 weeks; significant ranking and traffic growth typically takes 3–6 months depending on competition and site history." },
-          { question: "Do you guarantee #1 rankings?", answer: "No honest agency can. We guarantee proven processes, transparent reporting, and consistent growth in rankings, traffic, and leads." },
-          { question: "What is AI-ready search visibility?", answer: "We optimize your content to be cited by AI search experiences like Google AI Overviews and ChatGPT — the fastest-growing way people find businesses." },
-          { question: "Do you provide SEO reports?", answer: "Yes. Monthly reports covering rankings, organic traffic, conversions, and completed work — plus a clear plan for the next month." },
+          { q: "How long does it take?", a: "Usually 3 to 6 months. A new website or a busy market can take longer." },
+          { q: "Can you make me number one?", a: "Nobody can promise that, because Google decides. We fix what holds you back and show you the results every month." },
+          { q: "Should I do SEO or ads?", a: "Ads are quicker and stop when you stop paying. SEO is slower and keeps working. If you need customers this month, start with ads." },
+          { q: "Can ChatGPT and Google's AI find me too?", a: "Clear pages and a complete Google listing help there as well. We set them up so these tools can read you, but nobody controls their answers." },
         ],
       },
       {
         slug: "ppc",
-        name: "Performance PPC",
-        heroTitle: "Performance PPC Services",
-        tagline: "ROI-focused campaigns that capture buyers at the right moment",
-        description:
-          "ROI-focused campaigns across Google Ads and remarketing systems — built to capture high-intent buyers and convert them.",
-        intro:
-          "Every rupee of ad spend is tracked to a result. We build, optimize, and scale campaigns with relentless focus on cost per acquisition.",
-        aboutLabel: "Performance PPC",
-        aboutTitle: "Paid search that pays for itself",
-        aboutText:
-          "PPC puts you in front of buyers at the exact moment of intent. We combine precise targeting, compelling ad copy, and conversion-optimized landing pages so clicks become customers, not costs.",
-        offeringsTitle: "Campaigns We Run",
-        offerings: [
-          { title: "Google Search Ads", description: "Capture high-intent searches with tightly themed ad groups and compelling copy." },
-          { title: "Display & Discovery Ads", description: "Visual campaigns that build awareness across millions of websites and apps." },
-          { title: "Shopping Ads", description: "Product listing campaigns that put your catalog in front of ready-to-buy shoppers." },
-          { title: "Remarketing Systems", description: "Bring back visitors who didn't convert with strategically sequenced ads." },
-          { title: "Landing Page Optimization", description: "Dedicated landing pages built and tested to maximize conversion from every click." },
-          { title: "Tracking & Attribution", description: "Proper conversion tracking so you know exactly which campaigns drive revenue." },
+        name: "Google Ads",
+        search: "Google & Meta Ads in Haridwar",
+        description: "Google Ads from ₹18,000 a month plus ad spend, for people already searching for you. You see the spend and the enquiries every week.",
+        title: "Google Ads for people who are already looking",
+        line: "Someone searches for a hotel, a course or a service near them. Your ad shows up, and they call or message you.",
+        ask: "Google Ads",
+        gets: [
+          { title: "The right searches only", text: "We choose the words that buyers use and block the ones that waste money." },
+          { title: "Ads that say the price or the place", text: "So the wrong people don't click." },
+          { title: "A page that gets the enquiry", text: "Short, quick and with one clear button." },
+          { title: "Call and form tracking", text: "You see which search brought which enquiry." },
+          { title: "A check every week", text: "We stop what costs money and brings nobody." },
         ],
-        faqIntro:
-          "Our PPC management is built around one metric: return on investment. We optimize continuously — keywords, bids, ads, and landing pages — to drive down cost per acquisition.",
+        price: {
+          kind: "list",
+          note: "Ad money is separate. You pay it straight to Google from your own account.",
+          rows: [
+            { name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report." },
+            { name: "For solar installers", price: "₹18,000 a month", text: "The same plan, made for solar companies in Uttarakhand.", href: "/solar-enquiries" },
+          ],
+        },
         faqs: [
-          { question: "How is PPC different from SEO?", answer: "PPC delivers immediate visibility through paid placements; SEO builds lasting organic presence. The strongest strategies use both together." },
-          { question: "What's the minimum ad budget?", answer: "We work with budgets of all sizes. After understanding your goals we recommend a starting spend that can generate statistically meaningful results." },
-          { question: "How quickly will I see leads?", answer: "Campaigns can start generating leads within days of launch. Optimization over the first month typically halves the initial cost per lead." },
-          { question: "Do you manage the entire funnel?", answer: "Yes — keyword research, ads, landing pages, tracking, and reporting. You get a complete acquisition system, not just ad management." },
+          { q: "How much should I spend on ads?", a: "We suggest starting with about ₹500 a day. After a few weeks you know what one enquiry costs, and you decide from there." },
+          { q: "Is it better than Facebook ads?", a: "Google is better when people already search for what you sell. Facebook and Instagram are better when they need to see it first. We tell you which one fits you." },
+          { q: "Who owns the ad account?", a: "You do. If you stop working with us, the account and its history stay with you." },
+          { q: "Do you promise results?", a: "No honest company can. You see the real spend and the real enquiries every week, good or bad." },
         ],
       },
     ],
   },
   {
-    name: "Creative Services",
+    name: "Films and design",
+    text: "So people remember you.",
     services: [
       {
         slug: "video-production",
-        name: "Video Production",
-        heroTitle: "Video Production Services",
-        tagline: "Cinematic brand films that people remember",
-        description:
-          "Professional video shooting that captures your brand story — from concept and scripting to final cut, in 4K cinematic quality.",
-        intro:
-          "Great brands are built through stories people remember. We plan, shoot, and deliver films that cut through the noise.",
-        aboutLabel: "Video Production",
-        aboutTitle: "Filmmaking first, marketing second",
-        aboutText:
-          "We don't start with marketing — we start with storytelling. Professional lighting, cinematic camera work, and narrative structure that makes your brand impossible to ignore.",
-        offeringsTitle: "What We Shoot",
-        offerings: [
-          { title: "Brand Films", description: "Signature films that tell your story and anchor your entire content strategy." },
-          { title: "Product Videos", description: "Crisp, compelling product showcases for websites, ads, and launches." },
-          { title: "Corporate Videos", description: "Company profiles, founder stories, and culture films that build trust." },
-          { title: "Event Coverage", description: "Multi-camera event films and highlight reels that capture the energy." },
-          { title: "Testimonial Videos", description: "Customer story films — the most persuasive content a brand can own." },
-          { title: "Ad Film Production", description: "Performance-ready ad creatives shot for social and digital campaigns." },
+        name: "Films and reels",
+        search: "Video Production in Haridwar & Rishikesh",
+        description: "Films, reels and photos for hotels, cafes, yoga schools and brands in Haridwar, Rishikesh and Dehradun. Cafe reels ₹6,999. Hotel shoots from ₹18,000.",
+        title: "Films and reels that make people stop and watch",
+        line: "We plan, shoot and edit films for hotels, cafes, yoga schools and brands in Rishikesh, Haridwar and Dehradun.",
+        ask: "a film or reels",
+        image: { src: "/work/home/raga-steps.webp", alt: "People meditating on stone steps beside the Ganga, from our film for Raga on the Ganges" },
+        gets: [
+          { title: "An idea before the camera", text: "We agree the story and the shots with you first, so the shoot day is easy." },
+          { title: "A small, quiet team", text: "We work around your guests and customers." },
+          { title: "Film and reels together", text: "One shoot gives you a main film and short reels for Instagram." },
+          { title: "Colour, sound and music", text: "Finished properly, not just cut together." },
+          { title: "Files for every place", text: "Website, Instagram, YouTube, WhatsApp and booking sites." },
         ],
-        faqIntro:
-          "From concept to final delivery, our production process is built to make filming easy for you and the results unforgettable for your audience.",
+        films: true,
+        price: {
+          kind: "list",
+          start: "From ₹6,999",
+          note: "Brand films, events and product videos are different every time. Tell us the idea and you get a price in writing.",
+          rows: [
+            { name: "Cafe Reel Pack", price: "₹6,999", text: "One shoot of up to 2 hours at your cafe and 3 finished reels.", href: "/cafe-reels-rishikesh" },
+            { name: "Hotel, homestay or retreat", price: "From ₹18,000", text: "One film, vertical reels and photos.", href: "/hotel-video-production-rishikesh" },
+          ],
+        },
         faqs: [
-          { question: "Do you handle scripting and concepts?", answer: "Yes. Every production starts with concept development, scripting, and storyboarding so the shoot day is smooth and the story is strong." },
-          { question: "What equipment do you shoot on?", answer: "Professional cinema cameras, 4K resolution, professional lighting, and audio — broadcast-quality output for every project." },
-          { question: "How long does a video project take?", answer: "A typical brand film takes 2–4 weeks from concept to final delivery. Simple product or testimonial videos can be faster." },
-          { question: "Do you travel for shoots?", answer: "Yes. We shoot on location wherever your story is — offices, factories, events, or outdoor locations." },
+          { q: "How long does it take?", a: "A brand film usually takes 2 to 4 weeks from the idea to the final film. Reels are quicker." },
+          { q: "Do I need to write the script?", a: "No. We talk to you, find the story and write it. You approve it before we shoot." },
+          { q: "Do you use a drone?", a: "Yes, where it is allowed and the weather is safe. Some places near the river and in the hills need permission, so we check first." },
+          { q: "Do you travel?", a: "Yes. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the quote, so you know them before you say yes." },
         ],
       },
       {
         slug: "video-editing",
-        name: "Video Editing",
-        heroTitle: "Video Editing Services",
-        tagline: "Edits that keep audiences watching to the end",
-        description:
-          "Professional editing that turns raw footage into engaging content — cinematic edits, reels, and long-form videos built for retention.",
-        intro:
-          "Pacing, sound design, motion graphics, and color — every cut is made to hold attention and drive action.",
-        aboutLabel: "Video Editing",
-        aboutTitle: "Where raw footage becomes content that performs",
-        aboutText:
-          "The edit is where videos win or lose. We craft hooks in the first three seconds, pace for retention, and polish with color grading, captions, and sound design that make content feel premium.",
-        offeringsTitle: "What We Edit",
-        offerings: [
-          { title: "Reels & Shorts", description: "Fast-paced vertical edits with hooks, captions, and trends that drive reach." },
-          { title: "YouTube Videos", description: "Long-form edits with storytelling structure, b-roll, and retention editing." },
-          { title: "Ad Creatives", description: "Performance ad edits with multiple hooks and variations for testing." },
-          { title: "Motion Graphics", description: "Animated logos, titles, and explainers that add polish and clarity." },
-          { title: "Color Grading", description: "Cinematic color treatment that gives your footage a signature look." },
-          { title: "Podcast & Interview Edits", description: "Multi-camera conversation edits with clips cut for social distribution." },
+        name: "Video editing",
+        search: "Video Editing Services",
+        description: "Send us your footage from a camera or phone. We send back finished reels, YouTube videos and ads with colour, sound and captions.",
+        title: "Send us your footage. Get back a finished video.",
+        line: "Reels, YouTube videos and ads, edited with clean colour, good sound and captions people can read.",
+        ask: "video editing",
+        image: { src: "/work/home/neelkanth.webp", alt: "A film we edited for A Himalayan Yogi, with the title Neelkanth" },
+        gets: [
+          { title: "A strong first second", text: "Most people decide to stay or leave right away, so we start there." },
+          { title: "Only the good parts", text: "We watch everything and keep what tells the story." },
+          { title: "Colour and sound", text: "So shots from different days and cameras look and sound like one film." },
+          { title: "Captions and text", text: "Many people watch without sound, so the words are on the screen." },
+          { title: "The right shape", text: "Tall for reels, wide for YouTube, ready to upload." },
         ],
-        faqIntro:
-          "We edit for the platform and the goal — a YouTube video, an Instagram reel, and a paid ad each demand a different rhythm. Our editors know the difference.",
+        films: true,
+        price: { kind: "ask", text: "The price depends on the length and how much footage you have. Send us a sample on WhatsApp and you get a price before we start." },
         faqs: [
-          { question: "What's your typical turnaround time?", answer: "Reels and shorts: 24–48 hours. Long-form videos: 3–5 days. Rush delivery is available for time-sensitive campaigns." },
-          { question: "How do revisions work?", answer: "Every project includes revision rounds. You give timestamped feedback and we refine until it's right." },
-          { question: "Can you edit from our existing footage?", answer: "Yes. Send us raw footage from any camera or phone and we'll turn it into polished, platform-ready content." },
-          { question: "Do you provide captions and subtitles?", answer: "Yes. Styled captions, subtitles, and on-screen text are included — essential for social media where most videos play muted." },
+          { q: "How quickly do I get it?", a: "Reels usually take 1 to 2 days. Longer videos take 3 to 5 days. Tell us if you are in a hurry." },
+          { q: "Can I ask for changes?", a: "Yes. You tell us the time in the video and what to change. The number of rounds is written in your quote." },
+          { q: "Is phone footage okay?", a: "Yes. Good light and clear sound matter more than the camera." },
         ],
       },
       {
         slug: "graphic-designing",
-        name: "Graphic Designing",
-        heroTitle: "Graphic Design Services",
-        tagline: "Visual identities that make brands memorable",
-        description:
-          "From logos to brand identity, social media graphics to print materials — we create visuals that make your brand instantly recognizable.",
-        intro:
-          "Consistent, striking design across every touchpoint — so your brand looks as good as it performs.",
-        aboutLabel: "Graphic Design",
-        aboutTitle: "Design that builds recognition",
-        aboutText:
-          "People remember what they see. We craft visual systems — logos, colors, typography, and templates — that make every post, page, and pitch unmistakably yours.",
-        offeringsTitle: "What We Design",
-        offerings: [
-          { title: "Logo & Brand Identity", description: "Distinctive logos and complete identity systems with usage guidelines." },
-          { title: "Social Media Graphics", description: "Post, story, and carousel templates that keep your feed on-brand." },
-          { title: "Marketing Collateral", description: "Brochures, flyers, banners, and presentations that sell professionally." },
-          { title: "Packaging Design", description: "Product packaging that stands out on shelves and in unboxing videos." },
-          { title: "Ad Creatives", description: "Static and animated ad designs built for click-through and conversions." },
-          { title: "Print Design", description: "Business cards, signage, and print materials with press-ready files." },
+        name: "Design and branding",
+        search: "Logo, Branding and Graphic Design",
+        description: "Logos, brand guidelines, social media posts, menus, posters and packaging. You get every file, ready for screen and print.",
+        title: "Logos and designs people remember",
+        line: "From your first logo to your menu, posters and Instagram posts, so everything looks like one brand.",
+        ask: "design and branding",
+        image: { src: "/work/home/dharohar.webp", alt: "The Dharohar Dhaagon Ki logo we designed" },
+        gets: [
+          { title: "A logo with a reason", text: "2 or 3 different ideas to choose from, then we improve the one you like." },
+          { title: "Colours and letters", text: "A small guide, so every post and board matches." },
+          { title: "Social media designs", text: "Posts, stories and covers you can use again." },
+          { title: "Things you print", text: "Menus, cards, boards, brochures and packaging." },
+          { title: "All the files", text: "For screens and for the printer. They are yours." },
         ],
-        faqIntro:
-          "Great design is strategy made visible. Every color, font, and layout choice we make is in service of how you want your brand to be perceived.",
+        work: ["dharohar", "pottery", "trimurti"],
+        price: { kind: "ask", text: "A logo, a full brand and one poster are very different jobs. Tell us what you need and you get a price in writing." },
         faqs: [
-          { question: "What do I receive with a logo project?", answer: "Full logo suite — primary, secondary, and icon versions in all formats (AI, SVG, PNG, PDF) plus a brand guideline document." },
-          { question: "How many concepts do you present?", answer: "We present 2–3 distinct concepts, then refine your chosen direction through revision rounds until it's perfect." },
-          { question: "Can you match our existing brand style?", answer: "Yes. We work within your existing guidelines or help evolve them — whichever your brand needs." },
-          { question: "Do you design for both digital and print?", answer: "Yes. From Instagram posts to billboards, we deliver correctly formatted, production-ready files for any medium." },
+          { q: "What do I get with a logo?", a: "The main logo, a small version and a simple icon, in files for screens and print, with a short guide on how to use them." },
+          { q: "Can you work with my old logo?", a: "Yes. We can clean it up and build the rest around it, so your customers still know you." },
+          { q: "Can I ask for changes?", a: "Yes. The rounds of changes are written in your quote, so there are no surprises." },
         ],
       },
     ],
   },
   {
-    name: "Other Services",
+    name: "Business systems",
+    text: "So no customer is forgotten.",
     services: [
       {
         slug: "crm-solutions",
-        name: "CRM Solutions",
-        heroTitle: "CRM Software Solutions",
-        tagline: "Your business doesn't need more leads. It needs a better system.",
-        description:
-          "Sidpin Digital CRM helps businesses organize operations, automate workflows, and create a seamless customer experience — from first inquiry to repeat purchase.",
-        intro:
-          "One system for inquiries, customers, follow-ups, payments, and communication — tailored to how your business actually works.",
-        aboutLabel: "CRM Solutions",
-        aboutTitle: "One CRM. Built for every business.",
-        aboutText:
-          "Most businesses lose opportunities because there's no structured process to manage them. Our CRM brings leads, bookings, payments, and follow-ups into one organized dashboard your team will actually use.",
-        offeringsTitle: "Industries We Serve",
-        offerings: [
-          { title: "Yoga & TTC Centers", description: "Batch enrolments, automated reminders, and student progress tracking." },
-          { title: "Hotels & Resorts", description: "Seamless guest management from booking inquiry to checkout." },
-          { title: "Restaurants & Cafés", description: "Reservation systems with loyalty programs and customer history." },
-          { title: "Travel Agencies", description: "Itinerary builders, visa tracking, and complete documentation workflows." },
-          { title: "Schools & Colleges", description: "Student lifecycle management from admission inquiry to alumni." },
-          { title: "Custom CRM Builds", description: "Tailored CRM systems designed around your unique business process." },
+        name: "CRM for your business",
+        search: "CRM for Hotels, Yoga Schools, Cafes and Tours",
+        description: "Sidpin CRM keeps enquiries, bookings, bills and follow-ups in one place. Free to start. A CRM built only for you starts at ₹2,50,000.",
+        title: "Every enquiry, booking and bill in one place",
+        line: "Start free with Sidpin CRM, our own app for small businesses. If you need something special, we build it only for you.",
+        ask: "a CRM",
+        image: { src: "/crm/app/yoga-computer.webp", alt: "Sidpin CRM on a computer, showing students, fees and batches of a yoga school" },
+        gets: [
+          { title: "All customers in one list", text: "From WhatsApp, calls, your website and walk-ins." },
+          { title: "Reminders", text: "It tells you who needs a reply and who still has to pay." },
+          { title: "Made for your work", text: "A hotel sees rooms, a yoga school sees batches, a cafe sees tables." },
+          { title: "Bills in seconds", text: "A booking or order becomes a bill without typing it again." },
+          { title: "Your team sees only its part", text: "You decide who can see what." },
         ],
-        faqIntro:
-          "Our CRM is built for real businesses — hotels, schools, studios, and agencies that need structure, not complexity. Simple enough for your team, powerful enough for your growth.",
+        work: ["solbit"],
+        price: { kind: "plans", service: "crm", start: "Free to start" },
         faqs: [
-          { question: "Is the CRM customizable to my business?", answer: "Yes. Modules, fields, and workflows are configured around your process — you don't change how you work to fit the software." },
-          { question: "Does it include WhatsApp and email automation?", answer: "Yes. Automated follow-ups, booking confirmations, and reminders go out via WhatsApp, email, and SMS." },
-          { question: "How long does implementation take?", answer: "Standard implementations go live in 1–2 weeks including data import, configuration, and team training." },
-          { question: "Is my business data secure?", answer: "Yes. Role-based access, encrypted storage, and daily backups keep your customer data safe and private." },
+          { q: "Which one do I need?", a: "Most small teams need Sidpin CRM. It is free to start, and paid plans begin at ₹999 a month. Choose a custom CRM only if your work doesn't fit a ready app." },
+          { q: "Is it hard to learn?", a: "No. If you can use WhatsApp, you can use it. We help you and your team start." },
+          { q: "Can you move my Excel sheets?", a: "Yes. Send us your lists of customers and we help you bring them in." },
+          { q: "Can I try it first?", a: "Yes. Open Sidpin CRM on sidpin.com and start with the free plan. No payment needed." },
         ],
       },
       {
         slug: "marketing-automation",
-        name: "Marketing Automation",
-        heroTitle: "Marketing Automation Services",
-        tagline: "Growth systems that work while you sleep",
-        description:
-          "Lead nurturing, CRM flows, email automation, and scalable growth systems that convert leads consistently — without manual effort.",
-        intro:
-          "We design automated journeys that follow up with every lead, every time — so nothing falls through the cracks.",
-        aboutLabel: "Marketing Automation",
-        aboutTitle: "Every lead followed up. Automatically.",
-        aboutText:
-          "Speed and consistency win deals. We build automation that responds to inquiries instantly, nurtures leads with the right message at the right time, and hands your sales team warm, ready buyers.",
-        offeringsTitle: "What We Automate",
-        offerings: [
-          { title: "Lead Nurturing Flows", description: "Multi-step email and WhatsApp sequences that warm leads to purchase." },
-          { title: "Email Automation", description: "Welcome series, newsletters, and campaigns triggered by user behavior." },
-          { title: "WhatsApp Automation", description: "Instant responses, booking confirmations, and follow-up sequences." },
-          { title: "CRM Workflows", description: "Automatic lead assignment, stage updates, and task creation for your team." },
-          { title: "Abandoned Cart Recovery", description: "Recover lost e-commerce sales with perfectly timed reminder sequences." },
-          { title: "Reporting Dashboards", description: "Automated performance reports so you always know what's working." },
+        name: "Automatic follow-ups",
+        search: "WhatsApp and Email Automation",
+        description: "Replies, reminders and follow-ups on WhatsApp and email that send themselves, so no customer waits.",
+        title: "Follow-ups that send themselves",
+        line: "A customer writes at night. They get a reply at once, and you get a reminder in the morning.",
+        ask: "automatic follow-ups",
+        image: { src: "/crm/app/yoga-computer.webp", alt: "Sidpin CRM on a computer, showing which customers need attention" },
+        gets: [
+          { title: "An instant first reply", text: "Every new enquiry gets an answer, even when you are closed." },
+          { title: "Reminders for customers", text: "Bookings, fees, renewals and appointments." },
+          { title: "Reminders for you", text: "Who asked, who didn't reply and who to call today." },
+          { title: "Messages in your words", text: "Polite and short, written like you would write them." },
+          { title: "Works with your tools", text: "WhatsApp, email, your website and your CRM." },
         ],
-        faqIntro:
-          "Automation isn't about replacing the human touch — it's about making sure every lead gets attention instantly, and your team spends time on conversations that close.",
+        work: ["solbit"],
+        price: { kind: "ask", text: "The price depends on how many messages and tools you want to connect. WhatsApp also charges for some messages. We show you both before you start." },
         faqs: [
-          { question: "Which tools do you work with?", answer: "We work with leading email, WhatsApp, and CRM platforms — and recommend the stack that fits your budget and use case." },
-          { question: "Will automation feel robotic to my customers?", answer: "No. We write sequences in your brand voice with smart timing and personalization — customers experience helpful follow-up, not spam." },
-          { question: "What results can I expect?", answer: "Clients typically see faster lead response times, 2–3x more follow-up touchpoints, and meaningfully higher lead-to-customer conversion." },
-          { question: "Can automation work with my existing CRM?", answer: "Yes. We integrate with your current tools, or set up our CRM if you need a complete system." },
+          { q: "Will it feel like a robot?", a: "Not if it is done well. We keep messages short and useful, and a person takes over when a customer asks something real." },
+          { q: "Can it send messages to anyone?", a: "No. We only message people who contacted you or agreed to hear from you. It is the rule, and it keeps your number safe." },
+          { q: "Do I need a CRM for this?", a: "It works best with one. If you don't have one, you can start free with Sidpin CRM." },
+        ],
+      },
+      {
+        slug: "software-development",
+        name: "Custom software",
+        search: "Custom Software Development",
+        description: "Software built around how your business works, from ₹3,00,000. Stock, bookings, billing and reports in one place.",
+        title: "Software built around how you work",
+        line: "When registers, Excel and five different apps slow you down, we build one system that does the job.",
+        ask: "custom software",
+        image: { src: "/work/home/solbit.webp", alt: "SOLBiT CRM, a business system we built" },
+        gets: [
+          { title: "We watch how you work", text: "Before we plan anything, we follow a real order or booking from start to end." },
+          { title: "One place for everything", text: "Orders, stock, staff, bills and reports." },
+          { title: "Built in small parts", text: "You use the first part early and tell us what to change." },
+          { title: "Connected to your tools", text: "Payments, WhatsApp, your website and accounting." },
+          { title: "The code is yours", text: "With notes, so another developer can continue it." },
+        ],
+        work: ["solbit", "wafeeq"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. You get the exact price and dates in writing after we understand your work.",
+          rows: [
+            { name: "A tool for your team", price: "From ₹3,00,000", text: "One job done well, such as stock or bookings. 10 to 12 weeks." },
+            { name: "A system for the whole business", price: "From ₹7,00,000", text: "Many users, several departments and connections to other tools. 14 to 20 weeks." },
+            { name: "A product you can sell", price: "From ₹15,00,000", text: "Many customers, each with their own account and subscription. 20 weeks or more." },
+          ],
+        },
+        faqs: [
+          { q: "Can a ready app do this for less?", a: "Often, yes. We check that first. If a ready app or Sidpin CRM can do it, we will say so." },
+          { q: "What if I need changes later?", a: "That is normal. We build it so it can grow, and you can take a care plan or pay per change." },
+          { q: "Is my data safe?", a: "Each person has their own login and sees only what you allow. We make regular backups. You own the data." },
         ],
       },
       {
         slug: "managed-cloud",
-        name: "Managed Cloud",
-        heroTitle: "Managed Cloud Services",
-        tagline: "Deploy anywhere. Scale everywhere.",
-        description:
-          "Deployment and management on AWS, Azure, Google Cloud, and DigitalOcean — secure, scalable, and always on.",
-        intro:
-          "From server setup to monitoring, backups, and scaling — we run your infrastructure so you can run your business.",
-        aboutLabel: "Managed Cloud",
-        aboutTitle: "Enterprise-grade infrastructure without the enterprise team",
-        aboutText:
-          "Your applications deserve infrastructure that never sleeps. We deploy, secure, monitor, and scale your systems across any cloud — with SSL, firewalls, backups, and 24/7 monitoring as standard.",
-        offeringsTitle: "What We Manage",
-        offerings: [
-          { title: "Cloud Deployment", description: "Application deployment on AWS, Azure, Google Cloud, and DigitalOcean." },
-          { title: "Auto-Scaling Setup", description: "Infrastructure that automatically scales resources based on traffic." },
-          { title: "Managed Databases", description: "Secure, backed-up, and performance-optimized database management." },
-          { title: "Enterprise Security", description: "SSL certificates, firewalls, and DDoS protection configured properly." },
-          { title: "CDN Integration", description: "Lightning-fast content delivery to users anywhere in the world." },
-          { title: "24/7 Monitoring", description: "Real-time alerts, uptime monitoring, and proactive issue resolution." },
+        name: "Hosting and care",
+        search: "Managed Cloud Hosting",
+        description: "We host, watch and update your website or app, with backups and help when something goes wrong.",
+        title: "Hosting and care for your website or app",
+        line: "We keep it online, updated and backed up, so you don't have to think about servers.",
+        ask: "hosting and care",
+        gets: [
+          { title: "The right size", text: "You pay for what you use, not for a big server you don't need." },
+          { title: "We watch it", text: "If it goes down, we get an alert and start fixing it." },
+          { title: "Backups", text: "So one mistake doesn't lose your work." },
+          { title: "Updates and safety", text: "Security updates and safe logins, done on time." },
+          { title: "Moving from another host", text: "We move your website, email and data, and choose a quiet hour for it." },
         ],
-        faqIntro:
-          "We handle the infrastructure layer completely — deployment, security, scaling, and monitoring — so your team ships features instead of fighting servers.",
+        price: { kind: "ask", text: "Hosting for a small website costs little. A busy app costs more. Send us your link and you get a monthly price in writing." },
         faqs: [
-          { question: "Which cloud providers do you support?", answer: "AWS, Microsoft Azure, Google Cloud, and DigitalOcean. We recommend the platform that best fits your workload and budget." },
-          { question: "Can you migrate my existing servers?", answer: "Yes. We plan and execute migrations with minimal downtime — including databases, storage, and DNS cutover." },
-          { question: "What does 24/7 monitoring include?", answer: "Uptime checks, resource alerts, error tracking, and automated recovery — with humans notified the moment something needs attention." },
-          { question: "How do you handle backups?", answer: "Automated daily backups with tested restore procedures and retention policies suited to your compliance needs." },
+          { q: "Which hosting do you use?", a: "We choose what fits you, such as AWS, Google Cloud, Microsoft Azure or DigitalOcean. The account can be in your name." },
+          { q: "Will my website go offline when you move it?", a: "Usually only for a short time, or not at all. We tell you before we start." },
+          { q: "Can you look after a website someone else built?", a: "Yes, in most cases. We check it first and tell you what needs fixing." },
         ],
       },
     ],
   },
   {
-    name: "Software Engineering",
+    name: "AI for your business",
+    text: "Only where it saves you time or money.",
     services: [
-      {
-        slug: "software-development",
-        name: "Software Development",
-        heroTitle: "Custom Software Development Services",
-        tagline: "Custom enterprise tools engineered around how you actually work",
-        description:
-          "We design and build custom software — internal tools, dashboards, and enterprise platforms — that automate operations and scale with your business.",
-        intro:
-          "From discovery and architecture to development and deployment, we build reliable software tailored to your exact workflows and data.",
-        aboutLabel: "Software Development",
-        aboutTitle: "Software built around your business, not the other way around",
-        aboutText:
-          "Off-the-shelf tools force you to change how you work. We build custom software that fits your exact processes — clean architecture, secure data, and interfaces your team will actually use.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "Enterprise Web Apps", description: "Scalable internal platforms and portals built around your operations and roles." },
-          { title: "Internal Dashboards", description: "Admin panels and dashboards that put your data and controls in one place." },
-          { title: "Workflow Automation", description: "Tools that remove repetitive manual work and connect your business processes." },
-          { title: "API & System Integrations", description: "Connect the tools you already use into one reliable, automated system." },
-          { title: "SaaS Platforms", description: "Multi-tenant products with billing, roles, and dashboards ready to ship." },
-          { title: "Legacy Modernization", description: "Rebuild slow or outdated systems into fast, secure, maintainable software." },
-        ],
-        faqIntro:
-          "Our custom software is built to solve real operational problems — reliable, secure, and shaped around the way your business actually runs.",
-        faqs: [
-          { question: "How do you scope a custom software project?", answer: "We start with a discovery phase — mapping your workflows, data, and goals — then deliver a clear scope, architecture, and phased plan before development begins." },
-          { question: "Do you build on modern, maintainable stacks?", answer: "Yes. We use proven, well-supported technologies and clean architecture so your software stays fast, secure, and easy to extend over time." },
-          { question: "Can you integrate with our existing tools?", answer: "Absolutely. We integrate CRMs, payment systems, ERPs, and third-party APIs so your software fits into your current stack." },
-          { question: "Do you provide support after launch?", answer: "Yes. We offer maintenance, monitoring, and feature development so your software keeps evolving with your business." },
-        ],
-      },
-    ],
-  },
-  {
-    name: "AI Services",
-    services: [
-      {
-        slug: "ai-development",
-        name: "AI Development",
-        heroTitle: "AI Development Services",
-        tagline: "Intelligent applications and systems built for real outcomes",
-        description:
-          "We build AI-powered applications and systems — from predictive models to computer vision and NLP — designed to solve real business problems and scale.",
-        intro:
-          "From data and model selection to deployment and monitoring, we build AI solutions that deliver measurable results, not demos.",
-        aboutLabel: "AI Development",
-        aboutTitle: "AI that ships and delivers value",
-        aboutText:
-          "Most AI projects stall at the prototype stage. We build production-grade AI systems — properly deployed, monitored, and integrated into your product — so the intelligence actually reaches your users.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "AI-Powered Apps", description: "Web and mobile products with intelligence built into the core experience." },
-          { title: "Predictive Systems", description: "Models that forecast demand, churn, risk, and other business outcomes." },
-          { title: "Computer Vision", description: "Image and video understanding for detection, recognition, and automation." },
-          { title: "NLP Solutions", description: "Text classification, extraction, and understanding tuned to your domain." },
-          { title: "Recommendation Engines", description: "Personalization systems that lift engagement and conversions." },
-          { title: "Model Deployment & MLOps", description: "Reliable serving, monitoring, and retraining pipelines for your models." },
-        ],
-        faqIntro:
-          "Our AI development is grounded in real business outcomes — we build systems that are deployed, monitored, and delivering value, not stuck in a notebook.",
-        faqs: [
-          { question: "Do we need our own data to build AI?", answer: "Not always. We work with your data where available, and use pre-trained models, public datasets, or synthetic data when needed to get you to value faster." },
-          { question: "How do you ensure the AI is reliable?", answer: "We validate models against clear metrics, monitor them in production, and build retraining and fallback paths so quality holds up over time." },
-          { question: "Can AI be added to our existing product?", answer: "Yes. We integrate AI features into your current app and stack rather than requiring a rebuild." },
-          { question: "How long does an AI project take?", answer: "A focused AI feature can ship in a few weeks; larger systems take longer. We start with a scoped pilot to prove value quickly." },
-        ],
-      },
-      {
-        slug: "generative-ai",
-        name: "Generative AI",
-        heroTitle: "Generative AI Development Services",
-        tagline: "LLMs, copilots and agents that do real work",
-        description:
-          "We build custom copilots, RAG assistants, and AI agents grounded on your data — automating knowledge work and elevating your product experience.",
-        intro:
-          "From retrieval pipelines to agent orchestration, we design generative AI systems that are accurate, safe, and genuinely useful.",
-        aboutLabel: "Generative AI",
-        aboutTitle: "Copilots and agents grounded on your knowledge",
-        aboutText:
-          "Generic chatbots hallucinate and disappoint. We build generative AI grounded on your own data with retrieval, guardrails, and evaluation — so answers are accurate, on-brand, and trustworthy.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "Custom Copilots", description: "In-product assistants that help your users and team get work done faster." },
-          { title: "RAG Knowledge Assistants", description: "Assistants grounded on your docs and data for accurate, sourced answers." },
-          { title: "AI Agents & Workflows", description: "Autonomous agents that take multi-step actions across your tools." },
-          { title: "Content Generation", description: "Systems that draft copy, reports, and creative at scale in your voice." },
-          { title: "Fine-Tuning & Prompting", description: "Prompt engineering and fine-tuning tuned to your domain and tone." },
-          { title: "LLM App Integration", description: "Reliable, cost-controlled LLM features wired into your product." },
-        ],
-        faqIntro:
-          "Our generative AI systems are grounded, evaluated, and guarded — built to be accurate and safe, not just impressive in a demo.",
-        faqs: [
-          { question: "How do you prevent hallucinations?", answer: "We ground responses on your data with retrieval (RAG), add guardrails and citations, and evaluate outputs continuously to keep answers accurate." },
-          { question: "Which models do you use?", answer: "We're model-agnostic and select the best fit for accuracy, cost, and privacy — including options that keep sensitive data in your control." },
-          { question: "Can it use our internal knowledge?", answer: "Yes. We connect your documents, databases, and tools so the assistant answers from your actual knowledge base." },
-          { question: "How do you manage cost?", answer: "We optimize prompts, caching, and model selection to keep inference costs predictable and low without sacrificing quality." },
-        ],
-      },
-      {
-        slug: "machine-learning",
-        name: "Machine Learning",
-        heroTitle: "Machine Learning Services",
-        tagline: "Predictive and smart systems trained on your data",
-        description:
-          "We build machine learning systems — forecasting, classification, scoring, and anomaly detection — that turn your data into decisions and automation.",
-        intro:
-          "From data pipelines and feature engineering to model deployment and monitoring, we build ML that holds up in production.",
-        aboutLabel: "Machine Learning",
-        aboutTitle: "Turning your data into decisions",
-        aboutText:
-          "Your data holds patterns worth money. We build machine learning models that predict, classify, and detect — then deploy and monitor them so the insights keep working long after launch.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "Predictive Analytics", description: "Models that forecast demand, revenue, churn, and other key outcomes." },
-          { title: "Classification & Scoring", description: "Lead scoring, risk scoring, and categorization tuned to your goals." },
-          { title: "Forecasting Systems", description: "Time-series forecasting for inventory, demand, and capacity planning." },
-          { title: "Anomaly Detection", description: "Spot fraud, failures, and outliers automatically in real time." },
-          { title: "Data & Feature Pipelines", description: "Clean, reliable pipelines that feed your models the right features." },
-          { title: "Model Monitoring", description: "Drift detection and retraining so accuracy holds up over time." },
-        ],
-        faqIntro:
-          "Our machine learning work is engineered for production — clean data pipelines, validated models, and monitoring that keeps them accurate over time.",
-        faqs: [
-          { question: "How much data do we need?", answer: "It depends on the problem. We assess your data up front and design an approach that works with what you have, augmenting it where needed." },
-          { question: "How do you measure model quality?", answer: "We define success metrics with you before building, validate against held-out data, and monitor performance continuously in production." },
-          { question: "Can models run on our infrastructure?", answer: "Yes. We can deploy on your cloud or ours, including private setups that keep sensitive data in your environment." },
-          { question: "What happens when data changes over time?", answer: "We build drift monitoring and retraining pipelines so models adapt as your data and business evolve." },
-        ],
-      },
       {
         slug: "ai-chatbot",
-        name: "AI Chatbot",
-        heroTitle: "AI Chatbot Development Services",
-        tagline: "Intelligent customer support that never sleeps",
-        description:
-          "We build AI chatbots for web, app, and WhatsApp that answer questions, qualify leads, and support customers 24/7 — grounded on your business knowledge.",
-        intro:
-          "From knowledge grounding to human handoff, we build chatbots that resolve real queries and hand off cleanly when a human is needed.",
-        aboutLabel: "AI Chatbot",
-        aboutTitle: "Support and sales that run around the clock",
-        aboutText:
-          "Customers expect instant answers. We build AI chatbots grounded on your knowledge base that resolve questions, capture leads, and escalate to your team when it matters — across web, app, and WhatsApp.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "Website & App Chatbots", description: "On-brand assistants that answer questions and guide users to action." },
-          { title: "WhatsApp & Social Bots", description: "Automated conversations on WhatsApp, Instagram, and Messenger." },
-          { title: "Knowledge-Base Assistants", description: "Bots grounded on your docs and FAQs for accurate, sourced answers." },
-          { title: "Lead-Qualification Bots", description: "Conversational flows that qualify and route leads to your sales team." },
-          { title: "Voice & Multilingual Bots", description: "Multi-language and voice-capable bots for wider reach." },
-          { title: "Handoff & Analytics", description: "Smooth human handoff plus analytics on what customers ask." },
+        name: "AI chatbot",
+        search: "AI Chatbot for Website and WhatsApp",
+        description: "A chatbot that answers customers on your website or WhatsApp from your own information, from ₹1,50,000.",
+        title: "A chatbot that answers customers day and night",
+        line: "It knows your prices, rooms, courses and timings, and gives the chat to a person when it should.",
+        ask: "an AI chatbot",
+        image: { src: "/work/home/wafeeq.webp", alt: "Wafeeq, a platform we built with its own AI assistants" },
+        gets: [
+          { title: "Answers from your information", text: "It uses your own prices, rules and questions, not guesses from the internet." },
+          { title: "On your website or WhatsApp", text: "Where your customers already write to you." },
+          { title: "More than one language", text: "English, Hindi and others." },
+          { title: "It asks for the details", text: "Name, dates and what they need, so you can call back." },
+          { title: "A person can take over", text: "With the whole chat in front of them." },
         ],
-        faqIntro:
-          "Our AI chatbots are grounded on your knowledge and designed to resolve real queries — with clean human handoff whenever a person is needed.",
+        work: ["wafeeq", "solbit"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. AI and WhatsApp also have a monthly cost for each message, and we show it to you first.",
+          rows: [
+            { name: "One place", price: "From ₹1,50,000", text: "Website or WhatsApp. Common questions and customer details. 4 to 6 weeks." },
+            { name: "Several places", price: "From ₹3,00,000", text: "It also uses your documents and asks the right questions. 6 to 8 weeks." },
+            { name: "Everywhere, with your CRM", price: "From ₹5,00,000", text: "All channels, with your own steps and reports. 8 weeks or more." },
+          ],
+        },
         faqs: [
-          { question: "Where can the chatbot be deployed?", answer: "On your website, web app, mobile app, and channels like WhatsApp, Instagram, and Messenger — with consistent answers across all of them." },
-          { question: "Does it answer from our own content?", answer: "Yes. We ground the bot on your FAQs, docs, and product data so answers are accurate and on-brand, with citations where useful." },
-          { question: "Can it hand off to a human?", answer: "Yes. When a query needs a person, the bot escalates with full context to your team, keeping the customer experience smooth." },
-          { question: "Will it capture and qualify leads?", answer: "Absolutely. We build conversational flows that qualify visitors and push leads straight into your CRM." },
-        ],
-      },
-      {
-        slug: "ai-saas",
-        name: "AI SaaS",
-        heroTitle: "AI SaaS Development Services",
-        tagline: "Scalable AI platforms built to ship and monetize",
-        description:
-          "We design and build AI SaaS products end to end — multi-tenant architecture, usage-based billing, and inference infrastructure ready to scale.",
-        intro:
-          "From MVP to scale, we build AI SaaS platforms with the architecture, billing, and infrastructure needed to grow a real product.",
-        aboutLabel: "AI SaaS",
-        aboutTitle: "From AI idea to a product you can sell",
-        aboutText:
-          "Turning an AI idea into a sellable product takes more than a model. We build the full SaaS — multi-tenant architecture, billing, dashboards, and inference infrastructure — so you can launch, charge, and scale.",
-        offeringsTitle: "What We Build",
-        offerings: [
-          { title: "AI SaaS MVPs", description: "Launch-ready products that prove your AI concept with real users fast." },
-          { title: "Multi-Tenant Architecture", description: "Secure tenant isolation and roles built for many customers from day one." },
-          { title: "Usage-Based Billing", description: "Metering and subscription billing tied to real product usage." },
-          { title: "Inference Infrastructure", description: "Reliable, cost-optimized model serving that scales with demand." },
-          { title: "Dashboards & Admin", description: "Customer dashboards and admin tooling to run the product day to day." },
-          { title: "Scaling & Cost Control", description: "Architecture and optimizations that keep unit economics healthy." },
-        ],
-        faqIntro:
-          "We build AI SaaS as a complete product — architecture, billing, and infrastructure — so you can launch, monetize, and scale with confidence.",
-        faqs: [
-          { question: "Can you take us from idea to launch?", answer: "Yes. We handle product design, architecture, AI, billing, and deployment — delivering a launch-ready SaaS you can put in front of paying customers." },
-          { question: "How do you handle multi-tenancy and security?", answer: "We build secure tenant isolation, role-based access, and encrypted data handling suited to a multi-customer SaaS from the start." },
-          { question: "How is AI usage billed?", answer: "We implement metering and subscription or usage-based billing so your pricing maps cleanly to real inference and feature usage." },
-          { question: "Will it scale as we grow?", answer: "Yes. We design the architecture and inference layer to scale horizontally while keeping costs predictable." },
+          { q: "Can it give a wrong answer?", a: "Yes, any AI can. We limit it to your information, test it with real questions, and let it say \"I'll ask the team\" when it isn't sure." },
+          { q: "Do I need one?", a: "If you get only a few messages a day, a good list of answers and quick replies are enough. A chatbot helps when you can't keep up." },
+          { q: "Can I change the answers?", a: "Yes. You can change prices, timings and rules, and we show you how." },
         ],
       },
       {
         slug: "ai-integration",
-        name: "AI Integration",
-        heroTitle: "AI Integration Services",
-        tagline: "Seamless AI-powered workflows across your stack",
-        description:
-          "We integrate AI into your existing products and tools — LLM APIs, CRMs, and automation platforms — to create seamless, intelligent workflows.",
-        intro:
-          "From API integration to data and governance, we wire AI into the systems you already use so it delivers value without disruption.",
-        aboutLabel: "AI Integration",
-        aboutTitle: "Add intelligence to the tools you already use",
-        aboutText:
-          "You don't always need a new product — you need your current stack to be smarter. We integrate AI into your apps, CRM, and workflows so automation and insight flow through the systems your team already relies on.",
-        offeringsTitle: "What We Integrate",
-        offerings: [
-          { title: "LLM API Integration", description: "Reliable, cost-controlled AI features added to your existing product." },
-          { title: "CRM & Tool Integrations", description: "AI wired into your CRM, helpdesk, and internal tools." },
-          { title: "Workflow Automation", description: "Intelligent automations that connect apps and remove manual steps." },
-          { title: "Data & Vector Databases", description: "Embeddings and vector search that ground AI on your data." },
-          { title: "Third-Party AI Services", description: "Vision, speech, and specialized AI APIs integrated cleanly." },
-          { title: "Security & Governance", description: "Access controls, logging, and guardrails for responsible AI use." },
+        name: "AI in your tools",
+        search: "AI Integration Services",
+        description: "Add AI to the CRM, website or tools you already use, from ₹1,50,000. No need to start again.",
+        title: "Add AI to the tools you already use",
+        line: "Keep your CRM, website and sheets. We add AI only to the steps that take too long.",
+        ask: "adding AI to our tools",
+        image: { src: "/work/home/solbit.webp", alt: "SOLBiT CRM, a system we built with AI inside" },
+        gets: [
+          { title: "One slow job first", text: "Such as sorting enquiries, writing replies or filling forms." },
+          { title: "Your tools stay", text: "We connect to them. You don't have to learn a new system." },
+          { title: "You check before it sends", text: "Until you trust it." },
+          { title: "Limits on data and cost", text: "You decide what it can see and how much it can spend." },
         ],
-        faqIntro:
-          "Our AI integrations bring intelligence into your existing stack — reliable, secure, and governed — without forcing a rebuild.",
+        work: ["solbit", "wafeeq"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. AI also has a monthly cost for use, and we show it to you first.",
+          rows: [
+            { name: "One tool", price: "From ₹1,50,000", text: "AI inside one tool you use. 4 to 6 weeks." },
+            { name: "Several tools", price: "From ₹4,00,000", text: "AI that works across them. 6 to 10 weeks." },
+            { name: "The whole company", price: "From ₹8,00,000", text: "Many teams, with rules and reports. 10 weeks or more." },
+          ],
+        },
         faqs: [
-          { question: "Do we need to replace our current tools?", answer: "No. We integrate AI into the systems you already use, so you gain intelligence and automation without disrupting your stack." },
-          { question: "Which platforms can you integrate with?", answer: "CRMs, helpdesks, automation tools, databases, and virtually any system with an API — plus leading LLM and AI service providers." },
-          { question: "How do you keep it secure?", answer: "We add access controls, audit logging, and guardrails, and can keep sensitive data within your environment where required." },
-          { question: "How do you control ongoing costs?", answer: "We optimize prompts, caching, and model choice, and add usage monitoring so AI costs stay predictable as adoption grows." },
+          { q: "Which tools can you connect?", a: "Most tools that allow connections, such as CRMs, help desks, databases and websites. Tell us yours and we check." },
+          { q: "Is our data safe?", a: "We agree what the AI may see before we start, and private data can stay on your side." },
+          { q: "What if it doesn't help?", a: "That is why we start with one small job. If it saves no time, you stop there." },
+        ],
+      },
+      {
+        slug: "generative-ai",
+        name: "AI assistants",
+        search: "Generative AI Development",
+        description: "An AI assistant that answers from your own documents, or does a job for your team, from ₹3,00,000.",
+        title: "An assistant that knows your documents",
+        line: "Your team asks a question and gets the answer from your own files, with the source.",
+        ask: "an AI assistant",
+        gets: [
+          { title: "Answers from your files", text: "Manuals, price lists, rules and old replies." },
+          { title: "It shows the source", text: "So your team can check it." },
+          { title: "It can do small jobs", text: "Write a first draft, fill a form or prepare a report." },
+          { title: "Private", text: "Only the people you choose can use it." },
+        ],
+        work: ["wafeeq", "solbit"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. AI also has a monthly cost for use, and we show it to you first.",
+          rows: [
+            { name: "One assistant", price: "From ₹3,00,000", text: "One job, using your documents. 6 to 8 weeks." },
+            { name: "An assistant for several jobs", price: "From ₹6,00,000", text: "In more than one place, with tools it can use. 8 to 12 weeks." },
+            { name: "For a large company", price: "From ₹12,00,000", text: "Several assistants, with testing and rules. 12 weeks or more." },
+          ],
+        },
+        faqs: [
+          { q: "Can it make things up?", a: "AI can. We make it answer only from your files, show the source and say when it doesn't know. Important answers should still be checked." },
+          { q: "Which AI do you use?", a: "We compare a few on your own questions and choose the best one for quality, privacy and cost." },
+          { q: "Can we use ChatGPT instead?", a: "For simple writing, yes, and it is cheaper. Build your own when it has to know your files or work inside your tools." },
+        ],
+      },
+      {
+        slug: "ai-development",
+        name: "AI features",
+        search: "AI Development Services",
+        description: "One useful AI feature for your app or business, from ₹2,00,000. We start small and prove that it helps.",
+        title: "AI that does one real job",
+        line: "We start with a problem you have today, build a small version and check that it helps before you spend more.",
+        ask: "an AI feature",
+        gets: [
+          { title: "A clear problem", text: "What takes too long or goes wrong, and how we will know it is better." },
+          { title: "A small first version", text: "Tried by your own team, with your own data." },
+          { title: "Inside your app", text: "Added to what you have, not a separate tool." },
+          { title: "Someone watching it", text: "AI gets worse if nobody checks it, so we do." },
+        ],
+        work: ["wafeeq", "solbit"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. You get the exact price and dates in writing.",
+          rows: [
+            { name: "One feature", price: "From ₹2,00,000", text: "Added to a product you have. 6 to 8 weeks." },
+            { name: "A system", price: "From ₹5,00,000", text: "Several features, trained on your data. 10 to 14 weeks." },
+            { name: "A large platform", price: "From ₹12,00,000", text: "Many users and constant checking. 14 weeks or more." },
+          ],
+        },
+        faqs: [
+          { q: "Do I need a lot of data?", a: "Not always. Many jobs can use AI that is already trained. We check what you have first." },
+          { q: "How do I know it works?", a: "We agree on a test before we build, such as minutes saved or mistakes avoided, and we measure it." },
+          { q: "What if AI is the wrong answer?", a: "Then we will tell you. A simple rule or a better form is often cheaper." },
+        ],
+      },
+      {
+        slug: "machine-learning",
+        name: "Forecasts from your data",
+        search: "Machine Learning and Forecasting",
+        description: "Use your own sales, bookings and stock data to plan ahead. We check your data first and tell you honestly if it is enough.",
+        title: "Use your own data to plan ahead",
+        line: "Past sales, bookings and stock can show what is likely next month. We turn them into a simple forecast.",
+        ask: "forecasts from our data",
+        gets: [
+          { title: "A check of your data", text: "Is there enough, and is it correct? You hear this before you pay for more." },
+          { title: "Forecasts", text: "Sales, bookings, stock or staff you may need." },
+          { title: "Warnings", text: "When something looks unusual, such as a strange order or a sudden drop." },
+          { title: "A page your team can read", text: "Clear numbers, not formulas." },
+        ],
+        price: { kind: "ask", text: "It depends on your data, so we look at a sample first. Then you get a price in writing, or an honest \"not yet\"." },
+        faqs: [
+          { q: "How much data do I need?", a: "Usually at least a year of regular records. If you have less, start collecting it well. A CRM helps." },
+          { q: "How correct is a forecast?", a: "It is an estimate, never a promise. We test it on your past months, so you see how close it gets." },
+          { q: "Where does my data stay?", a: "With you, or in an account in your name. We agree this before we start." },
+        ],
+      },
+      {
+        slug: "ai-saas",
+        name: "AI products",
+        search: "AI SaaS Development",
+        description: "Turn your AI idea into a product with accounts, payments and a dashboard, from ₹8,00,000.",
+        title: "Turn your AI idea into a product you can sell",
+        line: "Accounts, payments, a dashboard and the AI itself, built step by step until customers can use it.",
+        ask: "building an AI product",
+        image: { src: "/work/home/solbit.webp", alt: "SOLBiT CRM, a product we built" },
+        gets: [
+          { title: "The smallest version first", text: "So you can show it to customers before you spend it all." },
+          { title: "Accounts and payments", text: "Sign-up, plans and monthly billing." },
+          { title: "Separate data for each customer", text: "Nobody sees anyone else's work." },
+          { title: "Costs you can see", text: "AI costs money each time it is used. We show you what each customer costs." },
+        ],
+        work: ["solbit", "wafeeq"],
+        price: {
+          kind: "list",
+          note: "These are starting prices. You get the exact price and dates in writing.",
+          rows: [
+            { name: "First version", price: "From ₹8,00,000", text: "The main AI feature, accounts and billing. 12 to 16 weeks." },
+            { name: "Full product", price: "From ₹15,00,000", text: "Everything you need to sell and support it. 16 to 20 weeks." },
+            { name: "Large platform", price: "From ₹25,00,000", text: "For many customers and big companies. 20 weeks or more." },
+          ],
+        },
+        faqs: [
+          { q: "Will people pay for my idea?", a: "Nobody knows before customers try it. We can start with a design you can click and show to ten of them first." },
+          { q: "Do I own it?", a: "Yes. The code, the design and the accounts are yours after the final payment." },
+          { q: "Who runs it after launch?", a: "You, with our help if you want it. We can look after hosting and updates every month." },
         ],
       },
     ],
   },
   {
-    name: "Consulting",
+    name: "Advice",
+    text: "So you spend on the right thing.",
+    hidden: true,
     services: [
       {
         slug: "it-consulting",
-        name: "IT Consulting",
-        heroTitle: "IT Consulting Services",
-        tagline: "Technology strategy and planning that aligns tech with growth",
-        description:
-          "We help you plan and align your technology with business goals — strategy, architecture, cloud, security, and a clear digital transformation roadmap.",
-        intro:
-          "From assessment to roadmap, we give you clear, vendor-neutral guidance on the technology decisions that move your business forward.",
-        aboutLabel: "IT Consulting",
-        aboutTitle: "Clear technology decisions, aligned to your goals",
-        aboutText:
-          "Technology choices are expensive to get wrong. We assess where you are, define where you're going, and deliver a practical roadmap — so every investment in tech maps directly to business outcomes.",
-        offeringsTitle: "What We Advise On",
-        offerings: [
-          { title: "Technology Strategy", description: "A clear plan connecting your tech investments to business goals." },
-          { title: "Architecture Review", description: "Assessment of your systems for scalability, security, and cost." },
-          { title: "Cloud & Infrastructure", description: "Planning for cloud adoption, migration, and infrastructure efficiency." },
-          { title: "Security & Compliance", description: "Guidance on securing systems and meeting compliance requirements." },
-          { title: "Vendor & Stack Selection", description: "Unbiased help choosing the right platforms, tools, and partners." },
-          { title: "Transformation Roadmaps", description: "Phased digital transformation plans your team can actually execute." },
+        name: "Technology advice",
+        search: "IT Consulting",
+        description: "Know what to buy, build or stop paying for before you spend. A clear plan in plain words.",
+        title: "Know what to buy or build before you spend",
+        line: "We look at the tools you use and tell you what to keep, what to change and what to stop paying for.",
+        ask: "technology advice",
+        gets: [
+          { title: "A list of what you have", text: "Tools, costs and problems on one page." },
+          { title: "What to do first", text: "In order, with the reason and a rough cost." },
+          { title: "Honest choices", text: "We tell you when a ready tool is better than something we could build." },
         ],
-        faqIntro:
-          "Our IT consulting is practical and vendor-neutral — clear assessments and roadmaps that connect technology decisions to real business outcomes.",
+        price: { kind: "ask", text: ADVICE },
         faqs: [
-          { question: "Do you work with our existing team?", answer: "Yes. We partner with your internal team, bringing outside expertise and a clear plan while respecting the knowledge you already have." },
-          { question: "Are your recommendations vendor-neutral?", answer: "Yes. We recommend what fits your goals and budget, not what earns us a commission — you get honest, independent guidance." },
-          { question: "What do we get at the end?", answer: "A clear assessment, prioritized recommendations, and a phased roadmap your team can execute — not a slide deck that sits on a shelf." },
-          { question: "Can you help execute the plan too?", answer: "Yes. Beyond strategy, our engineering teams can implement the roadmap if you'd like a single partner from plan to delivery." },
+          { q: "Do you work with my own team?", a: "Yes. They know the business best. We bring a fresh view and a plan." },
+          { q: "Can you also do the work?", a: "Yes, but you don't have to choose us. The plan is yours to use with anyone." },
         ],
       },
       {
         slug: "software-consulting",
-        name: "Software Consulting",
-        heroTitle: "Software Consulting Services",
-        tagline: "Architecture and development guidance from experienced engineers",
-        description:
-          "We provide software architecture, code audits, and delivery guidance — helping teams build scalable, maintainable systems and ship with confidence.",
-        intro:
-          "From architecture design to code audits and process, we help your team make the right technical decisions and avoid costly mistakes.",
-        aboutLabel: "Software Consulting",
-        aboutTitle: "Senior engineering guidance when it matters most",
-        aboutText:
-          "The right architecture decision early saves months later. We bring senior engineering perspective — reviewing your systems, guiding your stack, and strengthening your delivery process so you build the right thing well.",
-        offeringsTitle: "What We Advise On",
-        offerings: [
-          { title: "Architecture Design", description: "Scalable, maintainable system architecture tailored to your product." },
-          { title: "Code & System Audits", description: "Reviews that surface risks, tech debt, and security issues early." },
-          { title: "Tech Stack Selection", description: "Guidance on the right languages, frameworks, and tools for your goals." },
-          { title: "Scalability Planning", description: "Prepare your systems to handle growth without breaking or overspending." },
-          { title: "Team Augmentation", description: "Senior engineers who plug into your team to accelerate delivery." },
-          { title: "Delivery & Process", description: "Practices that help your team ship faster with fewer defects." },
+        name: "Software advice",
+        search: "Software Consulting",
+        description: "A second opinion on your software, your developer's plan or a quote, in plain words.",
+        title: "A second opinion on your software",
+        line: "Before you rebuild, change developers or accept a big quote, let us look at it.",
+        ask: "software advice",
+        gets: [
+          { title: "A check of the code", text: "What is good, what is risky and what can wait." },
+          { title: "A check of the quote", text: "Is the plan right, and is the price fair for the work?" },
+          { title: "A plan your team can follow", text: "Small steps, most important first." },
         ],
-        faqIntro:
-          "Our software consulting brings senior engineering perspective to your toughest technical decisions — architecture, quality, and delivery.",
+        price: { kind: "ask", text: ADVICE },
         faqs: [
-          { question: "When should we bring in a software consultant?", answer: "Before major architecture decisions, when scaling, when quality or velocity slips, or when planning a rebuild — early guidance prevents expensive rework." },
-          { question: "Do you review existing codebases?", answer: "Yes. We audit your code and architecture, then deliver a prioritized report of risks, quick wins, and longer-term improvements." },
-          { question: "Can you guide our in-house team?", answer: "Yes. We work alongside your developers, providing architecture direction, code review, and process improvements without taking over." },
-          { question: "Do you also build?", answer: "We can. If you'd like, our engineering team can implement the recommendations end to end." },
+          { q: "Will my developer be upset?", a: "We are there to help, not to blame. We can talk to them directly and stay polite." },
+          { q: "What do you need?", a: "Access to look at the software and one person who can answer questions." },
         ],
       },
       {
         slug: "mobile-consulting",
-        name: "Mobile Consulting",
-        heroTitle: "Mobile Consulting Services",
-        tagline: "App strategy and optimization for growth and retention",
-        description:
-          "We help you plan, launch, and optimize mobile apps — strategy, UX and performance audits, store optimization, and retention that drives real growth.",
-        intro:
-          "From app strategy to store optimization and analytics, we help you build mobile products users keep and love.",
-        aboutLabel: "Mobile Consulting",
-        aboutTitle: "Build the right app, then make it grow",
-        aboutText:
-          "A great app is only half the battle — getting installs, retention, and reviews is the rest. We advise on strategy, UX, performance, and store optimization so your app doesn't just launch, it grows.",
-        offeringsTitle: "What We Advise On",
-        offerings: [
-          { title: "App Strategy & Roadmap", description: "A clear plan for what to build, for whom, and in what order." },
-          { title: "UX & Performance Audits", description: "Reviews that surface friction, crashes, and slow paths to fix." },
-          { title: "App Store Optimization", description: "Listing, keyword, and conversion improvements that drive installs." },
-          { title: "Cross-Platform Strategy", description: "Guidance on native vs cross-platform for your budget and goals." },
-          { title: "Analytics & Retention", description: "Instrumentation and retention tactics that keep users coming back." },
-          { title: "Release & Scaling", description: "Guidance on release process, monitoring, and scaling your app." },
+        name: "App advice",
+        search: "Mobile App Consulting",
+        description: "Find out why people don't download your app or stop using it, and what to fix first.",
+        title: "Find out why your app isn't growing",
+        line: "We use your app like a new customer and show you where people give up.",
+        ask: "advice on our app",
+        gets: [
+          { title: "The first five minutes", text: "Where a new user gets stuck or leaves." },
+          { title: "Your store page", text: "Better words, pictures and answers to reviews." },
+          { title: "What to fix first", text: "A short list, with the easy wins at the top." },
         ],
-        faqIntro:
-          "Our mobile consulting covers the full journey — strategy, UX, performance, and growth — so your app succeeds beyond launch day.",
+        price: { kind: "ask", text: ADVICE },
         faqs: [
-          { question: "We have an app that isn't growing — can you help?", answer: "Yes. We audit UX, performance, and your store presence, then deliver a prioritized plan to improve installs, retention, and reviews." },
-          { question: "Native or cross-platform — which should we choose?", answer: "It depends on your budget, timeline, and features. We assess your goals and recommend the approach with the best long-term value." },
-          { question: "Do you help with App Store and Play Store rankings?", answer: "Yes. We guide store optimization — listings, keywords, and conversion — to improve visibility and install rates." },
-          { question: "Can you improve retention?", answer: "Absolutely. We help you instrument analytics and apply onboarding and engagement tactics proven to lift retention." },
+          { q: "Should I build for Android or iPhone first?", a: "In India, usually Android. For customers in the Gulf or the US, iPhone matters more. We look at your customers and tell you." },
+          { q: "Can you make the changes too?", a: "Yes. Or your own developer can use our list." },
         ],
       },
       {
         slug: "ai-consulting",
-        name: "AI Consulting",
-        heroTitle: "AI Consulting Services",
-        tagline: "AI adoption and implementation without the guesswork",
-        description:
-          "We help you identify high-value AI opportunities, assess data readiness, and build a practical roadmap to adopt AI with real ROI — not hype.",
-        intro:
-          "From opportunity assessment to implementation roadmap, we cut through the AI hype and focus on what will actually move your business.",
-        aboutLabel: "AI Consulting",
-        aboutTitle: "AI decisions grounded in ROI, not hype",
-        aboutText:
-          "Everyone wants AI, but few know where to start. We assess where AI can create real value in your business, check your data readiness, and deliver a practical roadmap — so you invest in the use cases that pay off.",
-        offeringsTitle: "What We Advise On",
-        offerings: [
-          { title: "AI Opportunity Assessment", description: "Identify where AI can realistically create value in your business." },
-          { title: "Use-Case Prioritization", description: "Rank opportunities by impact, feasibility, and cost to focus effort." },
-          { title: "Data Readiness Audit", description: "Assess whether your data can support the AI you want to build." },
-          { title: "Build-vs-Buy Strategy", description: "Guidance on when to build custom AI versus adopt existing tools." },
-          { title: "Implementation Roadmap", description: "A phased plan to adopt AI with clear milestones and ROI." },
-          { title: "Governance & Compliance", description: "Responsible-AI practices, guardrails, and compliance guidance." },
+        name: "AI advice",
+        search: "AI Consulting",
+        description: "Find out where AI can help your business and where it can't, before you spend on it.",
+        title: "Where AI can help you, and where it can't",
+        line: "We look at how you work and tell you which jobs AI can do well today, what it costs and what to leave alone.",
+        ask: "advice on using AI",
+        gets: [
+          { title: "Your three best chances", text: "Jobs where AI can save real time, in order." },
+          { title: "Ready tool or your own", text: "Often a cheap ready tool is enough. We say so when it is." },
+          { title: "What it really costs", text: "To build, and every month after that." },
         ],
-        faqIntro:
-          "Our AI consulting is practical and outcome-focused — we help you invest in the AI use cases that deliver measurable ROI, and skip the ones that don't.",
+        price: { kind: "ask", text: ADVICE },
         faqs: [
-          { question: "We want to use AI but don't know where to start.", answer: "That's exactly what we solve. We assess your business, identify high-value use cases, check data readiness, and deliver a prioritized roadmap." },
-          { question: "How do you decide what's worth building?", answer: "We rank opportunities by business impact, technical feasibility, and cost, so you invest first in the AI that delivers clear ROI." },
-          { question: "Is our data ready for AI?", answer: "We run a data readiness audit and tell you honestly — plus what to fix — before you commit budget to building." },
-          { question: "Can you implement, not just advise?", answer: "Yes. Our AI engineering teams can execute the roadmap end to end if you'd like a single partner from strategy to delivery." },
+          { q: "I don't know anything about AI. Is that okay?", a: "Yes. You know your business, and that is what we need. We explain the rest in plain words." },
+          { q: "Will it replace my staff?", a: "Usually it takes the boring part of a job, not the whole job. People still check, decide and talk to customers." },
         ],
       },
     ],
@@ -856,7 +739,5 @@ export function getServiceBySlug(slug: string): Service | undefined {
 }
 
 export function getCategoryForService(slug: string): ServiceCategory | undefined {
-  return serviceCategories.find((category) =>
-    category.services.some((service) => service.slug === slug)
-  );
+  return serviceCategories.find((category) => category.services.some((service) => service.slug === slug));
 }

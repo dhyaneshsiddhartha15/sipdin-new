@@ -18,7 +18,7 @@ export const translations = {
     "nav.studio": "Studio",
     "nav.sidpinAi": "Sidpin.ai",
     "nav.allServices": "All Services",
-    "nav.email": "hello@sidpin.com",
+    "nav.email": "Contact",
 
     // Language Switcher
     "lang.language": "Language",
@@ -163,7 +163,7 @@ export const translations = {
     "nav.studio": "الاستوديو",
     "nav.sidpinAi": "Sidpin.ai",
     "nav.allServices": "جميع الخدمات",
-    "nav.email": "hello@sidpin.com",
+    "nav.email": "اتصل بنا",
 
     // Language Switcher
     "lang.language": "اللغة",
