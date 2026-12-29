@@ -28,6 +28,8 @@ export type BuyItem = {
   afterPayment: string;
   more: { label: string; href: string };
   payUrl?: string;
+  /** Paid inside our own tool, after people have made what they pay for. */
+  inside?: string;
   /** Items with a page of their own. */
   page?: string;
 };
@@ -43,7 +45,8 @@ export const BUY_ITEMS: BuyItem[] = [
     line: "Make it yourself in our website builder and take it with you. Building and looking is free.",
     gets: ["One website with as many pages as you like", "A download as clean code, for any hosting", "A WordPress theme you edit by clicking", "Or hosting with us for the first year, on a free address or your own", "Changes in the builder and new downloads whenever you want", "Forms and orders that open on your WhatsApp"],
     notIncluded: `Writing, photography, your own web address, card payments and customer login. If we host it, it costs ${rupees(READY.ownYear)} a year after the first one.`,
-    afterPayment: "We send you the code that opens your downloads. If we host it for you, we put it online and send you the link.",
+    afterPayment: "You come back to the builder and the downloads are open. If we host it for you, we put it online and send you the link.",
+    inside: "/website-builder",
     more: { label: "Open the website builder", href: "/website-builder" },
   },
   {

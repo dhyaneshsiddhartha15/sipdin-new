@@ -9,6 +9,7 @@ import { BODY, HEAD } from "@/components/shared/styles";
 import { plain } from "@/lib/sites/util";
 import type { Site } from "@/lib/sites/types";
 import MiniSite from "./MiniSite";
+import type { What } from "./server";
 
 const Builder = dynamic(() => import("./Builder"), { ssr: false, loading: () => <div className="fixed inset-0 z-[90] grid place-items-center bg-[#eceef3] text-[18px] text-[#3c4150]">Opening the builder…</div> });
 
@@ -34,9 +35,12 @@ export default function WebsiteBuilder() {
   const [name, setName] = useState("");
   const [place, setPlace] = useState("");
   const [bad, setBad] = useState("");
+  const [good, setGood] = useState("");
+  const [back, setBack] = useState<What>();
   const file = useRef<HTMLInputElement>(null);
 
-  const show = useCallback((next: Site | null) => {
+  const show = useCallback((next: Site | null, back?: What) => {
+    setBack(back);
     setSite(next);
     window.history.replaceState(null, "", next ? `/website-builder?site=${next.id}` : "/website-builder");
     document.documentElement.style.overflow = next ? "hidden" : "";
@@ -49,11 +53,50 @@ export default function WebsiteBuilder() {
     show(newSite(design, name.slice(0, 60), place.slice(0, 40)));
   }, [show]);
 
-  /* The address can carry a design with a name, a saved website, or the code that opens a paid one. */
+  /* The address can carry a design with a name, a saved website, or the code that opens a paid one.
+     Razorpay comes back with ?paid=, and the link in our messages has #open= with a website that was sent to us. */
   useEffect(() => {
     (async () => {
       const q = new URLSearchParams(window.location.search);
+      const sent = /^#open=([\w-]+\.[\w-]+)$/.exec(window.location.hash)?.[1];
+      const paid = q.get("paid") ?? "";
       const id = q.get("site") ?? "";
+      if (sent) {
+        setGood("Getting the website…");
+        try {
+          const { getSent } = await import("./server");
+          const { loadSite, saveSite, unpack } = await import("./store");
+          const { text, at } = await getSent(sent);
+          const name = plain((JSON.parse(text) as { site: Site }).site.biz.name);
+          const mine = await loadSite((JSON.parse(text) as { site: Site }).site.id).catch(() => undefined);
+          const day = new Date(at).toLocaleString("en-IN", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+          if (mine && mine.when > at && !window.confirm(`"${name}" is already on this device, with newer changes. Replace it with the copy sent on ${day}?`)) show(mine.site);
+          else {
+            const next = await unpack(text);
+            await saveSite({ id: next.id, name, design: next.design, when: Date.now(), site: next }).catch(() => {});
+            show(next);
+          }
+        } catch (error) {
+          setBad(error instanceof Error ? error.message : "This website could not be opened.");
+        }
+        setGood("");
+        setWait(false);
+        return list();
+      }
+      if (paid) {
+        const { markAsked, openLock } = await import("./unlock");
+        markAsked(paid);
+        const hit = await (await import("./store")).loadSite(paid).catch(() => undefined);
+        if (hit) show(hit.site, q.get("for") === "full" ? "full" : "own");
+        else {
+          window.history.replaceState(null, "", "/website-builder");
+          setGood("Looking for your payment…");
+          const lock = await openLock(paid, true);
+          setGood(`${lock.open ? "We have your payment. Thank you." : `Thank you. The payment for website ${paid} is on its way to us.`} Now open the website on the phone or computer, and in the browser, where you made it. Press Get it online: the downloads are open there.`);
+        }
+        setWait(false);
+        return list();
+      }
       const code = q.get("code");
       if (id && code) {
         const { codeFits, keepCode } = await import("./unlock");
@@ -83,7 +126,7 @@ export default function WebsiteBuilder() {
     }
   };
 
-  if (site) return <Builder key={site.id} start={site} onExit={() => { show(null); list(); }} />;
+  if (site) return <Builder key={site.id} start={site} back={back} onExit={() => { show(null); list(); }} />;
 
   return (
     <div style={BODY}>
@@ -107,6 +150,7 @@ export default function WebsiteBuilder() {
         <label className="block"><span className="mb-2 block text-[17px] font-medium text-fg">Name of your business</span><input value={name} maxLength={60} autoComplete="organization" onChange={(e) => setName(e.target.value)} placeholder="Shree Yatra" className={INPUT} /></label>
         <label className="block"><span className="mb-2 block text-[17px] font-medium text-fg">City</span><input value={place} maxLength={40} autoComplete="address-level2" onChange={(e) => setPlace(e.target.value)} placeholder="Haridwar" className={INPUT} /></label>
       </div>
+      {good && <p role="status" className="mt-5 max-w-[820px] rounded-2xl border border-line bg-surface p-5 text-[18px] leading-relaxed text-fg">{good}</p>}
       {bad && <p role="alert" className="mt-4 text-[17px] text-[#b3261e] dark:text-[#ffb4ab]">{bad}</p>}
       <ul className="mt-8 grid gap-x-6 gap-y-9 sm:grid-cols-2 md:mt-10">
         {DESIGN_NAMES.map(([key, title, line]) => (

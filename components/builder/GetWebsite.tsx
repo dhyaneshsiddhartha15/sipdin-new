@@ -2,7 +2,7 @@
 
 /** From the builder to a live website: check, choose, pay, take it. */
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, CircleAlert, Code, Info, LockKeyhole, Send } from "lucide-react";
 import { HEAD } from "@/components/shared/styles";
 import { getBuyItem, payLink } from "@/lib/buy";
@@ -14,8 +14,9 @@ import type { Site } from "@/lib/sites/types";
 import { phoneDigits, plain } from "@/lib/sites/util";
 import { INPUT, MAINB, QUIET } from "./Fields";
 import { review, type Note } from "./review";
-import { loadPhotos, pack, photos, usedPhotos } from "./store";
-import { codeFits, isOpen, keepCode, payHere } from "./unlock";
+import { payPage, sendSite, type Money, type What } from "./server";
+import { loadPhotos, pack, photos, saveSite, usedPhotos } from "./store";
+import { codeFits, keepCode, markAsked, openLock, wasAsked, type Lock } from "./unlock";
 import Window from "./Window";
 
 export const track = (event: string, more: object = {}) => (window as unknown as { dataLayer?: object[] }).dataLayer?.push({ event, ...more });
@@ -42,16 +43,62 @@ const WAYS: { key: Way; name: string; price: number; after: string; text: string
   { key: "fill", name: "You fill it in and put it online", price: READY.full, after: `first year, then ${rupees(READY.fullYear)} a year`, text: "Send us photos, prices and text. We do the rest, with a .in address and Google setup." },
 ];
 
-export default function GetWebsite({ site, onClose, onFix }: { site: Site; onClose: () => void; onFix: (note: Note) => void }) {
+/** Opens the payment page in this tab. The website is saved first: Razorpay brings people back to it. "stay" when it can't be saved here. */
+async function goPay(site: Site, what: What, price: number): Promise<"away" | "paid" | { url: string }> {
+  track("builder_pay", { design: site.design, what });
+  const page = await payPage(site, what, price);
+  if (page === "paid") return "paid";
+  const url = page === "off" ? payLink(getBuyItem(what === "full" ? "ready-full-website" : "your-own-website")!, site.id) : page.url;
+  if (page === "off") return { url };
+  markAsked(site.id);
+  const kept = await saveSite({ id: site.id, name: plain(site.biz.name), design: site.design, when: Date.now(), site }).then(() => true, () => false);
+  if (!kept) return { url };
+  window.location.assign(url);
+  return "away";
+}
+
+export default function GetWebsite({ site, back, onClose, onFix }: { site: Site; back?: What; onClose: () => void; onFix: (note: Note) => void }) {
   const notes = useMemo(() => review(site), [site]);
-  const [way, setWay] = useState<Way>("take");
-  const [open, setOpen] = useState<boolean | null>(null);
+  const [way, setWay] = useState<Way>(back === "full" ? "fill" : "take");
+  const [lock, setLock] = useState<Lock | null>(null);
   const chosen = WAYS.find((w) => w.key === way)!;
-  useEffect(() => { isOpen(site.id).then(setOpen); }, [site.id]);
+  const open = lock?.open ?? null;
+
+  const look = useCallback(async (ask = false) => {
+    const now = await openLock(site.id, ask);
+    if (now.now) track("builder_paid", { design: site.design, value: now.money?.amount, currency: "INR" });
+    setLock({ open: now.open, money: now.money });
+    return now;
+  }, [site.id, site.design]);
+
+  /* `back` is what was just paid for: UPI sometimes needs a few seconds before Razorpay knows it. */
+  useEffect(() => {
+    let on = true;
+    (async () => {
+      for (let i = 0; on && i < 5; i++) {
+        if (i) await new Promise((ok) => setTimeout(ok, 3000));
+        if (!on) return;
+        const now = await look();
+        if (back === "full" ? now.money?.what === "full" : now.open || !wasAsked(site.id)) return;
+      }
+    })();
+    const again = () => { if (document.visibilityState === "visible" && wasAsked(site.id)) look(); };
+    document.addEventListener("visibilitychange", again);
+    window.addEventListener("pageshow", again);
+    return () => { on = false; document.removeEventListener("visibilitychange", again); window.removeEventListener("pageshow", again); };
+  }, [look, back, site.id]);
+
+  const paid = (w: (typeof WAYS)[number]) => (w.key === "fill" ? lock?.money?.what === "full" : !!open);
   const must = notes.filter((n) => n.level === "must").length;
 
   return (
     <Window title="Get your website" wide onClose={onClose}>
+      {lock?.money && (
+        <div role="status" className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[14px] bg-[#e8f5ec] p-4 text-[16px] leading-snug text-[#14532d]">
+          <p className="flex min-w-[220px] flex-1 items-start gap-2.5"><Check size={20} aria-hidden className="mt-0.5 shrink-0" /><span><b className="font-semibold">We have your payment of {rupees(lock.money.amount)}. Thank you.</b> {lock.money.what === "full" ? "Now send us your website, if you have not done it yet." : "Your downloads are open."}</span></p>
+          <button type="button" className={`${QUIET} max-sm:w-full lg:hidden`} onClick={() => { if (lock.money?.what !== "full") setWay("take"); document.getElementById("get-it")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>{lock.money.what === "full" ? "Send my website" : "Go to the downloads"}</button>
+        </div>
+      )}
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
         <div>
           <h3 className="text-[19px] font-semibold tracking-tight" style={HEAD}>1. Look it over</h3>
@@ -73,13 +120,13 @@ export default function GetWebsite({ site, onClose, onFix }: { site: Site; onClo
             {WAYS.map((w) => (
               <button key={w.key} type="button" role="radio" aria-checked={way === w.key} onClick={() => setWay(w.key)} className={`grid grid-cols-[1fr_auto] gap-x-4 rounded-[14px] border-2 p-4 text-left ${way === w.key ? "border-[#2A3CE8] bg-[#f6f7ff]" : "border-[#dcdfe7]"}`}>
                 <span className="text-[17px] font-semibold">{w.name}</span>
-                <span className="text-right text-[19px] font-semibold tabular-nums" style={HEAD}>{open && w.key === "take" ? "Paid" : rupees(w.price)}</span>
+                <span className="text-right text-[19px] font-semibold tabular-nums" style={HEAD}>{paid(w) ? "Paid" : rupees(w.price)}</span>
                 <span className="mt-1 text-[15px] leading-snug text-[#3c4150]">{w.text}</span>
-                <span className="mt-1 max-w-[130px] text-right text-[14px] leading-snug text-[#5b6070]">{open && w.key === "take" ? "" : w.after}</span>
+                <span className="mt-1 max-w-[130px] text-right text-[14px] leading-snug text-[#5b6070]">{paid(w) && w.key === "take" ? "" : w.after}</span>
               </button>
             ))}
           </div>
-          <div className="mt-5">{way === "take" ? <Take site={site} open={open} onOpen={() => setOpen(true)} /> : <SendIt key={way} site={site} way={chosen} />}</div>
+          <div id="get-it" className="mt-5">{way === "take" ? <Take site={site} open={open} look={look} /> : <SendIt key={way} site={site} way={chosen} open={!!open} money={lock?.money ?? null} look={look} />}</div>
         </div>
       </div>
     </Window>
@@ -88,31 +135,36 @@ export default function GetWebsite({ site, onClose, onFix }: { site: Site; onClo
 
 /* ---------- Taking it away ---------- */
 
-function Take({ site, open, onOpen }: { site: Site; open: boolean | null; onOpen: () => void }) {
+function Take({ site, open, look }: { site: Site; open: boolean | null; look: (ask?: boolean) => Promise<Lock & { offline?: boolean }> }) {
   const [code, setCode] = useState("");
   const [say, setSay] = useState("");
   const [busy, setBusy] = useState("");
-  const [asked, setAsked] = useState(false);
+  const [page, setPage] = useState("");
   const [domain, setDomain] = useState("");
   const price = rupees(READY.own);
-  const item = getBuyItem("your-own-website")!;
+
+  /* The back button brings this page back as it was, with the button still waiting. */
+  useEffect(() => { const back = () => setBusy(""); window.addEventListener("pageshow", back); return () => window.removeEventListener("pageshow", back); }, []);
 
   const pay = async () => {
     setSay("");
     setBusy("pay");
-    track("builder_pay", { design: site.design });
-    const done = await payHere(site.id, plain(site.biz.name)).catch(() => "off" as const);
+    const done = await goPay(site, "own", READY.own);
+    if (done === "away") return;
     setBusy("");
-    if (done === "paid") return onOpen();
-    if (done === "off") {
-      window.open(payLink(item, site.id), "_blank", "noopener");
-      setAsked(true);
-    }
+    if (done === "paid") look(true); else setPage(done.url);
+  };
+  const find = async () => {
+    setSay("");
+    setBusy("find");
+    const now = await look(true);
+    setBusy("");
+    if (!now.open) setSay(now.offline ? "We could not ask Razorpay. Check your internet and try again." : `No payment has arrived for website ${site.id} yet. UPI can take a few minutes, so try once more. If money has left your account, send us a message below.`);
   };
   const unlock = async () => {
     if (await codeFits(code, site.id)) {
       keepCode(site.id, code.trim());
-      onOpen();
+      look();
     } else setSay(`This code does not open website ${site.id}. Copy the whole code from our message and try again.`);
   };
   const take = async (kind: "code" | "wordpress") => {
@@ -146,18 +198,23 @@ function Take({ site, open, onOpen }: { site: Site; open: boolean | null; onOpen
       </div>
     );
   }
-  const chat = buildEnquiry("Namaste Sidpin Digital, I paid for my website from the builder. Please send me the code.", { "Website number": site.id, Business: plain(site.biz.name), "Name used for the payment": " " }).chat;
+  const chat = buildEnquiry("Namaste Sidpin Digital, I paid for my website from the builder. Please open the download.", { "Website number": site.id, Business: plain(site.biz.name), "Name used for the payment": " " }).chat;
   return (
     <div className="space-y-4">
-      <button type="button" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={busy === "pay"} onClick={pay}>{busy === "pay" ? "Opening Razorpay…" : `Pay ${price} and download`}</button>
-      <p className="flex items-start gap-2 text-[15px] leading-snug text-[#5b6070]"><LockKeyhole size={17} aria-hidden className="mt-0.5 shrink-0" /> UPI, card or net banking on Razorpay. No GST is added. Editing and looking are free.</p>
-      <div className={`rounded-[14px] bg-[#f4f5f8] p-4 ${asked ? "outline outline-2 outline-[#2A3CE8]" : ""}`}>
-        <p className="text-[16px] font-semibold">{asked ? "Paid? Get your code" : "Already paid?"}</p>
-        <p className="mt-1 text-[15px] leading-snug text-[#3c4150]">Send us one message. We check the payment and send the code that opens your downloads. {OPEN_HOURS}</p>
-        <a href={chat} target="_blank" rel="noopener noreferrer" className={`${QUIET} mt-3 w-full`}><Send size={17} aria-hidden /> I have paid. Send me the code</a>
-        <div className="mt-3 flex gap-2"><input aria-label="Code from Sidpin Digital" value={code} onChange={(e) => { setCode(e.target.value); setSay(""); }} placeholder="Code from Sidpin Digital" className={`${INPUT} h-[46px]`} /><button type="button" className={QUIET} disabled={!code.trim()} onClick={unlock}>Open</button></div>
-        {say && <p role="alert" className="mt-2 text-[15px] text-[#b3261e]">{say}</p>}
-        <p className="mt-3 text-[14px] text-[#5b6070]">Your website number: <b className="font-semibold text-[#14161c]">{site.id}</b></p>
+      {page ? <a href={page} target="_blank" rel="noopener noreferrer" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`}>Open the payment page: {price}</a>
+        : <button type="button" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={!!busy} onClick={pay}>{busy === "pay" ? "Opening Razorpay…" : `Pay ${price} and download`}</button>}
+      <p className="flex items-start gap-2 text-[15px] leading-snug text-[#5b6070]"><LockKeyhole size={17} aria-hidden className="mt-0.5 shrink-0" /> {page ? "It opens in a new tab. Keep this one open and come back when you have paid." : "UPI, card or net banking on Razorpay. Then you come back here and the downloads are open. No GST is added."}</p>
+      <div className="rounded-[14px] bg-[#f4f5f8] p-4">
+        <p className="text-[16px] font-semibold">Already paid?</p>
+        <p className="mt-1 text-[15px] leading-snug text-[#3c4150]">We look for the payment of website <b className="font-semibold text-[#14161c]">{site.id}</b>. It works on another phone or computer too.</p>
+        <button type="button" className={`${QUIET} mt-3 w-full`} disabled={!!busy} onClick={find}>{busy === "find" ? "Looking…" : "Find my payment"}</button>
+        {say && <p role="alert" className="mt-3 text-[15px] leading-snug text-[#b3261e]">{say}</p>}
+        <details className="mt-2">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-[15px] font-semibold text-[#2A3CE8]">Paid another way, or have a code?</summary>
+          <p className="text-[15px] leading-snug text-[#3c4150]">Send us one message. We check the payment and send a code that opens your downloads. {OPEN_HOURS}</p>
+          <a href={chat} target="_blank" rel="noopener noreferrer" className={`${QUIET} mt-3 w-full`}><Send size={17} aria-hidden /> Message Sidpin Digital</a>
+          <div className="mt-3 flex gap-2"><input aria-label="Code from Sidpin Digital" value={code} onChange={(e) => { setCode(e.target.value); setSay(""); }} placeholder="Code from Sidpin Digital" className={`${INPUT} h-[46px]`} /><button type="button" className={QUIET} disabled={!code.trim()} onClick={unlock}>Open</button></div>
+        </details>
       </div>
     </div>
   );
@@ -165,13 +222,21 @@ function Take({ site, open, onOpen }: { site: Site; open: boolean | null; onOpen
 
 /* ---------- Sending it to us ---------- */
 
-function SendIt({ site, way }: { site: Site; way: (typeof WAYS)[number] }) {
+function SendIt({ site, way, open, money, look }: { site: Site; way: (typeof WAYS)[number]; open: boolean; money: Money | null; look: (ask?: boolean) => Promise<Lock> }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<"" | "busy" | "done" | "file">("");
+  const [link, setLink] = useState("");
   const [say, setSay] = useState("");
-  const item = getBuyItem(way.key === "fill" ? "ready-full-website" : "your-own-website")!;
-  const chat = buildEnquiry(`Namaste Sidpin Digital, please put my website online. ${way.name}, ${rupees(way.price)}.`, { "Website number": site.id, Business: plain(site.biz.name), Name: name || " " }).chat;
+  const [going, setGoing] = useState(false);
+  const [page, setPage] = useState("");
+  const what: What = way.key === "fill" ? "full" : "own";
+  const settled = what === "full" ? money?.what === "full" : open;
+  /* Opened with a code from us: we know what was paid, this page does not. */
+  const askUs = what === "full" && open && !money;
+  const due = what === "full" && money?.what === "own" ? way.price - READY.own : way.price;
+  const chat = buildEnquiry(`Namaste Sidpin Digital, please put my website online. ${way.name}, ${rupees(way.price)}.`, { "Website number": site.id, Business: plain(site.biz.name), Name: name || " ", "Open my website": link || " " }).chat;
+  useEffect(() => { const back = () => setGoing(false); window.addEventListener("pageshow", back); return () => window.removeEventListener("pageshow", back); }, []);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,18 +244,33 @@ function SendIt({ site, way }: { site: Site; way: (typeof WAYS)[number] }) {
     setSay("");
     setState("busy");
     track("builder_send", { way: way.key, design: site.design });
-    const answer = await fetch("/api/website-project", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name, phone, want: `${way.name}, ${rupees(way.price)}`, project: JSON.parse(await pack(site)) }) }).catch(() => null);
-    if (answer?.ok) return setState("done");
+    const sent = await sendSite(site, { name: name.trim(), phone: phone.trim(), want: `${way.name}, ${rupees(way.price)}` }, (done, all) => setSay(all > 1 ? `Sending your photos: ${done + 1} of ${all}` : "")).catch(() => null);
+    setSay("");
+    if (sent) {
+      setLink(sent);
+      return setState("done");
+    }
     await saveProject(site);
     setState("file");
   };
+  const pay = async () => {
+    setGoing(true);
+    const done = await goPay(site, what, way.price);
+    if (done === "away") return;
+    setGoing(false);
+    if (done === "paid") look(true); else setPage(done.url);
+  };
 
   if (state === "done" || state === "file") {
+    const button = settled || askUs ? null
+      : page ? <a className={MAINB} href={page} target="_blank" rel="noopener noreferrer">Open the payment page</a>
+      : <button type="button" className={MAINB} disabled={going} onClick={pay}>{going ? "Opening Razorpay…" : `Pay ${rupees(due)}`}</button>;
     return (
-      <div className="rounded-[14px] bg-[#f4f5f8] p-4 text-[16px] leading-relaxed">
+      <div role="status" className="rounded-[14px] bg-[#f4f5f8] p-4 text-[16px] leading-relaxed">
         <p className="font-semibold">{state === "done" ? "We have your website." : "One more step"}</p>
-        <p className="mt-1 text-[#3c4150]">{state === "done" ? `We look through it and write to you on WhatsApp. ${OPEN_HOURS} You can pay now or after we talk.` : "Your website was saved as a file on this device, because it is too big to send from here. Attach that file in WhatsApp."}</p>
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2"><a className={MAINB} href={payLink(item, site.id)} target="_blank" rel="noopener noreferrer">Pay {rupees(way.price)}</a><a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        <p className="mt-1 text-[#3c4150]">{state === "done" ? `We look through it and write to you on WhatsApp. ${OPEN_HOURS}${button ? " You can pay now or after we talk." : ""}` : "Your website could not be sent from here, so it was saved as a file on this device. Attach that file in WhatsApp."}</p>
+        {due < way.price && button && <p className="mt-2 text-[#3c4150]">The {rupees(READY.own)} you paid is taken off.</p>}
+        <div className={`mt-4 grid gap-2.5 ${button ? "sm:grid-cols-2" : ""}`}>{button}<a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
       </div>
     );
   }
@@ -200,9 +280,9 @@ function SendIt({ site, way }: { site: Site; way: (typeof WAYS)[number] }) {
         <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">Your name</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={`${INPUT} h-[46px]`} /></label>
         <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">Phone, with WhatsApp</span><input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={`${INPUT} h-[46px]`} /></label>
       </div>
-      {say && <p role="alert" className="text-[15px] text-[#b3261e]">{say}</p>}
+      {say && <p role={state === "busy" ? "status" : "alert"} className={`text-[15px] ${state === "busy" ? "text-[#14161c]" : "text-[#b3261e]"}`}>{say}</p>}
       <button className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Send my website to Sidpin Digital"}</button>
-      <p className="text-[15px] leading-snug text-[#5b6070]">You pay after this step. We get the website you made, your name and your number, nothing else.</p>
+      <p className="text-[15px] leading-snug text-[#5b6070]">{settled ? "" : "You pay after this step. "} We get the website you made, your name and your number, nothing else.</p>
     </form>
   );
 }

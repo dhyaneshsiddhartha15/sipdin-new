@@ -1,6 +1,6 @@
 "use client";
 
-/** Websites and uploaded photos are kept on this device, in the browser's own database. Nothing is sent to us. */
+/** Websites and uploaded photos are kept on this device, in the browser's own database. They leave it only when somebody sends us a website (server.ts). */
 
 import type { Site } from "@/lib/sites/types";
 
@@ -82,13 +82,17 @@ const toText = (blob: Blob) =>
     r.readAsDataURL(blob);
   });
 
-export async function pack(site: Site) {
+export const base64 = async (blob: Blob) => { const text = await toText(blob); return text.slice(text.indexOf(",") + 1); };
+
+/** `width` makes big photos smaller, for sending. */
+export async function pack(site: Site, width = 0) {
+  const { shrink } = await import("@/lib/sites/export/shared");
   const ids = usedPhotos(site);
   await loadPhotos(ids);
   const list: Record<string, string> = {};
   for (const id of ids) {
     const hit = photos.get(id);
-    if (hit) list[id] = await toText(hit.blob);
+    if (hit) list[id] = await toText(width && /jpeg|webp/.test(hit.blob.type) ? await shrink(hit.blob, width, hit.blob.type).catch(() => hit.blob) : hit.blob);
   }
   return JSON.stringify({ sidpinWebsite: 1, site, photos: list });
 }

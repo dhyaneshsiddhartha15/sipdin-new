@@ -18,6 +18,7 @@ import GetWebsite, { saveProject, track } from "./GetWebsite";
 import { AddSection, BusinessPanel, ExtrasPanel, Inspector, ItemsPanel, LookPanel, NewsPanel, PagesPanel, SectionsPanel, type Change, type Chosen, type View } from "./panels";
 import Photos from "./Photos";
 import type { Note } from "./review";
+import type { What } from "./server";
 import { loadPhotos, photos, saveSite, usedPhotos } from "./store";
 
 type Device = "phone" | "tablet" | "computer";
@@ -25,7 +26,7 @@ const WIDTH: Record<Device, number> = { phone: 390, tablet: 820, computer: 1180 
 
 type Msg = { site: string; to?: string; find?: object; kind?: string; at?: string; path?: string; id?: string; html?: string; done?: boolean; op?: string; after?: string; key?: string };
 
-export default function Builder({ start, onExit }: { start: Site; onExit: () => void }) {
+export default function Builder({ start, back, onExit }: { start: Site; back?: What; onExit: () => void }) {
   const [site, setSite] = useState(start);
   const past = useRef<Site[]>([]);
   const future = useRef<Site[]>([]);
@@ -46,7 +47,7 @@ export default function Builder({ start, onExit }: { start: Site; onExit: () => 
   const [sheet, setSheet] = useState(false);
   const [preview, setPreview] = useState(false);
   const [adding, setAdding] = useState<{ after: string } | null>(null);
-  const [getting, setGetting] = useState(false);
+  const [getting, setGetting] = useState(!!back);
   const [saved, setSaved] = useState<"" | "busy" | "bad">("");
   const [toast, setToast] = useState<{ text: string; undo?: boolean } | null>(null);
   const [photo, setPhoto] = useState<{ now: Img | undefined; done: (img: Img) => void } | null>(null);
@@ -312,7 +313,7 @@ export default function Builder({ start, onExit }: { start: Site; onExit: () => 
       {toast && <div role="status" className="absolute bottom-[84px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[14px] bg-[#14183A] py-2.5 pl-5 pr-3 text-[16px] text-white shadow-xl">{toast.text}{toast.undo && <button type="button" className="min-h-[38px] rounded-[9px] bg-white/15 px-4 font-semibold" onClick={() => { undo(); setToast(null); }}>Undo</button>}</div>}
       {adding && <AddSection site={site} onAdd={add} onClose={() => setAdding(null)} />}
       {photo && <Photos site={site} now={photo.now} onPick={(img) => photo.done(img)} onClose={() => setPhoto(null)} />}
-      {getting && <GetWebsite site={site} onClose={() => setGetting(false)} onFix={fix} />}
+      {getting && <GetWebsite site={site} back={back} onClose={() => setGetting(false)} onFix={fix} />}
       <button type="button" className="sr-only" onClick={() => saveProject(site)}>Save this website as a file</button>
     </div>
   );
