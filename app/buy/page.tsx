@@ -10,7 +10,7 @@ import { BUY_ITEMS, buyPath, rupees } from "@/lib/buy";
 export const metadata: Metadata = {
   title: "Buy Online: Websites, Films and Ads with Fixed Prices | Sidpin Digital",
   description:
-    "Buy a website for ₹15,000, an online store for ₹35,000, cafe reels for ₹6,999 or a hotel film from ₹18,000. Pay by UPI, card or net banking.",
+    "Buy a ready-made website from ₹2,499, a website for ₹15,000, cafe reels for ₹6,999 or a hotel film from ₹18,000. Pay by UPI, card or net banking.",
   alternates: { canonical: "/buy" },
 };
 

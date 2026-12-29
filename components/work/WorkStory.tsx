@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import FinalStep from "@/components/shared/FinalStep";
 import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
+import { answersFor, designFor, offerFor, startFor } from "@/lib/caseStories";
 import { moreWork, type CaseStudy } from "@/lib/caseStudies";
 import CrmFlow from "./CrmFlow";
 import Film from "./Film";
@@ -37,6 +38,10 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
   const tall = picture && picture.w / picture.h < 1.4;
   const panel = study.panel ? { background: study.panel } : { backgroundColor: study.tile ?? `color-mix(in srgb, ${study.colour} 20%, transparent)` };
   const ending = Boolean(study.result || study.review);
+  const answers = answersFor(study);
+  const start = startFor(study);
+  const offer = offerFor(study);
+  const design = designFor(study);
   return (
     <main dir="ltr" lang="en">
       <section className="bg-bg pb-[56px] pt-[112px] md:pb-[88px] md:pt-[152px]">
@@ -144,15 +149,15 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
         </section>
       )}
 
-      {study.answers && (
-        <section className={`bg-surface ${PAD}`}>
+      {answers && (
+        <section className={`${study.crm ? "bg-surface" : "bg-[#F6F1EA] dark:bg-[#14110B]"} ${PAD}`}>
           <div className={`${WRAP} ${GRID}`}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              {study.answers.title}
+              {answers.title}
             </h2>
             <div className="mt-6 lg:mt-2">
               <dl className="border-t border-line">
-                {study.answers.rows.map((row) => (
+                {answers.rows.map((row) => (
                   <div key={row.ask} className="border-b border-line py-5">
                     <dt className="text-[22px] font-semibold leading-tight text-fg md:text-[25px]" style={HEAD}>
                       &ldquo;{row.ask}&rdquo;
@@ -163,9 +168,9 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
                   </div>
                 ))}
               </dl>
-              {study.answers.note && (
+              {answers.note && (
                 <p className="mt-5 text-[16px] leading-relaxed text-fg-2" style={BODY}>
-                  {study.answers.note}
+                  {answers.note}
                 </p>
               )}
             </div>
@@ -236,10 +241,33 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
 
       <section className={`bg-bg ${PAD}`}>
         <div className={WRAP}>
-          <FinalStep title={study.offer?.title ?? "Want something like this for your business?"} text={study.offer?.text ?? "Tell us what you run. The first talk is free."} message={`Hello Sidpin Digital, I saw your work for ${study.name} and would like something similar.\nWhat I run: `} />
-          <Link href={study.service.href} className={`mt-5 inline-flex min-h-[48px] items-center gap-1.5 text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
-            {study.service.label}
-          </Link>
+          {start && (
+            <div className="mb-12 md:mb-20">
+              <h2 className={`${H2} max-w-[820px] text-fg`} style={HEAD}>
+                What it takes to have something like this
+              </h2>
+              <dl className="mt-6 grid border-t border-line md:mt-9 md:grid-cols-3 md:gap-10 md:border-0">
+                {[["What it costs", start.price], ["How long it takes", start.time], ["Your first step", start.first]].map(([label, text]) => (
+                  <div key={label} className="border-b border-line py-5 md:border-b-0 md:border-t">
+                    <dt className="text-[21px] font-semibold leading-tight text-fg md:text-[24px]" style={HEAD}>
+                      {label}
+                    </dt>
+                    <dd className="mt-2 text-[17px] leading-relaxed text-fg-2" style={BODY}>
+                      {text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <FinalStep title={offer.title} text={offer.text} message={`Hello Sidpin Digital, I saw your work for ${study.name} and would like something similar.\nWhat I run: `} />
+          <div className="mt-5 flex flex-col items-start gap-x-10 sm:flex-row sm:flex-wrap">
+            {[design, study.service].map((next) => next && (
+              <Link key={next.href} href={next.href} className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
+                {next.label}
+              </Link>
+            ))}
+          </div>
 
           <h2 className="mt-12 text-[28px] font-semibold tracking-tight text-fg md:mt-20 md:text-[36px]" style={HEAD}>
             More of our work
