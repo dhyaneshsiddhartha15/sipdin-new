@@ -158,4 +158,5 @@ export const buyPath = (item: BuyItem) => item.page ?? `/buy/${item.slug}`;
 export const getBuyItem = (slug: string) => BUY_ITEMS.find((item) => item.slug === slug && !item.page);
 
 /** The Razorpay page with the amount and the item filled in. */
-export const payLink = (item: BuyItem) => item.payUrl ?? `${RAZORPAY_PAGE}?amount=${item.price}&invoice_number=${encodeURIComponent(item.name)}`;
+/** `ref` is shown with the payment, so we know which website it belongs to. */
+export const payLink = (item: BuyItem, ref = "") => item.payUrl ?? `${RAZORPAY_PAGE}?amount=${item.price}&invoice_number=${encodeURIComponent(ref ? `${item.name}, ${ref}` : item.name)}`;

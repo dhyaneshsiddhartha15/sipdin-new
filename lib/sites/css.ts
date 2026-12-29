@@ -151,10 +151,10 @@ img,svg,iframe{display:block;max-width:100%}
 .hero.v-round .bs,.hero.v-round .hf{justify-content:center}
 .hero.v-type{min-height:min(94svh,860px);display:grid;align-items:end;padding-top:100px}
 .big{position:absolute;inset:88px 0 auto;text-align:center;color:var(--accent);line-height:.8;pointer-events:none}
-.big .bw{font-family:var(--head);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.05em;font-size:min(calc(112vw/var(--n,6)),380px);white-space:nowrap;pointer-events:auto}
+.big .bw{font-family:var(--head);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.05em;font-size:min(calc(112vw/var(--n,6)),380px,34svh);white-space:nowrap;pointer-events:auto}
 .cut{position:absolute;inset:0;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 62%,#0000 97%);mask:linear-gradient(#000 62%,#0000 97%)}
 .cut .p{background:none}
-.hero.v-type .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px;z-index:2}
+.hero.v-type .w{padding-top:calc(min(calc(112vw/var(--n,6)),380px,34svh)*.86);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px;z-index:2}
 .hero.v-type .ht{max-width:640px}
 .hero.v-type .h1{font-size:calc(clamp(34px,4.6vw,62px)*var(--k))}
 .hero.v-type .lead{color:rgb(255 255 255/.88)}
@@ -472,7 +472,7 @@ body{padding-bottom:var(--dk,0)}
 .ar .a0,.ar .a1{border-radius:var(--rs)}
 .hero.v-seam>.w{min-height:0;gap:0}.hero.v-seam .ht{padding-bottom:0}
 .sm-ph{min-height:300px;margin-inline:-20px}.sm-ph .p{inset:0;width:100%;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
-.big{inset:120px 0 auto}.hero.v-type .w{display:block}
+.big{inset:120px 0 auto}.hero.v-type .w{display:block;padding-top:120px}
 .sun{margin-top:34px;box-shadow:0 0 0 8px color-mix(in srgb,var(--second) 26%,transparent),0 0 0 24px color-mix(in srgb,var(--second) 13%,transparent)}
 .hero.v-round .ht{margin-top:44px}.foot .fg{grid-template-columns:1fr 1fr!important;gap:30px 20px}.foot .fg>div:first-child,.foot .fg>div:last-child{grid-column:1/-1}
 .bdg{width:96px;height:96px;font-size:17px}

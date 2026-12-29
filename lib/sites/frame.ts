@@ -1,5 +1,6 @@
 /** The page inside the preview window. It has no access to this website: it only gets drawings and sends back what was tapped. */
 
+import { fontFiles } from "./fonts";
 import { icon } from "./icons";
 import { RUNTIME } from "./runtime";
 
@@ -124,9 +125,12 @@ if(m.type==="focus"){var t=D.querySelector('[data-s="'+m.id+'"]');if(t){t.scroll
 W.addEventListener("dragover",function(e){e.preventDefault()});W.addEventListener("drop",function(e){e.preventDefault()});
 parent.postMessage({site:"ready"},"*")})();`;
 
-/** The empty page that waits for drawings. */
-export const frame = (edit: boolean) =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style id="css"></style>${edit ? `<style>${EDIT_CSS}</style>` : ""}</head><body><script>window.SAMPLE=true;window.WAIT=true;${edit ? "window.EDIT=true;" : ""}</script><script>${RUNTIME}</script>${edit ? `<script>${EDIT}</script>` : ""}<script>${MAIN}</script></body></html>`;
+/** Letters start loading at once, not after the first drawing. */
+const early = (font: string | undefined, base: string) => (font ? fontFiles(font).filter((f) => !/-hi/.test(f)).map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${f}.woff2">`).join("") : "");
+
+/** The empty page that waits for drawings. `font` is the pair the design starts with. */
+export const frame = (edit: boolean, font?: string, base = "") =>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${early(font, base)}<style id="css"></style>${edit ? `<style>${EDIT_CSS}</style>` : ""}</head><body><script>window.SAMPLE=true;window.WAIT=true;${edit ? "window.EDIT=true;" : ""}</script><script>${RUNTIME}</script>${edit ? `<script>${EDIT}</script>` : ""}<script>${MAIN}</script></body></html>`;
 
 /** A still picture of the top of a website, without any script. */
 export const still = (css: string, cls: string, html: string) =>

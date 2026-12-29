@@ -105,7 +105,7 @@ function Take({ site, open, onOpen }: { site: Site; open: boolean | null; onOpen
     setBusy("");
     if (done === "paid") return onOpen();
     if (done === "off") {
-      window.open(payLink(item), "_blank", "noopener");
+      window.open(payLink(item, site.id), "_blank", "noopener");
       setAsked(true);
     }
   };
@@ -190,7 +190,7 @@ function SendIt({ site, way }: { site: Site; way: (typeof WAYS)[number] }) {
       <div className="rounded-[14px] bg-[#f4f5f8] p-4 text-[16px] leading-relaxed">
         <p className="font-semibold">{state === "done" ? "We have your website." : "One more step"}</p>
         <p className="mt-1 text-[#3c4150]">{state === "done" ? `We look through it and write to you on WhatsApp. ${OPEN_HOURS} You can pay now or after we talk.` : "Your website was saved as a file on this device, because it is too big to send from here. Attach that file in WhatsApp."}</p>
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2"><a className={MAINB} href={payLink(item)} target="_blank" rel="noopener noreferrer">Pay {rupees(way.price)}</a><a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2"><a className={MAINB} href={payLink(item, site.id)} target="_blank" rel="noopener noreferrer">Pay {rupees(way.price)}</a><a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
       </div>
     );
   }
