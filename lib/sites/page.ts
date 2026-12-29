@@ -50,7 +50,7 @@ function logo(c: Ctx) {
 export function top(c: Ctx, current: string) {
   const { site } = c;
   const links = site.pages.filter((p) => p.menu);
-  const nav = links.map((p) => `<a ${go(c, `page:${p.slug}`)}${p.slug === current ? ' aria-current="page"' : ""}>${esc(plain(p.name))}</a>`).join("");
+  const nav = c.mode === "wp" ? "{{nav}}" : links.map((p) => `<a ${go(c, `page:${p.slug}`)}${p.slug === current ? ' aria-current="page"' : ""}>${esc(plain(p.name))}</a>`).join("");
   const { notice } = site.fx;
   return `${notice.on && (notice.text || c.mode === "edit") ? `<div class="note" data-notice><span>${notice.to ? `<a ${go(c, notice.to)}>` : ""}<span${mark({ ...c, at: "@fx" }, "notice.text")}>${rich(notice.text)}</span>${notice.to ? "</a>" : ""}</span><button type="button" aria-label="Close" data-close-notice>${icon("x", 20)}</button></div>` : ""}
 <header class="top bg-plain"><div class="w">${logo(c)}<nav class="nav" aria-label="Main">${nav}</nav><div class="tr">${site.fx.basket ? `<button type="button" class="ibt" data-open="basket" aria-label="Basket">${icon("shopping-bag", 24)}<i data-count-all hidden>0</i></button>` : ""}<a class="b b1" ${go(c, site.words.ask === "order" ? `page:${orderPage(site)}` : "book")}><span${mark({ ...c, at: "@words" }, "book")}>${esc(site.words.book)}</span></a><button type="button" class="ibt burger" aria-label="Menu" aria-expanded="false" data-menu>${icon("menu", 26)}</button></div></div></header>
@@ -66,7 +66,7 @@ export function bottom(c: Ctx) {
   const so = [["instagram", biz.insta, "Instagram"], ["facebook", biz.fb, "Facebook"], ["youtube", biz.yt, "YouTube"]].filter(([, url]) => url);
   const year = c.mode === "wp" ? "{{year}}" : String(new Date().getFullYear());
   return `<footer class="foot bg-dark"><div class="w"><div class="fg"><div>${logo(c)}${tx(at, "p", "line", biz.line, "sm", "One line about your business")}<div class="so">${so.map(([i, url, name]) => `<a class="ibt" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}">${icon(i, 24)}</a>`).join("")}</div></div>
-<div><p class="stt">Pages</p><ul>${site.pages.filter((p) => p.menu || p.slug === "home").map((p) => `<li><a ${go(c, `page:${p.slug}`)}>${esc(plain(p.name))}</a></li>`).join("")}</ul></div>
+<div><p class="stt">Pages</p><ul>${c.mode === "wp" ? "{{footnav}}" : site.pages.filter((p) => p.menu || p.slug === "home").map((p) => `<li><a ${go(c, `page:${p.slug}`)}>${esc(plain(p.name))}</a></li>`).join("")}</ul></div>
 <div><p class="stt">Open</p><ul class="sm">${hoursList(site).map((r) => `<li>${r.days}<br>${r.text}</li>`).join("")}</ul></div>
 <div><p class="stt">Find us</p><ul><li><a ${go(c, "tel")}>${esc(biz.phone)}</a></li>${biz.email ? `<li><a ${go(c, "mail")}>${esc(biz.email)}</a></li>` : ""}<li><a ${go(c, "map")}>${esc(biz.address)}</a></li></ul></div></div>
 <div class="fb"><p>© ${year} ${esc(plain(biz.name))}${biz.reg ? `. ${esc(biz.reg)}` : ""}</p><p>Website by <a href="https://www.sidpin.digital" target="_blank" rel="noopener">Sidpin Digital</a></p></div></div></footer>

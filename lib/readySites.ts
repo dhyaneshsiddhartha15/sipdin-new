@@ -8,8 +8,8 @@
 import { rupees } from "./money";
 
 export const READY = {
-  onePage: 2499,
-  onePageYear: 1499,
+  own: 2499,
+  ownYear: 1499,
   full: 6999,
   fullYear: 2999,
   wordpress: 9999,
@@ -39,7 +39,7 @@ export type Niche = {
   faq?: { q: string; a: string }[];
 };
 
-const from = rupees(READY.onePage);
+const from = rupees(READY.own);
 
 export const NICHES: Niche[] = [
   {
@@ -184,7 +184,7 @@ export const getNiche = (key: string) => NICHES.find((niche) => niche.key === ke
 
 /** Questions every owner asks, whatever the business. */
 export const READY_FAQ: { q: string; a: string }[] = [
-  { q: "What do I pay next year?", a: `${rupees(READY.onePageYear)} for the one-page website and ${rupees(READY.fullYear)} for the full one, with its .in address. That covers hosting, security and small changes. If you stop, the website goes offline. Your web address, text and photos stay yours.` },
+  { q: "What do I pay next year?", a: `${rupees(READY.ownYear)} for the one-page website and ${rupees(READY.fullYear)} for the full one, with its .in address. That covers hosting, security and small changes. If you stop, the website goes offline. Your web address, text and photos stay yours.` },
   { q: "Is the web address mine?", a: "Yes. It is registered in your name. The full website includes a .in address for the first year. With the one-page website you can start on a free address, or connect one that you buy." },
   { q: "Will other businesses have the same design?", a: "They can choose the same layout. Your photos, colours, prices and words make it yours. If nobody else may have it, choose the website made only for you." },
   { q: "Will it come first on Google?", a: "Not by itself, and nobody can promise that. People who search your name should find it, and it gives your Google listing a proper page. To be found by people who don't know you yet, a website needs more pages and monthly work." },

@@ -139,6 +139,11 @@ img[data-wait] {
   to { background-color: rgba(65, 105, 225, 0.2); }
 }
 
+/* The website builder fills the screen. */
+.builder-open .float-note {
+  display: none;
+}
+
 /* The menu. While it is open, the floating buttons step aside. */
 .menu-fade {
   animation: menu-fade 200ms ease-out both;

@@ -161,7 +161,7 @@ export const ANSWERS: Record<string, Answers> = {
 export type Start = { price: string; time: string; first: string };
 
 const CHECK = "Send us your website or Instagram on WhatsApp. We tell you what is missing. That check is free.";
-const website = `A website made for you is ${planPrice("website", 1)} for up to 15 pages. Ready-made ones start at ${rupees(READY.onePage)}.`;
+const website = `A website made for you is ${planPrice("website", 1)} for up to 15 pages. Ready-made ones start at ${rupees(READY.own)}.`;
 
 /** By service, for a reader who wants something similar. */
 const START: Record<string, Start> = {
@@ -177,8 +177,8 @@ const START: Record<string, Start> = {
 
 /** Work that is bigger than a standard plan says so. */
 const SPECIAL: Record<string, Partial<Start>> = {
-  "panchbhoot-yatra-travel-website": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.onePage)}. A trip planner and customer login like these are priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with a planner or bookings takes longer." },
-  "dohabus-qatar-tourism-platform": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.onePage)}. Online booking like this is priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with bookings takes longer." },
+  "panchbhoot-yatra-travel-website": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.own)}. A trip planner and customer login like these are priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with a planner or bookings takes longer." },
+  "dohabus-qatar-tourism-platform": { price: `A travel website made for you starts at ${planPrice("website", 1)}, and a ready-made one at ${rupees(READY.own)}. Online booking like this is priced after we talk.`, time: "Most websites take 2 to 4 weeks. One with bookings takes longer." },
 };
 
 const OFFER: Record<WorkGroup, { title: string; text: string }> = {

@@ -145,7 +145,7 @@ img,svg,iframe{display:block;max-width:100%}
 .hero.v-round{padding-top:clamp(20px,3vw,44px)}
 .hero.v-round .w{display:grid;justify-items:center;text-align:center}
 .sun{width:min(74vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 14px color-mix(in srgb,var(--second) 26%,transparent),0 0 0 44px color-mix(in srgb,var(--second) 13%,transparent),0 0 0 92px color-mix(in srgb,var(--second) 7%,transparent);margin-top:60px}
-.hero.v-round .ht{margin-top:-86px;max-width:900px}
+.hero.v-round .ht{margin-top:-40px;max-width:900px}
 .hero.v-round .h1{text-shadow:0 0 34px var(--bg),0 0 14px var(--bg),0 0 60px var(--bg)}
 .hero.v-round .lead{margin-inline:auto}
 .hero.v-round .bs,.hero.v-round .hf{justify-content:center}

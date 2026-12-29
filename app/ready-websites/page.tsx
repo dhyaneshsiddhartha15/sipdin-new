@@ -16,14 +16,14 @@ import { sharing } from "@/lib/share";
 /** /ready-websites — all ready-made designs, and an honest comparison with a website made only for you. */
 
 const URL = "https://www.sidpin.digital/ready-websites";
-const TITLE = `Ready-Made Websites for Small Businesses from ${rupees(READY.onePage)}`;
-const DESCRIPTION = `Type your business name and see it on a finished website. Designs for hotels, cafes, yoga schools, gyms and travel companies. From ${rupees(READY.onePage)}.`;
+const TITLE = `Ready-Made Websites for Small Businesses from ${rupees(READY.own)}`;
+const DESCRIPTION = `Type your business name and see it on a finished website. Designs for hotels, cafes, yoga schools, gyms and travel companies. From ${rupees(READY.own)}.`;
 
 export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alternates: { canonical: URL }, openGraph: sharing({ title: TITLE, description: DESCRIPTION }, "/ready-websites", "/share-card?design=stay") };
 
 const ROWS: [string, string, string][] = [
-  ["Price", `${rupees(READY.onePage)} or ${rupees(READY.full)}`, `From ${planPrice("website", 0)}`],
-  ["Each year after", `${rupees(READY.onePageYear)} or ${rupees(READY.fullYear)}`, "Domain and hosting, in your own name"],
+  ["Price", `${rupees(READY.own)} or ${rupees(READY.full)}`, `From ${planPrice("website", 0)}`],
+  ["Each year after", `${rupees(READY.ownYear)} or ${rupees(READY.fullYear)}`, "Domain and hosting, in your own name"],
   ["Time", "3 to 7 working days", "2 to 4 weeks"],
   ["Design", "Others can use the same layout", "Only yours"],
   ["Words and photos", "You send them", "We help you with both"],
@@ -41,7 +41,7 @@ export default function ReadyWebsitesPage() {
               See your website before you pay for it
             </h1>
             <p className="mt-4 max-w-[660px] text-[18px] leading-relaxed text-fg-2 md:text-[20px]" style={BODY}>
-              Pick your kind of business, type your name and look at the finished website. Ready-made from {rupees(READY.onePage)}.
+              Pick your kind of business, type your name and look at the finished website. Ready-made from {rupees(READY.own)}.
             </p>
             <ul className="mt-9 grid gap-x-6 gap-y-9 sm:grid-cols-2 md:mt-14 lg:grid-cols-6">
               {NICHES.map((niche, index) => (

@@ -19,7 +19,8 @@ export type Ctx = {
 
 export const file = (slug: string) => (slug === "home" ? "index.html" : `${slug}.html`);
 
-export const mark = (c: Ctx, path: string, kind = "e") => (c.mode === "edit" ? ` data-${kind}="${esc(`${c.at}|${path}`)}"` : "");
+/** In the builder a mark says exactly what this is. In WordPress it only says that it can be edited. */
+export const mark = (c: Ctx, path: string, kind = "e") => (c.mode === "edit" ? ` data-${kind}="${esc(`${c.at}|${path}`)}"` : c.mode === "wp" && !/^@(biz|fx|words)/.test(c.at) && "epbi".includes(kind) ? ` data-${kind}` : "");
 
 export function tx(c: Ctx, tag: string, path: string, value: unknown, cls = "", hint = "Text") {
   if (c.mode !== "edit" && !plain(value)) return "";
@@ -35,7 +36,7 @@ export function pic(c: Ctx, path: string, img: Img | undefined, width: number, c
 
 export function go(c: Ctx, to: string): string {
   const { biz } = c.site;
-  const inside = (slug: string) => (c.mode === "wp" ? `href="{{home}}/${slug === "home" ? "" : `${slug}/`}"` : `href="${file(slug)}"${c.mode === "html" ? "" : ` data-go="${esc(slug)}"`}`);
+  const inside = (slug: string) => (c.mode === "wp" ? `href="{{to:${esc(slug)}}}"` : `href="${file(slug)}"${c.mode === "html" ? "" : ` data-go="${esc(slug)}"`}`);
   const [kind, ...rest] = to.split(":");
   const value = rest.join(":");
   if (kind === "page") return inside(value || "home");
@@ -70,8 +71,10 @@ export function head(c: Ctx, d: { title?: string; text?: string; link?: Link }, 
   return `<div class="hd ${cls}"><div>${title}${text}</div>${d.link ? btn(c, "link", d.link, "t") : ""}</div>`;
 }
 
-export const price = (c: Ctx, n: number | undefined, was?: number) =>
-  n == null ? `<span class="pr">Ask us</span>` : `<span class="pr">${n === 0 ? "Free" : rupees(n)}</span>${was && was > n ? `<s>${rupees(was)}</s>` : ""}`;
+export const price = (c: Ctx, n: number | undefined, was?: number) => {
+  const id = c.mode === "wp" && c.at.startsWith("@item:") ? ` data-pr="${esc(c.at.slice(6))}"` : "";
+  return n == null ? `<span class="pr"${id}>Ask us</span>` : `<span class="pr"${id}>${n === 0 ? "Free" : rupees(n)}</span>${was && was > n ? `<s>${rupees(was)}</s>` : ""}`;
+};
 
 export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 

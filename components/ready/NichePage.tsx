@@ -25,7 +25,7 @@ export default function NichePage({ niche }: { niche: Niche }) {
   return (
     <>
       <Navbar />
-      <ServiceJsonLd name={`${niche.name}: website design`} description={niche.seo.description} path={niche.path} from={READY.onePage} />
+      <ServiceJsonLd name={`${niche.name}: website design`} description={niche.seo.description} path={niche.path} from={READY.own} />
       <main dir="ltr" lang="en">
         <section className="bg-bg pb-[64px] pt-[124px] md:pb-[120px] md:pt-[164px]">
           <div className={WRAP}>
@@ -72,8 +72,8 @@ export default function NichePage({ niche }: { niche: Niche }) {
             <ul className="mt-7 grid gap-5 md:mt-10 lg:grid-cols-3">
               <li className={CARD}>
                 <h3 className="text-[19px] font-semibold text-fg" style={HEAD}>This design, one page</h3>
-                <p className="mt-3 text-[44px] font-semibold leading-none tracking-tight text-fg" style={HEAD}>{rupees(READY.onePage)}</p>
-                <p className="mt-2 text-[16px] text-fg-2" style={BODY}>Then {rupees(READY.onePageYear)} a year from the second year</p>
+                <p className="mt-3 text-[44px] font-semibold leading-none tracking-tight text-fg" style={HEAD}>{rupees(READY.own)}</p>
+                <p className="mt-2 text-[16px] text-fg-2" style={BODY}>Then {rupees(READY.ownYear)} a year from the second year</p>
                 <ul className={LIST} style={BODY}>
                   <li>Your name, colours, prices and up to 12 photos</li>
                   <li>WhatsApp, call and Google Maps buttons</li>

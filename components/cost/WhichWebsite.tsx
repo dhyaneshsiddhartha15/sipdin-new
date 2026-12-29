@@ -26,7 +26,7 @@ function suggest(a: Answers) {
   if (a.pages === 2) return { name: "Business website, made for you", price: planPrice("website", 1), why: "Up to 15 pages that you can edit yourself.", href: "/services/web-development" };
   if (a.design === 1) return { name: "Starter website, made for you", price: planPrice("website", 0), why: "Up to 6 pages with a design nobody else has.", href: "/services/web-development" };
   if (a.pages === 1) return { name: "Ready-made website, up to 5 pages", price: rupees(READY.full), why: "A finished design with your name, photos and prices, and your own .in address for the first year.", href: "/ready-websites" };
-  return { name: "Ready-made website, one page", price: rupees(READY.onePage), why: "A finished design with your name, photos and prices. You can see it before you pay.", href: "/ready-websites" };
+  return { name: "Ready-made website, one page", price: rupees(READY.own), why: "A finished design with your name, photos and prices. You can see it before you pay.", href: "/ready-websites" };
 }
 
 export default function WhichWebsite() {

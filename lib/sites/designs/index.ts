@@ -28,6 +28,9 @@ export function newSite(design: string, name = "", place = ""): Site {
     site = rename(site, site.biz.name, name.trim());
     site.pages.forEach((p) => p.sections.forEach((s) => s.type === "hero" && s.d.big && (s.d.big = name.trim().split(/\s+/)[0].slice(0, 9))));
   }
-  if (place.trim()) site.biz.city = place.trim();
+  if (place.trim()) {
+    if (design !== "travel") site = rename(site, site.biz.city, place.trim());
+    site.biz.city = place.trim();
+  }
   return site;
 }

@@ -13,7 +13,8 @@ export function rich(text: unknown) {
     .replace(/\n/g, "<br>");
 }
 
-export const plain = (text: unknown) => String(text ?? "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+/** Only the letters, for titles, messages and search. */
+export const plain = (text: unknown) => String(text ?? "").replace(/<br\s*\/?>/gi, " ").replace(/<\/?[a-z][^>]*>/gi, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 export const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
