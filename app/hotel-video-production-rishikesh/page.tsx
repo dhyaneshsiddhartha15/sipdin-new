@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Faq, { type FaqItem } from "@/components/shared/Faq";
+import FinalStep from "@/components/shared/FinalStep";
+import { BLUE, BODY, BUTTON, H1, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
+import Film from "@/components/work/Film";
+import { BUY_ITEMS, buyPath, rupees } from "@/lib/buy";
+import { buildEnquiry } from "@/lib/enquiry";
 
-/** /hotel-video-production-rishikesh — video shoots for hotels, homestays and retreats. */
+/** /hotel-video-production-rishikesh — video shoots for hotels, homestays and retreats. Prices live in lib/buy.ts. */
 
 const URL = "https://www.sidpin.digital/hotel-video-production-rishikesh";
 const DESCRIPTION =
@@ -12,190 +19,170 @@ export const metadata: Metadata = {
   title: "Hotel Video Production in Rishikesh | Sidpin Digital",
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: {
-    title: "Hotel Video Production in Rishikesh | Sidpin Digital",
-    description: DESCRIPTION,
-    url: URL,
-    images: ["https://i.ytimg.com/vi/5jEn7CBPMf0/hqdefault.jpg"],
-  },
+  openGraph: { title: "Hotel Video Production in Rishikesh | Sidpin Digital", description: DESCRIPTION, url: URL, images: ["/work/home/raga-on-the-ganges-film.webp"] },
 };
 
-const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
-const BODY = { fontFamily: "Inter, sans-serif" };
+const MESSAGE = "Hello Sidpin Digital, I want a video shoot for my property.\nProperty name: \nCity: \nNumber of rooms: ";
+const CHAT = buildEnquiry(MESSAGE, {}).chat;
 
-const WHATSAPP_URL = `https://wa.me/917453869244?text=${encodeURIComponent(
-  "Namaste, I want a video shoot for my property.\nProperty name:\nCity:\nNumber of rooms:",
-)}`;
-
-/** Starting prices. Anand confirms the final quote after seeing the property. */
-const PRICES = [
-  {
-    name: "Homestay",
-    time: "Half day, up to 5 rooms",
-    price: "₹18,000",
-    items: ["One film, 45 to 60 seconds", "3 vertical reels", "1 round of changes"],
-  },
-  {
-    name: "Hotel",
-    time: "One full day",
-    price: "₹35,000",
-    items: ["One film, 60 to 90 seconds", "6 vertical reels", "20 edited photos", "2 rounds of changes"],
-  },
-  {
-    name: "Resort or retreat",
-    time: "Two days",
-    price: "₹65,000",
-    items: ["One film, up to 2 minutes", "10 vertical reels", "40 edited photos", "Drone shots where permission allows", "2 rounds of changes"],
-  },
-];
+const PLANS = [
+  { slug: "homestay-film", name: "Homestay", time: "Half a day, up to 5 rooms" },
+  { slug: "hotel-film", name: "Hotel", time: "One full day" },
+  { slug: "resort-film", name: "Resort or retreat", time: "Two days" },
+].map((plan) => ({ ...plan, item: BUY_ITEMS.find((item) => item.slug === plan.slug)! }));
 
 const SHOTS = [
   { title: "The arrival", text: "From the road to your door, so guests know what to expect and where to park." },
-  { title: "The real room", text: "Door to window in one take, with the bathroom." },
+  { title: "The real room", text: "From the door to the window in one take, with the bathroom." },
   { title: "The actual view", text: "Filmed from the room they will get." },
   { title: "The food", text: "Breakfast being made and served." },
   { title: "The host", text: "A hello from the person who will welcome them." },
 ];
 
 const STEPS = [
-  { title: "Send us your property name", text: "We look at your website, Instagram and booking pages, then tell you which videos are missing." },
-  { title: "Agree the plan and price", text: "You get the shot list, the date and a fixed quote in writing." },
-  { title: "We shoot around your guests", text: "Rooms first, food at meal times and the outside in the best light." },
-  { title: "You approve the edit", text: "Files come ready for your website, Instagram and booking pages." },
+  { title: "Send us your property name", text: "We look at your website, Instagram and booking pages, and tell you which videos are missing." },
+  { title: "Agree the plan and the price", text: "You get the shot list, the date and the price in writing." },
+  { title: "We shoot around your guests", text: "Rooms first, food at meal times, and the outside in the best light." },
+  { title: "You approve the film", text: "The files come ready for your website, Instagram and booking pages." },
 ];
 
-const FAQ = [
-  { q: "What changes the price?", a: "The number of rooms and locations, shoot days, models, travel and how many finished videos you need. For anything bigger than the three options, we visit or talk first and then quote." },
-  { q: "Is GST added?", a: "No. Sidpin Digital is not registered for GST at present, so no tax is added. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the quote." },
+const QUESTIONS: FaqItem[] = [
+  { q: "What changes the price?", a: "The number of rooms and places, the shoot days, models, travel and how many finished videos you need. For anything bigger than the three plans, we talk first and then write a price." },
+  { q: "Is GST added?", a: "No. Sidpin Digital is not registered for GST at present, so no tax is added. Travel and stay outside Haridwar, Rishikesh and Dehradun are added to the price." },
   { q: "Can you shoot while guests are staying?", a: "Yes. We plan around check-in and check-out, and we do not film guests without their permission." },
-  { q: "Do you fly a drone?", a: "Where it is allowed and the weather is safe. Some places near the river and the hills need permission, so we check before promising it." },
-  { q: "Can you post the videos for us too?", a: "Yes. Monthly social media and ads are separate services. Ask us and we will quote them separately." },
+  { q: "Do you fly a drone?", a: "Where it is allowed and the weather is safe. Some places near the river and the hills need permission, so we check before we promise it." },
+  { q: "Can you post the videos for us too?", a: <>Yes. <Link href="/services/social-media-management" className="font-semibold underline underline-offset-4">Social media</Link> and ads are separate services with their own price.</> },
 ];
-
-function Film({ id, title }: { id: string; title: string }) {
-  return (
-    <div className="aspect-video overflow-hidden rounded-2xl bg-black">
-      <iframe
-        className="h-full w-full border-0"
-        src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
-        title={title}
-        loading="lazy"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        allowFullScreen
-      />
-    </div>
-  );
-}
-
-function WhatsAppLink({ children, light = false }: { children: string; light?: boolean }) {
-  return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex w-fit rounded-full px-7 py-4 text-[16px] font-semibold ${light ? "bg-white text-[#12245c]" : "bg-[#4169e1] text-white"}`}
-    >
-      {children}
-    </a>
-  );
-}
 
 export default function HotelVideoPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-bg text-fg" style={BODY}>
-        <section className="mx-auto max-w-[1120px] px-6 pb-16 pt-32 md:px-10 md:pb-24 md:pt-40">
-          <h1 className="max-w-4xl text-[40px] font-semibold leading-[1.06] tracking-tight md:text-[64px]" style={HEAD}>
-            Hotel videos that show guests what they are booking
-          </h1>
-          <div className="mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <p className="max-w-2xl text-[18px] leading-relaxed text-fg-2">
-              We film hotels, homestays and retreats in Rishikesh, Haridwar and Dehradun. You get one main film, reels for Instagram and clips for your booking pages. Shoots start at ₹18,000.
+      <main dir="ltr" lang="en">
+        <section className="bg-bg pb-[56px] pt-[124px] md:pb-[88px] md:pt-[168px]">
+          <div className={WRAP}>
+            <h1 className={`${H1} max-w-[900px] text-fg`} style={HEAD}>
+              Hotel videos that show guests what they are booking
+            </h1>
+            <p className="mt-4 max-w-[660px] text-[18px] leading-relaxed text-fg-2 md:text-[20px]" style={BODY}>
+              We film hotels, homestays and retreats in Rishikesh, Haridwar and Dehradun. One main film, reels for Instagram and clips for your booking pages, from ₹18,000.
             </p>
-            <WhatsAppLink>Ask for a date</WhatsAppLink>
-          </div>
-          <div className="mt-12">
-            <Film id="5jEn7CBPMf0" title="Raga on the Ganges, resort film" />
-            <p className="mt-3 text-[15px] text-fg-2">Raga on the Ganges, a resort near Rishikesh. 1 minute 9 seconds.</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href={CHAT} target="_blank" rel="noopener noreferrer" className={`${BUTTON} ${BLUE}`} style={HEAD}>
+                Ask for a date
+              </a>
+              <a href="#prices" className={`${BUTTON} border border-fg/35 text-fg hover:border-fg`} style={HEAD}>
+                See prices
+              </a>
+            </div>
+            <div className="mt-9 md:mt-12">
+              <Film id="5jEn7CBPMf0" image="/work/home/raga-on-the-ganges-film.webp" alt="The Ganga running through a valley near Rishikesh" name="Raga on the Ganges" />
+              <p className="mt-3 text-[16px] text-fg-2" style={BODY}>
+                Our film for Raga on the Ganges, a resort near Rishikesh. 1 minute 9 seconds.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="bg-surface-2" id="prices">
-          <div className="mx-auto max-w-[1120px] px-6 py-16 md:px-10 md:py-24">
-            <h2 className="text-[30px] font-semibold tracking-tight md:text-[44px]" style={HEAD}>What a hotel video shoot costs</h2>
-            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-fg-2">These are starting prices. If your property needs more, talk to us and we will quote for it.</p>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {PRICES.map((p) => (
-                <div key={p.name} className="rounded-3xl border border-line bg-surface p-7">
-                  <h3 className="text-[20px] font-semibold" style={HEAD}>{p.name}</h3>
-                  <p className="mt-1 text-[15px] text-fg-2">{p.time}</p>
-                  <p className="mt-6 text-[15px] text-fg-2">From</p>
-                  <p className="text-[42px] font-semibold leading-none tracking-tight" style={HEAD}>{p.price}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-[16px] leading-snug">
-                    {p.items.map((i) => <li key={i}>{i}</li>)}
+        <section id="prices" className={`scroll-mt-16 bg-surface ${PAD}`}>
+          <div className={WRAP}>
+            <h2 className={`${H2} text-fg`} style={HEAD}>
+              What a shoot costs
+            </h2>
+            <p className="mt-3 max-w-[620px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
+              Agree a date with us, then pay online if you like. If your property needs more, we write a price for it.
+            </p>
+            <ul className="mt-7 grid gap-5 md:mt-10 md:grid-cols-3">
+              {PLANS.map((plan) => (
+                <li key={plan.slug} className="flex flex-col rounded-3xl border border-line bg-bg p-6 md:p-7">
+                  <h3 className="text-[23px] font-semibold leading-tight text-fg" style={HEAD}>
+                    {plan.name}
+                  </h3>
+                  <p className="mt-1 text-[16px] text-fg-2" style={BODY}>
+                    {plan.time}
+                  </p>
+                  <p className="mt-5 text-[44px] font-semibold leading-none tracking-tight text-fg" style={HEAD}>
+                    {rupees(plan.item.price)}
+                  </p>
+                  <ul className="mb-6 mt-5 space-y-2.5 border-t border-line pt-5 text-[17px] leading-snug text-fg" style={BODY}>
+                    {plan.item.gets.map((get) => (
+                      <li key={get}>{get}</li>
+                    ))}
                   </ul>
-                </div>
+                  <Link href={buyPath(plan.item)} className={`${BUTTON} ${BLUE} mt-auto w-full`} style={HEAD}>
+                    Book this shoot
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1120px] gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="text-[30px] font-semibold tracking-tight md:text-[44px]" style={HEAD}>The five things guests look for</h2>
-            <dl className="mt-8 space-y-5">
-              {SHOTS.map((s) => (
-                <div key={s.title}>
-                  <dt className="text-[19px] font-semibold" style={HEAD}>{s.title}</dt>
-                  <dd className="mt-0.5 text-[16px] leading-relaxed text-fg-2">{s.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="lg:pt-3">
-            <Film id="C_1qnbg2_0w" title="Raga on the Ganges, rooms and gardens" />
-            <p className="mt-3 text-[15px] text-fg-2">A shorter film for the same resort. 45 seconds.</p>
-          </div>
-        </section>
-
-        <section className="bg-surface-2">
-          <div className="mx-auto grid max-w-[1120px] gap-14 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-2">
+        <section className={`bg-bg ${PAD}`}>
+          <div className={`${WRAP} lg:grid lg:grid-cols-2 lg:items-center lg:gap-16`}>
             <div>
-              <h2 className="text-[30px] font-semibold tracking-tight md:text-[40px]" style={HEAD}>How it works</h2>
-              <ol className="mt-8 space-y-6">
-                {STEPS.map((s, n) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="w-6 shrink-0 text-[18px] font-semibold text-brand" style={HEAD}>{n + 1}</span>
-                    <div>
-                      <h3 className="text-[18px] font-semibold" style={HEAD}>{s.title}</h3>
-                      <p className="mt-1 text-[16px] leading-relaxed text-fg-2">{s.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div>
-              <h2 className="text-[30px] font-semibold tracking-tight md:text-[40px]" style={HEAD}>Questions owners ask</h2>
-              <dl className="mt-8 space-y-6">
-                {FAQ.map((f) => (
-                  <div key={f.q}>
-                    <dt className="text-[18px] font-semibold" style={HEAD}>{f.q}</dt>
-                    <dd className="mt-1 text-[16px] leading-relaxed text-fg-2">{f.a}</dd>
+              <h2 className={`${H2} text-fg`} style={HEAD}>
+                The five things guests look for
+              </h2>
+              <dl className="mt-6 border-t border-line">
+                {SHOTS.map((shot) => (
+                  <div key={shot.title} className="border-b border-line py-4">
+                    <dt className="text-[20px] font-semibold leading-tight text-fg" style={HEAD}>
+                      {shot.title}
+                    </dt>
+                    <dd className="mt-1 text-[17px] leading-relaxed text-fg-2" style={BODY}>
+                      {shot.text}
+                    </dd>
                   </div>
                 ))}
               </dl>
             </div>
+            <div className="mt-9 lg:mt-0">
+              <Film id="C_1qnbg2_0w" image="/clients/raga-on-the-ganges.webp" alt="Three people meditating on stone steps beside the green Ganga at Raga on the Ganges" name="Raga on the Ganges, rooms and gardens" />
+              <p className="mt-3 text-[16px] text-fg-2" style={BODY}>
+                A shorter film for the same resort. 45 seconds.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1120px] px-6 py-16 md:px-10 md:py-24">
-          <div className="rounded-[32px] bg-[#12245c] p-8 text-white md:p-14">
-            <h2 className="max-w-2xl text-[30px] font-semibold leading-tight tracking-tight md:text-[44px]" style={HEAD}>Send us your property name</h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/80">We will tell you which videos are missing from your page. That check is free.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <WhatsAppLink light>Message us on WhatsApp</WhatsAppLink>
-              <a href="tel:+917453869244" className="text-[17px] font-semibold text-white underline-offset-4 hover:underline">Call 74538 69244</a>
+        <section className={`bg-surface ${PAD}`}>
+          <div className={WRAP}>
+            <h2 className={`${H2} text-fg`} style={HEAD}>
+              How it works
+            </h2>
+            <ol className="mt-6 grid md:mt-9 md:grid-cols-4 md:gap-8">
+              {STEPS.map((step, index) => (
+                <li key={step.title} className="flex gap-4 border-t border-line py-5 md:block">
+                  <span className="text-[34px] font-semibold leading-none text-[#2A3CE8] dark:text-[#8CA6FF] md:text-[44px]" style={HEAD} aria-hidden>
+                    {index + 1}
+                  </span>
+                  <span className="block md:mt-4">
+                    <span className="block text-[20px] font-semibold leading-tight text-fg" style={HEAD}>
+                      {step.title}
+                    </span>
+                    <span className="mt-1.5 block text-[17px] leading-relaxed text-fg-2" style={BODY}>
+                      {step.text}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={`bg-bg ${PAD}`}>
+          <div className={WRAP}>
+            <div className="lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+              <h2 className={`${H2} text-fg`} style={HEAD}>
+                Questions owners ask
+              </h2>
+              <div className="mt-6 lg:mt-0">
+                <Faq items={QUESTIONS} />
+              </div>
+            </div>
+            <div className="mt-12 md:mt-20">
+              <FinalStep title="Send us your property name" text="We tell you which videos are missing from your page. That check is free." message={MESSAGE} />
             </div>
           </div>
         </section>

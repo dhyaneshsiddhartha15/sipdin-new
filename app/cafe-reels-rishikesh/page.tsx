@@ -117,7 +117,7 @@ export default function CafeReelsPage() {
               <p className="mt-3 text-[16px] text-white/80">Pay once. No monthly contract.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#ffd84a] px-7 py-4 text-[16px] font-semibold text-[#12245c]">Check shoot dates</a>
-                <a href="#book" className="text-[17px] font-semibold underline underline-offset-4">Pay online</a>
+                <a href="#book" className="inline-flex min-h-[48px] items-center text-[17px] font-semibold underline underline-offset-4">Pay online</a>
               </div>
             </div>
             <ol className="grid grid-cols-3 gap-3 md:gap-5">
@@ -163,7 +163,7 @@ export default function CafeReelsPage() {
           <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.5fr]">
             <div>
               <h2 className="text-[32px] font-semibold leading-[1.1] tracking-tight md:text-[48px]" style={HEAD}>Before you book</h2>
-              <a href="tel:+917453869244" className="mt-5 inline-block text-[17px] font-semibold text-brand">Call 74538 69244</a>
+              <a href="tel:+917453869244" className="mt-3 inline-flex min-h-[48px] items-center text-[17px] font-semibold text-brand">Call 74538 69244</a>
             </div>
             <dl className="divide-y divide-line border-y border-line">
               {FAQ.map((f) => (

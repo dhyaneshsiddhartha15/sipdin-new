@@ -106,6 +106,11 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
                       See what you get <ArrowRight size={16} aria-hidden />
                     </Link>
                   )}
+                  {row.buy && (
+                    <Link href={row.buy} className="inline-flex min-h-[44px] items-center gap-1 text-[16px] font-semibold text-[#2A3CE8] dark:text-[#8CA6FF]" style={BODY}>
+                      Pay the first month online <ArrowRight size={16} aria-hidden />
+                    </Link>
+                  )}
                 </div>
                 <p className="mt-2 whitespace-nowrap text-[22px] font-semibold text-fg md:mt-0 md:text-right" style={HEAD}>
                   {row.price}

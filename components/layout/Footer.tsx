@@ -35,6 +35,7 @@ const COLUMNS = [
       { name: "Pricing", href: "/pricing" },
       { name: "About us", href: "/about" },
       { name: "Contact", href: "/contact" },
+      { name: "Buy online", href: "/buy" },
       { name: "Pay an invoice", href: "/pay" },
     ],
   },

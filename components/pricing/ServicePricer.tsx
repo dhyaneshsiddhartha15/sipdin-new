@@ -186,6 +186,7 @@ function PlanCard({
   index,
   open,
   href,
+  buy,
 }: {
   tier: Tier;
   price: number;
@@ -194,6 +195,7 @@ function PlanCard({
   index: number;
   open: boolean; // on phones only the chosen plan is shown
   href: string;
+  buy?: string; // page where this plan can be bought online
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(0.5);
@@ -309,6 +311,11 @@ function PlanCard({
           <p className="mt-3 text-center text-[14px] text-white/75" style={BODY}>
             Free to ask. Nothing to pay now.
           </p>
+          {buy && (
+            <Link href={buy} className="mt-1 flex min-h-[44px] items-center justify-center text-[16px] font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white" style={BODY}>
+              Or buy it online now
+            </Link>
+          )}
         </div>
       </div>
     </motion.div>
@@ -352,6 +359,9 @@ function Dropdown({
 /* ------------------------------------------------------------- pricer ---- */
 
 const neverChanges = () => () => {};
+
+/** Plans with one clear price can be bought online, in India and for any normal business. See lib/buy.ts. */
+const BUY_ONLINE: Partial<Record<PricedService, string>> = { website: "/buy/website-starter", ecommerce: "/buy/online-store-starter" };
 
 const ORDER = ["website", "ecommerce", "app", "crm", "3d-website"];
 
@@ -505,6 +515,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
                 index={i}
                 open={i === plan}
                 href={linkFor(tier, prices[i])}
+                buy={i === 0 && regionKey === "india" && category.key === "business" ? BUY_ONLINE[service.key] : undefined}
               />
             ))}
           </motion.div>
