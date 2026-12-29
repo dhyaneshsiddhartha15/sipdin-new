@@ -7,7 +7,7 @@ import ServicePricer from "@/components/pricing/ServicePricer";
 import Faq, { type FaqItem } from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import ReviewStrip from "@/components/shared/ReviewStrip";
-import { BODY, H1, H2, HEAD, LINK, PAD, TOP, WRAP } from "@/components/shared/styles";
+import { BLUE, BODY, BUTTON, H1, H2, HEAD, LINK, PAD, TOP, WRAP } from "@/components/shared/styles";
 import { serviceCategories } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ const link = `font-semibold underline underline-offset-4 ${LINK}`;
 
 const QUESTIONS: FaqItem[] = [
   { q: "When do I pay?", a: "You pay an advance before the work starts and the balance before the final delivery or launch. The amounts are written in your proposal." },
-  { q: "How can I pay?", a: <>By UPI, card or net banking on Razorpay&apos;s secure page, or by bank transfer. If you already have an invoice, you can <Link href="/pay" className={link}>pay it here</Link>.</> },
+  { q: "How can I pay?", a: <>By UPI, card or net banking on Razorpay&apos;s secure page, or by bank transfer. Things with a fixed price can be <Link href="/buy" className={link}>bought online</Link>. If you already have an invoice, <Link href="/pay" className={link}>pay it here</Link>.</> },
   { q: "Is GST added?", a: "No. Sidpin Digital is not registered for GST at present, so no tax is added." },
   { q: "What if I cancel?", a: <>Before we start, we refund the advance minus the payment charges. After that, you pay for the work already done. Read the full <Link href="/refund-policy" className={link}>refund policy</Link>.</> },
   { q: "Can the price go up later?", a: "Not for what is written in your proposal. If you ask for something new, we tell you the extra price first and you decide." },
@@ -70,7 +70,8 @@ export default function PricingPage() {
             <h2 className={`${H2} text-fg`} style={HEAD}>
               Films and ads
             </h2>
-            <ul className="mt-6 border-t border-line lg:mt-0">
+            <div className="mt-6 lg:mt-0">
+            <ul className="border-t border-line">
               {FIXED.map((item) => (
                 <li key={item.name} className="border-b border-line">
                   <Link href={item.href} className="group block py-5 md:grid md:grid-cols-[1fr_auto] md:gap-8">
@@ -90,6 +91,10 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            <Link href="/buy" className={`${BUTTON} ${BLUE} mt-6 w-full sm:w-auto`} style={HEAD}>
+              Buy online
+            </Link>
+            </div>
           </div>
         </section>
 

@@ -12,6 +12,7 @@ const PAGES = [
   "/pricing",
   "/contact",
   "/our-products",
+  "/buy",
   "/sidpin-ai",
   "/qatar/tourism-website-development",
   "/hotel-video-production-rishikesh",

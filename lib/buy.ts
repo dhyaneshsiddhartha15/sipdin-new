@@ -1,0 +1,126 @@
+/**
+ * What people can buy online, without a call first. Only things with one clear price and a clear list belong here.
+ * Prices for websites and stores come from lib/servicePrices.ts. The shoot prices repeat /hotel-video-production-rishikesh.
+ *
+ * Payment opens Sidpin Digital's own Razorpay Payment Page (the one for invoices) with the amount and the item
+ * already filled in. When an item gets a Razorpay page of its own, put that address in `payUrl`.
+ */
+
+import { SERVICE_PRICES } from "./servicePrices";
+
+const RAZORPAY_PAGE = "https://pages.razorpay.com/pl_UANngp3wBCAafd/view";
+
+export type BuyItem = {
+  slug: string;
+  name: string;
+  group: "Websites and stores" | "Films and reels" | "Ads";
+  price: number;
+  /** Shown after the price, such as "for the first month". */
+  per?: string;
+  line: string;
+  gets: string[];
+  /** What the price does not cover, said before anyone pays. */
+  notIncluded: string;
+  /** Shoots need a date first. */
+  dateFirst?: boolean;
+  afterPayment: string;
+  more: { label: string; href: string };
+  payUrl?: string;
+  /** Items with a page of their own. */
+  page?: string;
+};
+
+export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+
+export const BUY_ITEMS: BuyItem[] = [
+  {
+    slug: "website-starter",
+    name: "Website Starter",
+    group: "Websites and stores",
+    price: SERVICE_PRICES.website.india[0],
+    line: "A proper website for a new business, with up to 6 pages.",
+    gets: ["Up to 6 pages, for phones and computers", "Basic Google search setup (SEO)", "Contact form, WhatsApp and Google Maps", "Domain and hosting for 1 year", "15 days of support after launch"],
+    notIncluded: "Online booking, online payments, a blog or more than 6 pages. If you need these, ask us first and we suggest the right plan. After the first year, you pay for the domain and hosting.",
+    afterPayment: "We send you a short list of what we need: your logo, photos, text and contact details.",
+    more: { label: "Compare all website plans", href: "/services/web-development" },
+  },
+  {
+    slug: "online-store-starter",
+    name: "Online Store Starter",
+    group: "Websites and stores",
+    price: SERVICE_PRICES.ecommerce.india[0],
+    line: "A Shopify store with up to 50 products, ready to take orders.",
+    gets: ["Up to 8 pages and 50 products", "Shopify design with secure payments", "Stock, shipping, tax and product reviews", "Domain and hosting for 1 year", "Store launch support"],
+    notIncluded: "Shopify's own monthly fee and the small part that payment companies take from each sale. You pay these to them directly.",
+    afterPayment: "We send you a product sheet to fill in: names, prices, sizes and photos.",
+    more: { label: "Compare all store plans", href: "/services/ecommerce-development" },
+  },
+  {
+    slug: "cafe-reel-pack",
+    name: "Cafe Reel Pack",
+    group: "Films and reels",
+    price: 6999,
+    line: "One shoot of up to 2 hours at your cafe and 3 finished reels.",
+    gets: [],
+    notIncluded: "",
+    dateFirst: true,
+    afterPayment: "",
+    more: { label: "", href: "" },
+    page: "/cafe-reels-rishikesh",
+  },
+  {
+    slug: "homestay-film",
+    name: "Homestay film",
+    group: "Films and reels",
+    price: 18000,
+    line: "Half a day at your homestay, for up to 5 rooms.",
+    gets: ["One film, 45 to 60 seconds", "3 vertical reels", "1 round of changes"],
+    notIncluded: "Travel and stay outside Haridwar, Rishikesh and Dehradun, models, and more than 5 rooms.",
+    dateFirst: true,
+    afterPayment: "We send you the shot list and the plan for the day.",
+    more: { label: "See hotel films and all prices", href: "/hotel-video-production-rishikesh" },
+  },
+  {
+    slug: "hotel-film",
+    name: "Hotel film",
+    group: "Films and reels",
+    price: 35000,
+    line: "One full day at your hotel: a film, reels and photos.",
+    gets: ["One film, 60 to 90 seconds", "6 vertical reels", "20 edited photos", "2 rounds of changes"],
+    notIncluded: "Travel and stay outside Haridwar, Rishikesh and Dehradun, and models.",
+    dateFirst: true,
+    afterPayment: "We send you the shot list and the plan for the day.",
+    more: { label: "See hotel films and all prices", href: "/hotel-video-production-rishikesh" },
+  },
+  {
+    slug: "resort-film",
+    name: "Resort or retreat film",
+    group: "Films and reels",
+    price: 65000,
+    line: "Two days at your resort: a longer film, reels, photos and drone shots.",
+    gets: ["One film, up to 2 minutes", "10 vertical reels", "40 edited photos", "Drone shots where permission allows", "2 rounds of changes"],
+    notIncluded: "Travel and stay outside Haridwar, Rishikesh and Dehradun, and models.",
+    dateFirst: true,
+    afterPayment: "We send you the shot list and the plan for both days.",
+    more: { label: "See hotel films and all prices", href: "/hotel-video-production-rishikesh" },
+  },
+  {
+    slug: "ads-first-month",
+    name: "Google or Meta ads, first month",
+    group: "Ads",
+    price: 18000,
+    per: "for one month",
+    line: "We set up your ads and look after them for 30 days.",
+    gets: ["Ads on one platform: Google, or Facebook and Instagram", "Three ads and an enquiry page", "Call and form tracking", "A check every week and a report at the end"],
+    notIncluded: "The money for the ads themselves. You pay it straight to Google or Meta from your own account. We suggest about ₹500 a day to start. We can't promise a number of enquiries.",
+    afterPayment: "We look at your business together and choose the platform. Nothing runs until you approve the ads and the daily budget.",
+    more: { label: "Read about Google Ads", href: "/services/ppc" },
+  },
+];
+
+export const buyPath = (item: BuyItem) => item.page ?? `/buy/${item.slug}`;
+
+export const getBuyItem = (slug: string) => BUY_ITEMS.find((item) => item.slug === slug && !item.page);
+
+/** The Razorpay page with the amount and the item filled in. */
+export const payLink = (item: BuyItem) => item.payUrl ?? `${RAZORPAY_PAGE}?amount=${item.price}&invoice_number=${encodeURIComponent(item.name)}`;

@@ -12,7 +12,7 @@ export type ServicePrice =
   /** The price tool, for services with three fixed plans. */
   | { kind: "plans"; service: PricedService; start?: string }
   /** Fixed starting prices, listed. A row can link to its own page. */
-  | { kind: "list"; note: string; /** Price shown at the top, when the first row alone would mislead. */ start?: string; rows: { name: string; price: string; text: string; href?: string }[] }
+  | { kind: "list"; note: string; /** Price shown at the top, when the first row alone would mislead. */ start?: string; rows: { name: string; price: string; text: string; href?: string; /** Page where it can be bought online. */ buy?: string }[] }
   /** No public price: say how the price is made. */
   | { kind: "ask"; text: string };
 
@@ -198,7 +198,7 @@ export const serviceCategories: ServiceCategory[] = [
         price: {
           kind: "list",
           note: "Ad money is separate. You pay it straight to Meta from your own account.",
-          rows: [{ name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report." }],
+          rows: [{ name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report.", buy: "/buy/ads-first-month" }],
         },
         faqs: [
           { q: "How much should I spend on ads?", a: "We suggest starting with about ₹500 a day. When we know what an enquiry costs you, we decide together if you should spend more." },
@@ -255,7 +255,7 @@ export const serviceCategories: ServiceCategory[] = [
           kind: "list",
           note: "Ad money is separate. You pay it straight to Google from your own account.",
           rows: [
-            { name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report." },
+            { name: "30-Day Enquiry Plan", price: "₹18,000 a month", text: "Ads on one platform, three ads, an enquiry page, tracking, a weekly check and a monthly report.", buy: "/buy/ads-first-month" },
             { name: "For solar installers", price: "₹18,000 a month", text: "The same plan, made for solar companies in Uttarakhand.", href: "/solar-enquiries" },
           ],
         },

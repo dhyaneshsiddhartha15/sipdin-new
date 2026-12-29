@@ -56,6 +56,9 @@ export default function SolarEnquiriesPage() {
                 ₹18,000 a month, plus ad spend
               </p>
               <p className="mt-1 max-w-md text-[15px] leading-relaxed text-white/70">We suggest starting with about ₹500 a day in ads, paid directly to Google or Meta.</p>
+              <Link href="/buy/ads-first-month" className="mt-3 inline-flex min-h-[48px] items-center text-[17px] font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                Already decided? Pay the first month online
+              </Link>
             </div>
             <SolarEnquiryForm />
           </div>
