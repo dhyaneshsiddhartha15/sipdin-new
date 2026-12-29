@@ -6,7 +6,7 @@ import ContactSplit from "@/components/contact/ContactSplit";
 export const metadata: Metadata = {
   title: "Contact Sidpin Digital | Haridwar, Rishikesh, Dehradun",
   description:
-    "Tell us about your project — SEO, web and app development, UI/UX, social media, PPC, or AI automation. Sidpin Digital turns conversations into growth.",
+    "Message, call or visit Sidpin Digital at Haripur Kalan, between Haridwar and Rishikesh. Websites, films, social media, ads and CRM. The first talk is free.",
   alternates: { canonical: "/contact" },
 };
 

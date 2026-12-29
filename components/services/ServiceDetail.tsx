@@ -8,22 +8,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Plus, Star } from "lucide-react";
+import { ArrowRight, Check, Star } from "lucide-react";
 import Films from "@/components/work/Films";
 import WorkCard from "@/components/work/WorkCard";
 import ServicePricer from "@/components/pricing/ServicePricer";
 import { WORK } from "@/lib/clientWork";
-import { buildEnquiry, CALL_LABEL, CALL_URL } from "@/lib/enquiry";
-import { GOOGLE_REVIEWS, REVIEW_COUNT, REVIEW_RATING, REVIEWS_URL } from "@/lib/reviews";
+import { buildEnquiry } from "@/lib/enquiry";
+import { REVIEW_COUNT, REVIEW_RATING, REVIEWS_URL } from "@/lib/reviews";
 import type { Service, ServiceCategory } from "@/lib/services";
+import Faq from "@/components/shared/Faq";
+import FinalStep from "@/components/shared/FinalStep";
+import ReviewStrip from "@/components/shared/ReviewStrip";
+import { BODY, BUTTON as MAIN_BUTTON, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
 import StartPrice from "./StartPrice";
-
-const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
-const BODY = { fontFamily: "Inter, sans-serif" };
-const H2 = "text-balance text-[33px] font-semibold leading-[1.1] tracking-tight md:text-[48px]";
-const WRAP = "mx-auto max-w-[1200px] px-[20px] md:px-[40px]";
-const PAD = "py-[56px] md:py-[96px]";
-const MAIN_BUTTON = "inline-flex min-h-[56px] items-center justify-center rounded-full px-8 text-center text-[17px] font-semibold transition-colors duration-200";
 
 const STEPS = [
   { title: "Tell us what you need", text: "On WhatsApp or on a call. It's free." },
@@ -244,32 +241,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
 
       <Prices service={service} chat={chat} />
 
-      {/* Real reviews */}
-      <section className={`bg-[#F6F1EA] text-[#17130C] dark:bg-[#14110B] dark:text-[#F6F1EA] ${PAD}`}>
-        <div className={WRAP}>
-          <h2 className={H2} style={HEAD}>
-            What people say on Google
-          </h2>
-          <ul className="mt-6 grid md:mt-8 md:grid-cols-3 md:gap-x-10">
-            {GOOGLE_REVIEWS.slice(0, 3).map((review) => (
-              <li key={review.name} className="border-t border-current/20 py-5">
-                <figure>
-                  <blockquote className="text-[20px] font-medium leading-snug" style={HEAD}>
-                    &ldquo;{review.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-2 text-[16px]" style={BODY}>
-                    <span className="font-semibold">{review.name}</span>
-                    <span className="block opacity-80">{review.about}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-[17px] font-semibold underline underline-offset-4" style={BODY}>
-            Read all {REVIEW_COUNT} reviews
-          </a>
-        </div>
-      </section>
+      <ReviewStrip />
 
       {/* Questions, then one last clear step */}
       <section className={`bg-bg ${PAD}`}>
@@ -278,36 +250,13 @@ export default function ServiceDetail({ service, category }: { service: Service;
             <h2 className={`${H2} text-fg`} style={HEAD}>
               Questions people ask
             </h2>
-            <div className="mt-6 border-t border-line lg:mt-0">
-              {service.faqs.map((faq) => (
-                <details key={faq.q} className="group border-b border-line">
-                  <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[19px] font-semibold leading-snug text-fg [&::-webkit-details-marker]:hidden" style={HEAD}>
-                    {faq.q}
-                    <Plus size={22} aria-hidden className="shrink-0 text-[#2A3CE8] transition-transform duration-200 group-open:rotate-45 dark:text-[#8CA6FF]" />
-                  </summary>
-                  <p className="max-w-[640px] pb-5 text-[17px] leading-relaxed text-fg-2" style={BODY}>
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
+            <div className="mt-6 lg:mt-0">
+              <Faq items={service.faqs} />
             </div>
           </div>
 
-          <div className="mt-12 rounded-3xl bg-[#2A3CE8] px-6 py-10 text-white md:mt-20 md:px-14 md:py-14">
-            <h2 className="max-w-[720px] text-balance text-[31px] font-semibold leading-[1.12] tracking-tight md:text-[44px]" style={HEAD}>
-              Tell us what you run. We&apos;ll tell you where to start.
-            </h2>
-            <p className="mt-3 text-[17px] leading-relaxed" style={BODY}>
-              The first talk is free, even if you only have a question.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href={chat} target="_blank" rel="noopener noreferrer" className={`${MAIN_BUTTON} bg-white text-[#14183A] hover:bg-white/90`} style={HEAD}>
-                Message us on WhatsApp
-              </a>
-              <a href={CALL_URL} className={`${MAIN_BUTTON} border border-white/70 hover:border-white`} style={HEAD}>
-                Call {CALL_LABEL}
-              </a>
-            </div>
+          <div className="mt-12 md:mt-20">
+            <FinalStep message={`Hello Sidpin Digital, I would like to know more about ${service.ask}.\nWhat I run: `} />
           </div>
 
           <div className="mt-12 md:mt-16">
