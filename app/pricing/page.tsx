@@ -13,7 +13,7 @@ import { serviceCategories } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Website Plans and Pricing | Sidpin Digital",
   description:
-    "Ready-made websites from ₹2,499, websites made for you from ₹15,000, online stores from ₹35,000, ads from ₹18,000 a month, hotel shoots from ₹18,000 and cafe reels for ₹6,999. See what you get for each price.",
+    "Websites from ₹2,499, made for you from ₹15,000, online stores from ₹35,000, ads ₹18,000 a month, hotel films from ₹18,000. See what you get.",
   alternates: { canonical: "/pricing" },
 };
 

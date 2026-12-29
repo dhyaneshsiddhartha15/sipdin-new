@@ -12,12 +12,13 @@ import GoogleCheck from "@/components/home/GoogleCheck";
 import HowWeWork from "@/components/home/HowWeWork";
 import GoogleReviews from "@/components/home/GoogleReviews";
 import Questions from "@/components/home/Questions";
+import { NearYou } from "@/components/shared/CityLinks";
 
 /**
  * The home page follows the questions a new visitor has, in this order:
  * what is this, who trusts them, is the work good, is it for me, what does it cost,
  * can I try something, what else, can they get me found, how does it work,
- * what do others say, what am I still worried about, what do I do now.
+ * what do others say, are they near me, what am I still worried about, what do I do now.
  */
 export default function HomePage() {
   return (
@@ -34,6 +35,7 @@ export default function HomePage() {
         <GoogleCheck />
         <HowWeWork />
         <GoogleReviews />
+        <NearYou />
         <Questions />
       </main>
       <Footer />

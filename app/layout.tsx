@@ -15,9 +15,9 @@ const FIRST_FONTS = ["/fonts/hanken-grotesk-latin.woff2", "/fonts/inter-latin.wo
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Video, Marketing & Websites in Haridwar | Sidpin Digital",
+  title: "Digital Agency in Rishikesh & Haridwar | Sidpin Digital",
   description:
-    "Creative studio near Haridwar and Rishikesh. Brand films and reels, Google and Meta ads, social media and websites that bring enquiries.",
+    "Digital marketing, website design and films for hotels, yoga schools, shops and brands in Rishikesh, Haridwar and Dehradun. 5.0 on Google.",
   openGraph: { siteName: "Sidpin Digital", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
   verification: {

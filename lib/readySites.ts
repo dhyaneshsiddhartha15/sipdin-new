@@ -51,7 +51,7 @@ export const NICHES: Niche[] = [
     photoAlt: "A small mountain house with clouds behind it",
     seo: {
       title: `Hotel & Homestay Website Design from ${from} | Sidpin Digital`,
-      description: `See a finished hotel or homestay website with your own name on it. Rooms, prices, photos and enquiries on your WhatsApp. Ready-made from ${from}, or made only for you.`,
+      description: `See a finished hotel or homestay website with your own name on it. Rooms, prices, photos and enquiries on your WhatsApp. From ${from}.`,
     },
     title: "A hotel website that brings the guest to you",
     intro: `Booking sites keep a part of every booking. A guest who finds your own website writes to you directly. Pick this design, type your name and see it. From ${from}.`,
@@ -78,7 +78,7 @@ export const NICHES: Niche[] = [
     photoAlt: "The bright front room of a cafe with plants on the counter",
     seo: {
       title: `Cafe & Restaurant Website Design from ${from} | Sidpin Digital`,
-      description: `See a finished cafe or restaurant website with your own name on it. Menu with prices, opening hours, map, WhatsApp orders and a QR code for your tables. From ${from}.`,
+      description: `See a finished cafe or restaurant website with your own name on it. Menu, prices, hours, map, WhatsApp orders and a QR code. From ${from}.`,
     },
     title: "A cafe website with the menu one tap away",
     intro: `Hungry people want three things: the menu, the prices and the way there. Type your cafe's name and see it on a finished design. From ${from}, with a QR code for your tables.`,
@@ -105,7 +105,7 @@ export const NICHES: Niche[] = [
     photo: "1721544608294-fb8a28f1d832",
     photoAlt: "The Ganga at Rishikesh with hills in evening light",
     seo: {
-      title: `Yoga Website Design for Schools & Studios from ${from} | Sidpin Digital`,
+      title: `Yoga Website Design for Schools & Studios from ${from}`,
       description: `See a finished yoga school website with your own name on it. Courses with dates and fees, the daily timetable, your teacher and WhatsApp enquiries. From ${from}.`,
     },
     title: "A yoga website that answers students before they write",
@@ -159,7 +159,7 @@ export const NICHES: Niche[] = [
     photo: "1580248363369-c93af5a65315",
     photoAlt: "A green Himalayan valley with snow peaks",
     seo: {
-      title: `Travel Website Design from ${from}, See Yours Now | Sidpin Digital`,
+      title: `Travel Website Design from ${from}, See Yours Now`,
       description: `See a finished tour and travel website with your own name on it. Trips with days and prices, day-by-day plans and WhatsApp enquiries. Ready-made from ${from}.`,
     },
     title: "A travel website that sells the trip before the call",

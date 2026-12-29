@@ -1,4 +1,4 @@
-/** CityPage — websites or marketing in one city: real local work first, then what people run there, prices, how to meet us. */
+/** CityPage — one service in one city: real local work first, then what people run there, prices, how to meet us. */
 
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
@@ -8,40 +8,39 @@ import Faq, { type FaqItem } from "@/components/shared/Faq";
 import FinalStep from "@/components/shared/FinalStep";
 import ReviewStrip from "@/components/shared/ReviewStrip";
 import { BLUE, BODY, BUTTON, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles";
+import Films from "@/components/work/Films";
 import StudyCard from "@/components/work/StudyCard";
 import { getCaseStudy } from "@/lib/caseStudies";
-import { adviceFor, otherPage, type City } from "@/lib/cities";
+import { adviceFor, pageName, samePlace, type City } from "@/lib/cities";
 import { buildEnquiry } from "@/lib/enquiry";
 import { rupees } from "@/lib/money";
 import { READY } from "@/lib/readySites";
+import { OPEN_HOURS } from "@/lib/office";
 import { REVIEWS_URL } from "@/lib/reviews";
 import { planPrice } from "@/lib/servicePrices";
 
 export default function CityPage({ city }: { city: City }) {
-  const { marketing } = city;
-  const other = otherPage(city);
+  const { own } = city;
   const advice = adviceFor(city);
-  const message = marketing
-    ? `Namaste Sidpin Digital, I want more customers in ${city.name}.\nName of my business: \nWhat I run: `
-    : `Namaste Sidpin Digital, I need a website in ${city.name}.\nName of my business: \nWhat I run: `;
-  const prices = marketing?.prices ?? [
+  const message = `Namaste Sidpin Digital, ${own?.ask ?? "I need a website"} in ${city.name}.\nName of my business: \nWhat I run: `;
+  const prices = own?.prices ?? [
     { name: "Ready-made, one page", price: rupees(READY.onePage), text: "Your name, photos and prices in a finished design.", href: "/ready-websites" },
     { name: "Ready-made, up to 5 pages", price: rupees(READY.full), text: "With your own .in address and Google setup.", href: "/ready-websites" },
     { name: "Made for you, up to 6 pages", price: planPrice("website", 0), text: "A design nobody else has.", href: "/services/web-development" },
     { name: "Made for you, up to 15 pages", price: planPrice("website", 1), text: "With a blog and more work for Google.", href: "/services/web-development" },
   ];
-  const questions: FaqItem[] = marketing?.questions ?? [
+  const questions: FaqItem[] = own?.questions ?? [
     { q: "Can we meet?", a: "Yes. Come to our office at Haripur Kalan, or we come to you. Message us first, so somebody is there." },
     { q: `Where do you work around ${city.name}?`, a: `${city.areas}. For places further away, we plan by phone and WhatsApp.` },
     { q: "Do you take the photos too?", a: "Yes. Film and photography are what we do most. A shoot is priced separately, and you know the amount before we come." },
     { q: "Can you help with our Google Maps listing?", a: "Yes. For a local business it is as important as the website: the right category, your hours, good photos and answers to reviews." },
     { q: "Will we be first on Google?", a: "Nobody can promise that. We set the website up properly, link it to your Google listing and tell you what else would help." },
   ];
-  const cells = city.work.length + (marketing?.result ? 1 : 0);
+  const cells = city.work.length + (own?.result ? 1 : 0);
   return (
     <>
       <Navbar />
-      <ServiceJsonLd name={`${marketing ? "Digital marketing" : "Website design"} in ${city.name}`} description={city.seo.description} path={city.path} from={marketing?.from ?? READY.onePage} area={city.name} />
+      <ServiceJsonLd name={pageName(city)} description={city.seo.description} path={city.path} from={own?.from ?? READY.onePage} area={city.name} />
       <main dir="ltr" lang="en">
         <section className="bg-bg pb-[56px] pt-[124px] md:pb-[88px] md:pt-[168px]">
           <div className={WRAP}>
@@ -55,7 +54,7 @@ export default function CityPage({ city }: { city: City }) {
               <a href={buildEnquiry(message, {}).chat} target="_blank" rel="noopener noreferrer" className={`${BUTTON} ${BLUE}`} style={HEAD}>
                 Message us on WhatsApp
               </a>
-              {marketing ? (
+              {own ? (
                 <a href="#prices" className={`${BUTTON} border border-fg/35 text-fg hover:border-fg`} style={HEAD}>
                   See what it costs
                 </a>
@@ -68,24 +67,30 @@ export default function CityPage({ city }: { city: City }) {
             <h2 className="mt-14 text-[28px] font-semibold tracking-tight text-fg md:mt-20 md:text-[36px]" style={HEAD}>
               {city.workTitle}
             </h2>
-            <ul className={`mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-8 ${cells === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-              {city.work.map(([base, slug], index) => {
-                const study = getCaseStudy(base, slug);
-                return study && (
-                  <li key={slug} className={cells % 2 && !marketing ? "max-md:last:hidden" : ""}>
-                    <StudyCard study={study} priority={index < 2} />
+            {own?.films ? (
+              <div className="mt-6 text-fg">
+                <Films />
+              </div>
+            ) : (
+              <ul className={`mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-8 ${cells === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+                {city.work.map(([base, slug], index) => {
+                  const study = getCaseStudy(base, slug);
+                  return study && (
+                    <li key={slug} className={cells % 2 && !own ? "max-md:last:hidden" : ""}>
+                      <StudyCard study={study} priority={index < 2} />
+                    </li>
+                  );
+                })}
+                {own?.result && (
+                  <li className="max-md:col-span-2">
+                    <p className="flex h-full flex-col justify-center rounded-xl bg-[#0C1424] p-6 text-white md:aspect-[3/2] md:h-auto md:rounded-2xl">
+                      <span className="block text-[44px] font-semibold leading-none tracking-tight md:text-[52px]" style={HEAD}>{own.result.number}</span>
+                      <span className="mt-3 block text-[16px] leading-relaxed text-white/85" style={BODY}>{own.result.text}</span>
+                    </p>
                   </li>
-                );
-              })}
-              {marketing?.result && (
-                <li className="max-md:col-span-2">
-                  <p className="flex h-full flex-col justify-center rounded-xl bg-[#0C1424] p-6 text-white md:aspect-[3/2] md:h-auto md:rounded-2xl">
-                    <span className="block text-[44px] font-semibold leading-none tracking-tight md:text-[52px]" style={HEAD}>{marketing.result.number}</span>
-                    <span className="mt-3 block text-[16px] leading-relaxed text-white/85" style={BODY}>{marketing.result.text}</span>
-                  </p>
-                </li>
-              )}
-            </ul>
+                )}
+              </ul>
+            )}
           </div>
         </section>
 
@@ -129,21 +134,21 @@ export default function CityPage({ city }: { city: City }) {
               ))}
             </ul>
             <p className="mt-4 flex flex-col items-start gap-x-8 md:flex-row md:flex-wrap">
-              {!marketing && (
+              {!own && (
                 <Link href="/website-cost-in-india" className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
                   Why prices differ, and what you pay every year
                 </Link>
               )}
-              {marketing && (
+              {own && (
                 <Link href="/ready-websites" className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
                   Ready-made websites from {rupees(READY.onePage)}
                 </Link>
               )}
-              {other && (
-                <Link href={other.path} className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
-                  {marketing ? `Website design in ${city.name}` : `Films, ads and Google Maps in ${city.name}`}
+              {samePlace(city).map((other) => (
+                <Link key={other.path} href={other.path} className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
+                  {pageName(other)}
                 </Link>
-              )}
+              ))}
             </p>
           </div>
         </section>
@@ -185,6 +190,9 @@ export default function CityPage({ city }: { city: City }) {
                 <address className="mt-4 max-w-[340px] text-[18px] not-italic leading-relaxed text-fg" style={BODY}>
                   1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205
                 </address>
+                <p className="mt-3 max-w-[340px] text-[17px] leading-relaxed text-fg-2" style={BODY}>
+                  {OPEN_HOURS}
+                </p>
                 <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
                   Open in Google Maps
                 </a>

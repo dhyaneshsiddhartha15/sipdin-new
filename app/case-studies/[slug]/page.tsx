@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WorkStory from "@/components/work/WorkStory";
 import { getAllCaseStudies, getCaseStudy, workPath } from "@/lib/caseStudies";
+import { sharePicture, sharing } from "@/lib/share";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: study.seo.title,
     description: study.seo.description,
     alternates: { canonical: workPath(study) },
-    openGraph: { title: study.seo.title, description: study.seo.description, url: workPath(study), ...(image ? { images: [image] } : {}) },
+    openGraph: sharing(study.seo, workPath(study), sharePicture(image)),
   };
 }
 

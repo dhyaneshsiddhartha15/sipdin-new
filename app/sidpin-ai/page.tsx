@@ -12,9 +12,9 @@ import { buildEnquiry } from "@/lib/enquiry";
 import { getServiceBySlug } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Sidpin.ai: AI Chatbots and Automation for Businesses | Sidpin Digital",
+  title: "Sidpin.ai: AI Chatbots and Automation for Businesses",
   description:
-    "AI for jobs that take too long: answering customers, sorting enquiries, finding answers in your files. See prices from ₹1,50,000, and when you don't need AI at all.",
+    "AI for jobs that take too long: answering customers, sorting enquiries, finding things in your files. Prices from ₹1,50,000, and when you don't need it.",
   alternates: { canonical: "/sidpin-ai" },
 };
 

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import type { City } from "@/lib/cities";
 import type { Niche } from "@/lib/readySites";
+import { sharePicture, sharing } from "@/lib/share";
+import { SITE_URL } from "@/lib/site";
 
 export function nicheMetadata(niche: Niche): Metadata {
-  const { title, description } = niche.seo;
-  const url = `https://www.sidpin.digital${niche.path}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
+  return { ...niche.seo, alternates: { canonical: `${SITE_URL}${niche.path}` }, openGraph: sharing(niche.seo, niche.path, `/share-card?design=${niche.key}`) };
+}
+
+export function cityMetadata(city: City): Metadata {
+  return { ...city.seo, alternates: { canonical: `${SITE_URL}${city.path}` }, openGraph: sharing(city.seo, city.path, sharePicture(city.share)) };
 }

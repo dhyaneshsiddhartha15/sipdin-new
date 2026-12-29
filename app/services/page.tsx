@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { NearYou } from "@/components/shared/CityLinks";
 import CustomSolutionForm from "@/components/services/CustomSolutionForm";
 import StartPrice from "@/components/services/StartPrice";
 import { serviceCategories, type Service } from "@/lib/services";
@@ -118,6 +119,7 @@ export default function ServicesPage() {
             <CustomSolutionForm />
           </div>
         </section>
+        <NearYou className="bg-bg" />
       </main>
       <Footer />
     </>

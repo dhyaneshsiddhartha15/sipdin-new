@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CITIES, MARKETING_CITIES } from "@/lib/cities";
+import { LOCAL_PAGES } from "@/lib/cities";
 import { CALL_LABEL, CALL_URL } from "@/lib/enquiry";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
@@ -71,7 +71,7 @@ export default function Footer() {
           <div>
             <Image src="/logo-full-white.png" alt="Sidpin Digital" width={132} height={36} className="h-9 w-auto object-contain" />
             <address className="mt-5 max-w-[320px] text-[16px] not-italic leading-relaxed text-white/80" style={BODY}>
-              1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Rishikesh, Dehradun, Uttarakhand 249205, India
+              1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India
             </address>
             <div className="mt-3 flex flex-col items-start" style={BODY}>
               <a href={CALL_URL} className="inline-flex min-h-[44px] items-center text-[17px] font-semibold hover:underline">
@@ -81,10 +81,10 @@ export default function Footer() {
                 sidpindigital@gmail.com
               </a>
             </div>
-            <p className="mt-3 flex flex-wrap items-center gap-x-5 text-[16px] text-white/85" style={BODY}>
-              {[...MARKETING_CITIES, ...CITIES].map((city) => (
+            <p className="mt-3 grid grid-cols-2 gap-x-4 text-[15px] text-white/85 sm:flex sm:flex-wrap sm:gap-x-5 sm:text-[16px]" style={BODY}>
+              {LOCAL_PAGES.map((city) => (
                 <Link key={city.path} href={city.path} className="inline-flex min-h-[44px] items-center underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  {city.marketing ? "Marketing" : "Websites"} in {city.name}
+                  {city.service === "Digital marketing" ? "Marketing" : city.service === "Website design" ? "Websites" : "Films"} in {city.name}
                 </Link>
               ))}
             </p>

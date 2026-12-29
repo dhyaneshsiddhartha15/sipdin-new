@@ -9,7 +9,7 @@ import { getAllCaseStudies, WORK_GROUPS } from "@/lib/caseStudies";
 export const metadata: Metadata = {
   title: "Our Work: Websites, Films, Stores and Apps | Sidpin Digital",
   description:
-    "See what we made for a yatra company, a resort, a gym, a pottery studio, a camera shop and a sign language academy. Websites, films, online stores, brands and apps from Rishikesh.",
+    "Websites, films, online stores, brands and apps we made for a yatra company, a resort, a gym, a pottery studio and a camera shop near Rishikesh.",
   alternates: { canonical: "/case-studies" },
 };
 

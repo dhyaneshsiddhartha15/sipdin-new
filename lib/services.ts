@@ -50,7 +50,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "web-development",
         name: "Websites",
-        search: "Website Development in Haridwar",
+        search: "Website Development Company, from ₹15,000",
         description: "Business websites for Haridwar, Rishikesh and Dehradun from ₹15,000. Quick on phones, ready for Google, with enquiries on your WhatsApp.",
         title: "Websites that bring you enquiries",
         line: "We design and build your website, set it up for Google and send every enquiry to your WhatsApp.",
@@ -76,7 +76,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ecommerce-development",
         name: "Online stores",
-        search: "Online Store Development (Shopify) in Haridwar",
+        search: "Shopify & Online Store Development",
         description: "Online stores from ₹35,000, with UPI and card payments, shipping and stock. We built the stores of Rudradharma and Camera Market Dehradun.",
         title: "Online stores that are easy to buy from",
         line: "We build your store, add your products, connect UPI and cards, and show you how to run it.",
@@ -156,8 +156,8 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "social-media-management",
         name: "Social media",
-        search: "Social Media Management in Haridwar",
-        description: "We plan, shoot, design and post for you on Instagram, Facebook and YouTube every month. You approve everything first.",
+        search: "Social Media Management Company",
+        description: "Social media for hotels, yoga schools, shops and studios in Rishikesh, Haridwar and Dehradun. We plan, shoot, design and post. You approve first.",
         title: "Your social media, done for you every month",
         line: "We plan, shoot, design and post on Instagram, Facebook and YouTube. You approve everything before it goes out.",
         ask: "social media management",
@@ -182,7 +182,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "social-media-marketing",
         name: "Facebook and Instagram ads",
-        search: "Facebook and Instagram Ads in Haridwar",
+        search: "Facebook & Instagram Ads Agency",
         description: "Facebook and Instagram ads from ₹18,000 a month plus ad spend. We make the ads, run them and show you which ad brought which enquiry.",
         title: "Facebook and Instagram ads that bring enquiries",
         line: "We make the ads, show them to the right people near you and send the enquiries to your WhatsApp.",
@@ -217,7 +217,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "seo",
         name: "Google search (SEO)",
-        search: "SEO Services in Haridwar, Rishikesh and Dehradun",
+        search: "SEO Company in Haridwar & Dehradun",
         description: "Help customers find you on Google Search and Maps. We fix your website and Google listing and show you the report every month.",
         title: "Get found on Google when people look for what you sell",
         line: "We fix your website and your Google Maps listing, so people nearby find you without you paying for every click.",
@@ -240,7 +240,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "ppc",
         name: "Google Ads",
-        search: "Google & Meta Ads in Haridwar",
+        search: "Google Ads Agency in Haridwar",
         description: "Google Ads from ₹18,000 a month plus ad spend, for people already searching for you. You see the spend and the enquiries every week.",
         title: "Google Ads for people who are already looking",
         line: "Someone searches for a hotel, a course or a service near them. Your ad shows up, and they call or message you.",
@@ -276,7 +276,7 @@ export const serviceCategories: ServiceCategory[] = [
       {
         slug: "video-production",
         name: "Films and reels",
-        search: "Video Production in Haridwar & Rishikesh",
+        search: "Video Production Company in Haridwar",
         description: "Films, reels and photos for hotels, cafes, yoga schools and brands in Haridwar, Rishikesh and Dehradun. Cafe reels ₹6,999. Hotel shoots from ₹18,000.",
         title: "Films and reels that make people stop and watch",
         line: "We plan, shoot and edit films for hotels, cafes, yoga schools and brands in Rishikesh, Haridwar and Dehradun.",

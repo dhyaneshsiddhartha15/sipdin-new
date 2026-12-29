@@ -11,14 +11,15 @@ import { BODY, H1, H2, HEAD, LINK, PAD, WRAP } from "@/components/shared/styles"
 import { rupees } from "@/lib/money";
 import { NICHES, READY, READY_FAQ } from "@/lib/readySites";
 import { planPrice } from "@/lib/servicePrices";
+import { sharing } from "@/lib/share";
 
 /** /ready-websites — all ready-made designs, and an honest comparison with a website made only for you. */
 
 const URL = "https://www.sidpin.digital/ready-websites";
-const TITLE = `Ready-Made Websites for Small Businesses from ${rupees(READY.onePage)} | Sidpin Digital`;
-const DESCRIPTION = `Type your business name and see it on a finished website. Designs for hotels, cafes, yoga schools, gyms and travel companies. From ${rupees(READY.onePage)}, with clear yearly costs.`;
+const TITLE = `Ready-Made Websites for Small Businesses from ${rupees(READY.onePage)}`;
+const DESCRIPTION = `Type your business name and see it on a finished website. Designs for hotels, cafes, yoga schools, gyms and travel companies. From ${rupees(READY.onePage)}.`;
 
-export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alternates: { canonical: URL }, openGraph: { title: TITLE, description: DESCRIPTION, url: URL } };
+export const metadata: Metadata = { title: TITLE, description: DESCRIPTION, alternates: { canonical: URL }, openGraph: sharing({ title: TITLE, description: DESCRIPTION }, "/ready-websites", "/share-card?design=stay") };
 
 const ROWS: [string, string, string][] = [
   ["Price", `${rupees(READY.onePage)} or ${rupees(READY.full)}`, `From ${planPrice("website", 0)}`],

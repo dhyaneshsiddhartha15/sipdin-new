@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MapPin } from "lucide-react";
 import FluidCanvas from "./FluidCanvas";
 import EnquiryReady from "./EnquiryReady";
+import { OPEN_HOURS } from "@/lib/office";
 import { buildEnquiry, CALL_LABEL, CALL_URL, openChat, type Enquiry } from "@/lib/enquiry";
 
 const interests = [
@@ -234,8 +235,10 @@ export default function ContactSplit() {
             </h2>
           </div>
           <p className="font-['Inter'] text-[17px] leading-relaxed text-fg-2 max-w-xl">
-            1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan,
-            Rishikesh, Dehradun, Uttarakhand 249205, India
+            1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India
+          </p>
+          <p className="font-['Inter'] text-[17px] leading-relaxed text-fg-2 max-w-xl">
+            {OPEN_HOURS} Please message us before you come, because we are often out on a shoot.
           </p>
         </div>
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">

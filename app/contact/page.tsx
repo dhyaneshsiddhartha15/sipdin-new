@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ContactSplit from "@/components/contact/ContactSplit";
+import { NearYou } from "@/components/shared/CityLinks";
 
 export const metadata: Metadata = {
   title: "Contact Sidpin Digital | Haridwar, Rishikesh, Dehradun",
@@ -16,6 +17,7 @@ export default function ContactPage() {
       <Navbar />
       <main className="bg-bg">
         <ContactSplit />
+        <NearYou className="bg-bg" />
       </main>
       <Footer />
     </>

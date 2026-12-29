@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
 import CityPage from "@/components/ready/CityPage";
-import { getMarketingCity } from "@/lib/cities";
+import { cityMetadata } from "@/components/ready/metadata";
+import { getLocalPage } from "@/lib/cities";
 
-const city = getMarketingCity("Dehradun");
-const url = `https://www.sidpin.digital${city.path}`;
+const city = getLocalPage("/digital-marketing-dehradun");
 
-export const metadata: Metadata = { ...city.seo, alternates: { canonical: url }, openGraph: { ...city.seo, url } };
+export const metadata = cityMetadata(city);
 
 export default function Page() {
   return <CityPage city={city} />;

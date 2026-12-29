@@ -8,7 +8,7 @@ import SolarEnquiryForm from "@/components/campaign/SolarEnquiryForm";
 /** /solar-enquiries — landing page for solar installers in Uttarakhand (ads management offer). */
 
 export const metadata: Metadata = {
-  title: "Site-Visit Enquiries for Solar Installers in Uttarakhand | Sidpin Digital",
+  title: "Site-Visit Enquiries for Solar Installers in Uttarakhand",
   description:
     "Google or Meta ads, an enquiry page and weekly reports for solar installers in Dehradun, Rishikesh and Haridwar. ₹18,000 a month plus ad spend.",
   alternates: { canonical: "/solar-enquiries" },
