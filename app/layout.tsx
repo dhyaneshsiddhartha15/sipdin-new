@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Inter, Geist, Dancing_Script } from "next/font/google";
+import { preload } from "react-dom";
 import Script from "next/script";
 import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import CookieConsent from "@/components/ui/CookieConsent";
@@ -7,36 +7,11 @@ import LoadingSignals from "@/components/ui/LoadingSignals";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import { SITE_URL } from "@/lib/site";
+import "./fonts.css";
 import "./globals.css";
 
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["500"],
-  display: "swap",
-});
-
-/** Script face used for accent words in headings (e.g. the Sidpin.ai hero). */
-const dancingScript = Dancing_Script({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
+/** Needed for the first words on every page. */
+const FIRST_FONTS = ["/fonts/hanken-grotesk-latin.woff2", "/fonts/inter-latin.woff2"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -57,12 +32,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  for (const font of FIRST_FONTS) preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${hankenGrotesk.variable} ${inter.variable} ${geist.variable} ${dancingScript.variable} antialiased`}
+      className="antialiased"
     >
       <head>
         {/* Google tag (GTM) */}
