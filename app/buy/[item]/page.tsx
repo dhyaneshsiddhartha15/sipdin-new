@@ -35,7 +35,11 @@ export default async function BuyPage({ params }: Props) {
   const ask = buildEnquiry(item.dateFirst ? `Hello Sidpin Digital, I want the ${item.name} (${price}).\nMy property and city: \nGood dates for me: ` : `Hello Sidpin Digital, I have a question about the ${item.name} (${price}).\nMy business: \nMy question: `, {}).chat;
   const paid = buildEnquiry(`Hello Sidpin Digital, I have paid ${price} for the ${item.name}.\nName used for the payment: \nMy business and city: `, {}).chat;
 
-  const steps = [
+  const steps = item.inside ? [
+    { title: "Make it, free", text: "Pick a design, type your name and change what you like. You see the finished website before you pay." },
+    { title: `Pay ${price} in the builder`, text: "Press Get it online. Razorpay's page opens with the amount filled in." },
+    { title: "Take it", text: item.afterPayment },
+  ] : [
     ...(item.dateFirst ? [{ title: "Agree a date", text: "Message us first, so we can keep the day for you." }] : []),
     { title: `Pay ${price}`, text: "Razorpay's page opens with the amount and the item filled in. Add your name, email and phone, then pay." },
     { title: "Tell us it's done", text: "Send us one message, so we know who you are. Razorpay emails your receipt." },
@@ -101,9 +105,15 @@ export default async function BuyPage({ params }: Props) {
                     1. Agree a date
                   </a>
                 )}
-                <a href={payLink(item)} target="_blank" rel="noopener noreferrer" className={`${BUTTON} ${BLUE} ${item.dateFirst ? "mt-3" : "mt-6"} w-full`} style={HEAD}>
-                  {item.dateFirst ? "2. " : ""}Pay {price}
-                </a>
+                {item.inside ? (
+                  <Link href={item.inside} className={`${BUTTON} ${BLUE} mt-6 w-full`} style={HEAD}>
+                    Make it now, pay at the end
+                  </Link>
+                ) : (
+                  <a href={payLink(item)} target="_blank" rel="noopener noreferrer" className={`${BUTTON} ${BLUE} ${item.dateFirst ? "mt-3" : "mt-6"} w-full`} style={HEAD}>
+                    {item.dateFirst ? "2. " : ""}Pay {price}
+                  </a>
+                )}
                 <p className="mt-3 flex items-start gap-2 text-[15px] leading-snug text-white/80" style={BODY}>
                   <LockKeyhole size={17} aria-hidden className="mt-0.5 shrink-0" />
                   UPI, cards and net banking on Razorpay&apos;s secure page
@@ -148,9 +158,11 @@ export default async function BuyPage({ params }: Props) {
                 </li>
               ))}
             </ol>
-            <a href={paid} target="_blank" rel="noopener noreferrer" className={`${BUTTON} mt-5 w-full border border-fg/40 text-fg hover:border-fg sm:w-auto`} style={HEAD}>
-              I have paid. Tell Sidpin Digital
-            </a>
+            {!item.inside && (
+              <a href={paid} target="_blank" rel="noopener noreferrer" className={`${BUTTON} mt-5 w-full border border-fg/40 text-fg hover:border-fg sm:w-auto`} style={HEAD}>
+                I have paid. Tell Sidpin Digital
+              </a>
+            )}
           </div>
         </section>
 
