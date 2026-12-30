@@ -34,7 +34,7 @@ const INDUSTRIES = [
       "Patient risk stratification",
       "Predictive readmission prevention",
       "Automated prior authorization",
-      "HIPAA-compliant data pipelines",
+      "Patient data pipelines",
     ],
   },
   {
@@ -223,11 +223,11 @@ export default function AiIndustries() {
                 className="text-[46px] font-bold leading-[1.1] text-fg md:text-[52px]"
                 style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
               >
-                Industries Where We've Built and Deployed Production AI Systems
+                Industries Where AI Can Help
               </h2>
               <p className="mt-5 max-w-[500px] text-[16px] leading-relaxed text-fg-2">
-                From startups to enterprises — we've delivered AI solutions across
-                industries that drive real business impact.
+                Examples of what AI can do in each industry. Tell us about yours,
+                and we will look at where it can help.
               </p>
             </div>
 

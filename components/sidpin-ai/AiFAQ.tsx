@@ -38,7 +38,7 @@ const FAQS = [
     id: "security",
     question: "How do you ensure security and data privacy?",
     answer:
-      "Security is built into every layer. We implement encryption, access controls, audit logs, and comply with regulations like HIPAA and GDPR. Your data stays yours — we never use client data to train public models.",
+      "Security is built into every layer. We implement encryption, access controls, and audit logs. Your data stays yours — we never use client data to train public models.",
   },
   {
     id: "custom",

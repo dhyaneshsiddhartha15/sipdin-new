@@ -293,11 +293,11 @@ export default function AiHero() {
 
           {/* Enhanced CTA Buttons */}
           <div className="ai-hero-cta flex flex-wrap items-center justify-start gap-5 w-full" style={{alignSelf: 'flex-start'}}>
-            <MagneticButton variant="primary" href="#contact">
+            <MagneticButton variant="primary" href="/contact">
               Start Your AI Journey
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>
-            <MagneticButton variant="secondary" href="#capabilities">
+            <MagneticButton variant="secondary" href="#what-we-do">
               Explore Solutions
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>

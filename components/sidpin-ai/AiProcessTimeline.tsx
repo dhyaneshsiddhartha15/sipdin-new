@@ -30,7 +30,7 @@ const BENTO_ITEMS = [
     description: "Building your RAG knowledge base",
     type: "standard",
     icon: BarChart3,
-    metric: "Data Sources Integrated"
+    output: "Data sources connected"
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const BENTO_ITEMS = [
     description: "Custom AI for your business",
     type: "standard",
     icon: Zap,
-    metric: "Models Deployed"
+    output: "Model ready to use"
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ const BENTO_ITEMS = [
     description: "Connecting all your tools seamlessly",
     type: "standard",
     icon: Shield,
-    metric: "APIs Connected"
+    output: "APIs connected"
   },
   {
     id: 5,
@@ -57,7 +57,7 @@ const BENTO_ITEMS = [
     description: "Rigorous validation and optimization",
     type: "standard",
     icon: Users,
-    metric: "Test Scenarios"
+    output: "Test scenarios checked"
   },
   {
     id: 6,
@@ -204,21 +204,17 @@ function BentoCard({
           </div>
         )}
 
-        {/* Metric for compact cards */}
-        {item.metric && item.type !== "wide" && !isCta && (
+        {/* Outcome for compact cards */}
+        {item.output && item.type !== "wide" && !isCta && (
           <div className="mt-auto pt-4">
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-fg-2/80 dark:text-white/50">{item.metric}</div>
-            <div
-              className="text-[36px] font-bold leading-none"
-              style={{
-                background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                fontFamily: "Hanken Grotesk, sans-serif",
-              }}
-            >
-              12+
+            <div className="flex items-center gap-3 text-[14px] font-medium text-fg-2 dark:text-white/80">
+              <div
+                className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full shadow-[0_0_12px_rgba(110,140,255,0.45)]"
+                style={{ background: "linear-gradient(135deg, #4169e1, #6e8cff)" }}
+              >
+                <Check size={12} className="text-white" strokeWidth={2.5} />
+              </div>
+              <span>{item.output}</span>
             </div>
           </div>
         )}
@@ -226,7 +222,7 @@ function BentoCard({
         {/* CTA for wide launch card */}
         {item.cta && (
           <motion.a
-            href="#contact"
+            href="/contact"
             className="mt-auto inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white shadow-[0_10px_36px_rgba(65,105,225,0.4)] transition-all duration-300 hover:shadow-[0_14px_48px_rgba(110,140,255,0.55)]"
             style={{ background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)" }}
             whileHover={{ scale: 1.02 }}
@@ -249,6 +245,7 @@ export default function AiProcessTimeline() {
 
   return (
     <section
+      id="process"
       ref={sectionRef}
       className="relative overflow-hidden bg-bg px-6 py-24 md:px-[80px] md:py-32 dark:bg-[#050816]"
       style={{ fontFamily: "Inter, sans-serif" }}

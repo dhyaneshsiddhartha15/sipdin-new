@@ -225,7 +225,7 @@ export default function AiDevelopmentSection() {
       Icon: Cpu,
       title: "Enterprise-Grade AI Infrastructure",
       description:
-        "Deploy production-ready AI applications that scale seamlessly with your growth — built on secure, compliant cloud infrastructure that delivers maximum performance and reliability for mission-critical operations.",
+        "Deploy production-ready AI applications that scale seamlessly with your growth — built on secure cloud infrastructure that delivers maximum performance and reliability for mission-critical operations.",
     },
   ];
 
@@ -293,7 +293,7 @@ export default function AiDevelopmentSection() {
 
             {/* CTA */}
             <div className="ai-dev-cta flex flex-wrap items-center gap-4 pt-2">
-              <PremiumButton href="#contact" variant="primary" className="px-7 py-3.5">
+              <PremiumButton href="#what-we-do" variant="primary" className="px-7 py-3.5">
                 Explore AI Solutions
                 <ArrowRight size={17} strokeWidth={2} />
               </PremiumButton>

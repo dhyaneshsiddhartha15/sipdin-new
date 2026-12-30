@@ -178,6 +178,19 @@ export default function AiCloudCTA() {
                 </div>
               ))}
             </motion.div>
+
+            <motion.a
+              href="/contact"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-8 inline-flex items-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white"
+              style={{ background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)" }}
+            >
+              Contact Us
+              <ArrowRight size={18} />
+            </motion.a>
           </div>
 
           {/* RIGHT — robot photo: only the head spills above the card, the rest stays inside */}
