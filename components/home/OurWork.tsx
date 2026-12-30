@@ -8,7 +8,7 @@ import { WORK, type WorkKey } from "@/lib/clientWork";
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 const BODY = { fontFamily: "Inter, sans-serif" };
 
-const SHOWN: WorkKey[] = ["rudradharma", "pottery", "dohabus", "agFitness", "panchbhootYatra", "cameraMarket"];
+const SHOWN: WorkKey[] = ["rudradharma", "pottery", "ritm", "agFitness", "panchbhootYatra", "cameraMarket"];
 
 export default function OurWork() {
   return (
