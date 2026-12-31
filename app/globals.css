@@ -139,6 +139,55 @@ img[data-wait] {
   to { background-color: rgba(65, 105, 225, 0.2); }
 }
 
+/* "Trusted beyond borders" on the home page: the line is drawn from Rishikesh to Doha with a dot at its tip. */
+.borders-line,
+.borders-x,
+.borders-y {
+  animation-duration: 1.8s;
+  animation-delay: 0.2s;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+  animation-play-state: paused;
+}
+.borders-line { animation-name: borders-line; }
+.borders-x { animation-name: borders-x; }
+.borders-y { animation-name: borders-y; }
+.borders-route[data-seen="true"] :is(.borders-line, .borders-x, .borders-y) {
+  animation-play-state: running;
+}
+@keyframes borders-line {
+  from { clip-path: inset(-8px 0 -8px 100%); }
+  to { clip-path: inset(-8px 0 -8px 0); }
+}
+@keyframes borders-x {
+  from { left: 100%; }
+  to { left: 0; }
+}
+/* These two curves together follow the arc exactly. */
+@keyframes borders-y {
+  from { top: 100%; animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+  50% { top: 0; animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  to { top: 100%; }
+}
+@media (min-width: 1024px) {
+  .borders-name,
+  .borders-panel,
+  .borders-phone {
+    transition: opacity 400ms ease, visibility 400ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .borders-client[data-active="false"] .borders-name { opacity: 0.65; }
+  .borders-client[data-active="false"] .borders-panel { opacity: 0; visibility: hidden; }
+  .borders-client[data-active="false"] .borders-phone { transform: translateY(48px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .borders-line,
+  .borders-x,
+  .borders-y { animation: none; }
+  .borders-name,
+  .borders-panel,
+  .borders-phone { transition: none; }
+}
+
 /* The website builder fills the screen. */
 .builder-open .float-note {
   display: none;
