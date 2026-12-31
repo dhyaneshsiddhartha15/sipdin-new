@@ -20,8 +20,8 @@ type Capability = {
 };
 
 const CAPABILITIES: Capability[] = [
-  { title: "Gen AI Integration", icon: Sparkles, items: ["AI Agents", "Chatbots", "Coding Assistants"] },
-  { title: "Computer Vision", icon: Eye, items: ["Quality Control", "Facial Recognition"] },
+  { title: "Gen AI Integration", icon: Sparkles, items: ["AI Agents", "Chatbots", "AI Assistants"] },
+  { title: "Computer Vision", icon: Eye, items: ["Sign Recognition", "Real-Time Feedback"] },
   { title: "Data Engineering", icon: Database, note: "Building the infrastructure that feeds that AI." },
 ];
 

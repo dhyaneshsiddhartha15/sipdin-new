@@ -223,9 +223,9 @@ export default function AiDevelopmentSection() {
     },
     {
       Icon: Cpu,
-      title: "Enterprise-Grade AI Infrastructure",
+      title: "Cloud Infrastructure for AI",
       description:
-        "Deploy production-ready AI applications that scale seamlessly with your growth — built on secure cloud infrastructure that delivers maximum performance and reliability for mission-critical operations.",
+        "Run AI applications on cloud infrastructure that can grow with your business, with clear limits on data and cost.",
     },
   ];
 

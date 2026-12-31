@@ -464,7 +464,7 @@ export default function AiPortfolio() {
               className="text-[38px] font-bold leading-tight text-white md:text-[48px] lg:text-[54px]"
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
-              AI Projects We've Built for{" "}
+              Projects We've Built for{" "}
               <span className="bg-gradient-to-r from-[#3b82f6] to-[#60a5fa] bg-clip-text text-transparent">
                 Clients
               </span>

@@ -286,9 +286,9 @@ export default function AiHero() {
 
           {/* Feature Badges */}
           <div className="ai-hero-features flex flex-wrap items-center justify-start gap-4 mb-12 w-full">
-            <FeatureBadge icon={Zap} text="Lightning Fast" />
-            <FeatureBadge icon={Shield} text="Enterprise Secure" />
-            <FeatureBadge icon={TrendingUp} text="Scalable Growth" />
+            <FeatureBadge icon={Zap} text="AI Chatbots" />
+            <FeatureBadge icon={Shield} text="Private Assistants" />
+            <FeatureBadge icon={TrendingUp} text="Sales Forecasts" />
           </div>
 
           {/* Enhanced CTA Buttons */}

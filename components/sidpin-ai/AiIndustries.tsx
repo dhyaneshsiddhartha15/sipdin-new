@@ -249,9 +249,7 @@ export default function AiIndustries() {
                 Looking for a Reliable AI Development Company?
               </h3>
               <p className="max-w-[480px] text-[15px] leading-relaxed text-fg-2">
-                Partner with a team that delivers scalable, production-ready AI
-                solutions tailored to your business needs — from strategy to
-                deployment and beyond.
+                Work with a team that plans, builds and launches AI around your business. We start small and check that it helps.
               </p>
               <a
                 href="/contact"

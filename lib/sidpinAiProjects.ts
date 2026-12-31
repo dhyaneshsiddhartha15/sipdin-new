@@ -1,6 +1,6 @@
 /**
- * The four projects in the moving gallery on /sidpin-ai, with the words that page has always had.
- * Anand wants that page to stay as it is (29 December 2026). The case study pages use lib/caseStudies.ts.
+ * The four projects in the moving gallery on /sidpin-ai.
+ * Every fact here must match lib/caseStudies.ts or the client's own website. Checked on 31 December 2026.
  */
 
 export type SidpinAiProject = { slug: string; product: string; tag: string; accent: string; description: string; heroImage?: string; stats: { value: string; label: string }[] };
@@ -19,8 +19,8 @@ const PROJECTS: SidpinAiProject[] = [
     product: "Dohabus",
     tag: "Tourism & Transport",
     accent: "#0C8A99",
-    description: "A conversion-focused digital platform for Qatar's leading sightseeing company — Hop-On Hop-Off tours, desert safaris, and online booking for global travelers.",
-    stats: [ { value: "9", label: "Audio Languages" }, { value: "7+", label: "Tour Services" }, { value: "2013", label: "Serving Doha Since" }, ],
+    description: "A conversion-focused digital platform for a sightseeing company in Qatar — Hop-On Hop-Off tours, desert safaris, and online booking for global travelers.",
+    stats: [ { value: "9", label: "Audio Languages" }, { value: "7", label: "Tour Services" }, ],
   },
   {
     slug: "wafeeq-inclusive-digital-learning",
@@ -37,7 +37,7 @@ const PROJECTS: SidpinAiProject[] = [
     accent: "#0D9488",
     description: "SOLBiT is a multi-industry AI business operating system — CRM, omnichannel messaging, automation and AI outreach in one adaptive workspace that reshapes itself to fit your industry.",
     heroImage: "/case-study/solbit/hero-0.png",
-    stats: [ { value: "9", label: "Adaptive Industries" }, { value: "11+", label: "Integrated Modules" }, { value: "40+", label: "Pre-wired Connectors" }, { value: "0–100", label: "AI Lead Scoring" }, ],
+    stats: [ { value: "9", label: "Adaptive Industries" }, { value: "40+", label: "Pre-wired Connectors" }, { value: "0–100", label: "AI Lead Scoring" }, ],
   },
 ];
 

@@ -13,7 +13,7 @@ import { Sparkles, Cloud, ShieldCheck, Bot, ArrowRight } from "lucide-react";
 const FEATURES = [
   { label: "AI Automation", Icon: Bot },
   { label: "Cloud Infrastructure", Icon: Cloud },
-  { label: "Enterprise Security", Icon: ShieldCheck },
+  { label: "Private Assistants", Icon: ShieldCheck },
 ];
 
 export default function AiCloudCTA() {
@@ -118,7 +118,7 @@ export default function AiCloudCTA() {
               }}
             >
               <Sparkles size={12} />
-              AI Powered • Cloud Native • Enterprise Ready
+              AI Powered • Cloud Native • Built for You
             </motion.span>
 
             <motion.h2
@@ -147,8 +147,7 @@ export default function AiCloudCTA() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mt-5 max-w-[480px] text-[16px] leading-relaxed text-white/70"
             >
-              Helping businesses build secure AI systems, scalable cloud
-              infrastructure, automation, and intelligent digital products.
+              We build AI systems, cloud infrastructure, automation and digital products for businesses.
             </motion.p>
 
             <motion.div

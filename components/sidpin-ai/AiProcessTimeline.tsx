@@ -294,8 +294,7 @@ export default function AiProcessTimeline() {
             How We Build AI That Works
           </h2>
           <p className="mx-auto max-w-[580px] text-[15px] leading-relaxed text-fg-2 dark:text-white/60 md:text-[16px]">
-            A proven, systematic approach to developing AI solutions that
-            deliver measurable business results.
+            A clear, step-by-step way to plan, build and launch AI for your business.
           </p>
         </motion.div>
       </div>
