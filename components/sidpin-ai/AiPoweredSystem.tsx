@@ -20,8 +20,8 @@ type Capability = {
 };
 
 const CAPABILITIES: Capability[] = [
-  { title: "Gen AI Integration", icon: Sparkles, items: ["AI Agents", "Chatbots", "Coding Assistants"] },
-  { title: "Computer Vision", icon: Eye, items: ["Quality Control", "Facial Recognition"] },
+  { title: "Gen AI Integration", icon: Sparkles, items: ["AI Agents", "Chatbots", "AI Assistants"] },
+  { title: "Computer Vision", icon: Eye, items: ["Sign Recognition", "Real-Time Feedback"] },
   { title: "Data Engineering", icon: Database, note: "Building the infrastructure that feeds that AI." },
 ];
 
@@ -83,11 +83,9 @@ export default function AiPoweredSystem() {
             className="mt-5 max-w-[640px] text-[14px] leading-relaxed text-white/60 md:text-[15px]"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
-            Sidpin Digital is an AI-first development partner chosen by ambitious businesses
-            across the UK, US, UAE, Australia, Germany, Switzerland, and Singapore. Since 2013,
-            we&apos;ve shipped production-ready AI and SaaS solutions across fintech, healthcare,
-            logistics, e-commerce, and enterprise automation — built to scale and trusted by teams
-            worldwide.
+            Sidpin Digital builds AI, software and websites for businesses in India and Qatar.
+            Since 2023, our work has included a sign language learning platform, a CRM, online
+            stores and a tour booking website.
           </p>
 
           {/* Capability cards */}

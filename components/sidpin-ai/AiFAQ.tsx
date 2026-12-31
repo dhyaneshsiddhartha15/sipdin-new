@@ -14,37 +14,37 @@ const FAQS = [
     id: "timeline",
     question: "How long does an AI project usually take?",
     answer:
-      "Project timelines depend on complexity, integrations, and AI model requirements. Most MVPs are delivered within 6–10 weeks, while enterprise solutions follow a phased implementation approach.",
+      "A first chatbot usually takes 4 to 6 weeks, and an assistant that uses your documents takes 6 to 8 weeks. Larger systems take longer. You get the dates in writing before we start.",
   },
   {
     id: "integration",
     question: "Can you integrate AI into our existing software?",
     answer:
-      "Yes, we specialize in integrating AI into your current systems. Whether it's CRM, ERP, or custom platforms, we build APIs and connectors that enable seamless AI functionality without disrupting your workflow.",
+      "Yes. We can connect most tools that allow connections, such as CRMs, help desks, databases and websites. Your tools stay, and we add AI only to the steps that take too long.",
   },
   {
     id: "technologies",
     question: "Which AI models and technologies do you work with?",
     answer:
-      "We work with leading AI technologies including OpenAI GPT models, Anthropic Claude, open-source LLMs (Llama, Mistral), and proprietary models. We choose the right tech stack based on your specific requirements, budget, and data privacy needs.",
+      "We compare a few AI models on your own questions and choose the best one for quality, privacy and cost.",
   },
   {
     id: "support",
     question: "Do you offer post-launch maintenance and support?",
     answer:
-      "Absolutely. We provide ongoing support including monitoring, performance optimization, model retraining, and feature enhancements. Our retainers ensure your AI systems stay accurate and reliable as your business grows.",
+      "Yes. We can look after hosting and updates every month, and keep checking the AI, because it gets worse if nobody watches it.",
   },
   {
     id: "security",
     question: "How do you ensure security and data privacy?",
     answer:
-      "Security is built into every layer. We implement encryption, access controls, audit logs, and comply with regulations like HIPAA and GDPR. Your data stays yours — we never use client data to train public models.",
+      "We agree what the AI may see before we start, and only the people you choose can use it. Private data can stay on your side.",
   },
   {
     id: "custom",
     question: "Can you build custom AI agents for our business?",
     answer:
-      "Yes, custom AI agents are our specialty. From customer service chatbots to internal workflow automation, we build agents trained on your business knowledge that handle complex tasks autonomously.",
+      "Yes. For Wafeeq, a sign language learning platform, we built three AI agents: one for administrators, one for educators and one for learners.",
   },
 ];
 
@@ -172,8 +172,7 @@ export default function AiFAQ() {
 
             {/* Description */}
             <p className="text-[16px] leading-relaxed text-fg-2">
-              From AI strategy and MVP development to enterprise deployment, our
-              team helps you launch production-ready AI solutions faster.
+              Tell us the job that takes too much time. We start with a small version and check that it helps.
             </p>
 
             {/* CTA Button */}
@@ -198,8 +197,8 @@ export default function AiFAQ() {
             {/* Trust Indicators */}
             <div className="space-y-3 pt-4">
               {[
-                { text: "Free consultation" },
-                { text: "Response within 24 hours" },
+                { text: "An honest talk, no pressure" },
+                { text: "Price and dates in writing" },
               ].map((item, index) => (
                 <motion.div
                   key={index}

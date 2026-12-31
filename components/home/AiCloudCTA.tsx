@@ -13,7 +13,7 @@ import { Sparkles, Cloud, ShieldCheck, Bot, ArrowRight } from "lucide-react";
 const FEATURES = [
   { label: "AI Automation", Icon: Bot },
   { label: "Cloud Infrastructure", Icon: Cloud },
-  { label: "Enterprise Security", Icon: ShieldCheck },
+  { label: "Private Assistants", Icon: ShieldCheck },
 ];
 
 export default function AiCloudCTA() {
@@ -118,7 +118,7 @@ export default function AiCloudCTA() {
               }}
             >
               <Sparkles size={12} />
-              AI Powered • Cloud Native • Enterprise Ready
+              AI Powered • Cloud Native • Built for You
             </motion.span>
 
             <motion.h2
@@ -147,8 +147,7 @@ export default function AiCloudCTA() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mt-5 max-w-[480px] text-[16px] leading-relaxed text-white/70"
             >
-              Helping businesses build secure AI systems, scalable cloud
-              infrastructure, automation, and intelligent digital products.
+              We build AI systems, cloud infrastructure, automation and digital products for businesses.
             </motion.p>
 
             <motion.div
@@ -178,6 +177,19 @@ export default function AiCloudCTA() {
                 </div>
               ))}
             </motion.div>
+
+            <motion.a
+              href="/contact"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-8 inline-flex items-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white"
+              style={{ background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)" }}
+            >
+              Contact Us
+              <ArrowRight size={18} />
+            </motion.a>
           </div>
 
           {/* RIGHT — robot photo: only the head spills above the card, the rest stays inside */}

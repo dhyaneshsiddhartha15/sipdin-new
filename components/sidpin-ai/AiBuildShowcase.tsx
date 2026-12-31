@@ -31,14 +31,14 @@ const SERVICES = [
     icon: Database,
     title: "RAG & Knowledge Systems",
     description:
-      "Retrieval-augmented AI grounded in your own data — accurate, citeable, and context-aware.",
+      "Retrieval-augmented AI grounded in your own data — with the source shown, so your team can check it.",
   },
   {
     category: "INFRASTRUCTURE",
     icon: Cloud,
     title: "Cloud-Native Foundation",
     description:
-      "Managed cloud infrastructure that keeps every AI system fast, secure, and reliable.",
+      "Hosting and updates for your AI system, looked after every month if you want it.",
   },
 ];
 
