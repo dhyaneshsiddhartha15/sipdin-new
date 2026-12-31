@@ -20,7 +20,7 @@ export default function BeyondBorders() {
             Trusted beyond borders
           </h2>
           <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed md:text-[19px] lg:mt-0" style={BODY}>
-            Our office is near Rishikesh. These two platforms were built for clients in Qatar. Open them and see for yourself.
+            Our office is near Rishikesh. These three platforms were built for clients in Qatar. Open them and see for yourself.
           </p>
         </div>
 

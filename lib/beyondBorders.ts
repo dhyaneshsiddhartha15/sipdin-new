@@ -1,6 +1,6 @@
 /**
  * Clients outside India, shown in "Trusted beyond borders" on the home page.
- * Only finished work for a client whose country is public and who agreed to be shown.
+ * Only finished work for a client whose country is confirmed and who agreed to be shown.
  * What we made comes from lib/caseStudies.ts. To add a client, add one entry here.
  */
 
@@ -44,6 +44,16 @@ const ENTRIES: Entry[] = [
       text: "Winner, Best Digital Experience, Qatar Digital Business Award 2025",
       href: "https://qna.org.qa/en/News-Area/News/2025-10/22/mcit-announces-winners-of-9th-edition-of-qatar-digital-business-award-2025",
     },
+  },
+  {
+    slug: "solbit-crm-ai-business-os",
+    name: "SOLBiT",
+    place: "Qatar",
+    services: ["Design", "Development", "CRM", "Automation"],
+    site: { label: "Visit solbitcrm.com", href: "https://solbitcrm.com" },
+    logo: { src: "/work/borders/solbit-logo.webp", w: 200, h: 200, alt: "SOLBiT logo", tile: "#FDFDFD", fills: true },
+    screen: { src: "/work/borders/solbit.webp", w: 1440, h: 720, alt: "SOLBiT home page with the words Your business runs on six disconnected apps, SOLBiT runs it on one" },
+    phone: { src: "/work/borders/solbit-phone.webp", w: 480, h: 1039, alt: "SOLBiT home page on a phone" },
   },
 ];
 

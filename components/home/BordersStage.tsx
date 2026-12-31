@@ -5,7 +5,8 @@
  *
  * BordersRoute: a line from Rishikesh to Doha, drawn once, with the time in both cities.
  * BordersClients: on a wide screen, pointing at a client (or reaching its links with the
- * keyboard) shows that client's website in the panel. On smaller screens every client has
+ * keyboard) shows that client's website in the panel, which stays in view while the list
+ * scrolls. On smaller screens every client has
  * its own panel, so nothing is hidden.
  */
 
@@ -78,7 +79,7 @@ export function BordersRoute() {
 function Panel({ client }: { client: BorderClient }) {
   const { logo, screen, phone } = client;
   return (
-    <div className="relative aspect-[1.3] w-full overflow-hidden rounded-[20px] md:rounded-3xl lg:aspect-auto lg:h-full" style={{ backgroundColor: client.colour }}>
+    <div className="relative aspect-[1.3] w-full overflow-hidden rounded-[20px] md:rounded-3xl lg:sticky lg:top-28 lg:aspect-auto lg:h-full lg:max-h-[min(calc(100vh-8rem),780px)]" style={{ backgroundColor: client.colour }}>
       <span className={`absolute left-[5%] top-[5%] flex h-10 items-center overflow-hidden rounded-xl lg:h-[60px] lg:rounded-2xl ${logo.fills ? "" : "px-3 lg:px-4"}`} style={{ backgroundColor: logo.tile }}>
         <Image src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} unoptimized className={`w-auto ${logo.fills ? "h-full" : "h-[26px] lg:h-[36px]"}`} />
       </span>
@@ -95,8 +96,8 @@ function Panel({ client }: { client: BorderClient }) {
         alt={phone.alt}
         width={phone.w}
         height={phone.h}
-        sizes="(max-width: 1023px) 27vw, 180px"
-        className="borders-phone absolute right-[4%] top-[44%] h-auto w-[25%] rounded-[14px] border-[3px] border-[#17130C] shadow-[0_24px_50px_-16px_rgba(0,0,0,0.6)] lg:top-[46%] lg:rounded-[22px] lg:border-[5px]"
+        sizes="(max-width: 1023px) 27vw, 210px"
+        className="borders-phone absolute right-[4%] top-[44%] h-auto w-[25%] rounded-[14px] lg:w-[30%] border-[3px] border-[#17130C] shadow-[0_24px_50px_-16px_rgba(0,0,0,0.6)] lg:top-[46%] lg:rounded-[22px] lg:border-[5px]"
       />
     </div>
   );
@@ -111,39 +112,41 @@ export function BordersClients({ clients }: { clients: BorderClient[] }) {
         const active = i === chosen;
         const choose = () => setChosen(i);
         return (
-          <li key={client.name} data-active={active} onMouseEnter={choose} onFocus={choose} onClick={choose} className="borders-client lg:border-b lg:border-current/20 lg:py-7">
-            <div className="borders-panel lg:absolute lg:bottom-0 lg:right-0 lg:top-6 lg:w-[62%]">
+          <li key={client.name} data-active={active} onMouseEnter={choose} onFocus={choose} onClick={choose} className="borders-client lg:border-b lg:border-current/20 lg:py-5 md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:grid md:max-lg:last:odd:grid-cols-2 md:max-lg:last:odd:items-center md:max-lg:last:odd:gap-8">
+            <div className="borders-panel lg:absolute lg:bottom-0 lg:right-0 lg:top-5 lg:w-[62%]">
               <Panel client={client} />
             </div>
-            <h3 className="borders-name mt-5 text-[36px] font-semibold leading-[1.08] tracking-tight lg:mt-0 lg:text-[48px]" style={HEAD}>
-              {client.name}
-            </h3>
-            <p className="mt-1.5 text-[15px] md:text-[16px]" style={BODY}>
-              {client.place}
-            </p>
-            <p className="mt-3 text-[17px] leading-relaxed" style={BODY}>
-              {client.what}
-            </p>
-            <ul aria-label={`What we did for ${client.name}`} className="mt-3 flex flex-wrap gap-2">
-              {client.services.map((service) => (
-                <li key={service} className="rounded-full border border-current/25 px-3 py-1 text-[14px]" style={BODY}>
-                  {service}
-                </li>
-              ))}
-            </ul>
-            {client.award && (
-              <a href={client.award.href} target="_blank" rel="noopener noreferrer" className="mt-3 block py-1 text-[15px] leading-snug underline decoration-current/40 underline-offset-4 hover:decoration-current" style={BODY}>
-                {client.award.text}
-              </a>
-            )}
-            <p className="mt-1 flex flex-wrap gap-x-6 text-[16px] font-semibold" style={BODY}>
-              <Link href={client.story} aria-label={`Read the ${client.name} story`} className={`inline-flex min-h-[44px] items-center underline underline-offset-4 ${LINK}`}>
-                Read the story
-              </Link>
-              <a href={client.site.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline underline-offset-4">
-                {client.site.label}
-              </a>
-            </p>
+            <div>
+              <h3 className="borders-name mt-5 text-[36px] font-semibold leading-[1.08] tracking-tight lg:mt-0 lg:text-[44px]" style={HEAD}>
+                {client.name}
+              </h3>
+              <p className="mt-1.5 text-[15px] md:text-[16px]" style={BODY}>
+                {client.place}
+              </p>
+              <p className="mt-3 text-[17px] leading-relaxed" style={BODY}>
+                {client.what}
+              </p>
+              <ul aria-label={`What we did for ${client.name}`} className="mt-3 flex flex-wrap gap-2">
+                {client.services.map((service) => (
+                  <li key={service} className="rounded-full border border-current/25 px-3 py-1 text-[14px]" style={BODY}>
+                    {service}
+                  </li>
+                ))}
+              </ul>
+              {client.award && (
+                <a href={client.award.href} target="_blank" rel="noopener noreferrer" className="mt-3 block py-1 text-[15px] leading-snug underline decoration-current/40 underline-offset-4 hover:decoration-current" style={BODY}>
+                  {client.award.text}
+                </a>
+              )}
+              <p className="mt-1 flex flex-wrap gap-x-6 text-[16px] font-semibold" style={BODY}>
+                <Link href={client.story} aria-label={`Read the ${client.name} story`} className={`inline-flex min-h-[44px] items-center underline underline-offset-4 ${LINK}`}>
+                  Read the story
+                </Link>
+                <a href={client.site.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline underline-offset-4">
+                  {client.site.label}
+                </a>
+              </p>
+            </div>
           </li>
         );
       })}
