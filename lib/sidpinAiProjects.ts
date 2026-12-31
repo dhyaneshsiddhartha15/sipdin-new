@@ -1,6 +1,7 @@
 /**
  * The four projects in the moving gallery on /sidpin-ai.
  * Every fact here must match lib/caseStudies.ts or the client's own website. Checked on 31 December 2026.
+ * Rudradharma stays word for word as it was, at the owner's request (31 December 2026).
  */
 
 export type SidpinAiProject = { slug: string; product: string; tag: string; accent: string; description: string; heroImage?: string; stats: { value: string; label: string }[] };
@@ -11,8 +12,8 @@ const PROJECTS: SidpinAiProject[] = [
     product: "Rudradharma",
     tag: "E-Commerce",
     accent: "#E08A34",
-    description: "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and Facebook and Instagram ads.",
-    stats: [ { value: "500+", label: "Product SKUs" }, { value: "1953", label: "Shop Started" }, ],
+    description: "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and META campaigns hitting 10–12× ROAS.",
+    stats: [ { value: "10–12×", label: "ROAS on META" }, { value: "500+", label: "Product SKUs" }, { value: "13K+", label: "Tracked Events" }, ],
   },
   {
     slug: "dohabus-qatar-tourism-platform",
