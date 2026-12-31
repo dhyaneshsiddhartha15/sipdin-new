@@ -11,8 +11,8 @@ const PROJECTS: SidpinAiProject[] = [
     product: "Rudradharma",
     tag: "E-Commerce",
     accent: "#E08A34",
-    description: "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and META campaigns hitting 10–12× ROAS.",
-    stats: [ { value: "10–12×", label: "ROAS on META" }, { value: "500+", label: "Product SKUs" }, { value: "13K+", label: "Tracked Events" }, ],
+    description: "Taking a trusted 1953 Rudraksha store online — 500+ SKUs, macro product photography, and Facebook and Instagram ads.",
+    stats: [ { value: "500+", label: "Product SKUs" }, { value: "1953", label: "Shop Started" }, ],
   },
   {
     slug: "dohabus-qatar-tourism-platform",
