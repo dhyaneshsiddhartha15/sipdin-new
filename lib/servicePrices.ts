@@ -26,12 +26,17 @@ export function planPrice(service: PricedService, plan: 0 | 1 | 2, region: Price
   return `${plan === 2 && service !== "3d-website" ? "From " : ""}${SYMBOL[region]}${amount}`;
 }
 
-/** The device's time zone is enough to pick a currency, so no location lookup is needed. */
+/**
+ * The device's time zone is enough to pick a currency, so no location lookup is needed.
+ * India sees rupees, the six Gulf countries see AED and everyone else sees dollars.
+ * A device that hides its time zone reports UTC or nothing: that says nothing about the country, so it keeps rupees.
+ */
 export function regionFromClock(): PriceRegion {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  if (/^Asia\/(Dubai|Qatar|Riyadh)$/.test(zone)) return "gulf";
-  if (zone.startsWith("America/")) return "usa";
-  return "india";
+  if (/^Asia\/(Kolkata|Calcutta)$/.test(zone)) return "india";
+  if (/^Asia\/(Dubai|Qatar|Riyadh|Kuwait|Bahrain|Muscat)$/.test(zone)) return "gulf";
+  if (!zone || /^(UTC|GMT|Etc\/.*)$/.test(zone)) return "india";
+  return "usa";
 }
 
 /** Why the two larger services cost what they cost. Every point is part of the smallest plan. */

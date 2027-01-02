@@ -46,8 +46,8 @@ type Region = { label: string; menu: string; symbol: string; locale: string; ste
 
 const REGIONS: Record<RegionKey, Region> = {
   india: { label: "India", menu: "India (₹)", symbol: "₹", locale: "en-IN", step: 500, note: "one-time payment" },
-  gulf: { label: "UAE, Qatar and Saudi Arabia", menu: "Gulf (AED)", symbol: "AED ", locale: "en-US", step: 10, note: "one-time payment" },
-  usa: { label: "USA and Canada", menu: "US, Canada ($)", symbol: "$", locale: "en-US", step: 10, note: "one-time payment" },
+  gulf: { label: "Gulf countries", menu: "Gulf (AED)", symbol: "AED ", locale: "en-US", step: 10, note: "one-time payment" },
+  usa: { label: "Outside India and the Gulf", menu: "US and others ($)", symbol: "$", locale: "en-US", step: 10, note: "one-time payment" },
 };
 
 // Per-category price multiplier + the extra deliverable it unlocks, split into
