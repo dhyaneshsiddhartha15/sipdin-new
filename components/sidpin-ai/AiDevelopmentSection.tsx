@@ -6,6 +6,7 @@
  * Animations: GSAP ScrollTrigger, Motion Framer for image zoom/tilt/light sweep.
  */
 
+import { lang, rich, t } from "#i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
@@ -160,7 +161,7 @@ export default function AiDevelopmentSection() {
         // Feature rows stagger
         gsap.fromTo(
           ".ai-dev-feature-row",
-          { opacity: 0, x: -16 },
+          { opacity: 0, x: lang() === "ar" ? 16 : -16 },
           {
             opacity: 1,
             x: 0,
@@ -211,21 +212,21 @@ export default function AiDevelopmentSection() {
   const FEATURES = [
     {
       Icon: Zap,
-      title: "Intelligent Business Automation",
+      title: t("Intelligent Business Automation"),
       description:
-        "Transform manual workflows into intelligent automation — handle customer support 24/7, streamline document processing, and optimize internal operations with AI-powered efficiency.",
+        t("Transform manual workflows into intelligent automation — handle customer support 24/7, streamline document processing, and optimize internal operations with AI-powered efficiency."),
     },
     {
       Icon: BarChart3,
-      title: "Data-Driven Decision Intelligence",
+      title: t("Data-Driven Decision Intelligence"),
       description:
-        "Harness the power of predictive analytics and machine learning models that transform complex business data into clear, actionable insights — giving you the competitive edge to make smarter decisions faster.",
+        t("Harness the power of predictive analytics and machine learning models that transform complex business data into clear, actionable insights — giving you the competitive edge to make smarter decisions faster."),
     },
     {
       Icon: Cpu,
-      title: "Cloud Infrastructure for AI",
+      title: t("Cloud Infrastructure for AI"),
       description:
-        "Run AI applications on cloud infrastructure that can grow with your business, with clear limits on data and cost.",
+        t("Run AI applications on cloud infrastructure that can grow with your business, with clear limits on data and cost."),
     },
   ];
 
@@ -241,7 +242,7 @@ export default function AiDevelopmentSection() {
             {/* Badge */}
             <div className="ai-dev-badge">
               <span className="inline-block text-[11px] font-medium uppercase tracking-[0.35em] text-[#4169E1]">
-                AI Development
+                {t("AI Development")}
               </span>
             </div>
 
@@ -250,12 +251,9 @@ export default function AiDevelopmentSection() {
               className="ai-dev-heading text-[44px] md:text-[52px] font-bold leading-[1.08] tracking-tight text-fg"
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
-              What Is{" "}
-              <span className="bg-gradient-to-r from-[#1a1a2e] via-[#2a2a4e] to-[#1a1a2e] dark:from-[#8FB5FF] dark:via-[#6E8CFF] dark:to-[#8FB5FF] bg-clip-text text-transparent">
-                AI Development
-              </span>
-              <br />
-              & Why It Matters Today
+              {rich("What Is {0} & Why It Matters Today", [<><span className="bg-gradient-to-r from-[#1a1a2e] via-[#2a2a4e] to-[#1a1a2e] dark:from-[#8FB5FF] dark:via-[#6E8CFF] dark:to-[#8FB5FF] bg-clip-text text-transparent">
+                {t("AI Development")}
+              </span><br /></>])}
             </h2>
 
             {/* Description */}
@@ -263,7 +261,7 @@ export default function AiDevelopmentSection() {
               className="ai-dev-description text-[17px] md:text-[18px] leading-[1.75] text-fg-2 max-w-[900px]"
               style={{ fontFamily: "Inter, sans-serif", fontWeight: 400 }}
             >
-              Artificial Intelligence development represents the transformative process of creating intelligent software systems that can understand complex information, learn from data patterns, and continuously improve performance. Modern AI integrates cutting-edge machine learning algorithms, advanced natural language processing, and powerful generative models to build systems that dramatically reduce manual workload while accelerating business growth. From sophisticated AI assistants that handle customer inquiries to predictive analytics that forecast market trends, AI has emerged as the foundational technology driving the next generation of digital innovation and competitive advantage across every industry.
+              {t("Artificial Intelligence development represents the transformative process of creating intelligent software systems that can understand complex information, learn from data patterns, and continuously improve performance. Modern AI integrates cutting-edge machine learning algorithms, advanced natural language processing, and powerful generative models to build systems that dramatically reduce manual workload while accelerating business growth. From sophisticated AI assistants that handle customer inquiries to predictive analytics that forecast market trends, AI has emerged as the foundational technology driving the next generation of digital innovation and competitive advantage across every industry.")}
             </p>
 
             {/* Feature Rows with Thin Dividers */}
@@ -294,11 +292,11 @@ export default function AiDevelopmentSection() {
             {/* CTA */}
             <div className="ai-dev-cta flex flex-wrap items-center gap-4 pt-2">
               <PremiumButton href="#what-we-do" variant="primary" className="px-7 py-3.5">
-                Explore AI Solutions
+                {t("Explore AI Solutions")}
                 <ArrowRight size={17} strokeWidth={2} />
               </PremiumButton>
               <PremiumButton href="#process" variant="secondary" className="px-7 py-3.5">
-                See Our Process
+                {t("See Our Process")}
                 <ArrowRight size={17} strokeWidth={2} />
               </PremiumButton>
             </div>
@@ -309,7 +307,7 @@ export default function AiDevelopmentSection() {
       {/* Subtle ambient background */}
       <div className="absolute inset-0 pointer-events-none -z-10">
         <div
-          className="absolute top-1/2 left-1/4 w-[500px] h-[500px] rounded-full"
+          className="absolute top-1/2 start-1/4 w-[500px] h-[500px] rounded-full"
           style={{
             background: "radial-gradient(circle, rgba(65,105,225,0.04), transparent 70%)",
             filter: "blur(100px)",

@@ -1,7 +1,7 @@
 /**
  * Tells Google Analytics and Microsoft Clarity what a visitor did.
  *
- * Both tools load through Google Tag Manager (see app/layout.tsx).
+ * Both tools load through Google Tag Manager (see components/layout/Shell.tsx).
  * Never pass names, phone numbers, emails or message text here.
  * Nothing is sent for a visitor who pressed "Decline" on the cookie notice.
  */

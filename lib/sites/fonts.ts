@@ -1,11 +1,20 @@
 /** The letters a design can use. The files are in /public/fonts/sites and travel with every download. */
 
-type File = { family: string; file: string; weight: string; hindi?: boolean; stretch?: string };
+type File = { family: string; file: string; weight: string; hindi?: boolean; arabic?: boolean; stretch?: string };
 
 export type FontPair = { name: string; head: string; body: string; weight: number; track: string; upper?: boolean; scale: number; lead: number; wide?: string; files: File[] };
 
 const LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
 const HINDI = "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF";
+
+const ARABIC = "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC";
+
+/** Every website in Arabic adds these letters. Latin names keep the letters of the design. */
+export const ARABIC_FONT = "IBM Plex Sans Arabic";
+const PLEX: File[] = [
+  { family: ARABIC_FONT, file: "plex-ar-400", weight: "100 450", arabic: true },
+  { family: ARABIC_FONT, file: "plex-ar-600", weight: "451 900", arabic: true },
+];
 
 const MUKTA: File[] = [
   { family: "Mukta", file: "mukta-400", weight: "400" },
@@ -31,10 +40,11 @@ export const fontOf = (key: string) => FONTS[key] ?? FONTS.clear;
 
 /** `base` is the folder with the font files, such as "/fonts/sites/" or "fonts/". */
 export function fontCss(key: string, base: string) {
-  const files = fontOf(key).files.map(
-    (f) => `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ""}font-display:swap;src:url("${base}${f.file}.woff2") format("woff2");unicode-range:${f.hindi ? HINDI : LATIN}}`,
+  const files = (key === "arabic" ? PLEX : fontOf(key).files).map(
+    (f) => `@font-face{font-family:"${f.family}";font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ""}font-display:swap;src:url("${base}${f.file}.woff2") format("woff2");unicode-range:${f.hindi ? HINDI : f.arabic ? ARABIC : LATIN}}`,
   );
+  if (key === "arabic") return files.join("\n");
   return `${files.join("\n")}\n@font-face{font-family:"Rupee";font-weight:100 900;font-display:swap;src:url("${base}rupee.woff2") format("woff2");unicode-range:U+20B9}`;
 }
 
-export const fontFiles = (key: string) => [...fontOf(key).files.map((f) => f.file), "rupee"];
+export const fontFiles = (key: string, arabic = false) => [...fontOf(key).files.map((f) => f.file), ...(arabic ? PLEX.map((f) => f.file) : []), "rupee"];

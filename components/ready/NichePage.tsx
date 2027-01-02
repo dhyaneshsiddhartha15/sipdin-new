@@ -1,6 +1,7 @@
 /** NichePage — one page per kind of business: see your website, why it works, three ways to get it, our work, questions. */
 
-import Link from "next/link";
+import { t } from "#i18n";
+import Link from "@/i18n/Link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
@@ -18,13 +19,14 @@ import { builderPath } from "./share";
 import TryDesign from "./TryDesign";
 import Ways from "./Ways";
 
-export default function NichePage({ niche }: { niche: Niche }) {
-  const ask = (what: string) => buildEnquiry(`Namaste Sidpin Digital, I need a website for my business (${niche.name.toLowerCase()}).`, { "I am interested in": what, "Name and city": " " }).chat;
+export default function NichePage({ niche: original }: { niche: Niche }) {
+  const niche = t(original);
+  const ask = (what: string) => buildEnquiry(t("Namaste Sidpin Digital, I need a website for my business ({name}).", { name: niche.name.toLowerCase() }), { "I am interested in": what, "Name and city": " " }).chat;
   return (
     <>
       <Navbar />
-      <ServiceJsonLd name={`${niche.name}: website design`} description={niche.seo.description} path={niche.path} from={READY.own} />
-      <main dir="ltr" lang="en">
+      <ServiceJsonLd name={t("{name}: website design", { name: niche.name })} description={niche.seo.description} path={niche.path} from={READY.own} />
+      <main>
         <section className="bg-bg pb-[64px] pt-[124px] md:pb-[120px] md:pt-[164px]">
           <div className={WRAP}>
             <h1 className={`${H1} max-w-[860px] text-fg`} style={HEAD}>
@@ -62,22 +64,22 @@ export default function NichePage({ niche }: { niche: Niche }) {
         <section id="prices" className={`scroll-mt-16 bg-bg ${PAD}`}>
           <div className={WRAP}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              Three ways to get it
+              {t("Three ways to get it")}
             </h2>
             <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
-              Start small if you are new. If you move up within a year, we take what you paid off the bigger price.
+              {t("Start small if you are new. If you move up within a year, we take what you paid off the bigger price.")}
             </p>
-            <div className="mt-7 md:mt-10"><Ways builder={builderPath(niche.key)} ask={ask("A website made only for me")} bigger={niche.bigger} /></div>
+            <div className="mt-7 md:mt-10"><Ways builder={builderPath(niche.key)} ask={ask(t("A website made only for me"))} bigger={niche.bigger} /></div>
 
             <div className="mt-12 md:mt-20 lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
               <h2 className="text-[28px] font-semibold leading-tight tracking-tight text-fg md:text-[36px]" style={HEAD}>
-                Already use WordPress or Shopify?
+                {t("Already use WordPress or Shopify?")}
               </h2>
               <ul className="mt-4 border-t border-line text-[18px] text-fg lg:mt-1" style={BODY}>
                 {[
-                  { what: "This design on your WordPress, set up by us", why: "We install it, fill it in and show you how to change it", price: `From ${rupees(READY.wordpress)}`, chat: "This design on WordPress, set up for me" },
-                  { what: "A small Shopify shop", why: "Up to 15 products, with online payment. Shopify's monthly fee is extra", price: `From ${rupees(READY.shopify)}`, chat: "A small Shopify shop" },
-                  { what: "Another platform", why: "Send us the link. We tell you if it works there", price: "Ask", chat: "This design on another platform" },
+                  { what: t("This design on your WordPress, set up by us"), why: t("We install it, fill it in and show you how to change it"), price: t("From {rupees}", { rupees: rupees(READY.wordpress) }), chat: t("This design on WordPress, set up for me") },
+                  { what: t("A small Shopify shop"), why: t("Up to 15 products, with online payment. Shopify's monthly fee is extra"), price: t("From {rupees}", { rupees: rupees(READY.shopify) }), chat: t("A small Shopify shop") },
+                  { what: t("Another platform"), why: t("Send us the link. We tell you if it works there"), price: t("Ask"), chat: t("This design on another platform") },
                 ].map((row) => (
                   <li key={row.what} className="border-b border-line">
                     <a href={ask(row.chat)} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5">
@@ -99,10 +101,10 @@ export default function NichePage({ niche }: { niche: Niche }) {
         <section className={`bg-bg ${PAD}`}>
           <div className={WRAP}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              When the ready design is not enough
+              {t("When the ready design is not enough")}
             </h2>
             <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
-              We would rather say it now than after you pay. Choose the website made for you if you need any of these.
+              {t("We would rather say it now than after you pay. Choose the website made for you if you need any of these.")}
             </p>
             <ul className="mt-6 grid border-t border-line text-[19px] text-fg md:mt-9 md:grid-cols-2 md:gap-x-12" style={BODY}>
               {niche.bigger.map((line) => (
@@ -141,16 +143,16 @@ export default function NichePage({ niche }: { niche: Niche }) {
           <div className={WRAP}>
             <div className="lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
               <h2 className={`${H2} text-fg`} style={HEAD}>
-                Before you decide
+                {t("Before you decide")}
               </h2>
               <div className="mt-6 lg:mt-0">
-                <Faq items={[...(niche.faq ?? []), ...READY_FAQ]} />
+                <Faq items={[...(niche.faq ?? []), ...t(READY_FAQ)]} />
               </div>
             </div>
             <div className="mt-12 md:mt-20">
-              <FinalStep title="Shall we do it for you?" text="Send us your photos and prices on WhatsApp. We put them in the design, and you see the website before it goes online." message={`Namaste Sidpin Digital, please show me my website (${niche.name.toLowerCase()}).\nName of my business: \nCity: `} />
+              <FinalStep title={t("Shall we do it for you?")} text={t("Send us your photos and prices on WhatsApp. We put them in the design, and you see the website before it goes online.")} message={t("Namaste Sidpin Digital, please show me my website ({name}).\nName of my business: \nCity: ", { name: niche.name.toLowerCase() })} />
               <Link href="/website-builder" className={`mt-5 inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
-                Designs for other businesses
+                {t("Designs for other businesses")}
               </Link>
             </div>
           </div>

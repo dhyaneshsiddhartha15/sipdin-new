@@ -5,21 +5,19 @@
  * the page behind stays still, and the two contact buttons are always in reach.
  */
 
-import Link from "next/link";
+import { t } from "#i18n";
+import Link from "@/i18n/Link";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { useLocale } from "@/contexts/LocaleContext";
 import { buildEnquiry } from "@/lib/enquiry";
 import { servicesMenuColumns, servicesMenuPromos } from "@/lib/servicesMenu";
-import type { TranslationKey } from "@/lib/translations";
 
-const CHAT = buildEnquiry("Hello Sidpin Digital, I would like to talk about my business.\nWhat I run: ", {}).chat;
+const chat = () => buildEnquiry(t("Hello Sidpin Digital, I would like to talk about my business.\nWhat I run: "), {}).chat;
 const ROW = "flex min-h-[52px] w-full items-center rounded-xl px-3 text-[17px] font-medium text-[#0B1226] active:bg-[#4169E1]/10";
 
-export type NavLink = { nameKey: TranslationKey; href: string };
+export type NavLink = { name: string; href: string };
 
 export default function MobileMenu({ links, pathname, onClose }: { links: NavLink[]; pathname: string; onClose: () => void }) {
-  const { t } = useLocale();
   const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
@@ -59,17 +57,17 @@ export default function MobileMenu({ links, pathname, onClose }: { links: NavLin
               const here = isHere(link.href);
               if (link.href === "/services") {
                 return (
-                  <li key={link.nameKey}>
+                  <li key={link.name}>
                     <button type="button" aria-expanded={servicesOpen} aria-controls="mobile-services" onClick={() => setServicesOpen((open) => !open)} className={`${ROW} justify-between ${here ? "text-[#2A3CE8]" : ""}`}>
-                      {t("nav.services")}
+                      {t("Services")}
                       <ChevronDown size={22} aria-hidden className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
                     </button>
                     <div id="mobile-services" hidden={!servicesOpen} className="mb-2 mt-1 rounded-2xl bg-[#4169E1]/[0.07] p-2">
                       <Link href="/services" onClick={onClose} className="flex min-h-[48px] items-center rounded-xl px-3 text-[16px] font-semibold text-[#0B1226] active:bg-[#4169E1]/15">
-                        {t("nav.allServices")}
+                        {t("All Services")}
                       </Link>
-                      {servicesMenuColumns.map((column) => (
-                        <div key={column.name} dir="ltr" lang="en">
+                      {t(servicesMenuColumns).map((column) => (
+                        <div key={column.name}>
                           <p className="px-3 pb-1 pt-3 text-[15px] font-semibold text-[#2A3CE8]">{column.name}</p>
                           <ul>
                             {column.items.map((item) => (
@@ -83,9 +81,9 @@ export default function MobileMenu({ links, pathname, onClose }: { links: NavLin
                           </ul>
                         </div>
                       ))}
-                      <div dir="ltr" lang="en" className="mt-2 border-t border-[#0B1226]/10 pt-2">
-                        <p className="px-3 pb-1 pt-2 text-[15px] font-semibold text-[#2A3CE8]">Fixed prices</p>
-                        {servicesMenuPromos.map((promo) => (
+                      <div className="mt-2 border-t border-[#0B1226]/10 pt-2">
+                        <p className="px-3 pb-1 pt-2 text-[15px] font-semibold text-[#2A3CE8]">{t("Fixed prices")}</p>
+                        {t(servicesMenuPromos).map((promo) => (
                           <Link key={promo.title} href={promo.href} onClick={onClose} className="flex min-h-[48px] items-center justify-between gap-3 rounded-xl px-3 text-[16px] text-[#0B1226] active:bg-[#4169E1]/15">
                             {promo.title}
                             <span className="text-[15px] font-semibold">{promo.audience}</span>
@@ -97,9 +95,9 @@ export default function MobileMenu({ links, pathname, onClose }: { links: NavLin
                 );
               }
               return (
-                <li key={link.nameKey}>
+                <li key={link.name}>
                   <Link href={link.href} onClick={onClose} aria-current={here ? "page" : undefined} className={`${ROW} ${here ? "bg-[#4169E1]/[0.07] text-[#2A3CE8]" : ""}`}>
-                    {t(link.nameKey)}
+                    {t(link.name)}
                   </Link>
                 </li>
               );
@@ -108,9 +106,9 @@ export default function MobileMenu({ links, pathname, onClose }: { links: NavLin
         </div>
         <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-[#0B1226]/10 bg-white p-3">
           <Link href="/contact" onClick={onClose} className="flex min-h-[52px] items-center justify-center rounded-full border border-[#0B1226]/30 text-[16px] font-semibold text-[#0B1226]">
-            {t("nav.email")}
+            {t("Contact")}
           </Link>
-          <a href={CHAT} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] items-center justify-center rounded-full bg-[#2A3CE8] text-[16px] font-semibold text-white">
+          <a href={chat()} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] items-center justify-center rounded-full bg-[#2A3CE8] text-[16px] font-semibold text-white">
             WhatsApp
           </a>
         </div>

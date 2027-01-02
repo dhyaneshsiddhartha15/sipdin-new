@@ -6,6 +6,7 @@
  * phones block windows that open later.
  */
 
+import { t } from "#i18n";
 import { track } from "@/lib/track";
 
 const WHATSAPP_NUMBER = "917453869244";
@@ -25,11 +26,11 @@ export function buildEnquiry(opening: string, fields: Record<string, string>): E
   const lines = Object.entries(fields)
     .map(([label, value]) => [label, value.trim()])
     .filter(([, value]) => value)
-    .map(([label, value]) => `${label}: ${value}`);
+    .map(([label, value]) => `${t(label)}: ${value}`);
   const text = [opening, ...lines].join("\n");
   return {
     chat: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-    mail: `mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry from the website")}&body=${encodeURIComponent(text)}`,
+    mail: `mailto:${EMAIL}?subject=${encodeURIComponent(t("Enquiry from the website"))}&body=${encodeURIComponent(text)}`,
   };
 }
 

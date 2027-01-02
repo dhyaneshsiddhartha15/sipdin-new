@@ -2,9 +2,10 @@
 
 /** Films — our films, played here from the client's own channel. Only one plays at a time. */
 
+import { t } from "#i18n";
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { Play } from "lucide-react";
 import FilmPlayer from "./FilmPlayer";
 import { FILMS } from "@/lib/clientWork";
@@ -17,13 +18,13 @@ export default function Films({ dark = false }: { dark?: boolean }) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      {FILMS.map((film) => (
+      {t(FILMS).map((film) => (
         <article key={film.id}>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
             {playingId === film.id ? (
               <FilmPlayer id={film.id} image={film.image} name={film.name} />
             ) : (
-              <button type="button" onClick={() => setPlayingId(film.id)} aria-label={`Play the film for ${film.name}`} className="group absolute inset-0 cursor-pointer">
+              <button type="button" onClick={() => setPlayingId(film.id)} aria-label={t("Play the film for {name}", { name: film.name })} className="group absolute inset-0 cursor-pointer">
                 <Image src={film.image} alt={film.alt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#0A0F24]">
                   <Play size={26} fill="currentColor" className="ms-1" aria-hidden />
@@ -38,7 +39,7 @@ export default function Films({ dark = false }: { dark?: boolean }) {
             {film.what}
           </p>
           <Link href={film.href} className={`inline-flex min-h-[44px] items-center text-[16px] font-semibold underline underline-offset-4 ${dark ? "decoration-white/50 hover:decoration-white" : "decoration-fg/40 hover:decoration-fg"}`} style={BODY}>
-            See the work
+            {t("See the work")}
           </Link>
         </article>
       ))}

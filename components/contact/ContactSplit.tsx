@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "#i18n";
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import FluidCanvas from "./FluidCanvas";
@@ -40,7 +41,7 @@ export default function ContactSplit() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const ready = buildEnquiry("Hello Sidpin Digital, I have a project to discuss.", {
+    const ready = buildEnquiry(t("Hello Sidpin Digital, I have a project to discuss."), {
       Name: name,
       "Business and city": business,
       "I need": selected.join(", "),
@@ -114,21 +115,21 @@ export default function ContactSplit() {
         <div className="relative z-10 flex flex-col justify-between w-full px-[24px] pb-10 pt-32 md:px-[64px] lg:pb-14 lg:pt-40">
           <div>
             <h1 className="max-w-xl text-balance font-['Hanken_Grotesk'] text-[40px] font-semibold leading-[1.06] tracking-tight text-[#101528] md:text-[64px] dark:text-white">
-              Tell us what you need
+              {t("Tell us what you need")}
             </h1>
             <p className="mt-4 max-w-[420px] font-['Inter'] text-[18px] leading-relaxed text-[#101528] md:text-[20px] dark:text-white">
-              The first talk is free. You get an honest answer, a price in writing and no pressure.
+              {t("The first talk is free. You get an honest answer, a price in writing and no pressure.")}
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3 font-['Hanken_Grotesk'] text-[17px] font-semibold">
-            <a href={buildEnquiry("Hello Sidpin Digital, I would like to talk about my business.", {}).chat} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center rounded-full bg-[#101528] px-6 text-white transition-opacity duration-200 hover:opacity-90 dark:bg-white dark:text-[#101528]">
+            <a href={buildEnquiry(t("Hello Sidpin Digital, I would like to talk about my business."), {}).chat} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center rounded-full bg-[#101528] px-6 text-white transition-opacity duration-200 hover:opacity-90 dark:bg-white dark:text-[#101528]">
               WhatsApp
             </a>
             <a href={CALL_URL} className="inline-flex min-h-[52px] items-center rounded-full bg-white/85 px-6 text-[#101528] transition-colors duration-200 hover:bg-white">
-              Call
+              {t("Call")}
             </a>
             <a href="mailto:sidpindigital@gmail.com" className="inline-flex min-h-[52px] items-center rounded-full bg-white/85 px-6 text-[#101528] transition-colors duration-200 hover:bg-white">
-              Email
+              {t("Email")}
             </a>
           </div>
         </div>
@@ -142,9 +143,9 @@ export default function ContactSplit() {
           ) : (
             <form onSubmit={handleSubmit}>
               <fieldset>
-                <legend className={LABEL}>What do you need?</legend>
+                <legend className={LABEL}>{t("What do you need?")}</legend>
                 <div className="mt-3 flex flex-wrap gap-2.5">
-                  {interests.map((item) => {
+                  {t(interests).map((item) => {
                     const active = selected.includes(item);
                     return (
                       <button
@@ -168,7 +169,7 @@ export default function ContactSplit() {
 
               <div className="mt-9 space-y-7">
                 <label className={LABEL}>
-                  Your name
+                  {t("Your name")}
                   <input
                     type="text"
                     required
@@ -180,7 +181,7 @@ export default function ContactSplit() {
                   />
                 </label>
                 <label className={LABEL}>
-                  Your business and city <span className="font-normal text-fg-2">(optional)</span>
+                  {t("Your business and city")}{" "}<span className="font-normal text-fg-2">{t("(optional)")}</span>
                   <input
                     type="text"
                     autoComplete="organization"
@@ -191,7 +192,7 @@ export default function ContactSplit() {
                   />
                 </label>
                 <label className={LABEL}>
-                  About your project <span className="font-normal text-fg-2">(optional)</span>
+                  {t("About your project")}{" "}<span className="font-normal text-fg-2">{t("(optional)")}</span>
                   <textarea
                     rows={3}
                     suppressHydrationWarning
@@ -207,15 +208,15 @@ export default function ContactSplit() {
                 suppressHydrationWarning
                 className="mt-9 min-h-[54px] w-full cursor-pointer rounded-sm bg-fg px-10 font-['Inter'] text-[17px] font-semibold text-surface transition-opacity duration-200 hover:opacity-90 sm:w-auto dark:text-black"
               >
-                Send on WhatsApp
+                {t("Send on WhatsApp")}
               </button>
               <p className="mt-4 font-['Inter'] text-[15px] leading-relaxed text-fg-2">
-                WhatsApp opens with your message already written. You can read it before you send it, and add photos or files there.
+                {t("WhatsApp opens with your message already written. You can read it before you send it, and add photos or files there.")}
               </p>
               <p className="mt-2 font-['Inter'] text-[15px] text-fg-2">
-                Prefer to talk?{" "}
+                {t("Prefer to talk?")}{" "}
                 <a href={CALL_URL} className="inline-flex min-h-[44px] items-center font-semibold text-fg underline underline-offset-4">
-                  Call {CALL_LABEL}
+                  {t("Call {call_label}", { call_label: CALL_LABEL })}
                 </a>
               </p>
             </form>
@@ -231,20 +232,20 @@ export default function ContactSplit() {
           <div className="flex items-center gap-3 text-fg">
             <MapPin size={20} strokeWidth={2.2} className="text-[#4169E1]" />
             <h2 className="font-['Hanken_Grotesk'] text-[26px] md:text-[32px] font-bold">
-              Visit our office
+              {t("Visit our office")}
             </h2>
           </div>
           <p className="font-['Inter'] text-[17px] leading-relaxed text-fg-2 max-w-xl">
-            1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India
+            {t("1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India")}
           </p>
           <p className="font-['Inter'] text-[17px] leading-relaxed text-fg-2 max-w-xl">
-            {OPEN_HOURS} Please message us before you come, because we are often out on a shoot.
+            {t("{open_hours} Please message us before you come, because we are often out on a shoot.", { open_hours: t(OPEN_HOURS) })}
           </p>
         </div>
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_60px_-24px_rgba(65,105,225,0.35)]">
-          <p className="absolute inset-0 grid place-items-center text-[17px] text-fg-2">Loading the map…</p>
+          <p className="absolute inset-0 grid place-items-center text-[17px] text-fg-2">{t("Loading the map…")}</p>
           <iframe
-            title="Sidpin Digital office location"
+            title={t("Sidpin Digital office location")}
             src="https://maps.google.com/maps?q=First%20Floor%2C%20Birla%20Farm%2C%20Haripur%20Kalan%2C%20Haridwar%2C%20Motichur%20Range%2C%20Uttarakhand%20249205&z=15&output=embed"
             className="relative block w-full h-[380px] md:h-[460px] border-0"
             loading="lazy"
@@ -258,8 +259,8 @@ export default function ContactSplit() {
           rel="noopener noreferrer"
           className="mt-4 inline-flex min-h-[48px] items-center gap-2 font-['Inter'] text-[17px] font-semibold text-[#4169E1] hover:underline"
         >
-          Get directions
-          <span aria-hidden="true">→</span>
+          {t("Get directions")}
+          <span aria-hidden="true" className="rtl:inline-block rtl:-scale-x-100">→</span>
         </a>
       </div>
     </section>

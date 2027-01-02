@@ -1,5 +1,6 @@
 /** Local pages: one per service and city, and only where we have real work to show in or around that city. */
 
+import { t } from "#i18n";
 import { planPrice } from "@/lib/servicePrices";
 
 export type City = {
@@ -319,7 +320,7 @@ export const adviceFor = (city: City, today = new Date()) =>
 export const LOCAL_PAGES = [...MARKETING_CITIES, ...CITIES, ...VIDEO_CITIES];
 
 export const getLocalPage = (path: string) => LOCAL_PAGES.find((page) => page.path === path)!;
-export const pageName = (page: City) => `${page.service} in ${page.name}`;
+export const pageName = (page: City) => t("{service} in {name}", { service: t(page.service), name: t(page.name) });
 
 /** The other pages we have for the same city. */
 export const samePlace = (page: City) => LOCAL_PAGES.filter((other) => other.name === page.name && other.path !== page.path);

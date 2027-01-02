@@ -2,6 +2,7 @@
 
 import { icon } from "./icons";
 import type { Img, Link, Site } from "./types";
+import { isArabic, say } from "./words";
 import { esc, itemSlug, phoneDigits, plain, postSlug, rich, rupees } from "./util";
 
 /** edit: inside the builder. view: the live sample. html: files for any hosting. wp: a WordPress theme. */
@@ -24,7 +25,7 @@ export const mark = (c: Ctx, path: string, kind = "e") => (c.mode === "edit" ? `
 
 export function tx(c: Ctx, tag: string, path: string, value: unknown, cls = "", hint = "Text") {
   if (c.mode !== "edit" && !plain(value)) return "";
-  return `<${tag}${cls ? ` class="${cls}"` : ""}${mark(c, path)}${c.mode === "edit" ? ` data-hint="${esc(hint)}"` : ""}>${rich(value)}</${tag}>`;
+  return `<${tag}${cls ? ` class="${cls}"` : ""}${mark(c, path)}${c.mode === "edit" ? ` data-hint="${esc(say(c.site, hint))}"` : ""}>${rich(value)}</${tag}>`;
 }
 
 export function pic(c: Ctx, path: string, img: Img | undefined, width: number, cls = "", first = false) {
@@ -42,7 +43,7 @@ export function go(c: Ctx, to: string): string {
   if (kind === "page") return inside(value || "home");
   if (kind === "item") return inside(itemSlug(c.site, value) || "home");
   if (kind === "post") return inside(postSlug(c.site, value) || "home");
-  if (kind === "wa") return `href="${esc(wa(c.site, value || `Namaste ${plain(biz.name)}, I have a question.`))}" target="_blank" rel="noopener"`;
+  if (kind === "wa") return `href="${esc(wa(c.site, value || say(c.site, "Namaste {name}, I have a question.", { name: plain(biz.name) })))}" target="_blank" rel="noopener"`;
   if (to === "tel") return `href="tel:+${phoneDigits(biz.phone)}"`;
   if (to === "mail") return `href="mailto:${esc(biz.email)}"`;
   if (to === "map") return `href="${esc(mapUrl(c.site))}" target="_blank" rel="noopener"`;
@@ -73,27 +74,27 @@ export function head(c: Ctx, d: { title?: string; text?: string; link?: Link }, 
 
 export const price = (c: Ctx, n: number | undefined, was?: number) => {
   const id = c.mode === "wp" && c.at.startsWith("@item:") ? ` data-pr="${esc(c.at.slice(6))}"` : "";
-  return n == null ? `<span class="pr"${id}>Ask us</span>` : `<span class="pr"${id}>${n === 0 ? "Free" : rupees(n)}</span>${was && was > n ? `<s>${rupees(was)}</s>` : ""}`;
+  return n == null ? `<span class="pr"${id}>${say(c.site, "Ask us")}</span>` : `<span class="pr"${id}>${n === 0 ? say(c.site, "Free") : rupees(n)}</span>${was && was > n ? `<s>${rupees(was)}</s>` : ""}`;
 };
 
 export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-export const clock = (time: string) => {
+export const clock = (time: string, site: { lang: string } = { lang: "en" }) => {
   const [h, m] = time.split(":").map(Number);
   if (Number.isNaN(h)) return time;
-  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 || h === 24 ? "am" : "pm"}`;
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${say(site, h < 12 || h === 24 ? "am" : "pm")}`;
 };
 
 /** Opening hours, with equal days on one line. */
 export function hoursList(site: Site) {
   const rows: { from: number; to: number; text: string }[] = [];
   site.biz.hours.forEach((h, i) => {
-    const text = h.off ? "Closed" : `${clock(h.o)} to ${clock(h.c)}`;
+    const text = h.off ? say(site, "Closed") : say(site, "{a} to {b}", { a: clock(h.o, site), b: clock(h.c, site) });
     const last = rows.at(-1);
     if (last && last.text === text) last.to = i;
     else rows.push({ from: i, to: i, text });
   });
-  return rows.map((r) => ({ days: r.from === r.to ? DAYS[r.from] : r.from === 0 && r.to === 6 ? "Every day" : `${DAYS[r.from]} to ${DAYS[r.to]}`, text: r.text }));
+  return rows.map((r) => ({ days: r.from === r.to ? say(site, DAYS[r.from]) : r.from === 0 && r.to === 6 ? say(site, "Every day") : say(site, "{a} to {b}", { a: say(site, DAYS[r.from]), b: say(site, DAYS[r.to]) }), text: r.text }));
 }
 
 type AskItem = { id: string; name: string } | undefined;
@@ -102,31 +103,36 @@ type AskItem = { id: string; name: string } | undefined;
 export function askForm(c: Ctx, item?: AskItem, small = false, intro = "") {
   const { site } = c;
   const { words } = site;
+  const L = (text: string) => say(site, text);
+  const pick = (...list: string[]) => `<select>${list.map((x) => `<option>${L(x)}</option>`).join("")}</select>`;
   const n = `${c.at}-${small ? "s" : "l"}${item ? "i" : ""}`.replace(/[^a-z0-9-]/gi, "");
   const f = (label: string, name: string, input: string, wide = false) => `<label class="f${wide ? " wide" : ""}" for="${n}${name}"><span>${label}</span>${input.replace("<*", `<input id="${n}${name}" name="${label}"`).replace("<select", `<select id="${n}${name}" name="${label}"`).replace("<textarea", `<textarea id="${n}${name}" name="${label}"`)}</label>`;
-  const count = (label: string, name: string, start: number, min: number) => `<div class="f"><span id="${n}${name}l">${label}</span><div class="ct" role="group" aria-labelledby="${n}${name}l"><button type="button" data-step="-1" aria-label="Less">${icon("minus", 18)}</button><input name="${label}" value="${start}" inputmode="numeric" data-min="${min}" readonly aria-labelledby="${n}${name}l"><button type="button" data-step="1" aria-label="More">${icon("plus", 18)}</button></div></div>`;
+  const count = (label: string, name: string, start: number, min: number) => `<div class="f"><span id="${n}${name}l">${label}</span><div class="ct" role="group" aria-labelledby="${n}${name}l"><button type="button" data-step="-1" aria-label="${say(c.site, "Less")}">${icon("minus", 18)}</button><input name="${label}" value="${start}" inputmode="numeric" data-min="${min}" readonly aria-labelledby="${n}${name}l"><button type="button" data-step="1" aria-label="${say(c.site, "More")}">${icon("plus", 18)}</button></div></div>`;
   const choose = item
     ? `<input type="hidden" name="${esc(words.one)}" value="${esc(plain(item.name))}">`
     : site.items.length
-      ? f(esc(words.one), "item", `<select data-pick><option value="">Not sure yet</option>${site.items.filter((x) => !x.out).map((x) => `<option>${esc(plain(x.name))}</option>`).join("")}</select>`, true)
+      ? f(esc(words.one), "item", `<select data-pick><option value="">${say(c.site, "Not sure yet")}</option>${site.items.filter((x) => !x.out).map((x) => `<option>${esc(plain(x.name))}</option>`).join("")}</select>`, true)
       : "";
   const day = (label: string, name: string) => f(label, name, `<* type="date" data-day>`);
   const kind: Record<string, string> = {
-    trip: choose + day("Travel date", "d1") + count("Travellers", "p", 2, 1) + (small ? "" : f("Pickup from", "from", `<select><option>Haridwar</option><option>Rishikesh</option><option>Dehradun</option><option>Delhi</option><option>Another city</option></select>`, true)),
-    stay: choose + day("Check-in", "d1") + day("Check-out", "d2") + count("Adults", "p", 2, 1) + count("Children", "k", 0, 0),
-    visit: choose + day("Day", "d1") + f("Time", "tm", `<select><option>Morning</option><option>Afternoon</option><option>Evening</option></select>`),
-    order: choose + f("How many", "q", `<* type="number" min="1" value="1" inputmode="numeric">`),
-    sponsor: choose + f("How would you like to help?", "how", `<select><option>Pay for food</option><option>Pay for treatment</option><option>Adopt</option><option>Come and help</option></select>`, true),
+    trip: choose + day(L("Travel date"), "d1") + count(L("Travellers"), "p", 2, 1) + (small ? "" : f(L("Pickup from"), "from", pick("Haridwar", "Rishikesh", "Dehradun", "Delhi", "Another city"), true)),
+    stay: choose + day(L("Check-in"), "d1") + day(L("Check-out"), "d2") + count(L("Adults"), "p", 2, 1) + count(L("Children"), "k", 0, 0),
+    visit: choose + day(L("Day"), "d1") + f(L("Time"), "tm", pick("Morning", "Afternoon", "Evening")),
+    order: choose + f(L("How many"), "q", `<* type="number" min="1" value="1" inputmode="numeric">`),
+    sponsor: choose + f(L("How would you like to help?"), "how", pick("Pay for food", "Pay for treatment", "Adopt", "Come and help"), true),
   };
-  return `<form class="ask" data-ask="${esc(intro || `Namaste ${plain(site.biz.name)}, I would like to ask about this.`)}" novalidate>
+  return `<form class="ask" data-ask="${esc(intro || say(site, "Namaste {name}, I would like to ask about this.", { name: plain(site.biz.name) }))}" novalidate>
 ${kind[words.ask] ?? kind.visit}
-${f("Your name", "nm", `<* autocomplete="name" required>`, small)}
-${small ? "" : f("Phone", "ph", `<* type="tel" autocomplete="tel" inputmode="tel" required>`)}
-${small ? "" : f("Anything else?", "nt", `<textarea rows="3"></textarea>`, true)}
+${f(L("Your name"), "nm", `<* autocomplete="name" required>`, small)}
+${small ? "" : f(L("Phone"), "ph", `<* type="tel" autocomplete="tel" inputmode="tel" required>`)}
+${small ? "" : f(L("Anything else?"), "nt", `<textarea rows="3"></textarea>`, true)}
 <p class="er" role="alert" hidden></p>
 <button class="b b1 wide" type="submit">${icon("whatsapp", 20)}<span>${esc(words.book)}</span></button>
-<p class="hint wide">Opens WhatsApp with your message ready. You only press send.</p>
+<p class="hint wide">${say(c.site, "Opens WhatsApp with your message ready. You only press send.")}</p>
 </form>`;
 }
+
+/** In Arabic text a phone number would change its order. This keeps it as it is dialled. */
+export const number = (c: Ctx, text: string) => (isArabic(c.site) ? `<bdi dir="ltr">${esc(text)}</bdi>` : esc(text));
 
 export { esc, icon };

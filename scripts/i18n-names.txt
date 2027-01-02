@@ -1,0 +1,133 @@
+# Names and technical words that stay in Latin letters on the Arabic pages. Read by scripts/i18n.mjs.
+# Us and our apps
+Sidpin Digital
+SidPin Digital
+Sidpin CRM
+Sidpin.ai
+Sidpin AI
+SidPin
+Sidpin
+# Clients, their films and the words on their own websites
+A Himalayan Yogi
+Raga on the Ganges
+Rudradharma
+Rishikesh Pottery Studio
+RITM
+AG Fitness
+Panchbhoot Yatra
+Panchbhoot Yog
+Camera Market Dehradun
+Dohabus
+Wafeeq
+SOLBiT CRM
+SOLBiT
+Yog Adhyayan
+Hith Yoga
+Trimurti Photography
+Trimurti
+Rescue by Anuj
+Akhil Bhartiya Shri Shyam Akhada Parishad
+Shri Shyam Akhada Parishad
+Dharohar Dhaagon Ki
+Anvi Partners
+Nautiyal Drilling Co
+Haare Ka Sahara, Baba Shyam Hamara
+Omkar Initiation
+Neelkanth
+# People who wrote a review
+Siddharth Lilymin
+Subhash Kashyap
+Tech Digiaansh
+Deepak Bhatt
+Pallavi Barmola
+# Products of other companies
+Google Analytics
+Google Cloud
+Google Search Console
+Search Console
+Google Drive
+Google
+Microsoft Clarity
+Microsoft Azure
+Gmail
+Zapier
+HubSpot
+Notion
+Stripe
+Sheets
+LinkedIn
+Meet
+Shopify
+Calendar
+WhatsApp Business
+WhatsApp
+Instagram
+Facebook
+YouTube
+Slack
+Teams
+Salesforce
+Discord
+META
+Meta
+WordPress
+Razorpay
+Vercel
+Hostinger
+Anthropic
+ChatGPT
+Claude
+AWS
+DigitalOcean
+Apple
+Play Store
+App Store
+Excel
+Figma
+# Short words of the trade, and Indian tax and payment words
+AR
+EN
+CRM
+SEO
+ERP
+API
+SaaS
+VPS
+UI
+UX
+QR
+ZIP
+JPG
+PNG
+WebP
+UPI
+GST
+GSTIN
+PAN
+MSME
+Udyam
+UDYAM-UK
+NDA
+SIDCUL
+STOP
+Privacy request
+Google Ad Grants
+GetYourGuide
+GoDaddy
+Wix
+Meta Pixel
+Hostinger India
+Website by Sidpin Digital
+HTML
+CSS
+JavaScript
+RAG
+AI
+Sid
+Pin
+Dharohar
+RBA
+INV
+OCI
+FCRA
+DPDP

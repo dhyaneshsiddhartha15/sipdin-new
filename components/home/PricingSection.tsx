@@ -6,18 +6,16 @@
  * section chrome and heading.
  */
 
-import { useLocale } from "@/contexts/LocaleContext";
+import { t } from "#i18n";
 import ServicePricer from "@/components/pricing/ServicePricer";
 
 export default function PricingSection() {
-  const { t } = useLocale();
-
   return (
     <section className="relative overflow-hidden bg-[#0a0618] py-[64px] text-white md:py-[104px]">
       {/* Ambient purple space glows */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 right-0 h-[440px] w-[560px] rounded-full bg-[#7c3aed]/25 blur-[150px]" />
-        <div className="absolute top-1/3 left-0 h-[380px] w-[520px] rounded-full bg-[#4f46e5]/20 blur-[150px]" />
+        <div className="absolute -top-24 end-0 h-[440px] w-[560px] rounded-full bg-[#7c3aed]/25 blur-[150px]" />
+        <div className="absolute top-1/3 start-0 h-[380px] w-[520px] rounded-full bg-[#4f46e5]/20 blur-[150px]" />
       </div>
 
       {/* Glowing planet curve, low enough that no text or price sits on its edge */}
@@ -40,13 +38,13 @@ export default function PricingSection() {
             className="text-balance font-semibold leading-[1.08] tracking-tight"
             style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "clamp(32px, 4.6vw, 56px)" }}
           >
-            {t("pricing.title")}
+            {t("Know the price before you call")}
           </h2>
           <p
             className="mt-3 text-white/85"
             style={{ fontFamily: "Inter, sans-serif", fontSize: "17px", lineHeight: 1.5 }}
           >
-            {t("pricing.subtitle")}
+            {t("Pick what you need. See what you get and what it costs.")}
           </p>
         </div>
 

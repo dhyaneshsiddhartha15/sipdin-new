@@ -1,5 +1,6 @@
 /** What can be changed in each kind of section, and what a new section starts with. */
 
+import { inThisLanguage } from "./arabic";
 import { photo as p, type PhotoName } from "./photos";
 import type { Data, Section, Site } from "./types";
 import { uid } from "./util";
@@ -123,7 +124,7 @@ export function newSection(site: Site, type: string, look?: string): Section {
     basket: { title: "Your basket" },
     code: { title: "", html: "" },
   };
-  return { id: uid(), type, ...(look && { v: look }), bg: type === "cta" ? "dark" : "plain", d: JSON.parse(JSON.stringify(start[type] ?? { title: "Title" })) as Data };
+  return { id: uid(), type, ...(look && { v: look }), bg: type === "cta" ? "dark" : "plain", d: inThisLanguage(JSON.parse(JSON.stringify(start[type] ?? { title: "Title" }))) as Data };
 }
 
 /** Ready pages people can add. */

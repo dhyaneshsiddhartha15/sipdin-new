@@ -1,5 +1,6 @@
+import { t } from "#i18n";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { LOCAL_PAGES } from "@/lib/cities";
 import { CALL_LABEL, CALL_URL } from "@/lib/enquiry";
 
@@ -57,7 +58,7 @@ const linkClass = "inline-flex min-h-[44px] items-center text-[16px] text-white/
 
 export default function Footer() {
   return (
-    <footer dir="ltr" lang="en" className="w-full bg-[#0C1424] text-white">
+    <footer className="w-full bg-[#0C1424] text-white">
       {/* The four brand blues, from the logo */}
       <div aria-hidden className="grid h-2 grid-cols-4">
         <span className="bg-[#2E4FB8]" />
@@ -71,11 +72,11 @@ export default function Footer() {
           <div>
             <Image src="/logo-full-white.png" alt="Sidpin Digital" width={132} height={36} className="h-9 w-auto object-contain" />
             <address className="mt-5 max-w-[320px] text-[16px] not-italic leading-relaxed text-white/80" style={BODY}>
-              1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India
+              {t("1st Floor, Birla Farm, Miyawalai Dharamshala, Haripur Kalan, Uttarakhand 249205, India")}
             </address>
             <div className="mt-3 flex flex-col items-start" style={BODY}>
               <a href={CALL_URL} className="inline-flex min-h-[44px] items-center text-[17px] font-semibold hover:underline">
-                {CALL_LABEL}
+                <bdi dir="ltr">{CALL_LABEL}</bdi>
               </a>
               <a href="mailto:sidpindigital@gmail.com" className="inline-flex min-h-[44px] items-center text-[17px] font-semibold hover:underline">
                 sidpindigital@gmail.com
@@ -84,14 +85,14 @@ export default function Footer() {
             <p className="mt-3 grid grid-cols-2 gap-x-4 text-[15px] text-white/85 sm:flex sm:flex-wrap sm:gap-x-5 sm:text-[16px]" style={BODY}>
               {LOCAL_PAGES.map((city) => (
                 <Link key={city.path} href={city.path} className="inline-flex min-h-[44px] items-center underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  {city.service === "Digital marketing" ? "Marketing" : city.service === "Website design" ? "Websites" : "Films"} in {city.name}
+                  {t("{service} in {name}", { service: city.service === "Digital marketing" ? t("Marketing") : city.service === "Website design" ? t("Websites") : t("Films"), name: t(city.name) })}
                 </Link>
               ))}
             </p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
-            {COLUMNS.map((column) => (
+          <nav aria-label={t("Footer")} className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
+            {t(COLUMNS).map((column) => (
               <div key={column.title} className="first:row-span-2 md:first:row-span-1">
                 <h2 className="text-[18px] font-semibold" style={HEAD}>
                   {column.title}
@@ -112,10 +113,10 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-white/15 pt-5 text-[14px] text-white/75 md:flex md:items-center md:justify-between md:gap-8" style={BODY}>
           <p className="leading-relaxed">
-            © 2026 Sidpin Digital. MSME registered, Udyam No. UDYAM-UK-05-0104688
+            {t("© 2026 Sidpin Digital. MSME registered, Udyam No. UDYAM-UK-05-0104688")}
           </p>
-          <nav aria-label="Policies" className="mt-1 flex flex-wrap gap-x-5 md:mt-0">
-            {LEGAL.map((link) => (
+          <nav aria-label={t("Policies")} className="mt-1 flex flex-wrap gap-x-5 md:mt-0">
+            {t(LEGAL).map((link) => (
               <Link key={link.name} href={link.href} className="inline-flex min-h-[44px] items-center hover:text-white">
                 {link.name}
               </Link>

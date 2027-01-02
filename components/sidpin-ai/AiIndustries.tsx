@@ -5,6 +5,7 @@
  * Shows where we've deployed production AI systems.
  */
 
+import { t, to } from "#i18n";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -162,7 +163,7 @@ function AccordionItem({
     <div className="border-b border-line last:border-0">
       <button
         onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 px-5 py-6 text-left transition-all duration-300 hover:bg-fg-3/30"
+        className="flex w-full items-center justify-between gap-4 px-5 py-6 text-start transition-all duration-300 hover:bg-fg-3/30"
       >
         <div className="flex items-center gap-4">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#4169E1]/10">
@@ -189,7 +190,7 @@ function AccordionItem({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            <div className="px-5 pb-6 pl-[72px]">
+            <div className="px-5 pb-6 ps-[72px]">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 {industry.items.map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
@@ -223,11 +224,10 @@ export default function AiIndustries() {
                 className="text-[46px] font-bold leading-[1.1] text-fg md:text-[52px]"
                 style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
               >
-                Industries Where AI Can Help
+                {t("Industries Where AI Can Help")}
               </h2>
               <p className="mt-5 max-w-[500px] text-[16px] leading-relaxed text-fg-2">
-                Examples of what AI can do in each industry. Tell us about yours,
-                and we will look at where it can help.
+                {t("Examples of what AI can do in each industry. Tell us about yours, and we will look at where it can help.")}
               </p>
             </div>
 
@@ -235,7 +235,7 @@ export default function AiIndustries() {
             <div className="h-[290px] w-full overflow-hidden rounded-[18px]">
               <img
                 src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
-                alt="AI implementation across industries"
+                alt={t("AI implementation across industries")}
                 className="h-full w-full object-cover"
               />
             </div>
@@ -246,20 +246,20 @@ export default function AiIndustries() {
                 className="text-[26px] font-semibold text-fg"
                 style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
               >
-                Looking for a Reliable AI Development Company?
+                {t("Looking for a Reliable AI Development Company?")}
               </h3>
               <p className="max-w-[480px] text-[15px] leading-relaxed text-fg-2">
-                Work with a team that plans, builds and launches AI around your business. We start small and check that it helps.
+                {t("Work with a team that plans, builds and launches AI around your business. We start small and check that it helps.")}
               </p>
               <a
-                href="/contact"
+                href={to("/contact")}
                 className="inline-flex items-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5"
                 style={{
                   background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)",
                   boxShadow: "0 16px 40px -14px rgba(0,184,255,0.55)",
                 }}
               >
-                Contact Us
+                {t("Contact Us")}
                 <ChevronRight size={18} strokeWidth={2.5} />
               </a>
             </div>
@@ -268,7 +268,7 @@ export default function AiIndustries() {
           {/* Right Column - Accordion */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-line bg-surface">
-              {INDUSTRIES.map((industry) => (
+              {t(INDUSTRIES).map((industry) => (
                 <AccordionItem
                   key={industry.id}
                   industry={industry}

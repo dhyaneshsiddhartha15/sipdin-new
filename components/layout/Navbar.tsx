@@ -1,30 +1,30 @@
 "use client";
 
+import { t } from "#i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { plainPath } from "@/i18n/core";
+import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import MobileMenu, { type NavLink } from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { servicesMenuColumns, servicesMenuPromos } from "@/lib/servicesMenu";
-import { useLocale } from "@/contexts/LocaleContext";
 
 const NAV_LINKS: NavLink[] = [
-  { nameKey: "nav.home", href: "/" },
-  { nameKey: "nav.about", href: "/about" },
-  { nameKey: "nav.services", href: "/services" },
-  { nameKey: "nav.caseStudies", href: "/case-studies" },
-  { nameKey: "nav.pricing", href: "/pricing" },
-  { nameKey: "nav.studio", href: "/services/video-production" },
-  { nameKey: "nav.sidpinAi", href: "/sidpin-ai" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Films", href: "/services/video-production" },
+  { name: "Sidpin.ai", href: "/sidpin-ai" },
 ];
 
 export default function Navbar() {
-  const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = plainPath(usePathname());
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   /**
@@ -78,7 +78,7 @@ export default function Navbar() {
   useEffect(() => () => window.clearTimeout(leaving.current), []);
 
   return (
-    <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-5 pointer-events-none">
+    <nav aria-label={t("Main")} className="fixed top-0 start-0 end-0 z-50 flex justify-center px-4 pt-5 pointer-events-none">
       <style>{`
         @keyframes nav-pop {
           0% { transform: translateY(0); }
@@ -100,7 +100,7 @@ export default function Navbar() {
           {/* Logo circle — Sidpin Digital mark */}
           <Link
             href="/"
-            aria-label="Sidpin Digital home"
+            aria-label={t("Sidpin Digital home")}
             className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#4169E1]/20 transition-transform duration-300 hover:rotate-[15deg]"
           >
             <img
@@ -121,7 +121,7 @@ export default function Navbar() {
               const isSidpinAi = link.href === "/sidpin-ai";
               return (
                 <div
-                  key={link.nameKey}
+                  key={link.name}
                   className={isServices ? "static" : "relative"}
                   {...(isServices && {
                     ref: servicesBox,
@@ -141,7 +141,7 @@ export default function Navbar() {
                       onClick={clickServices}
                       className={`nav-pill-link inline-flex cursor-pointer items-center gap-1 py-3 font-['Inter'] text-[15.5px] font-medium transition-colors duration-200 ${isActive || servicesOpen ? "text-[#0B1226]" : "text-[#0B1226]/70 hover:text-[#0B1226]"}`}
                     >
-                      {t(link.nameKey)}
+                      {t(link.name)}
                       <ChevronDown size={16} aria-hidden className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
                     </button>
                   ) : (
@@ -156,7 +156,7 @@ export default function Navbar() {
                           : "text-[#0B1226]/70 hover:text-[#0B1226]"
                       }`}
                     >
-                      {t(link.nameKey)}
+                      {t(link.name)}
                     </Link>
                   )}
 
@@ -165,13 +165,13 @@ export default function Navbar() {
                     <div id="services-menu" className="absolute left-1/2 top-full z-50 -mt-2.5 w-[min(1180px,calc(100vw-2rem))] -translate-x-1/2 pt-[26px]">
                       <div className="max-h-[calc(100dvh-124px)] overflow-y-auto overscroll-contain rounded-[24px] bg-white p-7 ring-1 ring-[#4169E1]/20 shadow-[0_0_12px_rgba(65,105,225,0.15),0_28px_70px_-16px_rgba(11,18,38,0.28)]">
                         <Link href="/services" className="group mb-5 flex min-h-[44px] w-fit items-center gap-2 rounded-xl px-2 font-['Inter'] text-[17px] font-semibold text-[#0B1226]">
-                          All services
+                          {t("All services")}
                           <ArrowRight size={18} aria-hidden className="text-[#4169E1] transition-transform duration-200 group-hover:translate-x-1" />
                         </Link>
 
                         {/* Category columns */}
                         <div className="grid grid-cols-3 gap-x-6 gap-y-8">
-                          {servicesMenuColumns.map((col) => (
+                          {t(servicesMenuColumns).map((col) => (
                             <div key={col.name}>
                               <p className="mb-3 px-2 font-['Inter'] text-[15px] font-semibold text-[#4169E1]">
                                 {col.name}
@@ -206,7 +206,7 @@ export default function Navbar() {
 
                         {/* Promo row */}
                         <div className="mt-6 grid grid-cols-4 gap-5 border-t border-[#0B1226]/10 pt-6">
-                          {servicesMenuPromos.map((promo) => {
+                          {t(servicesMenuPromos).map((promo) => {
                             const Icon = promo.icon;
                             return (
                               <Link
@@ -250,13 +250,13 @@ export default function Navbar() {
               href="/contact"
               className="hidden items-center rounded-full bg-[#4169E1] px-6 py-3 font-['Inter'] text-[15px] font-medium text-white shadow-[0_0_10px_rgba(65,105,225,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:flex"
             >
-              {t("nav.email")}
+              {t("Contact")}
             </Link>
 
             {/* Mobile menu toggle */}
             <button
               type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? t("Close menu") : t("Open menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}

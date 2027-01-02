@@ -10,6 +10,7 @@
  * existing /public assets. The original IntegrationHero is left intact.
  */
 
+import { t } from "#i18n";
 import { useEffect, useState } from "react";
 import {
   Boxes,
@@ -24,18 +25,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import IntegrationGrid from "./IntegrationGrid";
-import Link from "next/link";
-import { useLocale } from "@/contexts/LocaleContext";
-import type { TranslationKey } from "@/lib/translations";
+import Link from "@/i18n/Link";
 
 type Slide = {
   key: string;
-  eyebrowKey: TranslationKey;
-  titleKey: TranslationKey;
-  subtitleKey: TranslationKey;
-  ctaKey: TranslationKey;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  cta: string;
   href: string;
-  tabKey: TranslationKey;
+  tab: string;
   Icon: LucideIcon;
   image: string;
   video?: string;
@@ -44,56 +43,56 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     key: "web",
-    eyebrowKey: "hero.web.eyebrow",
-    titleKey: "hero.web.title",
-    subtitleKey: "hero.web.subtitle",
-    ctaKey: "hero.web.cta",
+    eyebrow: "Digital Delivery",
+    title: "We build digital products that actually get delivered.",
+    subtitle: "End-to-end websites, apps and platforms — designed, built and shipped by one trusted digital partner.",
+    cta: "See our work",
     href: "/case-studies",
-    tabKey: "hero.web.tab",
+    tab: "Web & Product",
     Icon: Boxes,
     image: "/expertise/web-development.jpg",
   },
   {
     key: "seo",
-    eyebrowKey: "hero.seo.eyebrow",
-    titleKey: "hero.seo.title",
-    subtitleKey: "hero.seo.subtitle",
-    ctaKey: "hero.seo.cta",
+    eyebrow: "Growth Marketing",
+    title: "Get found on Google and turn clicks into customers.",
+    subtitle: "SEO, Google & Meta Ads engineered around revenue — more visibility, more qualified traffic, more conversions.",
+    cta: "Explore SEO & Ads",
     href: "/services",
-    tabKey: "hero.seo.tab",
+    tab: "SEO & Ads",
     Icon: Search,
     image: "/expertise/seo.jpg",
   },
   {
     key: "design",
-    eyebrowKey: "hero.design.eyebrow",
-    titleKey: "hero.design.title",
-    subtitleKey: "hero.design.subtitle",
-    ctaKey: "hero.design.cta",
+    eyebrow: "Creative Studio",
+    title: "Design that doesn't just look good. It works.",
+    subtitle: "Brand identity, UI/UX and graphics designed to make your brand unforgettable and impossible to ignore.",
+    cta: "Explore Design",
     href: "/case-studies",
-    tabKey: "hero.design.tab",
+    tab: "Design & Brand",
     Icon: Palette,
     image: "/expertise/graphic-design.jpg",
   },
   {
     key: "ai",
-    eyebrowKey: "hero.automation.eyebrow",
-    titleKey: "hero.automation.title",
-    subtitleKey: "hero.automation.subtitle",
-    ctaKey: "hero.automation.cta",
+    eyebrow: "AI & Automation",
+    title: "AI agents that do the busywork for you.",
+    subtitle: "Automate follow-ups, qualify leads, and sync data — while you focus on closing deals and growing your business.",
+    cta: "Explore Automation",
     href: "/services",
-    tabKey: "hero.automation.tab",
+    tab: "AI & Automation",
     Icon: Bot,
     image: "/expertise/automation.jpg",
   },
   {
     key: "crm",
-    eyebrowKey: "hero.crm.eyebrow",
-    titleKey: "hero.crm.title",
-    subtitleKey: "hero.crm.subtitle",
-    ctaKey: "hero.crm.cta",
+    eyebrow: "CRM & Sales",
+    title: "Turn every lead into a lasting customer.",
+    subtitle: "Track leads, manage pipelines and nurture relationships in one CRM that keeps your sales team organized.",
+    cta: "Explore CRM",
     href: "/contact",
-    tabKey: "hero.crm.tab",
+    tab: "CRM",
     Icon: Database,
     // Still image instead of /crm.mp4 — analytics dashboard, which reads as a
     // sales pipeline under the hero's dark gradient.
@@ -101,12 +100,12 @@ const SLIDES: Slide[] = [
   },
   {
     key: "video",
-    eyebrowKey: "hero.video.eyebrow",
-    titleKey: "hero.video.title",
-    subtitleKey: "hero.video.subtitle",
-    ctaKey: "hero.video.cta",
+    eyebrow: "Video Production",
+    title: "Scroll-stopping video for every channel.",
+    subtitle: "Cinematic ads, product demos, and brand stories that capture attention and drive action across all platforms.",
+    cta: "Explore Video",
     href: "/services",
-    tabKey: "hero.video.tab",
+    tab: "Video & Motion",
     Icon: Clapperboard,
     image: "/expertise/video-production.jpg",
   },
@@ -115,7 +114,6 @@ const SLIDES: Slide[] = [
 const SLIDE_MS = 6000;
 
 export default function AdobeStyleHero() {
-  const { t } = useLocale();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -143,7 +141,7 @@ export default function AdobeStyleHero() {
     <button
       type="button"
       onClick={() => setPlaying((p) => !p)}
-      aria-label={playing ? "Stop changing services" : "Show services one by one"}
+      aria-label={playing ? t("Stop changing services") : t("Show services one by one")}
       className={`h-12 w-12 shrink-0 cursor-pointer place-items-center self-center rounded-full border border-white/25 bg-[#1b202c]/90 text-white transition-colors duration-200 hover:bg-[#2a3040] ${show}`}
     >
       {playing ? <Pause size={16} fill="currentColor" aria-hidden /> : <Play size={16} fill="currentColor" aria-hidden />}
@@ -200,7 +198,7 @@ export default function AdobeStyleHero() {
 
       {/* Legibility overlays. A phone has no empty side for the words, so the picture is darker there. */}
       <div className="absolute inset-0 bg-[#05070d]/60 lg:hidden" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10 rtl:bg-gradient-to-l" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
       {/* Content */}
@@ -214,25 +212,25 @@ export default function AdobeStyleHero() {
               className="mb-3 block text-[14px] font-semibold uppercase tracking-[0.14em] text-white/85"
               style={{ fontFamily: "Geist, sans-serif" }}
             >
-              {t(slide.eyebrowKey)}
+              {t(slide.eyebrow)}
             </span>
             {/* On phones the text keeps the same height on every slide, so the buttons below never jump. */}
             <h1 className="min-h-[3.3em] text-[clamp(28px,8.9vw,44px)] font-semibold leading-[1.1] tracking-tight text-white md:min-h-0 md:text-[clamp(44px,5.2vw,68px)] md:leading-[1.08]">
-              {t(slide.titleKey)}
+              {t(slide.title)}
             </h1>
             <p
               className="mt-3 min-h-[4.5em] max-w-[560px] text-[clamp(16px,1.3vw,19px)] leading-[1.5] text-white/90 max-[359px]:min-h-[6em] md:mt-6 md:min-h-0 md:leading-[1.7]"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
-              {t(slide.subtitleKey)}
+              {t(slide.subtitle)}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4 md:mt-9">
               <Link
                 href={slide.href}
                 className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-black transition-transform duration-300 hover:scale-[1.04] hover:bg-white/90"
               >
-                {t(slide.ctaKey)}
-                <ArrowRight size={18} strokeWidth={2.5} className="rtl:rotate-180" aria-hidden />
+                {t(slide.cta)}
+                <ArrowRight size={18} strokeWidth={2.5} aria-hidden />
               </Link>
               {/* Below wide screens the pause button sits here, so it never stands alone in its own row. */}
               {pauseButton("grid xl:hidden")}
@@ -270,7 +268,7 @@ export default function AdobeStyleHero() {
                 >
                   <TabIcon size={18} strokeWidth={2} className={`shrink-0 ${isActive ? "text-[#4169e1]" : "text-white/75"}`} aria-hidden />
                   <span className="text-[14px] font-semibold leading-tight rtl:text-[13px] md:text-[15px] md:rtl:text-[15px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                    {t(s.tabKey)}
+                    {t(s.tab)}
                   </span>
 
                   {/* Progress line: moves to the next service when it is full. A tap stops it. */}

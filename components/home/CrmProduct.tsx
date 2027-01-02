@@ -8,6 +8,7 @@
  * sidpin.com/pricing, so change them here when they change there.
  */
 
+import { t } from "#i18n";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AlarmClock, LayoutGrid, ReceiptText } from "lucide-react";
@@ -36,11 +37,11 @@ const REASONS = [
   { icon: ReceiptText, title: "It makes the bill", text: "A booking or an order becomes a bill without typing it again." },
 ];
 
-const DEMO = buildEnquiry("Hello Sidpin Digital, I would like to see Sidpin CRM for my business.\nMy business: ", {}).chat;
+const demo = () => buildEnquiry(t("Hello Sidpin Digital, I would like to see Sidpin CRM for my business.\nMy business: "), {}).chat;
 
 export default function CrmProduct() {
   const [active, setActive] = useState(0);
-  const screen = SCREENS[active];
+  const screen = t(SCREENS)[active];
 
   // Load every screen shortly before the section is reached, so tapping a business is instant.
   const phone = useRef<HTMLDivElement>(null);
@@ -63,19 +64,18 @@ export default function CrmProduct() {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   return (
-    // The words are in English, so they read left to right on the Arabic page too.
-    <section dir="ltr" lang="en" aria-labelledby="crm-title" className="w-full overflow-hidden bg-[#2A3CE8] py-[60px] text-white md:py-[104px]">
+    <section aria-labelledby="crm-title" className="w-full overflow-hidden bg-[#2A3CE8] py-[60px] text-white md:py-[104px]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-[20px] md:px-[40px] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
         <div>
           <h2 id="crm-title" className="text-balance text-[34px] font-semibold leading-[1.1] tracking-tight md:text-[54px]" style={HEAD}>
-            Did you forget to reply to a customer today?
+            {t("Did you forget to reply to a customer today?")}
           </h2>
           <p className="mt-4 max-w-[560px] text-[18px] leading-relaxed text-white md:text-[20px]" style={BODY}>
-            Sidpin CRM is our own app for small businesses. Enquiries, bookings, bills and follow-ups stay in one place, on your phone.
+            {t("Sidpin CRM is our own app for small businesses. Enquiries, bookings, bills and follow-ups stay in one place, on your phone.")}
           </p>
 
           <ul className="mt-8 space-y-5">
-            {REASONS.map(({ icon: Icon, title, text }) => (
+            {t(REASONS).map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#2A3CE8]">
                   <Icon size={22} strokeWidth={1.9} aria-hidden />
@@ -96,10 +96,10 @@ export default function CrmProduct() {
         {/* The real app, for the visitor's own kind of business */}
         <div className="lg:row-span-2">
           <p id="crm-pick" className="text-[17px] font-semibold lg:text-center" style={HEAD}>
-            See it for your business
+            {t("See it for your business")}
           </p>
           <div role="group" aria-labelledby="crm-pick" className="mt-3 flex flex-wrap gap-2 lg:justify-center">
-            {SCREENS.map((s, i) => (
+            {t(SCREENS).map((s, i) => (
               <button
                 key={s.key}
                 type="button"
@@ -117,14 +117,14 @@ export default function CrmProduct() {
           <figure className="mt-6">
             <div ref={phone} className="mx-auto w-[256px] rounded-[40px] bg-[#0B0F2E] p-[9px] md:w-[288px]">
               <div className="relative aspect-[640/1312] overflow-hidden rounded-[32px] bg-[#F1F0E4]">
-                {SCREENS.map((s, i) => {
+                {t(SCREENS).map((s, i) => {
                   const on = i === active;
                   if (!on && !near) return null;
                   return (
                     <Image
                       key={s.key}
                       src={`/crm/app/${s.key}.webp`}
-                      alt={on ? `Sidpin CRM on a phone for this business: ${s.label}. It shows ${s.shows.toLowerCase()}.` : ""}
+                      alt={on ? t("Sidpin CRM on a phone for this business: {label}. It shows {shows}.", { label: s.label, shows: s.shows.toLowerCase() }) : ""}
                       aria-hidden={!on}
                       fill
                       sizes="288px"
@@ -139,17 +139,17 @@ export default function CrmProduct() {
             </div>
             <figcaption className="mt-4 text-center text-[16px] leading-snug" style={BODY} aria-live="polite">
               <span className="block font-semibold">{screen.shows}</span>
-              <span className="mt-1 block text-[14px] text-white/85">The real app, with example names and amounts.</span>
+              <span className="mt-1 block text-[14px] text-white/85">{t("The real app, with example names and amounts.")}</span>
             </figcaption>
           </figure>
         </div>
 
         <div className="rounded-3xl bg-white p-6 text-[#14183A] md:p-8">
           <p className="text-[30px] font-semibold leading-tight tracking-tight md:text-[36px]" style={HEAD}>
-            Free to start
+            {t("Free to start")}
           </p>
           <p className="mt-2 text-[17px] leading-relaxed text-[#3D4263]" style={BODY}>
-            One login and 250 customers, with no card and no time limit. When your team grows, plans start at ₹999 a month.
+            {t("One login and 250 customers, with no card and no time limit. When your team grows, plans start at ₹999 a month.")}
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
@@ -159,20 +159,20 @@ export default function CrmProduct() {
               className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#2A3CE8] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#1F2DB8]"
               style={HEAD}
             >
-              Start free
+              {t("Start free")}
             </a>
             <a
-              href={DEMO}
+              href={demo()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[54px] items-center justify-center rounded-full border border-[#14183A]/30 px-5 text-center text-[17px] font-semibold text-[#14183A] transition-colors duration-200 hover:border-[#14183A]"
               style={HEAD}
             >
-              Show me on WhatsApp
+              {t("Show me on WhatsApp")}
             </a>
           </div>
           <a href={PRICES} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-[44px] items-center text-[16px] font-semibold text-[#2A3CE8] underline underline-offset-4" style={BODY}>
-            See all plans
+            {t("See all plans")}
           </a>
         </div>
       </div>

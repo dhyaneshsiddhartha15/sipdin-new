@@ -36,6 +36,7 @@ const EDIT_CSS = `
 @media (min-width:761px){#ed .t [data-do=edit]{display:none}}
 @media (max-width:560px){#ed .t button{width:40px}#ed .t b{display:none}}
 .wfl,.dock{opacity:.9}
+[dir=rtl] #ed [data-row=back] svg,[dir=rtl] #ed [data-row=next] svg{scale:-1 1}
 `;
 
 /* Text, photos and buttons on the page can be tapped. Everything else keeps working as on the real website. */
@@ -119,7 +120,7 @@ function fill(){Array.prototype.forEach.call(D.querySelectorAll("img[data-up]"),
 W.addEventListener("message",function(e){if(e.source!==parent)return;var m=e.data||{};
 if(m.type==="blobs"){m.list.forEach(function(b){if(!urls[b.id])urls[b.id]=URL.createObjectURL(b.blob)});fill()}
 if(m.type==="doc"){var y=m.keep?W.scrollY:0,k=W.SiteEdit&&m.keep?W.SiteEdit.before():{};if(m.css!==css){css=m.css;D.getElementById("css").textContent=css}
-W.NAMES=m.names||{};D.documentElement.lang=m.lang||"en";D.body.className=m.cls;D.body.style.overflow="";D.body.innerHTML=m.html;fill();if(!first||!m.keep)W.scrollTo({top:y,behavior:"instant"});first=false;W.SiteBoot(m.find);if(W.SiteEdit)W.SiteEdit.after(k,m.select);
+W.NAMES=m.names||{};D.documentElement.lang=m.lang||"en";D.documentElement.dir=/^ar/.test(m.lang)?"rtl":"ltr";D.body.className=m.cls;D.body.style.overflow="";D.body.innerHTML=m.html;fill();if(!first||!m.keep)W.scrollTo({top:y,behavior:"instant"});first=false;W.SiteBoot(m.find);if(W.SiteEdit)W.SiteEdit.after(k,m.select);
 if(m.select){var s=D.querySelector('[data-s="'+m.select+'"]');if(s){var r=s.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)s.scrollIntoView({block:"start",behavior:m.keep?"smooth":"instant"})}}}
 if(m.type==="focus"){var t=D.querySelector('[data-s="'+m.id+'"]');if(t){t.scrollIntoView({behavior:"smooth",block:"start"});if(W.SiteEdit)W.SiteEdit.after({},m.id)}}});
 W.addEventListener("dragover",function(e){e.preventDefault()});W.addEventListener("drop",function(e){e.preventDefault()});
@@ -128,10 +129,10 @@ parent.postMessage({site:"ready"},"*")})();`;
 /** Letters start loading at once, not after the first drawing. */
 const early = (font: string | undefined, base: string) => (font ? fontFiles(font).filter((f) => !/-hi/.test(f)).map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${f}.woff2">`).join("") : "");
 
-/** The empty page that waits for drawings. `font` is the pair the design starts with. */
-export const frame = (edit: boolean, font?: string, base = "") =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${early(font, base)}<style id="css"></style>${edit ? `<style>${EDIT_CSS}</style>` : ""}</head><body><script>window.SAMPLE=true;window.WAIT=true;${edit ? "window.EDIT=true;" : ""}</script><script>${RUNTIME}</script>${edit ? `<script>${EDIT}</script>` : ""}<script>${MAIN}</script></body></html>`;
+/** The empty page that waits for drawings. `font` is the pair the design starts with, `words` translates the small tools. */
+export const frame = (edit: boolean, font?: string, base = "", words: (text: string) => string = (text) => text) =>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${early(font, base)}<style id="css"></style>${edit ? `<style>${EDIT_CSS}</style>` : ""}</head><body><script>window.SAMPLE=true;window.WAIT=true;${edit ? "window.EDIT=true;" : ""}</script><script>${RUNTIME}</script>${edit ? `<script>${EDIT.replace(/(aria-label|title)="([^"]+)"|(Add section)(?=<)|(?<=\|\|")(Section)(?=")/g, (_, name?: string, text?: string, add?: string, section?: string) => (name ? `${name}="${words(text!)}"` : words((add ?? section)!)))}</script>` : ""}<script>${MAIN}</script></body></html>`;
 
 /** A still picture of the top of a website, without any script. */
-export const still = (css: string, cls: string, html: string) =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><style>${css}body{overflow:hidden!important;pointer-events:none}.wfl,.dock,[data-close-notice]{display:none!important}*{animation:none!important}</style></head><body class="${cls}">${html}</body></html>`;
+export const still = (css: string, cls: string, html: string, arabic = false) =>
+  `<!doctype html><html ${arabic ? 'lang="ar" dir="rtl"' : 'lang="en"'}><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><style>${css}body{overflow:hidden!important;pointer-events:none}.wfl,.dock,[data-close-notice]{display:none!important}*{animation:none!important}</style></head><body class="${cls}">${html}</body></html>`;

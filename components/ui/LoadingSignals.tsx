@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useLocale } from "@/contexts/LocaleContext";
+import { lang } from "#i18n";
 
 /** `from` is the page where the tap happened: once another page is open, the signal is over. */
 type Signal = { page: boolean; text: string; from: string } | null;
@@ -48,8 +48,7 @@ function outsideWord(url: URL): keyof typeof WORDS.en | null {
 
 export default function LoadingSignals() {
   const pathname = usePathname();
-  const { locale } = useLocale();
-  const words = WORDS[locale.language] ?? WORDS.en;
+  const words = WORDS[lang()];
   const [last, setSignal] = useState<Signal>(null);
   const signal = last?.from === pathname ? last : null;
   const timers = useRef<number[]>([]);

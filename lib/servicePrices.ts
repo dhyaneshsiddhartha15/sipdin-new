@@ -6,6 +6,8 @@
  * then checked against what other firms in India publish. Change them here only.
  */
 
+import { t } from "#i18n";
+
 export type PriceRegion = "india" | "gulf" | "usa";
 export type PricedService = "website" | "ecommerce" | "app" | "crm" | "3d-website";
 type Three = [number, number, number];
@@ -23,7 +25,8 @@ const SYMBOL: Record<PriceRegion, string> = { india: "₹", gulf: "AED ", usa: "
 /** Price of one plan as text, such as "₹1,50,000". The largest plan always reads "From". */
 export function planPrice(service: PricedService, plan: 0 | 1 | 2, region: PriceRegion = "india") {
   const amount = SERVICE_PRICES[service][region][plan].toLocaleString(region === "india" ? "en-IN" : "en-US");
-  return `${plan === 2 && service !== "3d-website" ? "From " : ""}${SYMBOL[region]}${amount}`;
+  const price = `${SYMBOL[region]}${amount}`;
+  return t(plan === 2 && service !== "3d-website" ? `From ${price}` : price);
 }
 
 /** The device's time zone is enough to pick a currency, so no location lookup is needed. */

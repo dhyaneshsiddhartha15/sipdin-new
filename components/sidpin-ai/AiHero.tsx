@@ -5,6 +5,7 @@
  * Clean, professional layout without 3D elements
  */
 
+import { t } from "#i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
@@ -43,7 +44,7 @@ function MagneticButton({
   const className =
     variant === "primary"
       ? "relative inline-flex items-center gap-3 rounded-full px-9 py-4 text-[16px] font-bold text-white"
-      : "relative inline-flex items-center gap-3 rounded-full px-9 py-4 text-[16px] font-bold text-white/80 border border-white/20 text-left";
+      : "relative inline-flex items-center gap-3 rounded-full px-9 py-4 text-[16px] font-bold text-white/80 border border-white/20 text-start";
 
   const style =
     variant === "primary"
@@ -228,12 +229,12 @@ export default function AiHero() {
             transition={{ duration: 0.3 }}
           >
             <Sparkles size={14} strokeWidth={2} />
-            Introducing Sidpin.ai
+            {t("Introducing Sidpin.ai")}
           </motion.div>
 
           {/* Enhanced Heading */}
           <h1
-            className="ai-hero-heading font-bold leading-[1.05] tracking-tight mb-8 text-left"
+            className="ai-hero-heading font-bold leading-[1.05] tracking-tight mb-8 text-start"
             style={{
               fontSize: "clamp(48px, 8vw, 110px)",
               fontFamily: "Hanken Grotesk, sans-serif",
@@ -256,7 +257,7 @@ export default function AiHero() {
                 marginBottom: "0.14em",
               }}
             >
-              AI-Powered
+              {t("AI-Powered")}
             </span>
             <br />
             <span
@@ -267,38 +268,37 @@ export default function AiHero() {
                 backgroundClip: "text",
               }}
             >
-              Digital Excellence
+              {t("Digital Excellence")}
             </span>
           </h1>
 
           {/* Enhanced Subheading */}
           <motion.p
-            className="ai-hero-subheading text-[18px] md:text-[20px] leading-relaxed max-w-2xl mb-12 text-left"
+            className="ai-hero-subheading text-[18px] md:text-[20px] leading-relaxed max-w-2xl mb-12 text-start"
             style={{
               color: "rgba(255,255,255,0.7)",
               fontFamily: "Inter, sans-serif",
               textAlign: "left",
             }}
           >
-            Transform your business with intelligent AI solutions that automate workflows,
-            enhance decision-making, and drive sustainable growth in the digital age.
+            {t("Transform your business with intelligent AI solutions that automate workflows, enhance decision-making, and drive sustainable growth in the digital age.")}
           </motion.p>
 
           {/* Feature Badges */}
           <div className="ai-hero-features flex flex-wrap items-center justify-start gap-4 mb-12 w-full">
-            <FeatureBadge icon={Zap} text="AI Chatbots" />
-            <FeatureBadge icon={Shield} text="Private Assistants" />
-            <FeatureBadge icon={TrendingUp} text="Sales Forecasts" />
+            <FeatureBadge icon={Zap} text={t("AI Chatbots")} />
+            <FeatureBadge icon={Shield} text={t("Private Assistants")} />
+            <FeatureBadge icon={TrendingUp} text={t("Sales Forecasts")} />
           </div>
 
           {/* Enhanced CTA Buttons */}
           <div className="ai-hero-cta flex flex-wrap items-center justify-start gap-5 w-full" style={{alignSelf: 'flex-start'}}>
             <MagneticButton variant="primary" href="/contact">
-              Start Your AI Journey
+              {t("Start Your AI Journey")}
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>
             <MagneticButton variant="secondary" href="#what-we-do">
-              Explore Solutions
+              {t("Explore Solutions")}
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>
           </div>
@@ -307,7 +307,7 @@ export default function AiHero() {
 
       {/* Bottom Gradient Fade */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        className="absolute bottom-0 start-0 end-0 h-32 pointer-events-none"
         style={{
           background: "linear-gradient(to top, #0a0f1e, transparent)",
         }}

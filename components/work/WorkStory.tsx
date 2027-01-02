@@ -1,7 +1,8 @@
 /** WorkStory — one client project: what they needed, what we made and what it looks like. */
 
+import { t, to } from "#i18n";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { CityChips } from "@/components/shared/CityLinks";
@@ -23,7 +24,7 @@ function Links({ study, dark = false }: { study: CaseStudy; dark?: boolean }) {
       {study.links.map((link) => (
         <li key={link.href}>
           <a
-            href={link.href}
+            href={to(link.href)}
             {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={`inline-flex min-h-[48px] items-center gap-1.5 text-[18px] font-semibold underline underline-offset-4 ${dark ? "decoration-white/50 hover:decoration-white" : "text-fg decoration-fg/40 hover:decoration-fg"}`}
             style={BODY}
@@ -36,22 +37,23 @@ function Links({ study, dark = false }: { study: CaseStudy; dark?: boolean }) {
   );
 }
 
-export default function WorkStory({ study }: { study: CaseStudy }) {
+export default function WorkStory({ study: original }: { study: CaseStudy }) {
+  const study = t(original);
   const { picture, film } = study;
   const tall = picture && picture.w / picture.h < 1.4;
   const panel = study.panel ? { background: study.panel } : { backgroundColor: study.tile ?? `color-mix(in srgb, ${study.colour} 20%, transparent)` };
   const ending = Boolean(study.result || study.review);
-  const answers = answersFor(study);
-  const start = startFor(study);
-  const offer = offerFor(study);
-  const design = designFor(study);
+  const answers = t(answersFor(original));
+  const start = t(startFor(original));
+  const offer = t(offerFor(original));
+  const design = t(designFor(original));
   return (
-    <main dir="ltr" lang="en">
-      <BreadcrumbJsonLd trail={[{ name: "Our work", path: "/case-studies" }, { name: study.name, path: workPath(study) }]} />
+    <main>
+      <BreadcrumbJsonLd trail={[{ name: t("Our work"), path: "/case-studies" }, { name: study.name, path: workPath(study) }]} />
       <section className="bg-bg pb-[56px] pt-[112px] md:pb-[88px] md:pt-[152px]">
         <div className={WRAP}>
           <Link href="/case-studies" className="inline-flex min-h-[44px] items-center gap-2 text-[16px] font-medium text-fg-2 hover:text-fg" style={BODY}>
-            <ArrowLeft size={17} aria-hidden /> Our work
+            <ArrowLeft size={17} aria-hidden />{" "}{t("Our work")}
           </Link>
           <p className="mt-3 text-[16px] font-medium text-fg md:text-[17px]" style={BODY}>
             {study.name} <span className="text-fg-2">· {study.what}</span>
@@ -112,7 +114,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
         <div className={WRAP}>
           <div className={GRID}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              What they needed
+              {t("What they needed")}
             </h2>
             <p className="mt-4 text-[19px] leading-relaxed text-fg md:text-[22px] lg:mt-2" style={BODY}>
               {study.need}
@@ -120,7 +122,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
           </div>
           <div className={`mt-12 md:mt-20 ${GRID}`}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              What we made
+              {t("What we made")}
             </h2>
             <ul className="mt-5 border-t border-line lg:mt-2">
               {study.made.map((part) => (
@@ -186,7 +188,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
         <section className={`bg-bg ${PAD}`}>
           <div className={WRAP}>
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              See it
+              {t("See it")}
             </h2>
             {study.swatches && (
               <ul className="mt-6 flex h-[220px] overflow-hidden rounded-2xl border border-line md:h-[300px]">
@@ -248,10 +250,10 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
           {start && (
             <div className="mb-12 md:mb-20">
               <h2 className={`${H2} max-w-[820px] text-fg`} style={HEAD}>
-                What it takes to have something like this
+                {t("What it takes to have something like this")}
               </h2>
               <dl className="mt-6 grid border-t border-line md:mt-9 md:grid-cols-3 md:gap-10 md:border-0">
-                {[["What it costs", start.price], ["How long it takes", start.time], ["Your first step", start.first]].map(([label, text]) => (
+                {[[t("What it costs"), start.price], [t("How long it takes"), start.time], [t("Your first step"), start.first]].map(([label, text]) => (
                   <div key={label} className="border-b border-line py-5 md:border-b-0 md:border-t">
                     <dt className="text-[21px] font-semibold leading-tight text-fg md:text-[24px]" style={HEAD}>
                       {label}
@@ -264,7 +266,7 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
               </dl>
             </div>
           )}
-          <FinalStep title={offer.title} text={offer.text} message={`Hello Sidpin Digital, I saw your work for ${study.name} and would like something similar.\nWhat I run: `} />
+          <FinalStep title={offer.title} text={offer.text} message={t("Hello Sidpin Digital, I saw your work for {name} and would like something similar.\nWhat I run: ", { name: study.name })} />
           <div className="mt-5 flex flex-col items-start gap-x-10 sm:flex-row sm:flex-wrap">
             {[design, study.service].map((next) => next && (
               <Link key={next.href} href={next.href} className={`inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
@@ -274,21 +276,21 @@ export default function WorkStory({ study }: { study: CaseStudy }) {
           </div>
 
           <div className="mt-10 empty:hidden md:mt-14">
-            <CityChips title="More like this, near you" links={pagesShowing(study.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
+            <CityChips title={t("More like this, near you")} links={pagesShowing(study.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
           </div>
 
           <h2 className="mt-12 text-[28px] font-semibold tracking-tight text-fg md:mt-20 md:text-[36px]" style={HEAD}>
-            More of our work
+            {t("More of our work")}
           </h2>
           <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8">
-            {moreWork(study).map((other) => (
+            {moreWork(original).map((other) => (
               <li key={other.slug} className="max-md:last:hidden">
                 <StudyCard study={other} />
               </li>
             ))}
           </ul>
           <Link href="/case-studies" className={`mt-6 inline-flex min-h-[48px] items-center text-[18px] font-semibold underline underline-offset-4 ${LINK}`} style={BODY}>
-            See all our work
+            {t("See all our work")}
           </Link>
         </div>
       </section>

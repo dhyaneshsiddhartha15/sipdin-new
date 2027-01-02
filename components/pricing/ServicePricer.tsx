@@ -16,8 +16,9 @@
  * Rendered on a dark parent, so it ships no background of its own.
  */
 
+import { t } from "#i18n";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import {
   motion,
   AnimatePresence,
@@ -170,7 +171,7 @@ function priceFor(base: number, mult: number, region: Region) {
 }
 
 function priceText(tier: Tier, price: number, region: Region) {
-  return `${tier.fromPrice ? "From " : ""}${region.symbol}${fmt(price, region)}`;
+  return t(`${tier.fromPrice ? "From " : ""}${region.symbol}${fmt(price, region)}`);
 }
 
 const PHONE = "+91 74538 69244";
@@ -250,7 +251,7 @@ function PlanCard({
             </h3>
             {hi && (
               <span className="rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-[#0b0a14]" style={HEAD}>
-                We suggest this
+                {t("We suggest this")}
               </span>
             )}
           </div>
@@ -266,11 +267,11 @@ function PlanCard({
         </div>
 
         <p className="text-[17px] font-semibold text-white lg:mt-6 lg:border-t lg:border-white/15 lg:pt-5" style={HEAD}>
-          What you get<span className="lg:hidden"> with {tier.name}</span>
+          {t("What you get")}<span className="lg:hidden">{" "}{t("with {name}", { name: tier.name })}</span>
         </p>
         {hi && tier.why && (
           <p className="mt-2 text-[15px] leading-snug text-[#cfc3ff]" style={BODY}>
-            Why we suggest it: {tier.why}
+            {t("Why we suggest it: {why}", { why: tier.why })}
           </p>
         )}
 
@@ -290,7 +291,7 @@ function PlanCard({
         <p className="mt-5 flex items-start gap-3 rounded-xl bg-[#c4b5fd]/[0.12] px-4 py-3 text-[15px] leading-snug text-white" style={BODY}>
           <Gift size={18} className="mt-px shrink-0 text-[#c4b5fd]" aria-hidden />
           <span>
-            <span className="font-semibold text-[#d9ceff]">Included free:</span> {tier.bonus}
+            <span className="font-semibold text-[#d9ceff]">{t("Included free:")}</span> {tier.bonus}
           </span>
         </p>
 
@@ -307,14 +308,14 @@ function PlanCard({
             ].join(" ")}
             style={HEAD}
           >
-            Ask for {tier.name} on WhatsApp
+            {t("Ask for {name} on WhatsApp", { name: tier.name })}
           </a>
           <p className="mt-3 text-center text-[14px] text-white/75" style={BODY}>
-            Free to ask. Nothing to pay now.
+            {t("Free to ask. Nothing to pay now.")}
           </p>
           {buy && (
             <Link href={buy} className="mt-1 flex min-h-[44px] items-center justify-center text-[16px] font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white" style={BODY}>
-              Or buy it online now
+              {t("Or buy it online now")}
             </Link>
           )}
         </div>
@@ -376,9 +377,9 @@ export default function ServicePricer({ defaultService = "website", only }: { de
 
   // Start with the visitor's own currency; the menu can change it.
   const regionKey: RegionKey = chosenRegion ?? ownRegion;
-  const service = SERVICES.find((s) => s.key === serviceKey) ?? SERVICES[0];
-  const region = REGIONS[regionKey];
-  const category = CATEGORIES.find((c) => c.key === categoryKey) ?? CATEGORIES[0];
+  const service = t(SERVICES).find((s) => s.key === serviceKey) ?? t(SERVICES)[0];
+  const region = t(REGIONS)[regionKey];
+  const category = t(CATEGORIES).find((c) => c.key === categoryKey) ?? t(CATEGORIES)[0];
 
   const { mult, feature } = useMemo(() => {
     const isSite = service.kind === "site";
@@ -392,21 +393,20 @@ export default function ServicePricer({ defaultService = "website", only }: { de
 
   const linkFor = (tier: Tier, price: number) =>
     `https://wa.me/917453869244?text=${encodeURIComponent(
-      `Hello Sidpin Digital, I would like to know more about the ${tier.name} plan for ${service.ask} (${priceText(tier, price, region)}). ${category.key === "business" ? "" : `My business: ${category.label}. `}Country or region: ${region.label}.`,
+      t("Hello Sidpin Digital, I would like to know more about the {name} plan for {ask} ({priceText}). {x}Country or region: {label}.", { name: tier.name, ask: service.ask, priceText: priceText(tier, price, region), x: category.key === "business" ? "" : t("My business: {label}. ", { label: category.label }), label: region.label }),
     )}`;
 
   return (
-    // The plans are written in English, so they read left to right on the Arabic page too.
-    <div className="relative" dir="ltr" lang="en">
+    <div className="relative">
       {/* 1. One easy question */}
       {!only && (
       <div role="group" aria-labelledby="pricer-need">
         <p id="pricer-need" className="text-[17px] font-semibold text-white" style={HEAD}>
-          What do you need?
+          {t("What do you need?")}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ORDER.map((k) => {
-            const s = SERVICES.find((x) => x.key === k)!;
+            const s = t(SERVICES).find((x) => x.key === k)!;
             const on = s.key === serviceKey;
             return (
               <button
@@ -433,17 +433,17 @@ export default function ServicePricer({ defaultService = "website", only }: { de
 
       {/* 2. Two details that change the price */}
       <div className={`${only ? "" : "mt-5 "}grid grid-cols-2 gap-3 md:max-w-[560px]`}>
-        <Dropdown label="Your business" value={categoryKey} onChange={(v) => setCategoryKey(v as CategoryKey)}>
-          {CATEGORIES.map((c) => (
+        <Dropdown label={t("Your business")} value={categoryKey} onChange={(v) => setCategoryKey(v as CategoryKey)}>
+          {t(CATEGORIES).map((c) => (
             <option key={c.key} value={c.key} className="bg-[#0d0d15] text-white">
-              {c.key === "business" ? "Any business" : c.label}
+              {c.key === "business" ? t("Any business") : c.label}
             </option>
           ))}
         </Dropdown>
-        <Dropdown label="Your country" value={regionKey} onChange={(v) => setChosenRegion(v as RegionKey)}>
-          {(Object.keys(REGIONS) as RegionKey[]).map((k) => (
+        <Dropdown label={t("Your country")} value={regionKey} onChange={(v) => setChosenRegion(v as RegionKey)}>
+          {(Object.keys(t(REGIONS)) as RegionKey[]).map((k) => (
             <option key={k} value={k} className="bg-[#0d0d15] text-white">
-              {REGIONS[k].menu}
+              {t(REGIONS)[k].menu}
             </option>
           ))}
         </Dropdown>
@@ -451,7 +451,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
 
       {/* 3. Phones and tablets: all three prices at a glance, suggested plan already chosen */}
       <div className="md:grid md:grid-cols-2 md:items-start md:gap-5 lg:block">
-      <div className="mt-6 space-y-2.5 lg:hidden" role="radiogroup" aria-label="Choose a plan">
+      <div className="mt-6 space-y-2.5 lg:hidden" role="radiogroup" aria-label={t("Choose a plan")}>
         {service.tiers.map((tier, i) => {
           const on = i === plan;
           return (
@@ -483,7 +483,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
                 </span>
                 {tier.featured && (
                   <span className="mt-2.5 inline-block rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-[#0b0a14]" style={HEAD}>
-                    We suggest this
+                    {t("We suggest this")}
                   </span>
                 )}
               </span>
@@ -491,7 +491,7 @@ export default function ServicePricer({ defaultService = "website", only }: { de
           );
         })}
         <p className="pt-1 text-[14px] text-white/75" style={BODY}>
-          Each price is one payment for the whole project, not monthly.
+          {t("Each price is one payment for the whole project, not monthly.")}
         </p>
       </div>
 
@@ -540,25 +540,25 @@ export default function ServicePricer({ defaultService = "website", only }: { de
               ))}
             </span>
             <span className="mt-2 block text-[17px] font-semibold text-white underline decoration-white/40 underline-offset-4 group-hover:decoration-white" style={HEAD}>
-              Rated 5.0 in {REVIEW_COUNT} Google reviews
+              {t("Rated 5.0 in {review_count} Google reviews", { review_count: REVIEW_COUNT })}
             </span>
           </a>
           <p className="mt-1 text-[15px] leading-snug text-white/80" style={BODY}>
-            Prefer to talk?{" "}
+            {t("Prefer to talk?")}{" "}
             <a href="tel:+917453869244" className="inline-block whitespace-nowrap py-3 font-semibold text-white underline underline-offset-4">
-              Call {PHONE}
+              {t("Call {phone}", { phone: PHONE })}
             </a>
           </p>
         </div>
         <div>
           <p className="text-[17px] font-semibold text-white" style={HEAD}>
-            What happens next
+            {t("What happens next")}
           </p>
           <ol className="mt-3 grid gap-3 text-[15px] leading-snug text-white/90 lg:grid-cols-3 lg:gap-6" style={BODY}>
             {[
-              "You message us and tell us what you need.",
-              "We send the exact price, work and dates in writing.",
-              "You approve it and pay an advance. Then we start.",
+              t("You message us and tell us what you need."),
+              t("We send the exact price, work and dates in writing."),
+              t("You approve it and pay an advance. Then we start."),
             ].map((step, i) => (
               <li key={step} className="flex gap-3">
                 <span className="font-semibold text-[#cfc3ff]">{i + 1}.</span>
@@ -567,16 +567,16 @@ export default function ServicePricer({ defaultService = "website", only }: { de
             ))}
           </ol>
           <p className="mt-4 text-[15px] leading-snug text-white/80" style={BODY}>
-            Change your mind before we start? We refund the advance, minus payment charges.{" "}
+            {t("Change your mind before we start? We refund the advance, minus payment charges.")}{" "}
             <Link href="/refund-policy" className="-my-3 inline-block whitespace-nowrap py-3 underline underline-offset-4 hover:text-white">
-              Refund policy
+              {t("Refund policy")}
             </Link>
           </p>
         </div>
       </div>
 
       <p className="mt-6 text-[14px] leading-relaxed text-white/70 md:text-center" style={BODY}>
-        These prices are estimates. They change with your business type and country, and with extra work you ask for.
+        {t("These prices are estimates. They change with your business type and country, and with extra work you ask for.")}
       </p>
     </div>
   );

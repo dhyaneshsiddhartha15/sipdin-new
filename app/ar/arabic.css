@@ -1,0 +1,141 @@
+/* Only for the Arabic pages. Everything here is about Arabic letters and about reading from right to left. */
+
+/* IBM Plex Sans Arabic (SIL Open Font License, see /fonts/LICENSES.txt), under the names the website already uses.
+   Arabic letters come from Plex. Latin names and numbers keep the brand's own fonts. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 450;
+  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 451 550;
+  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 551 900;
+  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 450;
+  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 451 550;
+  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 551 900;
+  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 450;
+  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 451 550;
+  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 551 900;
+  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 450;
+  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 451 550;
+  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 551 900;
+  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
+  unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* Arabic letters are joined, so space between them breaks the word. They are never slanted. */
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  letter-spacing: 0 !important;
+  font-style: normal;
+}
+
+/* Arabic has marks above and below the line, so large words need more room than Latin ones. */
+html[lang="ar"] :is(h1, h2, h3),
+html[lang="ar"] [class*="leading-[1.0"],
+html[lang="ar"] [class*="leading-[1.1"],
+html[lang="ar"] .leading-none {
+  line-height: 1.32;
+}
+html[lang="ar"] :is(h4, h5, .leading-tight, .leading-snug) {
+  line-height: 1.45;
+}
+
+/* Icons that point along the line of reading. */
+html[lang="ar"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-up-right, .lucide-send, .lucide-undo-2, .lucide-redo-2) {
+  scale: -1 1;
+}
+html[lang="ar"] .group:hover .group-hover\:translate-x-1 {
+  translate: -0.25rem 0;
+}
+
+/* Phone numbers, emails and web addresses are typed from left to right. The hint inside an empty field is Arabic. */
+html[lang="ar"] input:is([type="tel"], [type="email"], [type="url"]):not(:placeholder-shown) {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Rishikesh is now on the left, so the line is drawn from there. */
+html[lang="ar"] .borders-route {
+  scale: -1 1;
+}
+
+html[lang="ar"] .wa-panel-in {
+  transform-origin: bottom left;
+}

@@ -2,6 +2,7 @@
 
 /** Websites and uploaded photos are kept on this device, in the browser's own database. They leave it only when somebody sends us a website (server.ts). */
 
+import { t } from "#i18n";
 import type { Site } from "@/lib/sites/types";
 
 export type Saved = { id: string; name: string; design: string; when: number; site: Site };
@@ -99,7 +100,7 @@ export async function pack(site: Site, width = 0) {
 
 export async function unpack(text: string): Promise<Site> {
   const data = JSON.parse(text) as { sidpinWebsite?: number; site?: Site; photos?: Record<string, string> };
-  if (!data.sidpinWebsite || !data.site || !Array.isArray(data.site.pages) || !data.site.theme || !data.site.biz) throw new Error("This file is not a website from this builder.");
+  if (!data.sidpinWebsite || !data.site || !Array.isArray(data.site.pages) || !data.site.theme || !data.site.biz) throw new Error(t("This file is not a website from this builder."));
   for (const [id, address] of Object.entries(data.photos ?? {})) {
     if (!/^data:image\//.test(address) || !/^[a-z0-9]+$/.test(id)) continue;
     await addPhoto(await (await fetch(address)).blob(), id);

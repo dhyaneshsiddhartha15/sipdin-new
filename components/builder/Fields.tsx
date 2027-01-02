@@ -2,6 +2,7 @@
 
 /** Form fields of the builder. One field for every kind of thing that can be changed. */
 
+import { lang, t } from "#i18n";
 import { useId, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Copy, ImagePlus, Plus, Trash2 } from "lucide-react";
 import type { Field } from "@/lib/sites/forms";
@@ -53,10 +54,10 @@ function Num({ label, value, onChange, hint, min }: { label: string; value: unkn
 export function Toggle({ label, on, onChange, hint }: { label: string; on: boolean; onChange: (on: boolean) => void; hint?: string }) {
   return (
     <div>
-      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left text-[16px] font-medium text-[#14161c]">
+      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-[44px] w-full items-center justify-between gap-4 text-start text-[16px] font-medium text-[#14161c]">
         {label}
         <span className={`relative h-[30px] w-[50px] shrink-0 rounded-full transition-colors ${on ? "bg-[#2A3CE8]" : "bg-[#a9aebd]"}`}>
-          <span className={`absolute top-[3px] h-[24px] w-[24px] rounded-full bg-white shadow transition-[left] ${on ? "left-[23px]" : "left-[3px]"}`} />
+          <span className={`absolute top-[3px] h-[24px] w-[24px] rounded-full bg-white shadow transition-[left] ${on ? "start-[23px]" : "start-[3px]"}`} />
         </span>
       </button>
       {hint && <p className="text-[14px] leading-snug text-[#5b6070]">{hint}</p>}
@@ -68,7 +69,7 @@ export function Pick({ label, value, options, onChange, hint }: { label: string;
   const id = useId();
   return (
     <Row label={label} hint={hint} id={id}>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} h-[46px] pr-8`}>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} h-[46px] pe-8`}>
         {options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
       </select>
     </Row>
@@ -76,31 +77,31 @@ export function Pick({ label, value, options, onChange, hint }: { label: string;
 }
 
 /** Where a button goes. */
-export function Target({ site, value, onChange, label = "When tapped" }: { site: Site; value: string; onChange: (to: string) => void; label?: string }) {
+export function Target({ site, value, onChange, label = t("When tapped") }: { site: Site; value: string; onChange: (to: string) => void; label?: string }) {
   const id = useId();
   const web = /^https?:/i.test(value) || value === "https://";
   const known = web ? "web" : value.startsWith("wa:") ? "wa-text" : value.startsWith("book:") ? "book" : value;
   return (
     <div className="space-y-3">
       <Row label={label} id={id}>
-        <select id={id} value={known} onChange={(e) => onChange(e.target.value === "web" ? "https://" : e.target.value === "wa-text" ? "wa:Namaste, " : e.target.value)} className={`${INPUT} h-[46px] pr-8`}>
-          <optgroup label="People reach you">
-            <option value="book">Opens the booking form</option>
-            <option value="wa">Opens WhatsApp</option>
-            <option value="wa-text">Opens WhatsApp with your text</option>
-            <option value="tel">Calls you</option>
-            <option value="mail">Writes an email</option>
-            <option value="map">Opens Google Maps</option>
+        <select id={id} value={known} onChange={(e) => onChange(e.target.value === "web" ? "https://" : e.target.value === "wa-text" ? `wa:${t("Namaste, ")}` : e.target.value)} className={`${INPUT} h-[46px] pe-8`}>
+          <optgroup label={t("People reach you")}>
+            <option value="book">{t("Opens the booking form")}</option>
+            <option value="wa">{t("Opens WhatsApp")}</option>
+            <option value="wa-text">{t("Opens WhatsApp with your text")}</option>
+            <option value="tel">{t("Calls you")}</option>
+            <option value="mail">{t("Writes an email")}</option>
+            <option value="map">{t("Opens Google Maps")}</option>
           </optgroup>
-          <optgroup label="Pages">{site.pages.map((p) => <option key={p.id} value={`page:${p.slug}`}>{plain(p.name)}</option>)}</optgroup>
+          <optgroup label={t("Pages")}>{site.pages.map((p) => <option key={p.id} value={`page:${p.slug}`}>{plain(p.name)}</option>)}</optgroup>
           {site.items.length > 0 && <optgroup label={plain(site.words.many)}>{site.items.map((x) => <option key={x.id} value={`item:${x.id}`}>{plain(x.name)}</option>)}</optgroup>}
-          {site.posts.length > 0 && <optgroup label="Articles">{site.posts.map((x) => <option key={x.id} value={`post:${x.id}`}>{plain(x.title)}</option>)}</optgroup>}
-          <optgroup label="Somewhere else"><option value="web">Another website</option></optgroup>
-          {known.startsWith("#") && <option value={known}>A place on this page</option>}
+          {site.posts.length > 0 && <optgroup label={t("Articles")}>{site.posts.map((x) => <option key={x.id} value={`post:${x.id}`}>{plain(x.title)}</option>)}</optgroup>}
+          <optgroup label={t("Somewhere else")}><option value="web">{t("Another website")}</option></optgroup>
+          {known.startsWith("#") && <option value={known}>{t("A place on this page")}</option>}
         </select>
       </Row>
-      {web && <Text label="Web address" value={value} type="url" onChange={(v) => onChange(/^https?:/i.test(v) ? v : `https://${v.replace(/^h?t?t?p?s?:?\/*/i, "")}`)} />}
-      {value.startsWith("wa:") && <Text label="The message people send you" area value={value.slice(3)} onChange={(v) => onChange(`wa:${v}`)} />}
+      {web && <Text label={t("Web address")} value={value} type="url" onChange={(v) => onChange(/^https?:/i.test(v) ? v : `https://${v.replace(/^h?t?t?p?s?:?\/*/i, "")}`)} />}
+      {value.startsWith("wa:") && <Text label={t("The message people send you")} area value={value.slice(3)} onChange={(v) => onChange(`wa:${v}`)} />}
     </div>
   );
 }
@@ -111,7 +112,7 @@ function LinkField({ label, value, onChange, site }: { label: string; value: Lin
       <Toggle label={label} on={!!value} onChange={(on) => onChange(on ? { label: plain(site.words.book), to: "book" } : undefined)} />
       {value && (
         <div className="mt-2 space-y-3">
-          <Text label="Words on it" value={value.label} onChange={(v) => onChange({ ...value, label: v })} />
+          <Text label={t("Words on it")} value={value.label} onChange={(v) => onChange({ ...value, label: v })} />
           <Target site={site} value={value.to} onChange={(to) => onChange({ ...value, to })} />
         </div>
       )}
@@ -125,18 +126,20 @@ export function PhotoField({ label, value, onChange, tools }: { label: string; v
     <div>
       <p className="mb-1.5 text-[15px] font-medium text-[#3c4150]">{label}</p>
       <div className="flex items-center gap-3">
-        <button type="button" onClick={() => tools.pickPhoto(value, onChange)} aria-label={`${label}: choose a photo`} className="relative grid h-[76px] w-[104px] shrink-0 place-items-center overflow-hidden rounded-[10px] border border-[#c9ccd6] bg-[#eceef4] text-[#5b6070]">
+        <button type="button" onClick={() => tools.pickPhoto(value, onChange)} aria-label={t("{label}: choose a photo", { label })} className="relative grid h-[76px] w-[104px] shrink-0 place-items-center overflow-hidden rounded-[10px] border border-[#c9ccd6] bg-[#eceef4] text-[#5b6070]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {src ? <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <ImagePlus size={24} aria-hidden />}
         </button>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={QUIET} onClick={() => tools.pickPhoto(value, onChange)}>{src ? "Change" : "Choose"}</button>
-          {src && <button type="button" className={QUIET} onClick={() => onChange({ src: "" })}>Remove</button>}
+          <button type="button" className={QUIET} onClick={() => tools.pickPhoto(value, onChange)}>{src ? t("Change") : t("Choose")}</button>
+          {src && <button type="button" className={QUIET} onClick={() => onChange({ src: "" })}>{t("Remove")}</button>}
         </div>
       </div>
     </div>
   );
 }
+
+const iconName = (name: string) => { const words = name.replace(/-/g, " "); return lang() === "ar" ? t(`icon ${words}`) : words; };
 
 export function IconField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -145,12 +148,12 @@ export function IconField({ label, value, onChange }: { label: string; value: st
       <p className="mb-1.5 text-[15px] font-medium text-[#3c4150]">{label}</p>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`${QUIET} !justify-between min-w-[132px]`}>
         <span dangerouslySetInnerHTML={svgIcon(value || "check")} />
-        {open ? "Close" : "Change"}
+        {open ? t("Close") : t("Change")}
       </button>
       {open && (
         <div className="mt-2 grid max-h-[232px] grid-cols-6 gap-1 overflow-y-auto rounded-[12px] border border-[#dcdfe7] bg-white p-1.5">
           {ICON_NAMES.map((name) => (
-            <button key={name} type="button" title={name.replace(/-/g, " ")} aria-label={name.replace(/-/g, " ")} aria-pressed={name === value} onClick={() => { onChange(name); setOpen(false); }} className={`grid h-[44px] place-items-center rounded-[8px] ${name === value ? "bg-[#2A3CE8] text-white" : "text-[#14161c] hover:bg-[#eceef4]"}`} dangerouslySetInnerHTML={svgIcon(name)} />
+            <button key={name} type="button" title={iconName(name)} aria-label={iconName(name)} aria-pressed={name === value} onClick={() => { onChange(name); setOpen(false); }} className={`grid h-[44px] place-items-center rounded-[8px] ${name === value ? "bg-[#2A3CE8] text-white" : "text-[#14161c] hover:bg-[#eceef4]"}`} dangerouslySetInnerHTML={svgIcon(name)} />
           ))}
         </div>
       )}
@@ -158,7 +161,7 @@ export function IconField({ label, value, onChange }: { label: string; value: st
   );
 }
 
-const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+export const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function Days({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const on = new Set(value ? value.split(",").map(Number) : [0, 1, 2, 3, 4, 5, 6]);
@@ -166,7 +169,7 @@ function Days({ label, value, onChange }: { label: string; value: string; onChan
     <div role="group" aria-label={label}>
       <p className="mb-1.5 text-[15px] font-medium text-[#3c4150]">{label}</p>
       <div className="flex flex-wrap gap-1.5">
-        {DAY.map((d, i) => (
+        {t(DAY).map((d, i) => (
           <button key={d} type="button" aria-pressed={on.has(i)} onClick={() => { const next = new Set(on); if (next.has(i)) next.delete(i); else next.add(i); onChange([...next].sort().join(",") || String(i)); }} className={`h-[42px] rounded-full px-3 text-[15px] font-semibold ${on.has(i) ? "bg-[#14183A] text-white" : "border border-[#c9ccd6] bg-white text-[#3c4150]"}`}>{d}</button>
         ))}
       </div>
@@ -189,21 +192,21 @@ function List({ field, value, onChange, tools, look, root }: { field: Extract<Fi
           return (
             <li key={i} className="border-b border-[#e4e6ec] last:border-0">
               <div className="flex items-center">
-                <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-[52px] min-w-0 flex-1 items-center gap-2.5 py-1.5 pl-3 text-left text-[16px] text-[#14161c]">
+                <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-[52px] min-w-0 flex-1 items-center gap-2.5 py-1.5 ps-3 text-start text-[16px] text-[#14161c]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {src && <img src={src} alt="" className="h-[36px] w-[46px] shrink-0 rounded-[6px] object-cover" />}
                   <span className="truncate">{name}</span>
-                  <ChevronDown size={17} aria-hidden className={`ml-auto shrink-0 text-[#5b6070] transition-transform ${open === i ? "rotate-180" : ""}`} />
+                  <ChevronDown size={17} aria-hidden className={`ms-auto shrink-0 text-[#5b6070] transition-transform ${open === i ? "rotate-180" : ""}`} />
                 </button>
-                <button type="button" aria-label={`Move ${name} up`} disabled={!i} className={ICONB} onClick={() => { onChange(shift(value, i, "up")); setOpen(null); }}><ArrowUp size={18} /></button>
-                <button type="button" aria-label={`Move ${name} down`} disabled={i === value.length - 1} className={ICONB} onClick={() => { onChange(shift(value, i, "down")); setOpen(null); }}><ArrowDown size={18} /></button>
+                <button type="button" aria-label={t("Move {name} up", { name })} disabled={!i} className={ICONB} onClick={() => { onChange(shift(value, i, "up")); setOpen(null); }}><ArrowUp size={18} /></button>
+                <button type="button" aria-label={t("Move {name} down", { name })} disabled={i === value.length - 1} className={ICONB} onClick={() => { onChange(shift(value, i, "down")); setOpen(null); }}><ArrowDown size={18} /></button>
               </div>
               {open === i && (
                 <div className="space-y-4 border-t border-[#e4e6ec] bg-[#fafbfc] p-3.5">
                   {single ? <PhotoField label={field.one} value={x as Img} tools={tools} onChange={(v) => onChange(value.map((o, k) => (k === i ? v : o)))} /> : <Form fields={field.fields} data={x} root={root} look={look} tools={tools} onChange={(k, v) => onChange(value.map((o, n) => (n === i ? { ...o, [k]: v } : o)))} />}
                   <div className="flex gap-2 pt-1">
-                    <button type="button" className={QUIET} onClick={() => { onChange(shift(value, i, "copy")); setOpen(i + 1); }}><Copy size={16} aria-hidden /> Copy</button>
-                    <button type="button" className={`${QUIET} !text-[#b3261e]`} onClick={() => { onChange(shift(value, i, "delete")); setOpen(null); }}><Trash2 size={16} aria-hidden /> Delete</button>
+                    <button type="button" className={QUIET} onClick={() => { onChange(shift(value, i, "copy")); setOpen(i + 1); }}><Copy size={16} aria-hidden />{" "}{t("Copy")}</button>
+                    <button type="button" className={`${QUIET} !text-[#b3261e]`} onClick={() => { onChange(shift(value, i, "delete")); setOpen(null); }}><Trash2 size={16} aria-hidden />{" "}{t("Delete")}</button>
                   </div>
                 </div>
               )}
@@ -213,7 +216,7 @@ function List({ field, value, onChange, tools, look, root }: { field: Extract<Fi
       </ul>
       {value.length < (field.max ?? 24) && (
         <button type="button" className={`${QUIET} mt-2 w-full`} onClick={() => { onChange([...value, JSON.parse(JSON.stringify(field.blank)) as Data]); setOpen(value.length); }}>
-          <Plus size={18} aria-hidden /> Add {/^[aeiou]/i.test(field.one) ? "an" : "a"} {field.one.toLowerCase()}
+          <Plus size={18} aria-hidden />{" "}{t(/^[aeiou]/i.test(field.one) ? "Add an {one}" : "Add a {one}", { one: field.one.toLowerCase() })}
         </button>
       )}
       {field.hint && <p className="mt-1.5 text-[14px] text-[#5b6070]">{field.hint}</p>}
@@ -234,7 +237,7 @@ export function Form({ fields, data, onChange, tools, look, root }: { fields: Fi
           case "num": return <Num key={f.k} label={f.label} hint={f.hint} min={f.min} value={value} onChange={set} />;
           case "toggle": return <Toggle key={f.k} label={f.label} hint={f.hint} on={f.k === "each" ? value !== false : !!value} onChange={set} />;
           case "select": return <Pick key={f.k} label={f.label} hint={f.hint} value={String(value ?? f.options[0][0])} options={f.options} onChange={set} />;
-          case "cat": return <Pick key={f.k} label={f.label} value={String(value ?? "")} options={[["", "Everything"], ...tools.site.cats.map((c): [string, string] => [c, c])]} onChange={(v) => set(v || undefined)} />;
+          case "cat": return <Pick key={f.k} label={f.label} value={String(value ?? "")} options={[["", t("Everything")], ...tools.site.cats.map((c): [string, string] => [c, c])]} onChange={(v) => set(v || undefined)} />;
           case "photo": return <PhotoField key={f.k} label={f.label} value={value as Img | undefined} onChange={set} tools={tools} />;
           case "icon": return <IconField key={f.k} label={f.label} value={String(value ?? "")} onChange={set} />;
           case "link": return typeof value === "string" || f.k === "to" ? <Target key={f.k} label={f.label} site={tools.site} value={String(value ?? "book")} onChange={set} /> : <LinkField key={f.k} label={f.label} value={value as Link | undefined} onChange={set} site={tools.site} />;
@@ -244,7 +247,7 @@ export function Form({ fields, data, onChange, tools, look, root }: { fields: Fi
           case "prices": {
             const terms = ((root ?? data)[f.terms] ?? []) as string[];
             const list = (value ?? []) as number[];
-            return <div key={f.k} className="grid grid-cols-2 gap-3">{(terms.length ? terms : ["Price"]).map((t, i) => <Num key={i} label={t || "Price"} min={0} value={list[i]} onChange={(n) => set((terms.length ? terms : [""]).map((_, k) => (k === i ? (n ?? 0) : (list[k] ?? 0))))} />)}</div>;
+            return <div key={f.k} className="grid grid-cols-2 gap-3">{(terms.length ? terms : [t("Price")]).map((term, i) => <Num key={i} label={term || t("Price")} min={0} value={list[i]} onChange={(n) => set((terms.length ? terms : [""]).map((_, k) => (k === i ? (n ?? 0) : (list[k] ?? 0))))} />)}</div>;
           }
           case "list": return <List key={f.k} field={f} value={(value ?? []) as Data[]} onChange={set} tools={tools} look={look} root={root ?? data} />;
           default: return <Text key={f.k} label={f.label} hint={f.hint} value={value} onChange={set} />;
