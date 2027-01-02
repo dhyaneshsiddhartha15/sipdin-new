@@ -4,8 +4,8 @@ import { speakArabic } from "#i18n";
 import Shell from "@/components/layout/Shell";
 import { arabicMetadata } from "@/i18n/arabic";
 import ArabicProvider from "@/i18n/ArabicProvider";
-import { metadata as english } from "../(en)/layout";
-import "../fonts.css";
+import { siteMetadata as english } from "@/lib/siteMetadata";
+import "./fonts.css";
 import "../globals.css";
 import "./arabic.css";
 

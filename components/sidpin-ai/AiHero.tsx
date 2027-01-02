@@ -87,7 +87,7 @@ function FeatureBadge({ icon: Icon, text }: { icon: any; text: string }) {
         background: "rgba(59,130,246,0.08)",
         border: "1px solid rgba(59,130,246,0.2)",
         backdropFilter: "blur(12px)",
-        textAlign: "left",
+        textAlign: "start",
       }}
       whileHover={{
         background: "rgba(59,130,246,0.15)",
@@ -211,7 +211,7 @@ export default function AiHero() {
 
       {/* Modern Content Layout */}
       <div className="relative z-10 min-h-[100vh] flex flex-col items-start justify-center px-6 md:px-12 lg:px-20 py-[16vh]" style={{alignItems: 'flex-start', justifyContent: 'flex-start'}}>
-        <div className="w-full" style={{textAlign: 'left', marginLeft: '0 !important', marginRight: 'auto !important', alignItems: 'flex-start', maxWidth: '80%'}}>
+        <div className="w-full" style={{textAlign: 'start', marginInlineStart: '0 !important', marginInlineEnd: 'auto !important', alignItems: 'flex-start', maxWidth: '80%'}}>
           {/* Enhanced Badge */}
           <motion.div
             className="ai-hero-eyebrow mb-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[12px] font-semibold uppercase tracking-[0.3em]"
@@ -239,7 +239,7 @@ export default function AiHero() {
               fontSize: "clamp(48px, 8vw, 110px)",
               fontFamily: "Hanken Grotesk, sans-serif",
               color: "rgba(255,255,255,0.98)",
-              textAlign: "left",
+              textAlign: "start",
             }}
           >
             {/* Script face for the accent word — sized up because Dancing Script
@@ -278,7 +278,7 @@ export default function AiHero() {
             style={{
               color: "rgba(255,255,255,0.7)",
               fontFamily: "Inter, sans-serif",
-              textAlign: "left",
+              textAlign: "start",
             }}
           >
             {t("Transform your business with intelligent AI solutions that automate workflows, enhance decision-making, and drive sustainable growth in the digital age.")}
