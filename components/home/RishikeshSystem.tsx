@@ -9,9 +9,10 @@
  * engines; only the chosen one is shown.
  */
 
+import { lang, t } from "#i18n";
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { BedDouble, Coffee, Flower2, MessageCircle, Mountain, Play, Sparkles, Store, type LucideIcon } from "lucide-react";
 import { RISHIKESH_BUSINESSES, type RishikeshBusiness } from "@/lib/rishikeshSystem";
 import { buildEnquiry } from "@/lib/enquiry";
@@ -97,8 +98,8 @@ function StepPicture({ step, business }: { step: number; business: RishikeshBusi
   if (step === 2) {
     return (
       <div className={`${box} flex flex-col justify-center gap-2 px-4 text-[14px] leading-snug`} style={BODY}>
-        <p className="max-w-[94%] self-start rounded-2xl rounded-bl-sm bg-surface px-3 py-2 text-fg ring-1 ring-line">{example.ask}</p>
-        <p className="max-w-[94%] self-end rounded-2xl rounded-br-sm bg-[#D9FDD3] px-3 py-2 text-[#10301A]">{example.reply}</p>
+        <p className="max-w-[94%] self-start rounded-2xl rounded-es-sm bg-surface px-3 py-2 text-fg ring-1 ring-line">{example.ask}</p>
+        <p className="max-w-[94%] self-end rounded-2xl rounded-ee-sm bg-[#D9FDD3] px-3 py-2 text-[#10301A]">{example.reply}</p>
       </div>
     );
   }
@@ -107,7 +108,7 @@ function StepPicture({ step, business }: { step: number; business: RishikeshBusi
       {example.list.map(([who, state]) => (
         <li key={who} className="flex items-center justify-between gap-3 py-2">
           <span className="truncate text-fg">{who}</span>
-          <span className={`shrink-0 font-semibold ${state === "Reply today" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#15803D] dark:text-[#6EE7A0]"}`}>{state}</span>
+          <span className={`shrink-0 font-semibold ${state === t("Reply today") ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#15803D] dark:text-[#6EE7A0]"}`}>{state}</span>
         </li>
       ))}
     </ul>
@@ -116,7 +117,7 @@ function StepPicture({ step, business }: { step: number; business: RishikeshBusi
 
 function Panel({ business, active }: { business: RishikeshBusiness; active: boolean }) {
   const { proof, more } = business;
-  const chat = buildEnquiry(`Namaste Sidpin Digital. ${business.run} in Rishikesh. Please show me how your system would work for us.\nOur Instagram or website: `, {}).chat;
+  const chat = buildEnquiry(t("Namaste Sidpin Digital. {run} in Rishikesh. Please show me how your system would work for us.\nOur Instagram or website: ", { run: business.run }), {}).chat;
 
   return (
     <div role="tabpanel" id={`rs-panel-${business.key}`} aria-labelledby={`rs-tab-${business.key}`} hidden={!active}>
@@ -124,7 +125,7 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
         <div className="max-w-[760px]">
           <h3 className="text-balance text-[27px] font-semibold leading-[1.15] tracking-tight text-fg md:text-[38px]" style={HEAD}>
             <span className="block">{business.headline}</span>
-            <span className="block text-[#2A3CE8] dark:text-[#8CA6FF]">We look after the rest.</span>
+            <span className="block text-[#2A3CE8] dark:text-[#8CA6FF]">{t("We look after the rest.")}</span>
           </h3>
           <p className="mt-3 text-[17px] leading-relaxed text-fg-2 md:text-[18px]" style={BODY}>
             {business.problem}
@@ -154,7 +155,7 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
           ))}
         </ol>
         <p className="mt-3 text-[14px] text-fg-2" style={BODY}>
-          These pictures are examples.
+          {t("These pictures are examples.")}
         </p>
 
         <div className={`mt-8 grid gap-7 border-t border-line pt-8 lg:items-center ${proof ? "lg:grid-cols-2 lg:gap-12" : ""}`}>
@@ -174,7 +175,7 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
               )}
               <figcaption>
                 <span className="block text-[15px] text-fg-2" style={BODY}>
-                  Our work for
+                  {t("Our work for")}
                 </span>
                 <span className="mt-0.5 block text-[19px] font-semibold text-fg" style={HEAD}>
                   {proof.name}
@@ -184,7 +185,7 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
                 </span>
                 {proof.href && (
                   <Link href={proof.href} className="inline-flex min-h-[44px] items-center text-[16px] font-semibold text-brand underline underline-offset-4" style={BODY}>
-                    See the work
+                    {t("See the work")}
                   </Link>
                 )}
               </figcaption>
@@ -199,10 +200,10 @@ function Panel({ business, active }: { business: RishikeshBusiness; active: bool
               style={HEAD}
             >
               <MessageCircle size={20} aria-hidden className="shrink-0" />
-              See it for my business
+              {t("See it for my business")}
             </a>
             <p className="mt-3 max-w-[460px] text-[16px] leading-relaxed text-fg-2" style={BODY}>
-              Free, on WhatsApp. We look at your Instagram, Google listing and website, and tell you what is missing.
+              {t("Free, on WhatsApp. We look at your Instagram, Google listing and website, and tell you what is missing.")}
             </p>
             {more && (
               <Link href={more.href} className="inline-flex min-h-[44px] items-center text-[16px] font-semibold text-brand underline underline-offset-4" style={BODY}>
@@ -221,7 +222,8 @@ export default function RishikeshSystem() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKey = (e: React.KeyboardEvent) => {
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    const [forward, back] = lang() === "ar" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+    const step = e.key === forward || e.key === "ArrowDown" ? 1 : e.key === back || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = (active + step + RISHIKESH_BUSINESSES.length) % RISHIKESH_BUSINESSES.length;
@@ -230,23 +232,22 @@ export default function RishikeshSystem() {
   };
 
   return (
-    // The words are in English, so they read left to right on the Arabic page too.
-    <section dir="ltr" lang="en" aria-labelledby="rs-title" className="w-full bg-bg py-[56px] md:py-[104px]">
+    <section aria-labelledby="rs-title" className="w-full bg-bg py-[56px] md:py-[104px]">
       <div className="mx-auto max-w-[1200px] px-[20px] md:px-[40px]">
         <div className="max-w-[820px]">
           <h2 id="rs-title" className="text-balance text-[33px] font-semibold leading-[1.1] tracking-tight text-fg md:text-[50px]" style={HEAD}>
-            One system for your business in Rishikesh
+            {t("One system for your business in Rishikesh")}
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
-            Reels from one person, the website from another, ads from a third, and you in the middle. We run all of it together, for one monthly payment.
+            {t("Reels from one person, the website from another, ads from a third, and you in the middle. We run all of it together, for one monthly payment.")}
           </p>
         </div>
 
         <p className="mt-8 text-[17px] font-semibold text-fg" id="rs-pick" style={HEAD}>
-          What do you run?
+          {t("What do you run?")}
         </p>
         <div role="tablist" aria-labelledby="rs-pick" onKeyDown={onKey} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {RISHIKESH_BUSINESSES.map((b, i) => {
+          {t(RISHIKESH_BUSINESSES).map((b, i) => {
             const on = i === active;
             const Icon = ICONS[b.key];
             return (
@@ -275,13 +276,13 @@ export default function RishikeshSystem() {
         </div>
 
         <div className="mt-4">
-          {RISHIKESH_BUSINESSES.map((b, i) => (
+          {t(RISHIKESH_BUSINESSES).map((b, i) => (
             <Panel key={b.key} business={b} active={i === active} />
           ))}
         </div>
 
         <dl className="mt-7 grid gap-5 md:mt-10 md:grid-cols-3 md:gap-10">
-          {PROMISES.map((p) => (
+          {t(PROMISES).map((p) => (
             <div key={p.title} className="border-t border-line pt-4">
               <dt className="text-[20px] font-semibold text-fg" style={HEAD}>
                 {p.title}

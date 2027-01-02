@@ -2,13 +2,14 @@
 
 /** The editor: the website in the middle, everything that can be changed on the left. */
 
+import { t } from "#i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Eye, Files, LayoutList, Monitor, Newspaper, Palette, Pencil, Redo2, SlidersHorizontal, Smartphone, Store, Tablet, Undo2, UserRound, X } from "lucide-react";
 import { HEAD } from "@/components/shared/styles";
 import { rename } from "@/lib/sites/designs";
 import { newSection } from "@/lib/sites/forms";
 import { frame } from "@/lib/sites/frame";
-import { CSS, drawSheet, pageData, sheets, themeCss } from "@/lib/sites/page";
+import { drawSheet, pageData, sheets, siteCss } from "@/lib/sites/page";
 import { KINDS } from "@/lib/sites/sections";
 import type { Img, Section, Site } from "@/lib/sites/types";
 import { plain, rich, uid } from "@/lib/sites/util";
@@ -111,7 +112,7 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const mode = preview ? "view" : "edit";
   const [firstFont] = useState(start.theme.font);
-  const doc = useMemo(() => frame(!preview, firstFont, `${location.origin}/fonts/sites/`), [preview, firstFont]);
+  const doc = useMemo(() => frame(!preview, firstFont, `${location.origin}/fonts/sites/`, t), [preview, firstFont]);
 
   useEffect(() => {
     const el = box.current;
@@ -140,7 +141,7 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
       drawn.current = `${mode}${here.kind}${here.id}`;
       const out = win.current.contentWindow;
       if (fresh.length) out.postMessage({ type: "blobs", list: fresh.map((id) => ({ id, blob: photos.get(id)!.blob })) }, "*");
-      out.postMessage({ type: "doc", keep: same, lang: site.lang, cls: page.bodyClass, css: `${themeCss(site.theme, `${location.origin}/fonts/sites/`)}${CSS}`, html: `${page.body}<script id="site-data" type="application/json">${pageData({ site, mode, page: here.slug, img: framePhoto, at: "" })}</script>`, names: Object.fromEntries((site.pages.find((p) => p.id === here.id)?.sections ?? []).map((s) => [s.id, KINDS[s.type]?.name ?? ""])), ...want.current }, "*");
+      out.postMessage({ type: "doc", keep: same, lang: site.lang, cls: page.bodyClass, css: siteCss(site, `${location.origin}/fonts/sites/`).join(""), html: `${page.body}<script id="site-data" type="application/json">${pageData({ site, mode, page: here.slug, img: framePhoto, at: "" })}</script>`, names: Object.fromEntries((site.pages.find((p) => p.id === here.id)?.sections ?? []).map((s) => [s.id, t(KINDS)[s.type]?.name ?? ""])), ...want.current }, "*");
       want.current = {};
     })();
     return () => { gone = true; };
@@ -163,7 +164,7 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
     if (op === "copy") want.current = { select: fresh };
     if (op === "up" || op === "down") want.current = { select: id };
     change((s) => ({ ...s, pages: s.pages.map((p, i) => (i !== hit.page ? p : { ...p, sections: op === "hide" ? p.sections.map((x) => (x.id === id ? { ...x, hide: !x.hide } : x)) : shift<Section>(p.sections, hit.index, op as "up", (x) => ({ ...(JSON.parse(JSON.stringify(x)) as Section), id: fresh })) })) }));
-    if (op === "delete") { setChosen(null); setSheet(false); setToast({ text: "Section deleted.", undo: true }); }
+    if (op === "delete") { setChosen(null); setSheet(false); setToast({ text: t("Section deleted."), undo: true }); }
     if (op === "copy") choose({ kind: "section", at: fresh, path: "", id: fresh });
   }, [change, choose]);
 
@@ -228,7 +229,7 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
   const tools = useMemo(() => ({ site, pickPhoto: (now: Img | undefined, done: (img: Img) => void) => setPhoto({ now, done }) }), [site]);
   const props = { site, change, tools, go };
   const pageNow = site.pages.find((p) => view.kind === "page" && p.id === view.id) ?? site.pages[0];
-  const tabs: [string, string, typeof Eye][] = [["page", "Page", LayoutList], ["pages", "Pages", Files], ["look", "Look", Palette], ["list", plain(site.words.many).slice(0, 11), Store], ["news", "Articles", Newspaper], ["business", "Business", UserRound], ["extras", "Extras", SlidersHorizontal]];
+  const tabs: [string, string, typeof Eye][] = [["page", t("Page"), LayoutList], ["pages", t("Pages"), Files], ["look", t("Look"), Palette], ["list", plain(site.words.many).slice(0, 11), Store], ["news", t("Articles"), Newspaper], ["business", t("Business"), UserRound], ["extras", t("Extras"), SlidersHorizontal]];
   const w = small && device === "phone" ? room.w : device === "computer" ? Math.max(room.w, WIDTH.computer) : WIDTH[device];
   const scale = Math.min(1, room.w / (w || 1));
   const fix = (n: Note) => {
@@ -254,30 +255,30 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
   return (
     <div className="fixed inset-0 z-[90] flex flex-col bg-[#eceef3] text-[#14161c]" style={{ fontFamily: "Inter, system-ui, sans-serif", colorScheme: "light" }}>
       <header className="flex h-[60px] shrink-0 items-center gap-1 border-b border-[#dcdfe7] bg-white px-2 sm:gap-2 sm:px-3">
-        <button type="button" onClick={onExit} aria-label="All your websites" className={ICONB}><ArrowLeft size={21} /></button>
-        <div className="min-w-0 flex-1 pl-1 max-[560px]:hidden">
+        <button type="button" onClick={onExit} aria-label={t("All your websites")} className={ICONB}><ArrowLeft size={21} /></button>
+        <div className="min-w-0 flex-1 ps-1 max-[560px]:hidden">
           <h1 className="truncate text-[17px] font-semibold leading-tight tracking-tight" style={HEAD}>{plain(site.biz.name)}</h1>
-          <p role="status" className={`text-[13px] leading-tight ${saved === "bad" ? "font-semibold text-[#b3261e]" : "text-[#5b6070]"}`}>{saved === "bad" ? "Not saved. This browser blocks storage" : saved === "busy" ? "Saving…" : "Saved on this device"}</p>
+          <p role="status" className={`text-[13px] leading-tight ${saved === "bad" ? "font-semibold text-[#b3261e]" : "text-[#5b6070]"}`}>{saved === "bad" ? t("Not saved. This browser blocks storage") : saved === "busy" ? t("Saving…") : t("Saved on this device")}</p>
         </div>
-        <button type="button" aria-label="Undo" disabled={!steps.back} className={ICONB} onClick={undo}><Undo2 size={20} /></button>
-        <button type="button" aria-label="Redo" disabled={!steps.next} className={ICONB} onClick={redo}><Redo2 size={20} /></button>
+        <button type="button" aria-label={t("Undo")} disabled={!steps.back} className={ICONB} onClick={undo}><Undo2 size={20} /></button>
+        <button type="button" aria-label={t("Redo")} disabled={!steps.next} className={ICONB} onClick={redo}><Redo2 size={20} /></button>
         {!small && (
-          <div role="radiogroup" aria-label="Screen" className="mx-1 flex rounded-[12px] bg-[#eceef3] p-[3px]">
-            {([["computer", Monitor, "Computer"], ["tablet", Tablet, "Tablet"], ["phone", Smartphone, "Phone"]] as const).map(([key, Icon, name]) => <button key={key} type="button" role="radio" aria-checked={device === key} aria-label={name} title={name} onClick={() => setDevice(key)} className={`grid h-[36px] w-[46px] place-items-center rounded-[9px] ${device === key ? "bg-white shadow-sm" : "text-[#5b6070]"}`}><Icon size={19} aria-hidden /></button>)}
+          <div role="radiogroup" aria-label={t("Screen")} className="mx-1 flex rounded-[12px] bg-[#eceef3] p-[3px]">
+            {([["computer", Monitor, t("Computer")], ["tablet", Tablet, t("Tablet")], ["phone", Smartphone, t("Phone")]] as const).map(([key, Icon, name]) => <button key={key} type="button" role="radio" aria-checked={device === key} aria-label={name} title={name} onClick={() => setDevice(key)} className={`grid h-[36px] w-[46px] place-items-center rounded-[9px] ${device === key ? "bg-white shadow-sm" : "text-[#5b6070]"}`}><Icon size={19} aria-hidden /></button>)}
           </div>
         )}
         <span className="flex-1 min-[561px]:hidden" />
-        <button type="button" aria-pressed={preview} onClick={() => { setPreview(!preview); setSheet(false); }} className="inline-flex min-h-[42px] items-center gap-2 rounded-[11px] px-3 text-[15px] font-semibold hover:bg-[#eceef4]">{preview ? <Pencil size={18} aria-hidden /> : <Eye size={19} aria-hidden />}{preview ? "Edit" : "Preview"}</button>
-        <button type="button" onClick={() => { track("builder_get", { design: site.design }); setGetting(true); }} className={`${MAINB} !min-h-[42px] !rounded-[11px] !px-4 !text-[15px]`}><span>Get it<span className="max-sm:hidden"> online</span></span><ArrowRight size={17} aria-hidden /></button>
+        <button type="button" aria-pressed={preview} onClick={() => { setPreview(!preview); setSheet(false); }} className="inline-flex min-h-[42px] items-center gap-2 rounded-[11px] px-3 text-[15px] font-semibold hover:bg-[#eceef4]">{preview ? <Pencil size={18} aria-hidden /> : <Eye size={19} aria-hidden />}{preview ? t("Edit") : t("Preview")}</button>
+        <button type="button" onClick={() => { track("builder_get", { design: site.design }); setGetting(true); }} className={`${MAINB} !min-h-[42px] !rounded-[11px] !px-4 !text-[15px]`}><span>{t("Get it")}<span className="max-sm:hidden">{" "}{t("online")}</span></span><ArrowRight size={17} aria-hidden /></button>
       </header>
 
       <div className="flex min-h-0 flex-1">
         {!small && !preview && (
           <>
-            <nav aria-label="Builder" className="flex w-[84px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-[#dcdfe7] bg-white p-1.5">
+            <nav aria-label={t("Builder")} className="flex w-[84px] shrink-0 flex-col gap-1 overflow-y-auto border-e border-[#dcdfe7] bg-white p-1.5">
               {tabs.map(([key, name, Icon]) => <button key={key} type="button" aria-current={tab === key ? "true" : undefined} onClick={() => { setTab(key); setChosen(null); setItem(null); setPost(null); }} className={`grid min-h-[62px] place-items-center content-center gap-1 rounded-[12px] text-[13px] font-medium ${tab === key ? "bg-[#eef0fe] text-[#2A3CE8]" : "text-[#3c4150] hover:bg-[#f4f5f8]"}`}><Icon size={22} strokeWidth={1.9} aria-hidden />{name}</button>)}
             </nav>
-            <aside aria-label="Settings" className="w-[352px] shrink-0 overflow-y-auto border-r border-[#dcdfe7] bg-[#fafbfc] p-5 pb-16">{panel}</aside>
+            <aside aria-label={t("Settings")} className="w-[352px] shrink-0 overflow-y-auto border-e border-[#dcdfe7] bg-[#fafbfc] p-5 pb-16">{panel}</aside>
           </>
         )}
         <div className={`min-w-0 flex-1 ${device === "computer" || small ? "" : "p-4"}`}>
@@ -285,13 +286,13 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
             <iframe
               key={mode}
               ref={win}
-              title={`Website of ${plain(site.biz.name)}`}
+              title={t("Website of {plain}", { plain: plain(site.biz.name) })}
               sandbox="allow-scripts allow-popups allow-forms allow-modals allow-popups-to-escape-sandbox"
               srcDoc={doc}
               className={`absolute left-1/2 top-0 origin-top bg-white ${device !== "computer" && !small ? "rounded-[18px] shadow-[0_12px_50px_-20px_rgba(10,14,40,.5)]" : ""}`}
               style={{ width: w || "100%", height: (room.h || 600) / scale, transform: `translateX(-50%) scale(${scale})`, border: 0 }}
             />
-            {!ready && <p className="absolute inset-0 grid place-items-center text-[17px] text-[#5b6070]">Opening your website…</p>}
+            {!ready && <p className="absolute inset-0 grid place-items-center text-[17px] text-[#5b6070]">{t("Opening your website…")}</p>}
           </div>
         </div>
       </div>
@@ -299,22 +300,22 @@ export default function Builder({ start, back, onExit }: { start: Site; back?: W
       {small && !preview && (
         <>
           {sheet && (
-            <section aria-label="Settings" className="absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 max-h-[min(68dvh,640px)] overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-[#dcdfe7] bg-[#fafbfc] p-4 pb-8 shadow-[0_-16px_50px_-18px_rgba(10,14,40,.45)]">
-              <button type="button" aria-label="Close settings" onClick={() => setSheet(false)} className={`${ICONB} float-right -mr-1 -mt-1 !h-[44px] !w-[44px] bg-[#eceef4]`}><X size={21} /></button>
+            <section aria-label={t("Settings")} className="absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 max-h-[min(68dvh,640px)] overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-[#dcdfe7] bg-[#fafbfc] p-4 pb-8 shadow-[0_-16px_50px_-18px_rgba(10,14,40,.45)]">
+              <button type="button" aria-label={t("Close settings")} onClick={() => setSheet(false)} className={`${ICONB} float-end -me-1 -mt-1 !h-[44px] !w-[44px] bg-[#eceef4]`}><X size={21} /></button>
               {panel}
             </section>
           )}
-          <nav aria-label="Builder" className="flex h-[calc(64px+env(safe-area-inset-bottom))] shrink-0 gap-0.5 overflow-x-auto border-t border-[#dcdfe7] bg-white px-1 pb-[env(safe-area-inset-bottom)]">
+          <nav aria-label={t("Builder")} className="flex h-[calc(64px+env(safe-area-inset-bottom))] shrink-0 gap-0.5 overflow-x-auto border-t border-[#dcdfe7] bg-white px-1 pb-[env(safe-area-inset-bottom)]">
             {tabs.map(([key, name, Icon]) => <button key={key} type="button" aria-pressed={tab === key && sheet} onClick={() => pickTab(key)} className={`grid min-w-[72px] flex-1 place-items-center content-center gap-1 rounded-[10px] text-[13px] font-medium ${tab === key && sheet ? "text-[#2A3CE8]" : "text-[#3c4150]"}`}><Icon size={21} strokeWidth={1.9} aria-hidden />{name}</button>)}
           </nav>
         </>
       )}
 
-      {toast && <div role="status" className="absolute bottom-[84px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[14px] bg-[#14183A] py-2.5 pl-5 pr-3 text-[16px] text-white shadow-xl">{toast.text}{toast.undo && <button type="button" className="min-h-[38px] rounded-[9px] bg-white/15 px-4 font-semibold" onClick={() => { undo(); setToast(null); }}>Undo</button>}</div>}
+      {toast && <div role="status" className="absolute bottom-[84px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[14px] bg-[#14183A] py-2.5 ps-5 pe-3 text-[16px] text-white shadow-xl">{toast.text}{toast.undo && <button type="button" className="min-h-[38px] rounded-[9px] bg-white/15 px-4 font-semibold" onClick={() => { undo(); setToast(null); }}>{t("Undo")}</button>}</div>}
       {adding && <AddSection site={site} onAdd={add} onClose={() => setAdding(null)} />}
       {photo && <Photos site={site} now={photo.now} onPick={(img) => photo.done(img)} onClose={() => setPhoto(null)} />}
       {getting && <GetWebsite site={site} back={back} onClose={() => setGetting(false)} onFix={fix} />}
-      <button type="button" className="sr-only" onClick={() => saveProject(site)}>Save this website as a file</button>
+      <button type="button" className="sr-only" onClick={() => saveProject(site)}>{t("Save this website as a file")}</button>
     </div>
   );
 }

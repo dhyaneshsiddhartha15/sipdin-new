@@ -2,7 +2,8 @@
 
 /** WhichWebsite — four short questions, one honest suggestion with its price. */
 
-import Link from "next/link";
+import { t } from "#i18n";
+import Link from "@/i18n/Link";
 import { useState } from "react";
 import { BLUE, BODY, BUTTON, HEAD } from "@/components/shared/styles";
 import { buildEnquiry } from "@/lib/enquiry";
@@ -20,23 +21,23 @@ const QUESTIONS = [
 type Answers = Record<(typeof QUESTIONS)[number]["key"], number>;
 
 function suggest(a: Answers) {
-  if (a.sell === 1) return { name: "Online store", price: `From ${planPrice("ecommerce", 0)}`, why: "Products, stock, payment and shipping need a real store. Up to 50 products are in the smallest plan.", href: "/services/ecommerce-development" };
-  if (a.sell === 2) return { name: "Website with bookings", price: planPrice("website", 2), why: "Rooms, trips or classes with online payment need more building and more testing.", href: "/services/web-development" };
-  if (a.found === 1) return { name: "Business website, made for you", price: planPrice("website", 1), why: "New people find a website through many useful pages. This plan has up to 15 pages, a blog and Google setup.", href: "/services/web-development" };
-  if (a.pages === 2) return { name: "Business website, made for you", price: planPrice("website", 1), why: "Up to 15 pages that you can edit yourself.", href: "/services/web-development" };
-  if (a.design === 1) return { name: "Starter website, made for you", price: planPrice("website", 0), why: "Up to 6 pages with a design nobody else has.", href: "/services/web-development" };
-  if (a.pages === 1) return { name: "Ready-made website, filled in by us", price: rupees(READY.full), why: "A finished design with your name, photos and prices, and your own .in address for the first year.", href: "/website-builder" };
-  return { name: "Your own website, made in our builder", price: rupees(READY.own), why: "Pick a design and change every text, photo and price. You pay only when you want to take it with you.", href: "/website-builder" };
+  if (a.sell === 1) return { name: t("Online store"), price: t("From {planPrice}", { planPrice: planPrice("ecommerce", 0) }), why: t("Products, stock, payment and shipping need a real store. Up to 50 products are in the smallest plan."), href: "/services/ecommerce-development" };
+  if (a.sell === 2) return { name: t("Website with bookings"), price: planPrice("website", 2), why: t("Rooms, trips or classes with online payment need more building and more testing."), href: "/services/web-development" };
+  if (a.found === 1) return { name: t("Business website, made for you"), price: planPrice("website", 1), why: t("New people find a website through many useful pages. This plan has up to 15 pages, a blog and Google setup."), href: "/services/web-development" };
+  if (a.pages === 2) return { name: t("Business website, made for you"), price: planPrice("website", 1), why: t("Up to 15 pages that you can edit yourself."), href: "/services/web-development" };
+  if (a.design === 1) return { name: t("Starter website, made for you"), price: planPrice("website", 0), why: t("Up to 6 pages with a design nobody else has."), href: "/services/web-development" };
+  if (a.pages === 1) return { name: t("Ready-made website, filled in by us"), price: rupees(READY.full), why: t("A finished design with your name, photos and prices, and your own .in address for the first year."), href: "/website-builder" };
+  return { name: t("Your own website, made in our builder"), price: rupees(READY.own), why: t("Pick a design and change every text, photo and price. You pay only when you want to take it with you."), href: "/website-builder" };
 }
 
 export default function WhichWebsite() {
   const [answers, setAnswers] = useState<Answers>({ sell: 0, pages: 0, found: 0, design: 0 });
   const plan = suggest(answers);
-  const chat = buildEnquiry("Namaste Sidpin Digital, I used the website price guide.", { Suggested: `${plan.name}, ${plan.price}`, "My business and city": " " }).chat;
+  const chat = buildEnquiry(t("Namaste Sidpin Digital, I used the website price guide."), { Suggested: `${plan.name}, ${plan.price}`, "My business and city": " " }).chat;
   return (
     <div className="lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-14">
       <div className="space-y-7">
-        {QUESTIONS.map((question) => (
+        {t(QUESTIONS).map((question) => (
           <fieldset key={question.key}>
             <legend className="text-[20px] font-semibold leading-tight text-fg" style={HEAD}>
               {question.ask}
@@ -53,7 +54,7 @@ export default function WhichWebsite() {
       </div>
       <div aria-live="polite" className="mt-9 rounded-3xl bg-[#0C1424] p-6 text-white md:p-9 lg:sticky lg:top-28 lg:mt-0">
         <p className="text-[17px] text-white/85" style={BODY}>
-          We suggest
+          {t("We suggest")}
         </p>
         <p className="mt-1 text-[25px] font-semibold leading-tight md:text-[28px]" style={HEAD}>
           {plan.name}
@@ -66,10 +67,10 @@ export default function WhichWebsite() {
         </p>
         <div className="mt-6 flex flex-col gap-3">
           <Link href={plan.href} className={`${BUTTON} ${BLUE}`} style={HEAD}>
-            See what you get
+            {t("See what you get")}
           </Link>
           <a href={chat} target="_blank" rel="noopener noreferrer" className={`${BUTTON} border border-white/60 hover:border-white`} style={HEAD}>
-            Ask us on WhatsApp
+            {t("Ask us on WhatsApp")}
           </a>
         </div>
       </div>

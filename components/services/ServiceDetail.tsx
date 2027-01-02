@@ -6,8 +6,9 @@
  * still worried about, what do I do now.
  */
 
+import { t } from "#i18n";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ArrowRight, Check, Star } from "lucide-react";
 import Films from "@/components/work/Films";
 import WorkCard from "@/components/work/WorkCard";
@@ -37,7 +38,7 @@ const STEPS = [
 function Steps() {
   return (
     <ol className="space-y-5">
-      {STEPS.map((step, i) => (
+      {t(STEPS).map((step, i) => (
         <li key={step.title} className="flex gap-4">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#2A3CE8] text-[16px] font-semibold text-white" style={HEAD}>
             {i + 1}
@@ -70,23 +71,23 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
       <section className={`bg-[#0a0618] text-white ${PAD}`} id="price">
         <div className={WRAP}>
           <h2 className={H2} style={HEAD}>
-            What it costs
+            {t("What it costs")}
           </h2>
           <p className="mb-7 mt-3 max-w-[640px] text-[17px] leading-relaxed text-white/85 md:text-[19px]" style={BODY}>
-            Choose your business to see your price. You get the exact amount in writing before any work starts.
+            {t("Choose your business to see your price. You get the exact amount in writing before any work starts.")}
           </p>
           <ServicePricer only={price.service} />
           {price.service === "website" && (
             <p className="mt-8 max-w-[760px] text-[18px] leading-relaxed text-white/90 md:text-[20px]" style={BODY}>
-              Too much for now? Make your own in our website builder for ₹2,499.{" "}
+              {t("Too much for now? Make your own in our website builder for ₹2,499.")}{" "}
               <Link href="/website-builder" className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4">
-                See one with your own name on it
+                {t("See one with your own name on it")}
               </Link>
             </p>
           )}
           {price.service === "website" && (
-            <ul className="mt-4 flex flex-wrap gap-2.5" aria-label="Websites by kind of business">
-              {NICHES.map((niche) => (
+            <ul className="mt-4 flex flex-wrap gap-2.5" aria-label={t("Websites by kind of business")}>
+              {t(NICHES).map((niche) => (
                 <li key={niche.key}>
                   <Link href={niche.path} className="inline-flex min-h-[48px] items-center rounded-full border border-white/45 px-5 text-[16px] font-medium text-white transition-colors duration-200 hover:border-white" style={HEAD}>
                     {niche.name}
@@ -104,14 +105,14 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
       <div className={`${WRAP} lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
         <div>
           <h2 className={`${H2} text-fg`} style={HEAD}>
-            What it costs
+            {t("What it costs")}
           </h2>
           <p className="mt-3 text-[17px] leading-relaxed text-fg-2" style={BODY}>
             {price.kind === "list" ? price.note : price.text}
           </p>
           <div className="mt-6 hidden lg:block">
             <a href={chat} target="_blank" rel="noopener noreferrer" className={`${MAIN_BUTTON} bg-[#2A3CE8] text-white hover:bg-[#1F2DB8]`} style={HEAD}>
-              Ask for a price
+              {t("Ask for a price")}
             </a>
           </div>
         </div>
@@ -128,16 +129,16 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
                   </p>
                   {row.href && (
                     <Link href={row.href} className="inline-flex min-h-[44px] items-center gap-1 text-[16px] font-semibold text-[#2A3CE8] dark:text-[#8CA6FF]" style={BODY}>
-                      See what you get <ArrowRight size={16} aria-hidden />
+                      {t("See what you get")}{" "}<ArrowRight size={16} aria-hidden />
                     </Link>
                   )}
                   {row.buy && (
                     <Link href={row.buy} className="inline-flex min-h-[44px] items-center gap-1 text-[16px] font-semibold text-[#2A3CE8] dark:text-[#8CA6FF]" style={BODY}>
-                      Pay the first month online <ArrowRight size={16} aria-hidden />
+                      {t("Pay the first month online")}{" "}<ArrowRight size={16} aria-hidden />
                     </Link>
                   )}
                 </div>
-                <p className="mt-2 whitespace-nowrap text-[22px] font-semibold text-fg md:mt-0 md:text-right" style={HEAD}>
+                <p className="mt-2 whitespace-nowrap text-[22px] font-semibold text-fg md:mt-0 md:text-end" style={HEAD}>
                   {row.price}
                 </p>
               </li>
@@ -150,7 +151,7 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
         ) : null}
         <div className="mt-7 lg:hidden">
           <a href={chat} target="_blank" rel="noopener noreferrer" className={`${MAIN_BUTTON} w-full bg-[#2A3CE8] text-white hover:bg-[#1F2DB8] sm:w-auto`} style={HEAD}>
-            Ask for a price
+            {t("Ask for a price")}
           </a>
         </div>
       </div>
@@ -158,22 +159,23 @@ function Prices({ service, chat }: { service: Service; chat: string }) {
   );
 }
 
-export default function ServiceDetail({ service, category }: { service: Service; category: ServiceCategory }) {
-  const chat = buildEnquiry(`Hello Sidpin Digital, I would like to know more about ${service.ask}.\nWhat I run: `, {}).chat;
-  const others = category.services.filter((other) => other.slug !== service.slug);
+export default function ServiceDetail({ service: original, category }: { service: Service; category: ServiceCategory }) {
+  const service = t(original);
+  const chat = buildEnquiry(t("Hello Sidpin Digital, I would like to know more about {ask}.\nWhat I run: ", { ask: service.ask }), {}).chat;
+  const others = t(category.services).filter((other) => other.slug !== service.slug);
   const hasPrice = service.price.kind !== "ask";
 
   return (
-    <main dir="ltr" lang="en">
-      <ServiceJsonLd name={service.name} description={service.description} path={`/services/${service.slug}`} area={["Haridwar", "Rishikesh", "Dehradun", "Uttarakhand", "India"]} />
-      <BreadcrumbJsonLd trail={[{ name: "Services", path: "/services" }, { name: service.name, path: `/services/${service.slug}` }]} />
+    <main>
+      <ServiceJsonLd name={service.name} description={service.description} path={`/services/${service.slug}`} area={[t("Haridwar"), t("Rishikesh"), t("Dehradun"), t("Uttarakhand"), t("India")]} />
+      <BreadcrumbJsonLd trail={[{ name: t("Services"), path: "/services" }, { name: service.name, path: `/services/${service.slug}` }]} />
       {/* What it is, what it costs, one clear button */}
       <section className="bg-bg pb-[56px] pt-[112px] md:pb-[88px] md:pt-[168px]">
         <div className={`${WRAP} grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16`}>
           <div>
-            <nav aria-label="Breadcrumb" className="text-[15px] text-fg-2" style={BODY}>
+            <nav aria-label={t("Breadcrumb")} className="text-[15px] text-fg-2" style={BODY}>
               <Link href="/services" className="-my-3 inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-fg">
-                Services
+                {t("Services")}
               </Link>
               <span aria-hidden> / </span>
               <span aria-current="page">{service.name}</span>
@@ -191,18 +193,18 @@ export default function ServiceDetail({ service, category }: { service: Service;
             )}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a href={chat} target="_blank" rel="noopener noreferrer" className={`${MAIN_BUTTON} bg-[#2A3CE8] text-white hover:bg-[#1F2DB8]`} style={HEAD}>
-                Message us on WhatsApp
+                {t("Message us on WhatsApp")}
               </a>
               {hasPrice && (
                 <a href="#price" className={`${MAIN_BUTTON} border border-fg/30 text-fg hover:border-fg`} style={HEAD}>
-                  See prices
+                  {t("See prices")}
                 </a>
               )}
             </div>
             <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[16px] text-fg" style={BODY}>
               <Star size={19} aria-hidden className="fill-[#F5A800] text-[#F5A800]" />
               <span className="underline decoration-fg/40 underline-offset-4">
-                {REVIEW_RATING} from {REVIEW_COUNT} Google reviews
+                {t("{review_rating} from {review_count} Google reviews", { review_rating: REVIEW_RATING, review_count: REVIEW_COUNT })}
               </span>
             </a>
           </div>
@@ -213,7 +215,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
           ) : (
             <div className="rounded-3xl bg-[#EEF1FF] p-6 md:p-10 dark:bg-[#121A38]">
               <h2 className="mb-6 text-[25px] font-semibold tracking-tight text-fg md:text-[30px]" style={HEAD}>
-                How it starts
+                {t("How it starts")}
               </h2>
               <Steps />
             </div>
@@ -225,7 +227,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
       <section className={`border-t border-line bg-surface ${PAD}`}>
         <div className={`${WRAP} lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16`}>
           <h2 className={`${H2} text-fg`} style={HEAD}>
-            What you get
+            {t("What you get")}
           </h2>
           <ul className="mt-6 border-t border-line lg:mt-0">
             {service.gets.map((item) => (
@@ -250,7 +252,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
         <section className={`bg-[#0A0F24] text-white ${PAD}`}>
           <div className={WRAP}>
             <h2 className={H2} style={HEAD}>
-              Work we have done
+              {t("Work we have done")}
             </h2>
             {service.films && (
               <div className="mt-8">
@@ -260,12 +262,12 @@ export default function ServiceDetail({ service, category }: { service: Service;
             {service.work && (
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4">
                 {service.work.map((key) => (
-                  <WorkCard key={key} item={WORK[key]} dark />
+                  <WorkCard key={key} item={t(WORK)[key]} dark />
                 ))}
               </div>
             )}
             <Link href="/case-studies" className="mt-7 inline-flex min-h-[48px] items-center text-[17px] font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white" style={BODY}>
-              See all our work
+              {t("See all our work")}
             </Link>
           </div>
         </section>
@@ -282,7 +284,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
         <div className={WRAP}>
           <div className="lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16">
             <h2 className={`${H2} text-fg`} style={HEAD}>
-              Questions people ask
+              {t("Questions people ask")}
             </h2>
             <div className="mt-6 lg:mt-0">
               <Faq items={service.faqs} />
@@ -290,16 +292,16 @@ export default function ServiceDetail({ service, category }: { service: Service;
           </div>
 
           <div className="mt-12 md:mt-20">
-            <FinalStep message={`Hello Sidpin Digital, I would like to know more about ${service.ask}.\nWhat I run: `} />
+            <FinalStep message={t("Hello Sidpin Digital, I would like to know more about {ask}.\nWhat I run: ", { ask: service.ask })} />
           </div>
 
           <div className="mt-12 empty:hidden md:mt-16">
-            <CityChips title="In your city" links={pagesForService(service.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
+            <CityChips title={t("In your city")} links={pagesForService(service.slug).map((page) => ({ label: pageName(page), href: page.path }))} />
           </div>
 
           <div className="mt-10">
             <h2 className="text-[22px] font-semibold text-fg md:text-[26px]" style={HEAD}>
-              People also ask us for
+              {t("People also ask us for")}
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2.5">
               {others.map((other) => (
@@ -311,7 +313,7 @@ export default function ServiceDetail({ service, category }: { service: Service;
               ))}
               <li>
                 <Link href="/services" className="inline-flex min-h-[46px] items-center rounded-full bg-fg px-5 text-[16px] font-medium text-surface dark:text-black" style={HEAD}>
-                  All services
+                  {t("All services")}
                 </Link>
               </li>
             </ul>

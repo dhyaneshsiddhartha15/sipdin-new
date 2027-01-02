@@ -1,14 +1,16 @@
 /** WorkCard — one client project: picture, name and what we did. Links to its case study when there is one. */
 
+import { t } from "#i18n";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { ArrowRight } from "lucide-react";
 import type { WorkItem } from "@/lib/clientWork";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
 const BODY = { fontFamily: "Inter, sans-serif" };
 
-export default function WorkCard({ item, dark = false }: { item: WorkItem; dark?: boolean }) {
+export default function WorkCard({ item: original, dark = false }: { item: WorkItem; dark?: boolean }) {
+  const item = t(original);
   const inside = (
     <>
       <span className={`relative block aspect-video overflow-hidden rounded-xl ${dark ? "bg-white/10" : "bg-surface-2"}`}>
@@ -22,7 +24,7 @@ export default function WorkCard({ item, dark = false }: { item: WorkItem; dark?
       </span>
       {item.href && (
         <span className="mt-1 inline-flex items-center gap-1 text-[14px] font-semibold md:text-[15px]" style={BODY}>
-          Read more <ArrowRight size={14} aria-hidden />
+          {t("Read more")}{" "}<ArrowRight size={14} aria-hidden />
         </span>
       )}
     </>

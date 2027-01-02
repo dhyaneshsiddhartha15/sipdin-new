@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "#i18n";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -82,7 +83,7 @@ function FloatField({
     <div className="relative">
       {children}
       <label
-        className={`pointer-events-none absolute left-4 font-medium transition-all duration-200 ${
+        className={`pointer-events-none absolute start-4 font-medium transition-all duration-200 ${
           active
             ? "-top-2 rounded bg-white px-1.5 text-[10.5px] text-[#4169E1]"
             : "top-2 text-[14px] text-[#9A97A6]"
@@ -146,7 +147,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
 
     // Validate required fields
     if (!fields.firstName.trim() || !fields.lastName.trim() || !fields.email.trim()) {
-      setFeedback("Please fill in all required fields.");
+      setFeedback(t("Please fill in all required fields."));
       setStatus("error");
       return;
     }
@@ -154,12 +155,12 @@ export default function AIConsultationModal({ open, onClose }: Props) {
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(fields.email)) {
-      setFeedback("Please enter a valid email address.");
+      setFeedback(t("Please enter a valid email address."));
       setStatus("error");
       return;
     }
 
-    const ready = buildEnquiry("Hello Sidpin Digital, I would like an AI consultation.", {
+    const ready = buildEnquiry(t("Hello Sidpin Digital, I would like an AI consultation."), {
       Name: `${fields.firstName.trim()} ${fields.lastName.trim()}`,
       Company: fields.company,
       "I need": fields.service,
@@ -173,7 +174,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
     setStatus("ready");
   };
 
-  const t = TESTIMONIALS[activeTestimonial];
+  const quote = t(TESTIMONIALS)[activeTestimonial];
 
   return (
     <AnimatePresence>
@@ -206,8 +207,8 @@ export default function AIConsultationModal({ open, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
-              className="absolute right-5 top-5 z-30 grid h-10 w-10 place-items-center rounded-full bg-black/5 text-[#1A1730] backdrop-blur-md transition-all hover:scale-105 hover:bg-black/10 md:right-6 md:top-6"
+              aria-label={t("Close")}
+              className="absolute end-5 top-5 z-30 grid h-10 w-10 place-items-center rounded-full bg-black/5 text-[#1A1730] backdrop-blur-md transition-all hover:scale-105 hover:bg-black/10 md:end-6 md:top-6"
             >
               <X size={18} />
             </button>
@@ -321,7 +322,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
               <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-6">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={t.name}
+                    key={quote.name}
                     initial={{ opacity: 0, y: 14, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -336,15 +337,15 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                   >
                     <Quote size={22} className="text-[#4169E1]/50" fill="currentColor" />
                     <p className="mt-3 text-[13.5px] leading-relaxed text-[#1A1F36]">
-                      &ldquo;{t.quote}&rdquo;
+                      &ldquo;{quote.quote}&rdquo;
                     </p>
                     <div className="mt-4 flex items-center gap-2.5">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1E3A8A] to-[#4169E1] text-[12px] font-bold text-white">
-                        {initials(t.name)}
+                        {initials(quote.name)}
                       </span>
                       <div>
-                        <p className="text-[13px] font-bold text-[#1A1730]">{t.name}</p>
-                        <p className="text-[11.5px] text-[#6B6478]">{t.brand}</p>
+                        <p className="text-[13px] font-bold text-[#1A1730]">{quote.name}</p>
+                        <p className="text-[11.5px] text-[#6B6478]">{quote.brand}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -355,7 +356,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={prevTestimonial}
-                    aria-label="Previous testimonial"
+                    aria-label={t("Previous testimonial")}
                     className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#4169E1] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
                   >
                     <ChevronLeft size={18} />
@@ -373,7 +374,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={nextTestimonial}
-                    aria-label="Next testimonial"
+                    aria-label={t("Next testimonial")}
                     className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/40 text-[#4169E1] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/60"
                   >
                     <ChevronRight size={18} />
@@ -383,7 +384,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
 
               {/* Trust capsules — small cards, 2x2 grid */}
               <div className="relative z-10 grid grid-cols-2 gap-2 px-6 pb-6">
-                {TRUST_CAPSULES.map((label) => (
+                {t(TRUST_CAPSULES).map((label) => (
                   <div
                     key={label}
                     className="flex items-center gap-2 rounded-[14px] border border-white/60 bg-white/50 px-3 py-2.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/70"
@@ -420,16 +421,15 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                     className="max-w-[calc(100%-56px)] font-extrabold leading-[1.15] tracking-tight text-[#1A1730] md:max-w-none"
                     style={{ fontSize: "clamp(20px, 2.1vw, 26px)" }}
                   >
-                    Let&apos;s Build Something Amazing
+                    {t("Let's Build Something Amazing")}
                   </h2>
                   <p className="mt-1.5 max-w-[480px] text-[13.5px] leading-relaxed text-[#6B6478]">
-                    Tell us about your project. WhatsApp opens with your message already written,
-                    and you can read it before you send it.
+                    {t("Tell us about your project. WhatsApp opens with your message already written, and you can read it before you send it.")}
                   </p>
 
                   <form onSubmit={handleSubmit} className="mt-4 flex flex-1 flex-col">
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <FloatField label="First name" active={focusField === "firstName" || !!fields.firstName}>
+                      <FloatField label={t("First name")} active={focusField === "firstName" || !!fields.firstName}>
                         <input
                           type="text"
                           required
@@ -440,7 +440,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                           className={inputClass}
                         />
                       </FloatField>
-                      <FloatField label="Last name" active={focusField === "lastName" || !!fields.lastName}>
+                      <FloatField label={t("Last name")} active={focusField === "lastName" || !!fields.lastName}>
                         <input
                           type="text"
                           required
@@ -451,7 +451,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                           className={inputClass}
                         />
                       </FloatField>
-                      <FloatField label="Email" active={focusField === "email" || !!fields.email}>
+                      <FloatField label={t("Email")} active={focusField === "email" || !!fields.email}>
                         <input
                           type="email"
                           required
@@ -462,7 +462,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                           className={inputClass}
                         />
                       </FloatField>
-                      <FloatField label="Phone" active={focusField === "phone" || !!fields.phone}>
+                      <FloatField label={t("Phone")} active={focusField === "phone" || !!fields.phone}>
                         <input
                           type="tel"
                           value={fields.phone}
@@ -472,7 +472,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                           className={inputClass}
                         />
                       </FloatField>
-                      <FloatField label="Company" active={focusField === "company" || !!fields.company}>
+                      <FloatField label={t("Company")} active={focusField === "company" || !!fields.company}>
                         <input
                           type="text"
                           value={fields.company}
@@ -488,23 +488,23 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                           onChange={(e) => set("service")(e.target.value)}
                           onFocus={() => setFocusField("service")}
                           onBlur={() => setFocusField(null)}
-                          className={`${inputClass} appearance-none pr-10`}
+                          className={`${inputClass} appearance-none pe-10`}
                         >
-                          <option value="" disabled>Select a service</option>
-                          {SERVICE_OPTIONS.map((s) => (
+                          <option value="" disabled>{t("Select a service")}</option>
+                          {t(SERVICE_OPTIONS).map((s) => (
                             <option key={s} value={s}>
                               {s}
                             </option>
                           ))}
                         </select>
-                        <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#9A97A6]">
+                        <span className="absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#9A97A6]">
                           ▼
                         </span>
                       </div>
                     </div>
 
                     <div className="mt-2">
-                      <FloatField label="Tell us about your project" active={focusField === "message" || !!fields.message}>
+                      <FloatField label={t("Tell us about your project")} active={focusField === "message" || !!fields.message}>
                         <textarea
                           rows={2}
                           value={fields.message}
@@ -534,7 +534,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
                         }}
                       />
                       <span className="relative inline-flex items-center gap-2">
-                        Send on WhatsApp
+                        {t("Send on WhatsApp")}
                         <ArrowRight size={18} strokeWidth={2.5} aria-hidden />
                       </span>
                     </button>
@@ -545,7 +545,7 @@ export default function AIConsultationModal({ open, onClose }: Props) {
 
                     <p className="mt-2 flex items-center gap-1.5 text-[12px] text-[#9A97A6]">
                       <Lock size={12} />
-                      We respect your privacy. Your details are never shared.
+                      {t("We respect your privacy. Your details are never shared.")}
                     </p>
                   </form>
                 </>

@@ -1,12 +1,13 @@
 "use client";
 
+import { t } from "#i18n";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-const WHATSAPP_URL =
+const whatsappUrl = () =>
   "https://wa.me/917453869244?text=" +
   encodeURIComponent(
-    "Hi Sidpin Digital! I'm interested in your services. Can we talk?"
+    t("Hi Sidpin Digital! I'm interested in your services. Can we talk?")
   );
 
 const WaIcon = ({ size = 22, color = "#ffffff" }: { size?: number; color?: string }) => (
@@ -19,7 +20,7 @@ export default function WhatsAppButton() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="float-note fixed bottom-5 right-5 z-[95] sm:bottom-6 sm:right-6 flex flex-col items-end gap-4">
+    <div className="float-note fixed bottom-5 end-5 z-[95] sm:bottom-6 sm:end-6 flex flex-col items-end gap-4">
       {/* Chat panel */}
       {open && (
         <div className="wa-panel-in w-[330px] max-w-[calc(100vw-48px)] rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.4)] bg-white dark:bg-[#0F1626] border border-black/5 dark:border-[#243049]">
@@ -29,20 +30,19 @@ export default function WhatsAppButton() {
               type="button"
               suppressHydrationWarning
               onClick={() => setOpen(false)}
-              aria-label="Close WhatsApp chat panel"
-              className="absolute top-1 right-1 w-11 h-11 rounded-full hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
+              aria-label={t("Close WhatsApp chat panel")}
+              className="absolute top-1 end-1 w-11 h-11 rounded-full hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
             >
               <X size={20} aria-hidden />
             </button>
             <p className="font-['Inter'] text-[15px] leading-relaxed text-white font-medium">
-              Hello! Our team is available on WhatsApp to answer your questions.
-              Feel free to ask anything!
+              {t("Hello! Our team is available on WhatsApp to answer your questions. Feel free to ask anything!")}
             </p>
           </div>
 
           {/* Single contact */}
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 px-5 py-5 hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors"
@@ -62,10 +62,10 @@ export default function WhatsAppButton() {
                 Sidpin Digital
               </span>
               <span className="font-['Inter'] text-[14px] text-[#555] dark:text-[#AAB4C9]">
-                Sales &amp; Support
+                {t("Sales & Support")}
               </span>
             </span>
-            <span className="ml-auto">
+            <span className="ms-auto">
               <WaIcon size={22} color="#25D366" />
             </span>
           </a>
@@ -77,13 +77,13 @@ export default function WhatsAppButton() {
         type="button"
         suppressHydrationWarning
         onClick={() => setOpen((o) => !o)}
-        aria-label="Chat with Sidpin Digital on WhatsApp"
+        aria-label={t("Chat with Sidpin Digital on WhatsApp")}
         aria-expanded={open}
-        className="relative flex h-14 w-14 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#25D366] [@media(min-width:1440px)_and_(min-height:780px)]:w-auto [@media(min-width:1440px)_and_(min-height:780px)]:pl-4 [@media(min-width:1440px)_and_(min-height:780px)]:pr-6 shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
+        className="relative flex h-14 w-14 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#25D366] [@media(min-width:1440px)_and_(min-height:780px)]:w-auto [@media(min-width:1440px)_and_(min-height:780px)]:ps-4 [@media(min-width:1440px)_and_(min-height:780px)]:pe-6 shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-105"
       >
         <WaIcon size={26} />
-        <span dir="ltr" className="font-['Inter'] hidden whitespace-nowrap text-[15px] font-semibold text-white [@media(min-width:1440px)_and_(min-height:780px)]:block">
-          Hi, how can I help?
+        <span className="font-['Inter'] hidden whitespace-nowrap text-[15px] font-semibold text-white [@media(min-width:1440px)_and_(min-height:780px)]:block">
+          {t("Hi, how can I help?")}
         </span>
       </button>
 

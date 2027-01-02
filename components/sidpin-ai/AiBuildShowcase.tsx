@@ -5,6 +5,7 @@
  * 2x2 box grid with gradient-border cards. Theme-aware: light + dark.
  */
 
+import { t } from "#i18n";
 import { motion } from "framer-motion";
 import { Bot, Workflow, Database, Cloud } from "lucide-react";
 import { useRef } from "react";
@@ -53,8 +54,8 @@ export default function AiBuildShowcase() {
     >
       {/* Ambient glows */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 right-1/4 h-[380px] w-[640px] rounded-full bg-[#4169e1]/[0.06] blur-[150px] dark:bg-[#4169e1]/[0.14]" />
-        <div className="absolute bottom-0 left-1/4 h-[320px] w-[520px] rounded-full bg-[#6e8cff]/[0.04] blur-[150px] dark:bg-[#6e8cff]/[0.09]" />
+        <div className="absolute -top-24 end-1/4 h-[380px] w-[640px] rounded-full bg-[#4169e1]/[0.06] blur-[150px] dark:bg-[#4169e1]/[0.14]" />
+        <div className="absolute bottom-0 start-1/4 h-[320px] w-[520px] rounded-full bg-[#6e8cff]/[0.04] blur-[150px] dark:bg-[#6e8cff]/[0.09]" />
         {/* Faint dot grid */}
         <div
           className="absolute inset-0 hidden opacity-[0.05] dark:block"
@@ -82,22 +83,22 @@ export default function AiBuildShowcase() {
           transition={{ duration: 0.8, ease: EASE }}
         >
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#4169e1] dark:text-[#6e8cff]">
-            What We Do
+            {t("What We Do")}
           </span>
           <h2
             className="text-[32px] font-bold leading-tight text-fg dark:text-white md:text-[40px]"
             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
           >
-            AI-Powered Solutions
+            {t("AI-Powered Solutions")}
           </h2>
           <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-fg-2 dark:text-white/60 md:text-[16px]">
-            Intelligent automation and conversational AI to transform your business.
+            {t("Intelligent automation and conversational AI to transform your business.")}
           </p>
         </motion.div>
 
         {/* Services Grid - 2x2 gradient-border boxes */}
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
-          {SERVICES.map((service, index) => {
+          {t(SERVICES).map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.div
@@ -119,7 +120,7 @@ export default function AiBuildShowcase() {
                   {/* Ghost icon watermark */}
                   <Icon
                     aria-hidden
-                    className="pointer-events-none absolute -right-5 -top-5 h-28 w-28 text-[#4169e1]/[0.06] dark:text-[#6e8cff]/[0.09]"
+                    className="pointer-events-none absolute -end-5 -top-5 h-28 w-28 text-[#4169e1]/[0.06] dark:text-[#6e8cff]/[0.09]"
                     strokeWidth={1.2}
                   />
 
@@ -153,7 +154,7 @@ export default function AiBuildShowcase() {
                   <div className="mt-auto pt-5">
                     <div className="border-t border-line/60 pt-4 dark:border-white/[0.08]">
                       <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-2/70 dark:text-white/40">
-                        Sidpin AI
+                        {t("Sidpin AI")}
                       </span>
                     </div>
                   </div>

@@ -2,6 +2,7 @@
 
 /** From the builder to a live website: check, choose, pay, take it. */
 
+import { rich, t } from "#i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, CircleAlert, Code, Info, LockKeyhole, Send } from "lucide-react";
 import { HEAD } from "@/components/shared/styles";
@@ -61,7 +62,7 @@ export default function GetWebsite({ site, back, onClose, onFix }: { site: Site;
   const notes = useMemo(() => review(site), [site]);
   const [way, setWay] = useState<Way>(back === "full" ? "fill" : "take");
   const [lock, setLock] = useState<Lock | null>(null);
-  const chosen = WAYS.find((w) => w.key === way)!;
+  const chosen = t(WAYS).find((w) => w.key === way)!;
   const open = lock?.open ?? null;
 
   const look = useCallback(async (ask = false) => {
@@ -94,37 +95,37 @@ export default function GetWebsite({ site, back, onClose, onFix }: { site: Site;
   const must = notes.filter((n) => n.level === "must").length;
 
   return (
-    <Window title="Get your website" wide onClose={onClose}>
+    <Window title={t("Get your website")} wide onClose={onClose}>
       {lock?.money && (
         <div role="status" className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[14px] bg-[#e8f5ec] p-4 text-[16px] leading-snug text-[#14532d]">
-          <p className="flex min-w-[220px] flex-1 items-start gap-2.5"><Check size={20} aria-hidden className="mt-0.5 shrink-0" /><span><b className="font-semibold">We have your payment of {rupees(lock.money.amount)}. Thank you.</b> {lock.money.what === "full" ? "Now send us your website, if you have not done it yet." : "Your downloads are open."}</span></p>
-          <button type="button" className={`${QUIET} max-sm:w-full lg:hidden`} onClick={() => { if (lock.money?.what !== "full") setWay("take"); document.getElementById("get-it")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>{lock.money.what === "full" ? "Send my website" : "Go to the downloads"}</button>
+          <p className="flex min-w-[220px] flex-1 items-start gap-2.5"><Check size={20} aria-hidden className="mt-0.5 shrink-0" /><span><b className="font-semibold">{t("We have your payment of {rupees}. Thank you.", { rupees: rupees(lock.money.amount) })}</b> {lock.money.what === "full" ? t("Now send us your website, if you have not done it yet.") : t("Your downloads are open.")}</span></p>
+          <button type="button" className={`${QUIET} max-sm:w-full lg:hidden`} onClick={() => { if (lock.money?.what !== "full") setWay("take"); document.getElementById("get-it")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>{lock.money.what === "full" ? t("Send my website") : t("Go to the downloads")}</button>
         </div>
       )}
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
         <div>
-          <h3 className="text-[19px] font-semibold tracking-tight" style={HEAD}>1. Look it over</h3>
-          <p className="mt-1 text-[15px] leading-snug text-[#5b6070]">{must ? `${must} ${must === 1 ? "thing" : "things"} to change before people see it.` : "Nothing important is missing."}</p>
+          <h3 className="text-[19px] font-semibold tracking-tight" style={HEAD}>{t("1. Look it over")}</h3>
+          <p className="mt-1 text-[15px] leading-snug text-[#5b6070]">{must === 1 ? t("1 thing to change before people see it.") : must ? t("{must} things to change before people see it.", { must }) : t("Nothing important is missing.")}</p>
           <ul className="mt-3 max-h-[42dvh] overflow-y-auto rounded-[14px] border border-[#dcdfe7] lg:max-h-[52dvh]">
             {notes.map((n, i) => (
-              <li key={i} className="flex items-start gap-3 border-b border-[#e4e6ec] py-3 pl-3.5 pr-2 text-[15px] leading-snug last:border-0">
+              <li key={i} className="flex items-start gap-3 border-b border-[#e4e6ec] py-3 ps-3.5 pe-2 text-[15px] leading-snug last:border-0">
                 {n.level === "info" ? <Info size={19} aria-hidden className="mt-0.5 shrink-0 text-[#5b6070]" /> : <CircleAlert size={19} aria-hidden className={`mt-0.5 shrink-0 ${n.level === "must" ? "text-[#b3261e]" : "text-[#9a6200]"}`} />}
                 <span className="min-w-0 flex-1 pt-0.5 [overflow-wrap:anywhere]">{n.text}</span>
-                {(n.tab || n.view) && <button type="button" className="min-h-[36px] shrink-0 rounded-[8px] px-3 text-[15px] font-semibold text-[#2A3CE8] hover:bg-[#eef0fe]" onClick={() => onFix(n)}>Change</button>}
+                {(n.tab || n.view) && <button type="button" className="min-h-[36px] shrink-0 rounded-[8px] px-3 text-[15px] font-semibold text-[#2A3CE8] hover:bg-[#eef0fe]" onClick={() => onFix(n)}>{t("Change")}</button>}
               </li>
             ))}
-            {!notes.length && <li className="flex items-center gap-3 p-4 text-[16px]"><Check size={20} aria-hidden className="text-[#1c7c43]" /> Everything is filled in.</li>}
+            {!notes.length && <li className="flex items-center gap-3 p-4 text-[16px]"><Check size={20} aria-hidden className="text-[#1c7c43]" />{" "}{t("Everything is filled in.")}</li>}
           </ul>
         </div>
         <div>
-          <h3 className="text-[19px] font-semibold tracking-tight" style={HEAD}>2. Choose how it goes online</h3>
-          <div role="radiogroup" aria-label="How it goes online" className="mt-3 grid gap-2.5">
-            {WAYS.map((w) => (
-              <button key={w.key} type="button" role="radio" aria-checked={way === w.key} onClick={() => setWay(w.key)} className={`grid grid-cols-[1fr_auto] gap-x-4 rounded-[14px] border-2 p-4 text-left ${way === w.key ? "border-[#2A3CE8] bg-[#f6f7ff]" : "border-[#dcdfe7]"}`}>
+          <h3 className="text-[19px] font-semibold tracking-tight" style={HEAD}>{t("2. Choose how it goes online")}</h3>
+          <div role="radiogroup" aria-label={t("How it goes online")} className="mt-3 grid gap-2.5">
+            {t(WAYS).map((w) => (
+              <button key={w.key} type="button" role="radio" aria-checked={way === w.key} onClick={() => setWay(w.key)} className={`grid grid-cols-[1fr_auto] gap-x-4 rounded-[14px] border-2 p-4 text-start ${way === w.key ? "border-[#2A3CE8] bg-[#f6f7ff]" : "border-[#dcdfe7]"}`}>
                 <span className="text-[17px] font-semibold">{w.name}</span>
-                <span className="text-right text-[19px] font-semibold tabular-nums" style={HEAD}>{paid(w) ? "Paid" : rupees(w.price)}</span>
+                <span className="text-end text-[19px] font-semibold tabular-nums" style={HEAD}>{paid(w) ? t("Paid") : rupees(w.price)}</span>
                 <span className="mt-1 text-[15px] leading-snug text-[#3c4150]">{w.text}</span>
-                <span className="mt-1 max-w-[130px] text-right text-[14px] leading-snug text-[#5b6070]">{paid(w) && w.key === "take" ? "" : w.after}</span>
+                <span className="mt-1 max-w-[130px] text-end text-[14px] leading-snug text-[#5b6070]">{paid(w) && w.key === "take" ? "" : w.after}</span>
               </button>
             ))}
           </div>
@@ -161,13 +162,13 @@ function Take({ site, open, look }: { site: Site; open: boolean | null; look: (a
     setBusy("find");
     const now = await look(true);
     setBusy("");
-    if (!now.open) setSay(now.offline ? "We could not ask Razorpay. Check your internet and try again." : `No payment has arrived for website ${site.id} yet. UPI can take a few minutes, so try once more. If money has left your account, send us a message below.`);
+    if (!now.open) setSay(now.offline ? t("We could not ask Razorpay. Check your internet and try again.") : t("No payment has arrived for website {id} yet. UPI can take a few minutes, so try once more. If money has left your account, send us a message below.", { id: site.id }));
   };
   const unlock = async () => {
     if (await codeFits(code, site.id)) {
       keepCode(site.id, code.trim());
       look();
-    } else setSay(`This code does not open website ${site.id}. Copy the whole code from our message and try again.`);
+    } else setSay(t("This code does not open website {id}. Copy the whole code from our message and try again.", { id: site.id }));
   };
   const take = async (kind: "code" | "wordpress") => {
     setSay("");
@@ -175,47 +176,47 @@ function Take({ site, open, look }: { site: Site; open: boolean | null; look: (a
     try {
       await loadPhotos(usedPhotos(site));
       const blobs = new Map([...photos].map(([id, p]) => [id, p.blob]));
-      const step = (done: number, all: number) => setSay(`Collecting photos: ${done} of ${all}`);
+      const step = (done: number, all: number) => setSay(t("Collecting photos: {done} of {all}", { done, all }));
       const result = kind === "code" ? await (await import("@/lib/sites/export/static")).staticZip(site, blobs, domain.trim(), step) : await (await import("@/lib/sites/export/wordpress")).wordpressZip(site, blobs, step);
       saveFile(result.blob, result.name);
       track("builder_download", { kind, design: site.design });
-      setSay(result.missing ? `Saved. ${result.missing} photos could not be loaded. Check your internet and download once more.` : kind === "code" ? "Saved. Open the ZIP and read HOW TO PUT IT ONLINE." : "Saved. In WordPress: Appearance, Themes, Add New Theme, Upload Theme.");
+      setSay(result.missing ? t("Saved. {missing} photos could not be loaded. Check your internet and download once more.", { missing: result.missing }) : kind === "code" ? t("Saved. Open the ZIP and read HOW TO PUT IT ONLINE.") : t("Saved. In WordPress: Appearance, Themes, Add New Theme, Upload Theme."));
     } catch (error) {
-      setSay(error instanceof Error && /letters/.test(error.message) ? error.message : "The download stopped. Check your internet and try again.");
+      setSay(error instanceof Error && /letters/.test(error.message) ? t(error.message) : t("The download stopped. Check your internet and try again."));
     }
     setBusy("");
   };
 
-  if (open === null) return <p className="text-[16px] text-[#5b6070]">One moment…</p>;
+  if (open === null) return <p className="text-[16px] text-[#5b6070]">{t("One moment…")}</p>;
   if (open) {
     return (
       <div className="space-y-4">
-        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">Your web address, if you have one</span><input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="mybusiness.in" inputMode="url" className={`${INPUT} h-[46px]`} /><span className="mt-1.5 block text-[14px] text-[#5b6070]">For Google: page addresses and a sitemap</span></label>
+        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">{t("Your web address, if you have one")}</span><input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder={t("mybusiness.in")} inputMode="url" className={`${INPUT} h-[46px]`} /><span className="mt-1.5 block text-[14px] text-[#5b6070]">{t("For Google: page addresses and a sitemap")}</span></label>
         <div className="grid gap-2.5 sm:grid-cols-2">
-          <button type="button" className={MAINB} disabled={!!busy} onClick={() => take("code")}><Code size={19} aria-hidden /> {busy === "code" ? "Preparing…" : "Download the code"}</button>
-          <button type="button" className={MAINB} disabled={!!busy} onClick={() => take("wordpress")}>{busy === "wordpress" ? "Preparing…" : "Download for WordPress"}</button>
+          <button type="button" className={MAINB} disabled={!!busy} onClick={() => take("code")}><Code size={19} aria-hidden /> {busy === "code" ? t("Preparing…") : t("Download the code")}</button>
+          <button type="button" className={MAINB} disabled={!!busy} onClick={() => take("wordpress")}>{busy === "wordpress" ? t("Preparing…") : t("Download for WordPress")}</button>
         </div>
         <p role="status" className="min-h-[22px] text-[15px] text-[#14161c]">{say}</p>
-        <p className="text-[15px] leading-snug text-[#5b6070]">Change it here as often as you like and download again. It stays open for this website.</p>
+        <p className="text-[15px] leading-snug text-[#5b6070]">{t("Change it here as often as you like and download again. It stays open for this website.")}</p>
       </div>
     );
   }
-  const chat = buildEnquiry("Namaste Sidpin Digital, I paid for my website from the builder. Please open the download.", { "Website number": site.id, Business: plain(site.biz.name), "Name used for the payment": " " }).chat;
+  const chat = buildEnquiry(t("Namaste Sidpin Digital, I paid for my website from the builder. Please open the download."), { "Website number": site.id, Business: plain(site.biz.name), "Name used for the payment": " " }).chat;
   return (
     <div className="space-y-4">
-      {page ? <a href={page} target="_blank" rel="noopener noreferrer" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`}>Open the payment page: {price}</a>
-        : <button type="button" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={!!busy} onClick={pay}>{busy === "pay" ? "Opening Razorpay…" : `Pay ${price} and download`}</button>}
-      <p className="flex items-start gap-2 text-[15px] leading-snug text-[#5b6070]"><LockKeyhole size={17} aria-hidden className="mt-0.5 shrink-0" /> {page ? "It opens in a new tab. Keep this one open and come back when you have paid." : "UPI, card or net banking on Razorpay. Then you come back here and the downloads are open. No GST is added."}</p>
+      {page ? <a href={page} target="_blank" rel="noopener noreferrer" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`}>{t("Open the payment page: {price}", { price })}</a>
+        : <button type="button" className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={!!busy} onClick={pay}>{busy === "pay" ? t("Opening Razorpay…") : t("Pay {price} and download", { price })}</button>}
+      <p className="flex items-start gap-2 text-[15px] leading-snug text-[#5b6070]"><LockKeyhole size={17} aria-hidden className="mt-0.5 shrink-0" /> {page ? t("It opens in a new tab. Keep this one open and come back when you have paid.") : t("UPI, card or net banking on Razorpay. Then you come back here and the downloads are open. No GST is added.")}</p>
       <div className="rounded-[14px] bg-[#f4f5f8] p-4">
-        <p className="text-[16px] font-semibold">Already paid?</p>
-        <p className="mt-1 text-[15px] leading-snug text-[#3c4150]">We look for the payment of website <b className="font-semibold text-[#14161c]">{site.id}</b>. It works on another phone or computer too.</p>
-        <button type="button" className={`${QUIET} mt-3 w-full`} disabled={!!busy} onClick={find}>{busy === "find" ? "Looking…" : "Find my payment"}</button>
+        <p className="text-[16px] font-semibold">{t("Already paid?")}</p>
+        <p className="mt-1 text-[15px] leading-snug text-[#3c4150]">{rich("We look for the payment of website {0}. It works on another phone or computer too.", [<b key="0" className="font-semibold text-[#14161c]">{site.id}</b>])}</p>
+        <button type="button" className={`${QUIET} mt-3 w-full`} disabled={!!busy} onClick={find}>{busy === "find" ? t("Looking…") : t("Find my payment")}</button>
         {say && <p role="alert" className="mt-3 text-[15px] leading-snug text-[#b3261e]">{say}</p>}
         <details className="mt-2">
-          <summary className="flex min-h-[44px] cursor-pointer items-center text-[15px] font-semibold text-[#2A3CE8]">Paid another way, or have a code?</summary>
-          <p className="text-[15px] leading-snug text-[#3c4150]">Send us one message. We check the payment and send a code that opens your downloads. {OPEN_HOURS}</p>
-          <a href={chat} target="_blank" rel="noopener noreferrer" className={`${QUIET} mt-3 w-full`}><Send size={17} aria-hidden /> Message Sidpin Digital</a>
-          <div className="mt-3 flex gap-2"><input aria-label="Code from Sidpin Digital" value={code} onChange={(e) => { setCode(e.target.value); setSay(""); }} placeholder="Code from Sidpin Digital" className={`${INPUT} h-[46px]`} /><button type="button" className={QUIET} disabled={!code.trim()} onClick={unlock}>Open</button></div>
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-[15px] font-semibold text-[#2A3CE8]">{t("Paid another way, or have a code?")}</summary>
+          <p className="text-[15px] leading-snug text-[#3c4150]">{t("Send us one message. We check the payment and send a code that opens your downloads. {open_hours}", { open_hours: t(OPEN_HOURS) })}</p>
+          <a href={chat} target="_blank" rel="noopener noreferrer" className={`${QUIET} mt-3 w-full`}><Send size={17} aria-hidden />{" "}{t("Message Sidpin Digital")}</a>
+          <div className="mt-3 flex gap-2"><input aria-label={t("Code from Sidpin Digital")} value={code} onChange={(e) => { setCode(e.target.value); setSay(""); }} placeholder={t("Code from Sidpin Digital")} className={`${INPUT} h-[46px]`} /><button type="button" className={QUIET} disabled={!code.trim()} onClick={unlock}>{t("Open")}</button></div>
         </details>
       </div>
     </div>
@@ -237,16 +238,16 @@ function SendIt({ site, way, open, money, look }: { site: Site; way: (typeof WAY
   /* Opened with a code from us: we know what was paid, this page does not. */
   const askUs = what === "full" && open && !money;
   const due = what === "full" && money?.what === "own" ? way.price - READY.own : way.price;
-  const chat = buildEnquiry(`Namaste Sidpin Digital, please put my website online. ${way.name}, ${rupees(way.price)}.`, { "Website number": site.id, Business: plain(site.biz.name), Name: name || " ", "Open my website": link || " " }).chat;
+  const chat = buildEnquiry(t("Namaste Sidpin Digital, please put my website online. {name}, {rupees}.", { name: way.name, rupees: rupees(way.price) }), { "Website number": site.id, Business: plain(site.biz.name), Name: name || " ", "Open my website": link || " " }).chat;
   useEffect(() => { const back = () => setGoing(false); window.addEventListener("pageshow", back); return () => window.removeEventListener("pageshow", back); }, []);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || phoneDigits(phone).length < 11) return setSay("Please write your name and a phone number we can call.");
+    if (!name.trim() || phoneDigits(phone).length < 11) return setSay(t("Please write your name and a phone number we can call."));
     setSay("");
     setState("busy");
     track("builder_send", { way: way.key, design: site.design });
-    const sent = await sendSite(site, { name: name.trim(), phone: phone.trim(), want: `${way.name}, ${rupees(way.price)}` }, (done, all) => setSay(all > 1 ? `Sending your photos: ${done + 1} of ${all}` : "")).catch(() => null);
+    const sent = await sendSite(site, { name: name.trim(), phone: phone.trim(), want: `${WAYS.find((w) => w.key === way.key)!.name}, ${rupees(way.price)}` }, (done, all) => setSay(all > 1 ? t("Sending your photos: {x} of {all}", { x: done + 1, all }) : "")).catch(() => null);
     setSay("");
     if (sent) {
       setLink(sent);
@@ -265,26 +266,26 @@ function SendIt({ site, way, open, money, look }: { site: Site; way: (typeof WAY
 
   if (state === "done" || state === "file") {
     const button = settled || askUs ? null
-      : page ? <a className={MAINB} href={page} target="_blank" rel="noopener noreferrer">Open the payment page</a>
-      : <button type="button" className={MAINB} disabled={going} onClick={pay}>{going ? "Opening Razorpay…" : `Pay ${rupees(due)}`}</button>;
+      : page ? <a className={MAINB} href={page} target="_blank" rel="noopener noreferrer">{t("Open the payment page")}</a>
+      : <button type="button" className={MAINB} disabled={going} onClick={pay}>{going ? t("Opening Razorpay…") : t("Pay {rupees}", { rupees: rupees(due) })}</button>;
     return (
       <div role="status" className="rounded-[14px] bg-[#f4f5f8] p-4 text-[16px] leading-relaxed">
-        <p className="font-semibold">{state === "done" ? "We have your website." : "One more step"}</p>
-        <p className="mt-1 text-[#3c4150]">{state === "done" ? `We look through it and write to you on WhatsApp. ${OPEN_HOURS}${button ? " You can pay now or after we talk." : ""}` : "Your website could not be sent from here, so it was saved as a file on this device. Attach that file in WhatsApp."}</p>
-        {due < way.price && button && <p className="mt-2 text-[#3c4150]">The {rupees(READY.own)} you paid is taken off.</p>}
-        <div className={`mt-4 grid gap-2.5 ${button ? "sm:grid-cols-2" : ""}`}>{button}<a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        <p className="font-semibold">{state === "done" ? t("We have your website.") : t("One more step")}</p>
+        <p className="mt-1 text-[#3c4150]">{state === "done" ? t("We look through it and write to you on WhatsApp. {open_hours}{x}", { open_hours: t(OPEN_HOURS), x: button ? t(" You can pay now or after we talk.") : "" }) : t("Your website could not be sent from here, so it was saved as a file on this device. Attach that file in WhatsApp.")}</p>
+        {due < way.price && button && <p className="mt-2 text-[#3c4150]">{t("The {rupees} you paid is taken off.", { rupees: rupees(READY.own) })}</p>}
+        <div className={`mt-4 grid gap-2.5 ${button ? "sm:grid-cols-2" : ""}`}>{button}<a className={QUIET} href={chat} target="_blank" rel="noopener noreferrer">{t("Open WhatsApp")}</a></div>
       </div>
     );
   }
   return (
     <form onSubmit={send} className="space-y-3" noValidate>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">Your name</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={`${INPUT} h-[46px]`} /></label>
-        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">Phone, with WhatsApp</span><input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={`${INPUT} h-[46px]`} /></label>
+        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">{t("Your name")}</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={`${INPUT} h-[46px]`} /></label>
+        <label className="block"><span className="mb-1.5 block text-[15px] font-medium text-[#3c4150]">{t("Phone, with WhatsApp")}</span><input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className={`${INPUT} h-[46px]`} /></label>
       </div>
       {say && <p role={state === "busy" ? "status" : "alert"} className={`text-[15px] ${state === "busy" ? "text-[#14161c]" : "text-[#b3261e]"}`}>{say}</p>}
-      <button className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Send my website to Sidpin Digital"}</button>
-      <p className="text-[15px] leading-snug text-[#5b6070]">{settled ? "" : "You pay after this step. "} We get the website you made, your name and your number, nothing else.</p>
+      <button className={`${MAINB} w-full !min-h-[56px] !text-[18px]`} disabled={state === "busy"}>{state === "busy" ? t("Sending…") : t("Send my website to Sidpin Digital")}</button>
+      <p className="text-[15px] leading-snug text-[#5b6070]">{t("{x} We get the website you made, your name and your number, nothing else.", { x: settled ? "" : t("You pay after this step. ") })}</p>
     </form>
   );
 }

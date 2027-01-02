@@ -6,6 +6,7 @@
  * Right: the robot photo (public/icons/robot.webp).
  */
 
+import { rich, t, to } from "#i18n";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Cloud, ShieldCheck, Bot, ArrowRight } from "lucide-react";
@@ -50,7 +51,7 @@ export default function AiCloudCTA() {
           {/* Ambient mesh + glows */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-[10%] -top-[20%] h-[520px] w-[520px]"
+            className="pointer-events-none absolute -start-[10%] -top-[20%] h-[520px] w-[520px]"
             style={{
               background: "radial-gradient(closest-side, rgba(77,38,124,0.16), transparent 70%)",
               filter: "blur(30px)",
@@ -59,7 +60,7 @@ export default function AiCloudCTA() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-[8%] -bottom-[15%] h-[560px] w-[560px]"
+            className="pointer-events-none absolute -end-[8%] -bottom-[15%] h-[560px] w-[560px]"
             style={{
               background: "radial-gradient(closest-side, rgba(0,184,255,0.14), transparent 70%)",
               filter: "blur(35px)",
@@ -68,7 +69,7 @@ export default function AiCloudCTA() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute right-[15%] top-[10%] h-[360px] w-[360px]"
+            className="pointer-events-none absolute end-[15%] top-[10%] h-[360px] w-[360px]"
             style={{
               background: "radial-gradient(closest-side, rgba(91,108,255,0.14), transparent 70%)",
               filter: "blur(30px)",
@@ -118,7 +119,7 @@ export default function AiCloudCTA() {
               }}
             >
               <Sparkles size={12} />
-              AI Powered • Cloud Native • Built for You
+              {t("AI Powered • Cloud Native • Built for You")}
             </motion.span>
 
             <motion.h2
@@ -129,15 +130,11 @@ export default function AiCloudCTA() {
               className="font-extrabold leading-[1.1] tracking-tight text-white"
               style={{ fontSize: "clamp(30px, 4vw, 46px)" }}
             >
-              Ready to build{" "}
-              <span style={{ color: "#00B8FF" }}>
+              {rich("Ready to build {0} on solid {1}?", [<span key="0" style={{ color: "#00B8FF" }}>
                 AI
-              </span>{" "}
-              on solid{" "}
-              <span style={{ color: "#00B8FF" }}>
-                cloud foundations
-              </span>
-              ?
+              </span>, <span key="0" style={{ color: "#00B8FF" }}>
+                {t("cloud foundations")}
+              </span>])}
             </motion.h2>
 
             <motion.p
@@ -147,7 +144,7 @@ export default function AiCloudCTA() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mt-5 max-w-[480px] text-[16px] leading-relaxed text-white/70"
             >
-              We build AI systems, cloud infrastructure, automation and digital products for businesses.
+              {t("We build AI systems, cloud infrastructure, automation and digital products for businesses.")}
             </motion.p>
 
             <motion.div
@@ -157,7 +154,7 @@ export default function AiCloudCTA() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-10 flex flex-wrap gap-3"
             >
-              {FEATURES.map(({ label, Icon }) => (
+              {t(FEATURES).map(({ label, Icon }) => (
                 <div
                   key={label}
                   className="flex items-center gap-2.5 rounded-2xl px-4 py-3 transition-all duration-300 hover:-translate-y-0.5"
@@ -179,7 +176,7 @@ export default function AiCloudCTA() {
             </motion.div>
 
             <motion.a
-              href="/contact"
+              href={to("/contact")}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -187,7 +184,7 @@ export default function AiCloudCTA() {
               className="mt-8 inline-flex items-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white"
               style={{ background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)" }}
             >
-              Contact Us
+              {t("Contact Us")}
               <ArrowRight size={18} />
             </motion.a>
           </div>
@@ -198,7 +195,7 @@ export default function AiCloudCTA() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/icons/robot.webp"
-                alt="AI robot"
+                alt={t("AI robot")}
                 loading="lazy"
                 className="h-full w-auto max-w-none object-contain"
                 style={{ filter: "drop-shadow(0 25px 50px rgba(77,38,124,0.35))" }}

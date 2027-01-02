@@ -3,7 +3,8 @@
  * Replaces the grid of twelve cards, which was more than five phone screens long.
  */
 
-import Link from "next/link";
+import { t } from "#i18n";
+import Link from "@/i18n/Link";
 import { ArrowRight } from "lucide-react";
 
 const HEAD = { fontFamily: "Hanken Grotesk, sans-serif" };
@@ -52,17 +53,17 @@ const GROUPS = [
 
 export default function ServicesList() {
   return (
-    <section dir="ltr" lang="en" aria-labelledby="services-title" className="w-full bg-bg py-[56px] md:py-[104px]">
+    <section aria-labelledby="services-title" className="w-full bg-bg py-[56px] md:py-[104px]">
       <div className="mx-auto max-w-[1200px] px-[20px] md:px-[40px]">
         <h2 id="services-title" className="text-balance text-[33px] font-semibold leading-[1.1] tracking-tight text-fg md:text-[50px]" style={HEAD}>
-          Need only one thing? That&apos;s fine too.
+          {t("Need only one thing? That's fine too.")}
         </h2>
         <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]" style={BODY}>
-          Start with what you need today, and add the rest when you are ready.
+          {t("Start with what you need today, and add the rest when you are ready.")}
         </p>
 
         <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-2 md:gap-x-14 md:gap-y-12">
-          {GROUPS.map((group) => (
+          {t(GROUPS).map((group) => (
             <div key={group.title}>
               <h3 className="text-[25px] font-semibold tracking-tight text-[#2A3CE8] md:text-[30px] dark:text-[#8CA6FF]" style={HEAD}>
                 {group.title}

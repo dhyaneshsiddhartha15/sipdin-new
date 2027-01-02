@@ -6,6 +6,7 @@
  * Dark: glassy navy cards on the deep-space background (#050816) with glows.
  */
 
+import { t, to } from "#i18n";
 import { motion } from "framer-motion";
 import { useRef } from "react";
 import { Check, ArrowRight, Target, BarChart3, Zap, Shield, Users, Rocket } from "lucide-react";
@@ -75,7 +76,7 @@ function NeuralNodes({ flip = false }: { flip?: boolean }) {
   return (
     <svg
       aria-hidden
-      className={`pointer-events-none absolute bottom-3 right-3 h-14 w-24 opacity-25 dark:opacity-40 ${flip ? "scale-x-[-1]" : ""}`}
+      className={`pointer-events-none absolute bottom-3 end-3 h-14 w-24 opacity-25 dark:opacity-40 ${flip ? "scale-x-[-1]" : ""}`}
       viewBox="0 0 96 56"
       fill="none"
     >
@@ -146,12 +147,12 @@ function BentoCard({
       )}
 
       {/* Top accent line — brightens on hover */}
-      <div className="absolute left-0 top-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full" style={{ background: "linear-gradient(90deg, #4169e1, #8fb0ff)" }} />
+      <div className="absolute start-0 top-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full" style={{ background: "linear-gradient(90deg, #4169e1, #8fb0ff)" }} />
 
       {/* Ghost step numeral */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-3 right-4 select-none text-[88px] font-extrabold leading-none tracking-tighter opacity-[0.22] dark:opacity-[0.16]"
+        className="pointer-events-none absolute -top-3 end-4 select-none text-[88px] font-extrabold leading-none tracking-tighter opacity-[0.22] dark:opacity-[0.16]"
         style={{
           WebkitTextStroke: "1.5px #6e8cff",
           color: "transparent",
@@ -175,7 +176,7 @@ function BentoCard({
         <div className="mb-2 inline-flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-[#4169e1] dark:bg-[#6e8cff]" />
           <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4169e1] dark:text-[#8fb0ff]">
-            Phase {item.phase}
+            {t("Phase {phase}", { phase: item.phase })}
           </span>
         </div>
 
@@ -222,7 +223,7 @@ function BentoCard({
         {/* CTA for wide launch card */}
         {item.cta && (
           <motion.a
-            href="/contact"
+            href={to("/contact")}
             className="mt-auto inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-bold text-white shadow-[0_10px_36px_rgba(65,105,225,0.4)] transition-all duration-300 hover:shadow-[0_14px_48px_rgba(110,140,255,0.55)]"
             style={{ background: "linear-gradient(135deg, #4169e1 0%, #6e8cff 100%)" }}
             whileHover={{ scale: 1.02 }}
@@ -253,10 +254,10 @@ export default function AiProcessTimeline() {
       {/* Ambient glows — soft in light, vivid in dark */}
       <div className="pointer-events-none absolute inset-0">
         <div
-          className="absolute -top-32 left-1/4 h-[420px] w-[720px] rounded-full blur-[160px] bg-[#4169e1]/[0.07] dark:bg-[#4169e1]/[0.16]"
+          className="absolute -top-32 start-1/4 h-[420px] w-[720px] rounded-full blur-[160px] bg-[#4169e1]/[0.07] dark:bg-[#4169e1]/[0.16]"
         />
         <div
-          className="absolute bottom-0 right-1/4 h-[360px] w-[560px] rounded-full blur-[160px] bg-[#6e8cff]/[0.05] dark:bg-[#6e8cff]/[0.10]"
+          className="absolute bottom-0 end-1/4 h-[360px] w-[560px] rounded-full blur-[160px] bg-[#6e8cff]/[0.05] dark:bg-[#6e8cff]/[0.10]"
         />
         {/* Faint dot grid */}
         <div
@@ -285,16 +286,16 @@ export default function AiProcessTimeline() {
           transition={{ duration: 0.8, ease: EASE }}
         >
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.35em] text-[#4169e1] dark:text-[#6e8cff]">
-            Our Process
+            {t("Our Process")}
           </span>
           <h2
             className="text-[36px] font-bold leading-tight text-fg dark:text-white md:text-[46px]"
             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
           >
-            How We Build AI That Works
+            {t("How We Build AI That Works")}
           </h2>
           <p className="mx-auto max-w-[580px] text-[15px] leading-relaxed text-fg-2 dark:text-white/60 md:text-[16px]">
-            A clear, step-by-step way to plan, build and launch AI for your business.
+            {t("A clear, step-by-step way to plan, build and launch AI for your business.")}
           </p>
         </motion.div>
       </div>
@@ -304,26 +305,26 @@ export default function AiProcessTimeline() {
         <div className="grid auto-rows-auto grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
           {/* Row 1: Discovery (2 cols) + Data Foundation (1 col) */}
           <div className="col-span-1 lg:col-span-2">
-            <BentoCard item={BENTO_ITEMS[0]} index={0} />
+            <BentoCard item={t(BENTO_ITEMS)[0]} index={0} />
           </div>
           <div className="col-span-1">
-            <BentoCard item={BENTO_ITEMS[1]} index={1} />
+            <BentoCard item={t(BENTO_ITEMS)[1]} index={1} />
           </div>
 
           {/* Row 2: Model Training + System Integration + Testing Quality */}
           <div className="col-span-1">
-            <BentoCard item={BENTO_ITEMS[2]} index={2} />
+            <BentoCard item={t(BENTO_ITEMS)[2]} index={2} />
           </div>
           <div className="col-span-1">
-            <BentoCard item={BENTO_ITEMS[3]} index={3} />
+            <BentoCard item={t(BENTO_ITEMS)[3]} index={3} />
           </div>
           <div className="col-span-1">
-            <BentoCard item={BENTO_ITEMS[4]} index={4} />
+            <BentoCard item={t(BENTO_ITEMS)[4]} index={4} />
           </div>
 
           {/* Row 3: Launch & Scale (full width) */}
           <div className="col-span-1 lg:col-span-3">
-            <BentoCard item={BENTO_ITEMS[5]} index={5} />
+            <BentoCard item={t(BENTO_ITEMS)[5]} index={5} />
           </div>
         </div>
       </div>

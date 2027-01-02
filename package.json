@@ -2,11 +2,18 @@
   "name": "sidpin-website",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#i18n": {
+      "react-server": "./i18n/server.tsx",
+      "default": "./i18n/client.tsx"
+    }
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "i18n": "node scripts/i18n.mjs"
   },
   "dependencies": {
     "@types/three": "^0.185.3",

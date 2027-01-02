@@ -5,6 +5,7 @@
  * Smooth infinite scroll with Framer Motion. No snapping, no pagination.
  */
 
+import { lang, t, to } from "#i18n";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Smartphone, Sparkles, TrendingUp, Award } from "lucide-react";
 import { motion, useMotionValue, PanInfo } from "framer-motion";
@@ -118,7 +119,9 @@ function ProjectCard({
   }, [screens]);
 
   return (
+    // The row moves the same way in both languages, so only the card itself turns.
     <motion.div
+      dir={lang() === "ar" ? "rtl" : undefined}
       className="relative shrink-0 cursor-pointer"
       style={{
         width: isMobile ? "100%" : "650px",
@@ -167,7 +170,7 @@ function ProjectCard({
                       <div className="relative h-full">
                         <img
                           src={screens[currentScreenIndex]}
-                          alt={`${project.name} app screen ${currentScreenIndex + 1}`}
+                          alt={t("{name} app screen {number}", { name: project.name, number: currentScreenIndex + 1 })}
                           className="w-full h-full object-cover object-top transition-opacity duration-300 ease-in-out"
                           style={{ opacity: screenOpacity }}
                           onError={(e) => {
@@ -192,7 +195,7 @@ function ProjectCard({
                       <div className="relative h-full">
                         <img
                           src="/case-studies/dharohar/rudradharma-mobile.jpg"
-                          alt="App screen"
+                          alt={t("App screen")}
                           className="w-full h-full object-cover object-top"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
@@ -205,7 +208,7 @@ function ProjectCard({
                 </div>
 
                 {/* Phone reflection/shadow */}
-                <div className="absolute -bottom-8 left-8 right-8 h-12 bg-black/30 rounded-full blur-2xl"></div>
+                <div className="absolute -bottom-8 start-8 end-8 h-12 bg-black/30 rounded-full blur-2xl"></div>
               </div>
             </div>
 
@@ -226,7 +229,7 @@ function ProjectCard({
                   color: project.slug === "rudradharma-spiritual-ecommerce" ? "#8B4513" :
                          project.slug === "dohabus-qatar-tourism-platform" ? "#000000" : "white"
                 }}
-                initial={{ opacity: 0, x: -15 }}
+                initial={{ opacity: 0, x: lang() === "ar" ? 15 : -15 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
               >
@@ -237,7 +240,7 @@ function ProjectCard({
                            project.slug === "dohabus-qatar-tourism-platform" ? "#000000" : "white"
                   }}
                 />
-                {project.category}
+                {t(project.category)}
               </motion.div>
 
               {/* Title */}
@@ -258,7 +261,7 @@ function ProjectCard({
                 animate={{ opacity: 0.9, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.5 }}
               >
-                {project.description}
+                {t(project.description)}
               </motion.p>
 
               {/* Metrics */}
@@ -281,10 +284,10 @@ function ProjectCard({
                       className="text-[22px] font-bold leading-none"
                       style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                     >
-                      {stat.value}
+                      {t(stat.value)}
                     </div>
                     <div className="mt-1 text-[11px] font-medium opacity-80">
-                      {stat.label}
+                      {t(stat.label)}
                     </div>
                   </div>
                 ))}
@@ -292,7 +295,7 @@ function ProjectCard({
 
               {/* CTA Button */}
               <motion.a
-                href={`/case-studies/${project.slug}`}
+                href={to(`/case-studies/${project.slug}`)}
                 className="mt-auto inline-flex w-fit items-center gap-3 self-start rounded-full px-6 py-3.5 text-[14px] font-bold transition-all duration-300"
                 style={{
                   fontFamily: "Inter, sans-serif",
@@ -312,14 +315,14 @@ function ProjectCard({
                     : "0 20px 50px rgba(255,255,255,0.3)",
                 }}
               >
-                View Case Study
+                {t("View Case Study")}
                 <motion.span
                   className="rounded-full p-1.5"
                   style={{
                     backgroundColor: project.slug === "rudradharma-spiritual-ecommerce" ? "rgba(139, 69, 19, 0.2)" :
                                    project.slug === "dohabus-qatar-tourism-platform" ? "rgba(0, 0, 0, 0.2)" : "rgba(26, 23, 48, 0.1)"
                   }}
-                  whileHover={{ x: 4 }}
+                  whileHover={{ x: lang() === "ar" ? -4 : 4 }}
                   transition={{ duration: 0.2 }}
                 >
                   <ArrowRight size={14} strokeWidth={2.5} />
@@ -443,11 +446,11 @@ export default function AiPortfolio() {
         {/* Ambient Background */}
         <div className="pointer-events-none absolute inset-0">
           <div
-            className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full blur-[180px]"
+            className="absolute start-0 top-0 h-[500px] w-[500px] rounded-full blur-[180px]"
             style={{ background: "radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%)" }}
           />
           <div
-            className="absolute right-0 bottom-0 h-[500px] w-[500px] rounded-full blur-[180px]"
+            className="absolute end-0 bottom-0 h-[500px] w-[500px] rounded-full blur-[180px]"
             style={{ background: "radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%)" }}
           />
         </div>
@@ -464,14 +467,14 @@ export default function AiPortfolio() {
               className="text-[38px] font-bold leading-tight text-white md:text-[48px] lg:text-[54px]"
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
-              Projects We've Built for{" "}
+              {t("Projects We've Built for")}{" "}
               <span className="bg-gradient-to-r from-[#3b82f6] to-[#60a5fa] bg-clip-text text-transparent">
-                Clients
+                {t("Clients")}
               </span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-[700px] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
-              Real projects, built for real clients in India and Qatar.
+              {t("Real projects, built for real clients in India and Qatar.")}
             </p>
           </motion.div>
 
@@ -480,16 +483,16 @@ export default function AiPortfolio() {
             <>
               {focusedCardIndex !== null && (
                 <motion.button
-                  className="absolute top-4 right-4 z-30 rounded-full bg-white/10 px-4 py-2 text-white backdrop-blur-md hover:bg-white/20 transition-all"
+                  className="absolute top-4 end-4 z-30 rounded-full bg-white/10 px-4 py-2 text-white backdrop-blur-md hover:bg-white/20 transition-all"
                   onClick={resetScrolling}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
                 >
-                  ← Back to Scrolling
+                  {t("← Back to Scrolling")}
                 </motion.button>
               )}
-              <div className="overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 5%, black 95%, transparent)" }}>
+              <div dir="ltr" className="overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 5%, black 95%, transparent)" }}>
                 <motion.div
                   ref={containerRef}
                   className="flex gap-6"
@@ -509,7 +512,7 @@ export default function AiPortfolio() {
             </>
           ) : (
             /* Mobile Swipeable */
-            <div className="overflow-hidden">
+            <div dir="ltr" className="overflow-hidden">
               <motion.div
                 className="flex"
                 drag="x"

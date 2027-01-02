@@ -1,10 +1,11 @@
 /** The website as a WordPress theme. No plugin is needed. Every section is a block that people edit by clicking on it. */
 
 import { date as niceDate } from "../sections";
-import { bottom, CSS, drawSection, drawSheet, pageData, themeCss, top } from "../page";
+import { bottom, drawSection, drawSheet, pageData, siteCss, top } from "../page";
 import { RUNTIME } from "../runtime";
 import type { Ctx } from "../core";
 import type { Section, Site } from "../types";
+import { isArabic, say } from "../words";
 import { esc, itemSlug, onColour, phoneDigits, plain, postSlug, rich } from "../util";
 import { favicon, finished, folderName, fonts, schema, sheets, Shots, trackers, type Progress } from "./shared";
 import { BLOCK_JS, FUNCTIONS_PHP } from "./wp-files";
@@ -68,7 +69,7 @@ export async function wordpressEntries(site0: Site, uploads: Map<string, Blob>, 
     address: biz.address,
     classes: `k-${site.theme.card} bar-${site.theme.bar} e-${site.theme.edge}${site.fx.bar ? " has-dock" : ""}`,
     colour: site.theme.ground,
-    article: site.lang === "hi" ? "और पढ़ें" : "All articles",
+    article: site.lang === "hi" ? "और पढ़ें" : say(site, "All articles"),
     many: plain(site.words.many),
     items: site.items.map((x) => ({ id: x.id, name: plain(x.name), price: x.price ?? "", slug: itemSlug(site, x.id) })),
     palette: [site.theme.accent, site.theme.second, site.theme.dark, site.theme.tint],
@@ -92,17 +93,17 @@ Text Domain: ${folder}
 `;
   const files: Entry[] = [
     file("style.css", style),
-    file("site.css", `${themeCss(site.theme, "fonts/")}\n${CSS}\n.wp-block-site-section{margin:0!important;max-width:none!important}.po .body figure{margin:28px 0}.po .body img{max-width:100%;height:auto;border-radius:var(--rs)}.po .body h2,.po .body h3{margin:1.4em 0 .5em}`),
+    file("site.css", `${siteCss(site, "fonts/").join("\n")}\n.wp-block-site-section{margin:0!important;max-width:none!important}.po .body figure{margin:28px 0}.po .body img{max-width:100%;height:auto;border-radius:var(--rs)}.po .body h2,.po .body h3{margin:1.4em 0 .5em}`),
     file("site.js", RUNTIME),
     file("block.js", BLOCK_JS),
-    file("functions.php", FUNCTIONS_PHP),
-    file("header.php", `<?php\n/** The top of every page. The parts folder holds its HTML. */\n?><!DOCTYPE html>\n<html <?php language_attributes(); ?>>\n<head>\n<meta charset="<?php bloginfo( 'charset' ); ?>">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<?php wp_head(); ?>\n</head>\n<body <?php body_class(); ?>>\n<?php wp_body_open(); ?>\n<?php sidpin_site_part( 'top' ); ?>\n`),
+    file("functions.php", isArabic(site) ? FUNCTIONS_PHP.replace(">Home</a>", `>${say(site, "Home")}</a>`).replace("/^Your name:", `/^${say(site, "Your name")}:`) : FUNCTIONS_PHP),
+    file("header.php", `<?php\n/** The top of every page. The parts folder holds its HTML. */\n?><!DOCTYPE html>\n<html ${isArabic(site) ? 'lang="ar" dir="rtl"' : "<?php language_attributes(); ?>"}>\n<head>\n<meta charset="<?php bloginfo( 'charset' ); ?>">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<?php wp_head(); ?>\n</head>\n<body <?php body_class(); ?>>\n<?php wp_body_open(); ?>\n<?php sidpin_site_part( 'top' ); ?>\n`),
     file("footer.php", `<?php\n/** The bottom of every page, with the booking window and the phone bar. */\nsidpin_site_part( 'bottom' );\nwp_footer();\n?>\n</body>\n</html>\n`),
     file("page.php", `<?php\nget_header();\necho '<main id="main">';\nwhile ( have_posts() ) {\n\tthe_post();\n\tthe_content();\n}\necho '</main>';\nget_footer();\n`),
     file("front-page.php", `<?php\nrequire __DIR__ . '/page.php';\n`),
     file("single.php", `<?php\nget_header();\nwhile ( have_posts() ) {\n\tthe_post();\n\t?>\n<main id="main"><article class="s po bg-plain"><div class="w">\n<h1 class="h1 s2"><?php the_title(); ?></h1>\n<p class="meta"><span><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span></p>\n<?php the_post_thumbnail( 'large', array( 'class' => 'p' ) ); ?>\n<div class="body"><?php the_content(); ?></div>\n</div></article></main>\n\t<?php\n}\nget_footer();\n`),
-    file("index.php", `<?php\nget_header();\n?>\n<main id="main"><section class="s bg-plain"><div class="w"><div class="hd"><div><h1 class="h2"><?php echo esc_html( is_search() ? 'Search: ' . get_search_query() : ( is_archive() ? wp_strip_all_tags( get_the_archive_title() ) : 'News' ) ); ?></h1></div></div>\n<div class="g g3 il"><?php\nwhile ( have_posts() ) {\n\tthe_post();\n\tsidpin_site_card();\n}\n?></div>\n<?php the_posts_pagination(); ?></div></section></main>\n<?php\nget_footer();\n`),
-    file("404.php", `<?php\nget_header();\n?>\n<main id="main"><section class="s bg-plain"><div class="w"><h1 class="h1 s2">This page moved</h1><p class="lead">Go to the first page and look from there.</p><div class="bs"><a class="b b1" href="<?php echo esc_url( home_url( '/' ) ); ?>">First page</a></div></div></section></main>\n<?php\nget_footer();\n`),
+    file("index.php", `<?php\nget_header();\n?>\n<main id="main"><section class="s bg-plain"><div class="w"><div class="hd"><div><h1 class="h2"><?php echo esc_html( is_search() ? '${say(site, "Search")}: ' . get_search_query() : ( is_archive() ? wp_strip_all_tags( get_the_archive_title() ) : '${say(site, "News")}' ) ); ?></h1></div></div>\n<div class="g g3 il"><?php\nwhile ( have_posts() ) {\n\tthe_post();\n\tsidpin_site_card();\n}\n?></div>\n<?php the_posts_pagination(); ?></div></section></main>\n<?php\nget_footer();\n`),
+    file("404.php", `<?php\nget_header();\n?>\n<main id="main"><section class="s bg-plain"><div class="w"><h1 class="h1 s2">${say(site, "This page moved")}</h1><p class="lead">${say(site, "Go to the first page and look from there.")}</p><div class="bs"><a class="b b1" href="<?php echo esc_url( home_url( '/' ) ); ?>">${say(site, "First page")}</a></div></div></section></main>\n<?php\nget_footer();\n`),
     file("parts/top.html", top(c, "")),
     file("parts/bottom.html", `${bottom(c)}\n<script id="site-data" type="application/json">${pageData(c)}</script>`),
     file("parts/trackers.html", trackers(site)),

@@ -6,8 +6,9 @@
  * capability cards, and CTAs. Matches the sidpin-ai dark aesthetic.
  */
 
+import { t, to } from "#i18n";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { Sparkles, Eye, Database, Check, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import AiEcosystemBackground from "./AiEcosystemBackground";
@@ -50,7 +51,7 @@ export default function AiPoweredSystem() {
           />
           {/* Glow + blend into the right panel */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 rtl:-scale-x-100"
             style={{
               background:
                 "radial-gradient(120% 90% at 20% 40%, rgba(93,124,255,0.28), transparent 60%), linear-gradient(90deg, rgba(5,8,22,0.35) 0%, rgba(11,19,48,0.2) 55%, #0b1330 100%)",
@@ -74,23 +75,21 @@ export default function AiPoweredSystem() {
             className="font-semibold leading-[1.1] tracking-tight text-white"
             style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: "clamp(28px, 3.4vw, 44px)" }}
           >
-            Turn Your Business
+            {t("Turn Your Business")}
             <br />
-            <span style={{ color: "#8FB5FF" }}>Into an AI-Powered System</span>
+            <span style={{ color: "#8FB5FF" }}>{t("Into an AI-Powered System")}</span>
           </h2>
 
           <p
             className="mt-5 max-w-[640px] text-[14px] leading-relaxed text-white/60 md:text-[15px]"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
-            Sidpin Digital builds AI, software and websites for businesses in India and Qatar.
-            Since 2023, our work has included a sign language learning platform, a CRM, online
-            stores and a tour booking website.
+            {t("Sidpin Digital builds AI, software and websites for businesses in India and Qatar. Since 2023, our work has included a sign language learning platform, a CRM, online stores and a tour booking website.")}
           </p>
 
           {/* Capability cards */}
           <div className="mt-9 grid gap-4 sm:grid-cols-3">
-            {CAPABILITIES.map((cap) => {
+            {t(CAPABILITIES).map((cap) => {
               const Icon = cap.icon;
               return (
                 <div
@@ -135,20 +134,20 @@ export default function AiPoweredSystem() {
           {/* CTAs */}
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href="/contact"
+              href={to("/contact")}
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[14px] font-semibold text-white transition-transform duration-300 hover:scale-[1.03]"
               style={{
                 background: "linear-gradient(135deg, rgba(93,124,255,0.95), rgba(143,181,255,0.8))",
                 boxShadow: "0 0 40px rgba(93,124,255,0.4)",
               }}
             >
-              Contact Us
+              {t("Contact Us")}
             </Link>
             <Link
               href="/case-studies"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-semibold text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
             >
-              View Our Work
+              {t("View Our Work")}
               <ArrowRight className="h-4 w-4" strokeWidth={2.25} aria-hidden />
             </Link>
           </div>

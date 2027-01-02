@@ -18,7 +18,7 @@ export const plain = (text: unknown) => String(text ?? "").replace(/<br\s*\/?>/g
 
 export const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
-export const slugify = (text: string) => plain(text).toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u0900-\u097f]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "page";
+export const slugify = (text: string) => plain(text).toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u0900-\u097f\u0620-\u065f\u0670-\u06d3]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "page";
 
 export const uid = () => Math.random().toString(36).slice(2, 9);
 

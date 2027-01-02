@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
+/** Old addresses that moved. They work in Arabic too, under /ar. */
+const MOVED = [
+  // The social media page for this client is now part of its case study.
+  ["/recent-work/camera-market-dehradun", "/case-studies/camera-market-dehradun-photography-e-commerce"],
+  ["/dubai-qatar-website-development", "/qatar/tourism-website-development"],
+  // The one-page offer became the website people make themselves.
+  ["/ready-websites", "/website-builder"],
+  ["/buy/ready-one-page", "/buy/your-own-website"],
+  ["/recent-work", "/case-studies"],
+];
+
 const nextConfig: NextConfig = {
+  // With two languages there are two root layouts, and no single one for an unknown address. See app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       // The files never change. A new version gets a new name.
@@ -11,13 +24,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // The social media page for this client is now part of its case study.
-      { source: "/recent-work/camera-market-dehradun", destination: "/case-studies/camera-market-dehradun-photography-e-commerce", permanent: true },
-      { source: "/dubai-qatar-website-development", destination: "/qatar/tourism-website-development", permanent: true },
-      // The one-page offer became the website people make themselves.
-      { source: "/ready-websites", destination: "/website-builder", permanent: true },
-      { source: "/buy/ready-one-page", destination: "/buy/your-own-website", permanent: true },
-      { source: "/recent-work", destination: "/case-studies", permanent: true },
+      ...MOVED.flatMap(([source, destination]) => ["", "/ar"].map((lang) => ({ source: lang + source, destination: lang + destination, permanent: true }))),
       // A link made for one organisation we write to, such as /for/new-vision. It opens the Wafeeq story and
       // shows in Google Analytics and Clarity which organisation opened it. Use small letters, numbers and dashes.
       {

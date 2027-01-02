@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "#i18n";
 import { useState } from "react";
 
 const FEE = 18000;
@@ -19,27 +20,27 @@ export default function BreakEven() {
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="text-[30px] font-semibold tracking-tight md:text-[40px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-          Check if it makes sense for you
+          {t("Check if it makes sense for you")}
         </h2>
         <p className="mt-3 max-w-md text-[16px] leading-relaxed text-fg-2">
-          Put in your own numbers. If you cannot see yourself closing this many extra jobs a month, do not buy this yet.
+          {t("Put in your own numbers. If you cannot see yourself closing this many extra jobs a month, do not buy this yet.")}
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <label className="text-[15px] font-medium">
-            Your profit on one installation (₹)
+            {t("Your profit on one installation (₹)")}
             <input className={field} type="number" min="0" inputMode="numeric" value={profit} onChange={(e) => setProfit(e.target.value)} />
           </label>
           <label className="text-[15px] font-medium">
-            Ad spend per day (₹)
+            {t("Ad spend per day (₹)")}
             <input className={field} type="number" min="0" inputMode="numeric" value={daily} onChange={(e) => setDaily(e.target.value)} />
           </label>
         </div>
-        <p className="mt-3 text-[14px] text-fg-2">₹20,000 is only an example. Use your real figure.</p>
+        <p className="mt-3 text-[14px] text-fg-2">{t("₹20,000 is only an example. Use your real figure.")}</p>
       </div>
       <div className="self-center" aria-live="polite">
-        <p className="text-[18px] text-fg-2">Total cost each month: {inr(total)}</p>
+        <p className="text-[18px] text-fg-2">{t("Total cost each month: {inr}", { inr: inr(total) })}</p>
         <p className="mt-2 text-[40px] font-semibold leading-tight tracking-tight md:text-[52px]" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-          {jobs === null ? "Enter your profit per job" : `${jobs} extra ${jobs === 1 ? "job" : "jobs"} a month to break even`}
+          {jobs === null ? t("Enter your profit per job") : jobs === 1 ? t("1 extra job a month to break even") : t("{jobs} extra jobs a month to break even", { jobs })}
         </p>
       </div>
     </div>

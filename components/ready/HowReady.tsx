@@ -1,5 +1,6 @@
 /** HowReady — the four steps of a ready-made website, and who does what. */
 
+import { t } from "#i18n";
 import { BODY, H2, HEAD, PAD, WRAP } from "@/components/shared/styles";
 
 const STEPS = [
@@ -14,10 +15,10 @@ export default function HowReady() {
     <section className={`bg-[#0C1424] text-white ${PAD}`}>
       <div className={WRAP}>
         <h2 className={H2} style={HEAD}>
-          From your name to a live website
+          {t("From your name to a live website")}
         </h2>
         <ol className="mt-7 grid md:mt-10 md:grid-cols-4 md:gap-8">
-          {STEPS.map((step, index) => (
+          {t(STEPS).map((step, index) => (
             <li key={step.title} className="border-t border-white/25 py-5">
               <p className="text-[16px] text-white/80" style={BODY}>
                 {index + 1}. {step.who}

@@ -5,6 +5,7 @@
  * Supports light and dark modes.
  */
 
+import { lang, rich, t, to } from "#i18n";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check, ArrowRight } from "lucide-react";
@@ -63,7 +64,7 @@ function AccordionItem({
     >
       <button
         onClick={onToggle}
-        className="flex w-full items-start gap-4 p-6 text-left"
+        className="flex w-full items-start gap-4 p-6 text-start"
       >
         <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-fg-3/30">
           <motion.div
@@ -86,7 +87,7 @@ function AccordionItem({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            <div className="px-6 pb-6 pl-[52px]">
+            <div className="px-6 pb-6 ps-[52px]">
               <p className="text-[16px] leading-relaxed text-fg-2">
                 {faq.answer}
               </p>
@@ -99,6 +100,8 @@ function AccordionItem({
 }
 
 export default function AiFAQ() {
+  // Everything slides in from its own side of the page.
+  const forward = lang() === "ar" ? -1 : 1;
   const [openId, setOpenId] = useState("timeline");
 
   return (
@@ -113,7 +116,7 @@ export default function AiFAQ() {
             transition={{ duration: 0.5 }}
             className="inline-block rounded-full border border-line px-4 py-2 text-[12px] font-semibold uppercase tracking-wider text-fg-2"
           >
-            FAQs
+            {t("FAQs")}
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -123,7 +126,7 @@ export default function AiFAQ() {
             className="mt-6 text-[48px] font-bold leading-tight text-fg md:text-[54px]"
             style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
           >
-            Frequently Asked Questions
+            {t("Frequently Asked Questions")}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -132,8 +135,7 @@ export default function AiFAQ() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mx-auto mt-6 max-w-[700px] text-[17px] leading-relaxed text-fg-2"
           >
-            Everything you need to know about our AI development process, pricing,
-            timelines, integrations, deployment, and long-term support.
+            {t("Everything you need to know about our AI development process, pricing, timelines, integrations, deployment, and long-term support.")}
           </motion.p>
         </div>
 
@@ -141,7 +143,7 @@ export default function AiFAQ() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-10 lg:gap-16">
           {/* Left Side - CTA (40%) */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -30 * forward }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -152,7 +154,7 @@ export default function AiFAQ() {
               className="inline-block text-[14px] font-semibold uppercase tracking-wider"
               style={{ color: "#4169E1" }}
             >
-              Need Expert Guidance?
+              {t("Need Expert Guidance?")}
             </span>
 
             {/* Heading */}
@@ -160,24 +162,19 @@ export default function AiFAQ() {
               className="text-[36px] font-bold leading-[1.15] text-fg"
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
-              Let's Build Your
-              <br />
-              Next{" "}
-              <span style={{ color: "#4169E1" }}>
-                AI Product
-              </span>
-              <br />
-              Together
+              {rich("Let's Build Your{0}Next {1}{2}Together", [<br key="0" />, <span key="1" style={{ color: "#4169E1" }}>
+                {t("AI Product")}
+              </span>, <br key="0" />])}
             </h3>
 
             {/* Description */}
             <p className="text-[16px] leading-relaxed text-fg-2">
-              Tell us the job that takes too much time. We start with a small version and check that it helps.
+              {t("Tell us the job that takes too much time. We start with a small version and check that it helps.")}
             </p>
 
             {/* CTA Button */}
             <motion.a
-              href="/contact"
+              href={to("/contact")}
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-[16px] font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
               style={{
                 background: "linear-gradient(100deg, #1E3A8A 0%, #4169E1 55%, #00B8FF 100%)",
@@ -186,7 +183,7 @@ export default function AiFAQ() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
             >
-              Contact Us
+              {t("Contact Us")}
               <motion.span
                 className="transition-transform duration-300 group-hover:translate-x-1"
               >
@@ -197,12 +194,12 @@ export default function AiFAQ() {
             {/* Trust Indicators */}
             <div className="space-y-3 pt-4">
               {[
-                { text: "An honest talk, no pressure" },
-                { text: "Price and dates in writing" },
+                { text: t("An honest talk, no pressure") },
+                { text: t("Price and dates in writing") },
               ].map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -20 * forward }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
@@ -219,14 +216,14 @@ export default function AiFAQ() {
 
           {/* Right Side - FAQ Accordion (60%) */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 30 * forward }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-6"
           >
             <div className="space-y-4">
-              {FAQS.map((faq, index) => (
+              {t(FAQS).map((faq, index) => (
                 <motion.div
                   key={faq.id}
                   initial={{ opacity: 0, y: 20 }}

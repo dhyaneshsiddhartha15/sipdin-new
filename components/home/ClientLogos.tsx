@@ -1,3 +1,4 @@
+import { t } from "#i18n";
 // Client logo wall — "Trusted by" social proof.
 // Two rows of client logos scrolling in opposite directions (CSS marquee, pauses on hover).
 
@@ -41,7 +42,7 @@ function Chip({ file }: { file: string }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/logos/wall/${file}`}
-        alt="Logo of a Sidpin Digital client"
+        alt={t("Logo of a Sidpin Digital client")}
         loading="lazy"
         className="h-full w-full object-contain"
       />
@@ -91,7 +92,7 @@ export default function ClientLogos() {
       `}</style>
 
       <h2 className="mx-auto max-w-[820px] text-balance px-5 text-center font-['Hanken_Grotesk'] text-[25px] font-semibold leading-[1.2] text-[#111111] md:text-[34px] dark:text-[#eef2fb]">
-        Businesses that trusted us with their work
+        {t("Businesses that trusted us with their work")}
       </h2>
 
       <div dir="ltr" className="relative mx-auto mt-7 flex max-w-[1400px] flex-col gap-4 md:mt-10 md:gap-5">
@@ -99,8 +100,8 @@ export default function ClientLogos() {
         <MarqueeRow files={rowBottom} direction="r" duration={40} />
 
         {/* Edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent md:w-32 dark:from-[#070b14]" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent md:w-32 dark:from-[#070b14]" />
+        <div className="pointer-events-none absolute inset-y-0 start-0 w-8 bg-gradient-to-r from-white to-transparent md:w-32 dark:from-[#070b14]" />
+        <div className="pointer-events-none absolute inset-y-0 end-0 w-8 bg-gradient-to-l from-white to-transparent md:w-32 dark:from-[#070b14]" />
       </div>
     </section>
   );

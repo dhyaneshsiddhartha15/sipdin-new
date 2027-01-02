@@ -5,6 +5,7 @@
  * No key and no password is in this code: Razorpay is asked by that server, not by this page.
  */
 
+import { t } from "#i18n";
 import type { Site } from "@/lib/sites/types";
 import { plain } from "@/lib/sites/util";
 import { base64, pack } from "./store";
@@ -84,7 +85,7 @@ export async function getSent(ref: string): Promise<{ text: string; at: number }
   let at = 0;
   for (let n = 0, all = 1; n < all; n++) {
     const got = await ask<{ data: string; parts: number; gz: boolean; at: string }>({ do: "open", id, key, n });
-    if (!got.ok) throw new Error(got.message ?? "This website could not be loaded. Check your internet and open the link again.");
+    if (!got.ok) throw new Error(got.message ?? t("This website could not be loaded. Check your internet and open the link again."));
     all = got.parts;
     gz = got.gz;
     at = Date.parse(got.at);

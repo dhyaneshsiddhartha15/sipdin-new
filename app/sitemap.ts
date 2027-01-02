@@ -3,7 +3,7 @@ import { getAllCaseStudies, workPath } from "@/lib/caseStudies";
 import { serviceCategories } from "@/lib/services";
 import { LOCAL_PAGES } from "@/lib/cities";
 import { NICHES } from "@/lib/readySites";
-import { SITE_URL } from "@/lib/site";
+import { bothLanguages } from "@/lib/share";
 
 /** Add new public pages here so search engines can find them. */
 const PAGES = [
@@ -39,5 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceCategories.filter((category) => !category.hidden).flatMap((category) => category.services).map((s) => `/services/${s.slug}`),
     ...getAllCaseStudies().map(workPath),
   ];
-  return paths.map((path) => ({ url: path === "/" ? SITE_URL : `${SITE_URL}${path}` }));
+  return paths.flatMap((path) => {
+    const { languages } = bothLanguages(path);
+    return [languages.en, languages.ar].map((url) => ({ url, alternates: { languages } }));
+  });
 }

@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { still } from "@/lib/sites/frame";
 import { newSite } from "@/lib/sites/designs";
-import { CSS, drawSheet, themeCss } from "@/lib/sites/page";
+import { drawSheet, siteCss } from "@/lib/sites/page";
+import { isArabic } from "@/lib/sites/words";
 import { framePhoto } from "./edit";
 
 const WIDE = 1280;
@@ -33,7 +34,7 @@ export default function MiniSite({ design, name = "", place = "", ratio = 0.66, 
     const site = newSite(design, text.name, text.place);
     const page = drawSheet(site, "home", "view", (i, w) => framePhoto(i, Math.min(w, 1100)))!;
     const end = page.body.indexOf("</section>") + 10;
-    return still(`${themeCss(site.theme, `${location.origin}/fonts/sites/`)}${CSS}`, page.bodyClass, `${page.body.slice(0, end)}</main>`);
+    return still(siteCss(site, `${location.origin}/fonts/sites/`).join(""), page.bodyClass, `${page.body.slice(0, end)}</main>`, isArabic(site));
   }, [design, near, text]);
 
   return (

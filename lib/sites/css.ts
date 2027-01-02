@@ -1,7 +1,8 @@
 /** The look of every ready-made website. Colours, letters and corners come from the theme. */
 
-import { fontCss, fontOf } from "./fonts";
-import type { Theme } from "./types";
+import { ARABIC_FONT, fontCss, fontOf } from "./fonts";
+import type { Site, Theme } from "./types";
+import { isArabic } from "./words";
 import { contrast, mix, onColour, readable } from "./util";
 
 /** Dark letters for bright colours, also when the theme itself is dark. */
@@ -23,6 +24,42 @@ ${ground("plain", t.ground, t.ink, t, darkGround)}
 ${ground("tint", t.tint, t.ink, t, darkGround)}
 ${ground("dark", t.dark, onColour(t.dark, deep(t)), t, true)}
 ${ground("accent", t.accent, onColour(t.accent, deep(t)), t, onColour(t.accent, deep(t)) === "#ffffff")}`;
+}
+
+/**
+ * The same look for a website that reads from right to left. Left and right change places in every rule.
+ * Arabic letters join and have marks above and below, so they get no letter spacing and taller lines.
+ */
+function mirror(css: string) {
+  const parts = (value: string) => value.match(/(?:[^\s(]|\((?:[^()]|\([^()]*\))*\))+/g) ?? [];
+  return css.replace(/([;{]\s*)([a-z-]+):([^;{}]+)/g, (_, start: string, name0: string, value0: string) => {
+    let [name, value] = [name0, value0];
+    const swap = (text: string) => text.replace(/left|right/g, (side) => (side === "left" ? "right" : "left"));
+    if (/left|right/.test(name) && value !== "50%") name = swap(name);
+    if (name === "text-align" || name === "transform-origin") value = swap(value);
+    if (["margin", "padding", "inset"].includes(name)) {
+      const [top, right, bottom, left, ...rest] = parts(value);
+      if (left && !left.startsWith("!")) value = [top, left, bottom, right, ...rest].join(" ");
+    }
+    if (name === "letter-spacing") value = "0";
+    if (name === "line-height" && Number(value) > 0.9 && Number(value) < 1.25) value = "1.3";
+    return `${start}${name}:${value.replace(/\(90deg/g, "(270deg")}`;
+  });
+}
+
+const ARABIC_CSS = `
+.rb .ic,.back .ic,.b.t span+.ic,#light .l .ic,#light .r .ic{scale:-1 1}
+@keyframes run{to{translate:100% 0}}
+.f input[type=tel]{direction:ltr;text-align:right}
+.h1,.h2,.big .bw{text-transform:none}
+`;
+
+/** All styles of a website, in one text. `base` is the folder with its fonts. */
+export function siteCss(site: Site, base: string, tidy: (css: string) => string = (css) => css) {
+  const css = tidy(CSS);
+  if (!isArabic(site)) return [themeCss(site.theme, base), css];
+  const theme = themeCss(site.theme, base).replace(/"Rupee",system-ui/g, `"Rupee","${ARABIC_FONT}",system-ui`).replace(/--hs:[^;]+/, "--hs:0").replace(/--hl:[^;]+/, "--hl:1.28");
+  return [`${fontCss("arabic", base)}\n${theme}`, `${mirror(css)}${ARABIC_CSS}`];
 }
 
 export const CSS = `

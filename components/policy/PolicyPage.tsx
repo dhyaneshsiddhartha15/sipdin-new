@@ -6,6 +6,7 @@
  * + a white content column. Mirrors the reference privacy-policy layout.
  */
 
+import { t } from "#i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export type PolicyBlock =
@@ -20,7 +21,7 @@ export type PolicySection = {
 };
 
 export default function PolicyPage({
-  eyebrow = "Legal",
+  eyebrow = t("Legal"),
   title,
   effective,
   intro,
@@ -83,7 +84,7 @@ export default function PolicyPage({
           <aside className="hidden lg:block">
             <nav className="sticky top-28">
               <p className="mb-4 text-[14px] font-semibold uppercase tracking-[0.28em] text-[#9a9a9a]" style={{ fontFamily: "Geist, sans-serif" }}>
-                On this page
+                {t("On this page")}
               </p>
               <ul className="space-y-1">
                 {nav.map((s) => {
@@ -92,7 +93,7 @@ export default function PolicyPage({
                     <li key={s.id}>
                       <a
                         href={`#${s.id}`}
-                        className={`block border-l-2 py-2 pl-4 text-[14px] leading-snug transition-colors ${
+                        className={`block border-s-2 py-2 ps-4 text-[14px] leading-snug transition-colors ${
                           on
                             ? "border-brand font-semibold text-[#1a1a1a]"
                             : "border-transparent text-[#6a6a6a] hover:text-[#1a1a1a]"
@@ -137,7 +138,7 @@ export default function PolicyPage({
                       );
                     if (b.type === "ul")
                       return (
-                        <ul key={i} className="space-y-2.5 pl-1">
+                        <ul key={i} className="space-y-2.5 ps-1">
                           {b.items.map((it, j) => (
                             <li key={j} className="flex gap-3 text-[16px] leading-relaxed text-[#4a4a4a]" style={{ fontFamily: "Inter, sans-serif" }}>
                               <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />

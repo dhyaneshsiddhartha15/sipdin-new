@@ -1,10 +1,14 @@
 /** Puts sections together into whole pages: the top, the bottom, the windows and the details for Google. */
 
-import { askForm, DAYS, esc as _esc, file, go, hoursList, icon, mark, pic, tx, wa, type Ctx, type Mode } from "./core";
-import { CSS, themeCss } from "./css";
+import { askForm, DAYS, esc as _esc, file, go, hoursList, icon, mark, number, pic, tx, wa, type Ctx, type Mode } from "./core";
+import { CSS, siteCss, themeCss } from "./css";
 import { itemPage, KINDS, postPage, qr, upi } from "./sections";
 import type { Img, Item, Page, Section, Site } from "./types";
+import { ARABIC_SCRIPT, isArabic, say } from "./words";
 import { esc, itemSlug, phoneDigits, plain, postSlug, rich } from "./util";
+
+/** After an Arabic word the sign of a price would jump to its other side. An invisible mark keeps it in place. */
+const prices = (c: Ctx, html: string) => (isArabic(c.site) && c.mode !== "edit" ? html.replace(/₹(?=\d)/g, "\u200e₹") : html);
 
 export type Sheet = { slug: string; title: string; about: string; body: string; bodyClass: string; kind: "page" | "item" | "post" };
 
@@ -52,9 +56,9 @@ export function top(c: Ctx, current: string) {
   const links = site.pages.filter((p) => p.menu);
   const nav = c.mode === "wp" ? "{{nav}}" : links.map((p) => `<a ${go(c, `page:${p.slug}`)}${p.slug === current ? ' aria-current="page"' : ""}>${esc(plain(p.name))}</a>`).join("");
   const { notice } = site.fx;
-  return `${notice.on && (notice.text || c.mode === "edit") ? `<div class="note" data-notice><span>${notice.to ? `<a ${go(c, notice.to)}>` : ""}<span${mark({ ...c, at: "@fx" }, "notice.text")}>${rich(notice.text)}</span>${notice.to ? "</a>" : ""}</span><button type="button" aria-label="Close" data-close-notice>${icon("x", 20)}</button></div>` : ""}
-<header class="top bg-plain"><div class="w">${logo(c)}<nav class="nav" aria-label="Main">${nav}</nav><div class="tr">${site.fx.basket ? `<button type="button" class="ibt" data-open="basket" aria-label="Basket">${icon("shopping-bag", 24)}<i data-count-all hidden>0</i></button>` : ""}<a class="b b1" ${go(c, site.words.ask === "order" ? `page:${orderPage(site)}` : "book")}><span${mark({ ...c, at: "@words" }, "book")}>${esc(site.words.book)}</span></a><button type="button" class="ibt burger" aria-label="Menu" aria-expanded="false" data-menu>${icon("menu", 26)}</button></div></div></header>
-<div class="sheet" id="sheet" hidden><button type="button" class="ibt" aria-label="Close the menu" data-menu>${icon("x", 28)}</button><nav aria-label="Menu">${nav}</nav></div>`;
+  return `${notice.on && (notice.text || c.mode === "edit") ? `<div class="note" data-notice><span>${notice.to ? `<a ${go(c, notice.to)}>` : ""}<span${mark({ ...c, at: "@fx" }, "notice.text")}>${rich(notice.text)}</span>${notice.to ? "</a>" : ""}</span><button type="button" aria-label="${say(c.site, "Close")}" data-close-notice>${icon("x", 20)}</button></div>` : ""}
+<header class="top bg-plain"><div class="w">${logo(c)}<nav class="nav" aria-label="${say(c.site, "Main")}">${nav}</nav><div class="tr">${site.fx.basket ? `<button type="button" class="ibt" data-open="basket" aria-label="${say(c.site, "Basket")}">${icon("shopping-bag", 24)}<i data-count-all hidden>0</i></button>` : ""}<a class="b b1" ${go(c, site.words.ask === "order" ? `page:${orderPage(site)}` : "book")}><span${mark({ ...c, at: "@words" }, "book")}>${esc(site.words.book)}</span></a><button type="button" class="ibt burger" aria-label="${say(c.site, "Menu")}" aria-expanded="false" data-menu>${icon("menu", 26)}</button></div></div></header>
+<div class="sheet" id="sheet" hidden><button type="button" class="ibt" aria-label="${say(c.site, "Close the menu")}" data-menu>${icon("x", 28)}</button><nav aria-label="${say(c.site, "Menu")}">${nav}</nav></div>`;
 }
 
 const orderPage = (site: Site) => site.pages.find((p) => p.sections.some((s) => s.type === "menu" || (s.type === "items" && s.d.filters)))?.slug ?? "home";
@@ -63,26 +67,26 @@ export function bottom(c: Ctx) {
   const { site } = c;
   const { biz, fx, words } = site;
   const at = { ...c, at: "@biz" };
-  const so = [["instagram", biz.insta, "Instagram"], ["facebook", biz.fb, "Facebook"], ["youtube", biz.yt, "YouTube"]].filter(([, url]) => url);
+  const so = [["instagram", biz.insta, say(site, "Instagram")], ["facebook", biz.fb, say(site, "Facebook")], ["youtube", biz.yt, say(site, "YouTube")]].filter(([, url]) => url);
   const year = c.mode === "wp" ? "{{year}}" : String(new Date().getFullYear());
   return `<footer class="foot bg-dark"><div class="w"><div class="fg"><div>${logo(c)}${tx(at, "p", "line", biz.line, "sm", "One line about your business")}<div class="so">${so.map(([i, url, name]) => `<a class="ibt" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}">${icon(i, 24)}</a>`).join("")}</div></div>
-<div><p class="stt">Pages</p><ul>${c.mode === "wp" ? "{{footnav}}" : site.pages.filter((p) => p.menu || p.slug === "home").map((p) => `<li><a ${go(c, `page:${p.slug}`)}>${esc(plain(p.name))}</a></li>`).join("")}</ul></div>
-<div><p class="stt">Open</p><ul class="sm">${hoursList(site).map((r) => `<li>${r.days}<br>${r.text}</li>`).join("")}</ul></div>
-<div><p class="stt">Find us</p><ul><li><a ${go(c, "tel")}>${esc(biz.phone)}</a></li>${biz.email ? `<li><a ${go(c, "mail")}>${esc(biz.email)}</a></li>` : ""}<li><a ${go(c, "map")}>${esc(biz.address)}</a></li></ul></div></div>
-<div class="fb"><p>© ${year} ${esc(plain(biz.name))}${biz.reg ? `. ${esc(biz.reg)}` : ""}</p><p>Website by <a href="https://www.sidpin.digital" target="_blank" rel="noopener">Sidpin Digital</a></p></div></div></footer>
-<dialog id="ask" aria-labelledby="askt"><div class="dw"><div class="dh"><p class="h3" id="askt">${esc(words.book)}</p><button type="button" aria-label="Close" data-close>${icon("x", 24)}</button></div>${askForm({ ...c, at: "dialog" })}</div></dialog>
-${fx.basket ? `<dialog id="basket" aria-labelledby="bkt"><div class="dw"><div class="dh"><p class="h3" id="bkt">Your basket</p><button type="button" aria-label="Close" data-close>${icon("x", 24)}</button></div><div data-basket></div></div></dialog>` : ""}
-<dialog id="light" aria-label="Photo"><img alt="" src="data:,"><button type="button" class="l" aria-label="Previous">${icon("chevron-left", 26)}</button><button type="button" class="r" aria-label="Next">${icon("chevron-right", 26)}</button><button type="button" class="c" aria-label="Close" data-close>${icon("x", 26)}</button></dialog>
-${fx.popup.on ? `<dialog id="pop" data-after="${fx.popup.after}" aria-labelledby="popt"><div class="dw"><div class="dh"><p class="h3" id="popt">${rich(fx.popup.title)}</p><button type="button" aria-label="Close" data-close>${icon("x", 24)}</button></div><p>${rich(fx.popup.text)}</p><div class="bs"><a class="b b1" ${go(c, fx.popup.to)}><span>${rich(fx.popup.label)}</span></a></div></div></dialog>` : ""}
+<div><p class="stt">${say(c.site, "Pages")}</p><ul>${c.mode === "wp" ? "{{footnav}}" : site.pages.filter((p) => p.menu || p.slug === "home").map((p) => `<li><a ${go(c, `page:${p.slug}`)}>${esc(plain(p.name))}</a></li>`).join("")}</ul></div>
+<div><p class="stt">${say(c.site, "Open")}</p><ul class="sm">${hoursList(site).map((r) => `<li>${r.days}<br>${r.text}</li>`).join("")}</ul></div>
+<div><p class="stt">${say(c.site, "Find us")}</p><ul><li><a ${go(c, "tel")}>${number(c, biz.phone)}</a></li>${biz.email ? `<li><a ${go(c, "mail")}>${esc(biz.email)}</a></li>` : ""}<li><a ${go(c, "map")}>${esc(biz.address)}</a></li></ul></div></div>
+<div class="fb"><p>© ${year} ${esc(plain(biz.name))}${biz.reg ? `. ${esc(biz.reg)}` : ""}</p><p>${say(c.site, "Website by")} <a href="https://www.sidpin.digital" target="_blank" rel="noopener">Sidpin Digital</a></p></div></div></footer>
+<dialog id="ask" aria-labelledby="askt"><div class="dw"><div class="dh"><p class="h3" id="askt">${esc(words.book)}</p><button type="button" aria-label="${say(c.site, "Close")}" data-close>${icon("x", 24)}</button></div>${askForm({ ...c, at: "dialog" })}</div></dialog>
+${fx.basket ? `<dialog id="basket" aria-labelledby="bkt"><div class="dw"><div class="dh"><p class="h3" id="bkt">${say(c.site, "Your basket")}</p><button type="button" aria-label="${say(c.site, "Close")}" data-close>${icon("x", 24)}</button></div><div data-basket></div></div></dialog>` : ""}
+<dialog id="light" aria-label="${say(c.site, "Photo")}"><img alt="" src="data:,"><button type="button" class="l" aria-label="${say(c.site, "Previous")}">${icon("chevron-left", 26)}</button><button type="button" class="r" aria-label="${say(c.site, "Next")}">${icon("chevron-right", 26)}</button><button type="button" class="c" aria-label="${say(c.site, "Close")}" data-close>${icon("x", 26)}</button></dialog>
+${fx.popup.on ? `<dialog id="pop" data-after="${fx.popup.after}" aria-labelledby="popt"><div class="dw"><div class="dh"><p class="h3" id="popt">${rich(fx.popup.title)}</p><button type="button" aria-label="${say(c.site, "Close")}" data-close>${icon("x", 24)}</button></div><p>${rich(fx.popup.text)}</p><div class="bs"><a class="b b1" ${go(c, fx.popup.to)}><span>${rich(fx.popup.label)}</span></a></div></div></dialog>` : ""}
 <div id="say" role="status" hidden></div>
-<a class="wfl" ${go(c, "wa")} aria-label="Chat on WhatsApp">${icon("whatsapp", 32)}</a>
-${fx.bar ? `<div class="dock bg-plain"><a class="b b2" ${go(c, "tel")}>${icon("phone", 19)}<span>Call</span></a><a class="b b1" ${go(c, "wa")}>${icon("whatsapp", 20)}<span>WhatsApp</span></a></div>` : ""}`;
+<a class="wfl" ${go(c, "wa")} aria-label="${say(c.site, "Chat on WhatsApp")}">${icon("whatsapp", 32)}</a>
+${fx.bar ? `<div class="dock bg-plain"><a class="b b2" ${go(c, "tel")}>${icon("phone", 19)}<span>${say(c.site, "Call")}</span></a><a class="b b1" ${go(c, "wa")}>${icon("whatsapp", 20)}<span>${say(c.site, "WhatsApp")}</span></a></div>` : ""}`;
 }
 
 /** What the script on the page needs to know. */
 export function pageData(c: Ctx) {
   const { site } = c;
-  return JSON.stringify({ wa: phoneDigits(site.biz.wa || site.biz.phone), name: plain(site.biz.name), upi: site.biz.upi, key: site.id, qr: site.fx.basket && site.biz.upi ? qr(upi(c)) : "", order: orderPage(site) }).replace(/</g, "\\u003c");
+  return JSON.stringify({ wa: phoneDigits(site.biz.wa || site.biz.phone), name: plain(site.biz.name), upi: site.biz.upi, key: site.id, qr: site.fx.basket && site.biz.upi ? qr(upi(c), say(site, "UPI QR code")) : "", order: orderPage(site), ...(isArabic(site) && { lang: "ar", t: ARABIC_SCRIPT }) }).replace(/</g, "\\u003c");
 }
 
 export function sheets(site: Site): { slug: string; kind: Sheet["kind"]; id: string }[] {
@@ -104,9 +108,9 @@ export function drawSheet(site: Site, slug: string, mode: Mode, img: Ctx["img"])
   const current = page?.slug ?? "";
   const first = page?.sections.find((s) => !s.hide);
   const inner = !(page && first?.type === "hero" && (site.theme.bar !== "over" || first.v === "photo" || first.v === "type"));
-  const title = page ? page.title || (page.slug === "home" ? `${name}, ${plain(site.biz.city)}` : `${plain(page.name)} | ${name}`) : `${plain(item?.name ?? post?.title)} | ${name}`;
+  const title = page ? page.title || (page.slug === "home" ? `${name}${isArabic(site) ? "،" : ","} ${plain(site.biz.city)}` : `${plain(page.name)} | ${name}`) : `${plain(item?.name ?? post?.title)} | ${name}`;
   const about = page ? page.about || plain(site.biz.line) : plain(item?.short ?? post?.short);
-  return { slug, kind: page ? "page" : item ? "item" : "post", title, about, body: `${top(c, current)}<main id="main">${body}</main>${bottom(c)}`, bodyClass: `k-${site.theme.card} bar-${site.theme.bar} e-${site.theme.edge}${inner ? " pg-in" : ""}${site.fx.bar ? " has-dock" : ""}` };
+  return { slug, kind: page ? "page" : item ? "item" : "post", title, about, body: prices(c, `${top(c, current)}<main id="main">${body}</main>${bottom(c)}`), bodyClass: `k-${site.theme.card} bar-${site.theme.bar} e-${site.theme.edge}${inner ? " pg-in" : ""}${site.fx.bar ? " has-dock" : ""}` };
 }
 
 /** Facts for Google, written as structured data. */
@@ -133,5 +137,5 @@ export function schema(site: Site, sheet: Sheet, url: (slug: string) => string, 
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
-export { CSS, file, themeCss, wa };
+export { CSS, file, siteCss, themeCss, wa };
 export const escape = _esc;

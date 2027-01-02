@@ -1,5 +1,6 @@
 "use client";
 
+import { lang, rich, t } from "#i18n";
 import { useState } from "react";
 import { Puzzle } from "lucide-react";
 import EnquiryReady from "@/components/contact/EnquiryReady";
@@ -14,7 +15,7 @@ export default function CustomSolutionForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const ready = buildEnquiry("Hello Sidpin Digital, I need help with a project.", {
+    const ready = buildEnquiry(t("Hello Sidpin Digital, I need help with a project."), {
       Name: name,
       Phone: phone,
       Email: email,
@@ -32,23 +33,21 @@ export default function CustomSolutionForm() {
       {/* Decorations */}
       <span
         aria-hidden="true"
-        className="absolute -top-16 -left-10 w-4 h-4 rounded-full bg-[#1D6FF2]"
+        className="absolute -top-16 -start-10 w-4 h-4 rounded-full bg-[#1D6FF2]"
       />
-      <Puzzle aria-hidden size={92} fill="currentColor" className="absolute -top-20 right-2 rotate-12 text-[#1D6FF2]" />
+      <Puzzle aria-hidden size={92} fill="currentColor" className="absolute -top-20 end-2 rotate-12 text-[#1D6FF2]" />
       <span
         aria-hidden="true"
-        className="absolute top-1/2 -right-8 w-2 h-2 rounded-full bg-[#F0813C]"
+        className="absolute top-1/2 -end-8 w-2 h-2 rounded-full bg-[#F0813C]"
       />
 
       {/* "Fill the form" handwritten label + arrow */}
-      <div className="absolute -top-12 -left-2 flex items-start gap-1 select-none" aria-hidden="true">
+      <div className="absolute -top-12 -start-2 flex items-start gap-1 select-none" aria-hidden="true">
         <span
           className="text-[15px] font-semibold text-[#1A1A1A] -rotate-12 leading-tight"
-          style={{ fontFamily: "'Segoe Script', 'Comic Sans MS', cursive" }}
+          style={{ fontFamily: lang() === "ar" ? "Inter, sans-serif" : "'Segoe Script', 'Comic Sans MS', cursive" }}
         >
-          Fill the
-          <br />
-          form
+          {rich("Fill the{0}form", [<br key="0" />])}
         </span>
         <svg width="52" height="46" viewBox="0 0 52 46" fill="none" className="mt-3">
           <path
@@ -84,8 +83,8 @@ export default function CustomSolutionForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            aria-label="Your name"
+            placeholder={t("Your name")}
+            aria-label={t("Your name")}
             autoComplete="name"
             className={inputClass}
           />
@@ -93,8 +92,8 @@ export default function CustomSolutionForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Your email (optional)"
-            aria-label="Your email (optional)"
+            placeholder={t("Your email (optional)")}
+            aria-label={t("Your email (optional)")}
             autoComplete="email"
             className={inputClass}
           />
@@ -102,8 +101,8 @@ export default function CustomSolutionForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="Your phone (optional)"
-            aria-label="Your phone (optional)"
+            placeholder={t("Your phone (optional)")}
+            aria-label={t("Your phone (optional)")}
             autoComplete="tel"
             className={inputClass}
           />
@@ -111,8 +110,8 @@ export default function CustomSolutionForm() {
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell us about your project"
-            aria-label="Tell us about your project"
+            placeholder={t("Tell us about your project")}
+            aria-label={t("Tell us about your project")}
             rows={4}
             className={`${inputClass} resize-y`}
           />
@@ -122,11 +121,11 @@ export default function CustomSolutionForm() {
           type="submit"
           className="min-h-[50px] w-full cursor-pointer rounded-[4px] bg-[#4169E1] px-6 font-['Inter'] text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#3557c4]"
         >
-          Send on WhatsApp
+          {t("Send on WhatsApp")}
         </button>
 
         <p className="mt-4 font-['Inter'] text-[15px] leading-relaxed text-[#4a4a4a]">
-          WhatsApp opens with your message already written. You can read it before you send it.
+          {t("WhatsApp opens with your message already written. You can read it before you send it.")}
         </p>
       </form>
       )}

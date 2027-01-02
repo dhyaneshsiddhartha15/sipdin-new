@@ -1,14 +1,16 @@
 /** StudyCard — one project in the list of our work: picture on the client's own colour, name and what we did. */
 
+import { t } from "#i18n";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { Play } from "lucide-react";
 import { BODY, HEAD } from "@/components/shared/styles";
 import { workPath, type CaseStudy } from "@/lib/caseStudies";
 
 const SIZES = "(max-width: 1024px) 50vw, 380px";
 
-export default function StudyCard({ study, priority = false }: { study: CaseStudy; priority?: boolean }) {
+export default function StudyCard({ study: original, priority = false }: { study: CaseStudy; priority?: boolean }) {
+  const study = t(original);
   const { picture, film } = study;
   const isScreen = picture && picture.w / picture.h > 1.4;
   return (
@@ -17,7 +19,7 @@ export default function StudyCard({ study, priority = false }: { study: CaseStud
         {film ? (
           <>
             <Image src={film.image} alt={film.alt} fill priority={priority} sizes={SIZES} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-            <span className="absolute bottom-3 left-3 grid h-10 w-10 md:bottom-4 md:left-4 md:h-12 md:w-12 place-items-center rounded-full bg-white text-[#0A0F24]">
+            <span className="absolute bottom-3 start-3 grid h-10 w-10 md:bottom-4 md:start-4 md:h-12 md:w-12 place-items-center rounded-full bg-white text-[#0A0F24]">
               <Play size={20} fill="currentColor" className="ms-0.5" aria-hidden />
             </span>
           </>

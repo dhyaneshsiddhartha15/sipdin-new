@@ -3,13 +3,14 @@
 import { fontFiles } from "../fonts";
 import { schema, sheets, type Sheet } from "../page";
 import type { Img, Site } from "../types";
+import { isArabic } from "../words";
 import { esc, plain, slugify } from "../util";
 import { file, type Entry } from "./zip";
 
 export type Upload = { id: string; blob: Blob };
 export type Progress = (done: number, all: number, what: string) => void;
 
-export const SAMPLE_WORDS = /customer's own words|^Customer name/i;
+export const SAMPLE_WORDS = /customer's own words|^Customer name|كلمات عميلك نفسه|^اسم العميل/i;
 
 /** What may not go online: reviews nobody wrote, and empty places. */
 export function finished(site: Site): Site {
@@ -19,7 +20,7 @@ export function finished(site: Site): Site {
       if (s.hide) return false;
       if (s.type === "quotes") s.d.items = (s.d.items ?? []).filter((x: { t: string }) => plain(x.t) && !SAMPLE_WORDS.test(plain(x.t)));
       if (s.type === "gallery") s.d.items = (s.d.items ?? []).filter((x: { img?: Img }) => x.img?.src);
-      if (s.type === "logos") s.d.items = (s.d.items ?? []).filter((x: { img?: Img; t?: string }) => x.img?.src || (plain(x.t) && plain(x.t) !== "Partner name"));
+      if (s.type === "logos") s.d.items = (s.d.items ?? []).filter((x: { img?: Img; t?: string }) => x.img?.src || (plain(x.t) && !/^(Partner name|اسم الشريك)$/.test(plain(x.t))));
       return !(["quotes", "gallery", "logos"].includes(s.type) && !s.d.items.length);
     });
   }
@@ -100,7 +101,7 @@ export async function shrink(blob: Blob, width: number, type: string): Promise<B
 
 export async function fonts(site: Site, folder: string): Promise<Entry[]> {
   return Promise.all(
-    [...fontFiles(site.theme.font).map((f) => `${f}.woff2`), "LICENSES.txt"].map(async (name) => {
+    [...fontFiles(site.theme.font, isArabic(site)).map((f) => `${f}.woff2`), "LICENSES.txt"].map(async (name) => {
       const answer = await fetch(`/fonts/sites/${name}`);
       if (!answer.ok) throw new Error("The letters could not be loaded. Please check your connection and try again.");
       return { path: folder + name, data: new Uint8Array(await answer.arrayBuffer()) };
