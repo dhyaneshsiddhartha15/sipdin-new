@@ -6,7 +6,7 @@
  * capability cards, and CTAs. Matches the sidpin-ai dark aesthetic.
  */
 
-import { t } from "#i18n";
+import { t, to } from "#i18n";
 import { useState } from "react";
 import Link from "@/i18n/Link";
 import { Sparkles, Eye, Database, Check, ArrowRight } from "lucide-react";
@@ -134,7 +134,7 @@ export default function AiPoweredSystem() {
           {/* CTAs */}
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href="/contact"
+              href={to("/contact")}
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[14px] font-semibold text-white transition-transform duration-300 hover:scale-[1.03]"
               style={{
                 background: "linear-gradient(135deg, rgba(93,124,255,0.95), rgba(143,181,255,0.8))",

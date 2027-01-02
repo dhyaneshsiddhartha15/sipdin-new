@@ -1,6 +1,6 @@
 "use client";
 
-import { rich, t } from "#i18n";
+import { lang, rich, t } from "#i18n";
 import { useState } from "react";
 import { Puzzle } from "lucide-react";
 import EnquiryReady from "@/components/contact/EnquiryReady";
@@ -45,7 +45,7 @@ export default function CustomSolutionForm() {
       <div className="absolute -top-12 -start-2 flex items-start gap-1 select-none" aria-hidden="true">
         <span
           className="text-[15px] font-semibold text-[#1A1A1A] -rotate-12 leading-tight"
-          style={{ fontFamily: "'Segoe Script', 'Comic Sans MS', cursive" }}
+          style={{ fontFamily: lang() === "ar" ? "Inter, sans-serif" : "'Segoe Script', 'Comic Sans MS', cursive" }}
         >
           {rich("Fill the{0}form", [<br key="0" />])}
         </span>

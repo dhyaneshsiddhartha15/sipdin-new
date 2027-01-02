@@ -109,7 +109,7 @@ export default function MobileMenu({ links, pathname, onClose }: { links: NavLin
             {t("Contact")}
           </Link>
           <a href={chat()} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] items-center justify-center rounded-full bg-[#2A3CE8] text-[16px] font-semibold text-white">
-            WhatsApp
+            {t("WhatsApp")}
           </a>
         </div>
       </div>

@@ -5,7 +5,7 @@
  * Clean, professional layout without 3D elements
  */
 
-import { t } from "#i18n";
+import { t, to } from "#i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
@@ -293,7 +293,7 @@ export default function AiHero() {
 
           {/* Enhanced CTA Buttons */}
           <div className="ai-hero-cta flex flex-wrap items-center justify-start gap-5 w-full" style={{alignSelf: 'flex-start'}}>
-            <MagneticButton variant="primary" href="/contact">
+            <MagneticButton variant="primary" href={to("/contact")}>
               {t("Start Your AI Journey")}
               <ArrowRight size={18} strokeWidth={2.5} />
             </MagneticButton>

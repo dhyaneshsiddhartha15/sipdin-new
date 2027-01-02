@@ -12,6 +12,8 @@ const MOVED = [
 ];
 
 const nextConfig: NextConfig = {
+  // With two languages there are two root layouts, and no single one for an unknown address. See app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       // The files never change. A new version gets a new name.

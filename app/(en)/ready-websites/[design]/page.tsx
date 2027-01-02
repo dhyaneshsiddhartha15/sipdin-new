@@ -21,8 +21,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const query = await searchParams;
   const read = (key: string) => tidy(typeof query[key] === "string" ? query[key] : "").trim();
   const name = read("name");
-  const title = name ? `${name}: a website made ready for you` : `Sample website: ${niche.name} | Sidpin Digital`;
-  const description = name ? "Open it to see your name on a finished website. A sample by Sidpin Digital." : "A finished website design with your own name on it.";
+  const title = name ? t("{name}: a website made ready for you", { name }) : t("Sample website: {name} | Sidpin Digital", { name: t(niche.name) });
+  const description = name ? t("Open it to see your name on a finished website. A sample by Sidpin Digital.") : t("A finished website design with your own name on it.");
   const card = new URLSearchParams({ design: niche.key, ...(name && { name }), ...(read("place") && { place: read("place") }) });
   return { title, description, openGraph: sharing({ title, description }, name ? `/ready-websites/${niche.key}?${new URLSearchParams({ name, ...(read("place") && { place: read("place") }) })}` : `/ready-websites/${niche.key}`, `/share-card?${card}`), robots: { index: false, follow: true }, alternates: { canonical: niche.path } };
 }
