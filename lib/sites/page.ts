@@ -7,6 +7,9 @@ import type { Img, Item, Page, Section, Site } from "./types";
 import { ARABIC_SCRIPT, isArabic, say } from "./words";
 import { esc, itemSlug, phoneDigits, plain, postSlug, rich } from "./util";
 
+/** After an Arabic word the sign of a price would jump to its other side. An invisible mark keeps it in place. */
+const prices = (c: Ctx, html: string) => (isArabic(c.site) && c.mode !== "edit" ? html.replace(/₹(?=\d)/g, "\u200e₹") : html);
+
 export type Sheet = { slug: string; title: string; about: string; body: string; bodyClass: string; kind: "page" | "item" | "post" };
 
 const EDGES: Record<string, string> = {
@@ -107,7 +110,7 @@ export function drawSheet(site: Site, slug: string, mode: Mode, img: Ctx["img"])
   const inner = !(page && first?.type === "hero" && (site.theme.bar !== "over" || first.v === "photo" || first.v === "type"));
   const title = page ? page.title || (page.slug === "home" ? `${name}${isArabic(site) ? "،" : ","} ${plain(site.biz.city)}` : `${plain(page.name)} | ${name}`) : `${plain(item?.name ?? post?.title)} | ${name}`;
   const about = page ? page.about || plain(site.biz.line) : plain(item?.short ?? post?.short);
-  return { slug, kind: page ? "page" : item ? "item" : "post", title, about, body: `${top(c, current)}<main id="main">${body}</main>${bottom(c)}`, bodyClass: `k-${site.theme.card} bar-${site.theme.bar} e-${site.theme.edge}${inner ? " pg-in" : ""}${site.fx.bar ? " has-dock" : ""}` };
+  return { slug, kind: page ? "page" : item ? "item" : "post", title, about, body: prices(c, `${top(c, current)}<main id="main">${body}</main>${bottom(c)}`), bodyClass: `k-${site.theme.card} bar-${site.theme.bar} e-${site.theme.edge}${inner ? " pg-in" : ""}${site.fx.bar ? " has-dock" : ""}` };
 }
 
 /** Facts for Google, written as structured data. */

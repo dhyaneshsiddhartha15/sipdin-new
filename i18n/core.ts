@@ -13,8 +13,8 @@ type Values = Record<string, string | number | undefined | null | false>;
 const NUMBER = /\d+(?:[.,]\d+)*/g;
 const bare = (text: string) => text.replace(NUMBER, "#");
 
-/** Between Arabic words, the parts of a phone number would change places. These invisible signs hold it together. */
-export const holdPhones = (text: string) => text.replace(/\u200E?(\+?\d{2,5}(?: \d{4,5}){1,2})(?!\d)/g, "\u2066$1\u2069");
+/** Between Arabic words, the parts of a phone number or a price would change places. These invisible signs hold them together. */
+export const holdPhones = (text: string) => text.replace(/\u200E?(\+?\d{2,5}(?: \d{4,5}){1,2})(?!\d)/g, "\u2066$1\u2069").replace(/(?<!\u200e)[₹$](?=\d)/g, "\u200e$&");
 
 /** Prices and counts may change in the code. A translation written with an old number still fits the new one. */
 export function makeDictionary(...lists: Texts[]): Dictionary {
@@ -26,7 +26,7 @@ export function makeDictionary(...lists: Texts[]): Dictionary {
       const numbers = from.match(NUMBER);
       // "2 hours" can be one word in Arabic. Such a translation only fits its own number.
       const same = (to.match(NUMBER) ?? []).sort().join() === [...(numbers ?? [])].sort().join();
-      if (numbers && same && !numbered.has(bare(from))) numbered.set(bare(from), { words: to, numbers });
+      if (numbers && same && !numbered.has(bare(from))) numbered.set(bare(from), { words: holdPhones(to), numbers });
     }
   }
   return { exact, numbered };

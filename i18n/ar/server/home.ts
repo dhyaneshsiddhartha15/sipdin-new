@@ -85,44 +85,20 @@ export const home: Texts = {
     "اقرأ النص الكامل لـ",
   "refund policy":
     "سياسة الاسترداد",
-  "Be seen":
-    "كن مرئيًا",
   "So people remember you.":
     "ليتذكرك الناس.",
-  "Films and reels":
-    "أفلام ومقاطع ريلز",
-  "Video editing":
-    "مونتاج الفيديو",
   "Be found":
     "ليجدك الناس",
   "So new customers reach you.":
     "ليصل إليك عملاء جدد.",
-  "Google search (SEO)":
-    "بحث Google (SEO)",
-  "Google Ads":
-    "إعلانات Google",
-  "Facebook and Instagram ads":
-    "إعلانات فيسبوك وإنستغرام",
   "Sell online":
     "بِع عبر الإنترنت",
   "So they can buy or book.":
     "ليتمكنوا من الشراء أو الحجز.",
-  "Websites":
-    "مواقع إلكترونية",
-  "Online stores":
-    "متاجر إلكترونية",
-  "Mobile apps":
-    "تطبيقات الجوال",
   "App and website design":
     "تصميم التطبيقات والمواقع",
-  "Stay organised":
-    "نظّم عملك",
   "So no customer is forgotten.":
     "كي لا يُنسى أي عميل.",
-  "CRM for your business":
-    "نظام CRM لنشاطك",
-  "Automatic follow-ups":
-    "متابعات تلقائية",
   "AI for your business":
     "الذكاء الاصطناعي لنشاطك",
   "Need only one thing? That's fine too.":

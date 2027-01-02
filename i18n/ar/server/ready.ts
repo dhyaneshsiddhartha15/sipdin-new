@@ -81,8 +81,6 @@ export const ready: Texts = {
     "من اسمك إلى موقع منشور",
   "Namaste Sidpin Digital, I need a website for my business ({name}).":
     "ناماستي Sidpin Digital، أحتاج إلى موقع لنشاطي ({name}).",
-  "I am interested in":
-    "أنا مهتم بـ",
   "{name}: website design":
     "{name}: تصميم مواقع",
   "Three ways to get it":

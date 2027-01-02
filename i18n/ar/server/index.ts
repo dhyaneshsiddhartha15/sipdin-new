@@ -12,7 +12,6 @@ import { libFairUsage } from "./lib/fair-usage";
 import { libPrivacyPolicy } from "./lib/privacy-policy";
 import { libReadySites } from "./lib/ready-sites";
 import { libRefundPolicy } from "./lib/refund-policy";
-import { libReviews } from "./lib/reviews";
 import { libServices } from "./lib/services";
 import { libTeam } from "./lib/team";
 import { libTerms } from "./lib/terms";
@@ -49,4 +48,4 @@ import { websiteBuilder } from "./website-builder";
 import { work } from "./work";
 
 /** Texts that only the server needs. They never travel to the browser as a list, so they may be long. */
-export const SERVER: Texts[] = [home, layout, libBeyondBorders, libBuy, libCaseStories, libCaseStudies, libCities, libClientWork, libDeliveryPolicy, libFairUsage, libPrivacyPolicy, libReadySites, libRefundPolicy, libReviews, libServices, libTeam, libTerms, pagesAbout, pagesBuy, pagesCafeReelsRishikesh, pagesCaseStudies, pagesContact, pagesFairUsagePolicy, pagesHotelVideoProductionRishikesh, pagesLayout, pagesNgoWebsiteDesign, pagesNotFound, pagesOurProducts, pagesPay, pagesPricing, pagesPrivacyPolicy, pagesQatarTourismWebsiteDevelopment, pagesReadyWebsites, pagesRefundPolicy, pagesServices, pagesShippingDeliveryPolicy, pagesSidpinAi, pagesSolarEnquiries, pagesTerms, pagesWebsiteBuilder, pagesWebsiteCostInIndia, ready, seo, services, shared, titles, websiteBuilder, work];
+export const SERVER: Texts[] = [home, layout, libBeyondBorders, libBuy, libCaseStories, libCaseStudies, libCities, libClientWork, libDeliveryPolicy, libFairUsage, libPrivacyPolicy, libReadySites, libRefundPolicy, libServices, libTeam, libTerms, pagesAbout, pagesBuy, pagesCafeReelsRishikesh, pagesCaseStudies, pagesContact, pagesFairUsagePolicy, pagesHotelVideoProductionRishikesh, pagesLayout, pagesNgoWebsiteDesign, pagesNotFound, pagesOurProducts, pagesPay, pagesPricing, pagesPrivacyPolicy, pagesQatarTourismWebsiteDevelopment, pagesReadyWebsites, pagesRefundPolicy, pagesServices, pagesShippingDeliveryPolicy, pagesSidpinAi, pagesSolarEnquiries, pagesTerms, pagesWebsiteBuilder, pagesWebsiteCostInIndia, ready, seo, services, shared, titles, websiteBuilder, work];

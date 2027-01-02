@@ -601,8 +601,6 @@ export const libServices: Texts = {
     "هل أحتاج إلى نظام CRM لهذا؟",
   "It works best with one. If you don't have one, you can start free with Sidpin CRM.":
     "يعمل بأفضل شكل مع نظام CRM. وإذا لم يكن لديك واحد، يمكنك البدء مجانًا مع Sidpin CRM.",
-  "Custom software":
-    "البرمجيات المخصصة",
   "Custom Software Development":
     "تطوير البرمجيات المخصصة",
   "Software built around how your business works, from ₹3,00,000. Stock, bookings, billing and reports in one place.":
@@ -707,8 +705,6 @@ export const libServices: Texts = {
     "هل يمكنكم رعاية موقع بناه غيركم؟",
   "Yes, in most cases. We check it first and tell you what needs fixing.":
     "نعم في معظم الحالات. نفحصه أولًا ونخبرك بما يحتاج إلى إصلاح.",
-  "AI chatbot":
-    "روبوت محادثة ذكي",
   "AI Chatbot for Website and WhatsApp":
     "روبوت محادثة ذكي للموقع وواتساب",
   "A chatbot that answers customers on your website or WhatsApp from your own information, from ₹1,50,000.":

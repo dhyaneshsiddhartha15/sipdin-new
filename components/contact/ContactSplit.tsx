@@ -123,7 +123,7 @@ export default function ContactSplit() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3 font-['Hanken_Grotesk'] text-[17px] font-semibold">
             <a href={buildEnquiry(t("Hello Sidpin Digital, I would like to talk about my business."), {}).chat} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center rounded-full bg-[#101528] px-6 text-white transition-opacity duration-200 hover:opacity-90 dark:bg-white dark:text-[#101528]">
-              WhatsApp
+              {t("WhatsApp")}
             </a>
             <a href={CALL_URL} className="inline-flex min-h-[52px] items-center rounded-full bg-white/85 px-6 text-[#101528] transition-colors duration-200 hover:bg-white">
               {t("Call")}

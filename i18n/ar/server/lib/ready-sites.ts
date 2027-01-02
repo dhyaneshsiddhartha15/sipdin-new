@@ -3,8 +3,6 @@ import type { Texts } from "../../../core";
 export const libReadySites: Texts = {
   "Hotels and homestays":
     "الفنادق وبيوت الضيافة",
-  "Your Homestay":
-    "بيت الضيافة لديك",
   "A hotel website that brings the guest to you":
     "موقع فندق يجلب الضيف إليك",
   "What a guest checks before writing to you":
@@ -41,8 +39,6 @@ export const libReadySites: Texts = {
     "شاهد تصوير الفنادق",
   "Cafes and restaurants":
     "المقاهي والمطاعم",
-  "Your Cafe":
-    "مقهاك",
   "The bright front room of a cafe with plants on the counter":
     "الصالة الأمامية المضيئة لمقهى وعلى المنضدة نباتات",
   "A cafe website with the menu one tap away":
@@ -85,8 +81,6 @@ export const libReadySites: Texts = {
     "يضعون الأطباق في السلة ويرسلون إليك طلبًا واحدًا عبر واتساب. ويمكنك عرض رمز UPI هناك. أما الدفع بالبطاقة مع إيصال فيحتاج إلى خادم، ويمكننا إضافته.",
   "Yoga schools and studios":
     "مدارس واستوديوهات اليوغا",
-  "Your Yoga School":
-    "مدرسة اليوغا لديك",
   "The Ganga at Rishikesh with hills in evening light":
     "نهر الغانج في ريشيكيش والتلال في ضوء المساء",
   "A yoga website that answers students before they write":
@@ -125,8 +119,6 @@ export const libReadySites: Texts = {
     "شاهد أفلامنا",
   "Gyms and fitness studios":
     "النوادي واستوديوهات اللياقة",
-  "Your Gym":
-    "ناديك",
   "A woman lifting a barbell above her head, seen from behind":
     "امرأة ترفع ثقلًا فوق رأسها، من الخلف",
   "A gym website that shows the fees first":
@@ -161,8 +153,6 @@ export const libReadySites: Texts = {
     "شاهد نظام CRM",
   "Tour and travel companies":
     "شركات الجولات والسفر",
-  "Your Travels":
-    "شركة السفر لديك",
   "A green Himalayan valley with snow peaks":
     "وادٍ أخضر في الهيمالايا مع قمم ثلجية",
   "A travel website that sells the trip before the call":
@@ -201,8 +191,6 @@ export const libReadySites: Texts = {
     "اقرأ تلك القصة",
   "Shops and makers":
     "المتاجر والحِرفيون",
-  "Your Shop":
-    "متجرك",
   "Handmade cups and bowls on a pink table":
     "أكواب وأطباق مصنوعة يدويًا على طاولة وردية",
   "A shop website that takes the order on WhatsApp":
@@ -245,8 +233,6 @@ export const libReadySites: Texts = {
     "عبر UPI برمز QR الخاص بك. ويصل المال إليك مباشرة. أما الدفع بالبطاقة والإيصالات التلقائية فتحتاج إلى متجر إلكتروني.",
   "Clinics and doctors":
     "العيادات والأطباء",
-  "Your Clinic":
-    "عيادتك",
   "A doctor explaining something on a tablet":
     "طبيب يشرح شيئًا على جهاز لوحي",
   "A clinic website that answers before the phone rings":
@@ -289,8 +275,6 @@ export const libReadySites: Texts = {
     "لا يخزن الموقع شيئًا. ويصل طلب الموعد إلى واتساب لديك. واطلب من المرضى عدم إرسال التقارير أو التفاصيل الطبية في النموذج.",
   "NGOs and shelters":
     "الجمعيات والملاجئ",
-  "Your NGO":
-    "جمعيتك",
   "A happy dog in front of a yellow wall":
     "كلب سعيد أمام جدار أصفر",
   "How much can I change?":

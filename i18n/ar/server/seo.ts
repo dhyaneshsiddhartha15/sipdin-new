@@ -9,8 +9,6 @@ export const seo: Texts = {
     "بريتي",
   "Anand Siddhartha":
     "آناند سيدهارثا",
-  "Video production":
-    "إنتاج الفيديو",
   "Qatar":
     "قطر",
 };

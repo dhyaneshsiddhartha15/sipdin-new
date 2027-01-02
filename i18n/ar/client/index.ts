@@ -1,4 +1,5 @@
 import type { Texts } from "../../core";
+import { buy } from "./buy";
 import { campaign } from "./campaign";
 import { caseStudies } from "./case-studies";
 import { clientWork } from "./client-work";
@@ -14,6 +15,7 @@ import { pricing } from "./pricing";
 import { ready } from "./ready";
 import { reviews } from "./reviews";
 import { rishikeshSystem } from "./rishikesh-system";
+import { seo } from "./seo";
 import { servicePrices } from "./service-prices";
 import { services } from "./services";
 import { shared } from "./shared";
@@ -25,4 +27,4 @@ import { websiteBuilder } from "./website-builder";
 import { work } from "./work";
 
 /** Texts of client components. Every Arabic page loads them, so only put texts here that the browser needs. */
-export const CLIENT: Texts[] = [campaign, caseStudies, clientWork, contact, cost, enquiry, error, home, layout, office, policy, pricing, ready, reviews, rishikeshSystem, servicePrices, services, shared, sidpinAi, sidpinAiProjects, titles, ui, websiteBuilder, work];
+export const CLIENT: Texts[] = [buy, campaign, caseStudies, clientWork, contact, cost, enquiry, error, home, layout, office, policy, pricing, ready, reviews, rishikeshSystem, seo, servicePrices, services, shared, sidpinAi, sidpinAiProjects, titles, ui, websiteBuilder, work];

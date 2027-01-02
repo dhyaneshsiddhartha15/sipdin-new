@@ -179,8 +179,70 @@ export const home: Texts = {
     "مقاطع الريلز من شخص، والموقع من آخر، والإعلانات من ثالث، وأنت في الوسط. نحن ندير كل ذلك معًا مقابل دفعة شهرية واحدة.",
   "What do you run?":
     "ما النشاط الذي تديره؟",
+  "Be seen":
+    "كن مرئيًا",
+  "Films and reels":
+    "أفلام ومقاطع ريلز",
+  "Video editing":
+    "مونتاج الفيديو",
   "Design and branding":
     "التصميم والهوية",
+  "Google search (SEO)":
+    "بحث Google (SEO)",
+  "Google Ads":
+    "إعلانات Google",
+  "Facebook and Instagram ads":
+    "إعلانات فيسبوك وإنستغرام",
+  "Websites":
+    "مواقع إلكترونية",
+  "Online stores":
+    "متاجر إلكترونية",
+  "Mobile apps":
+    "تطبيقات الجوال",
+  "Stay organised":
+    "نظّم عملك",
+  "CRM for your business":
+    "نظام CRM لنشاطك",
+  "Automatic follow-ups":
+    "متابعات تلقائية",
   "Show services one by one":
     "عرض الخدمات واحدة تلو الأخرى",
+  "Growth Marketing":
+    "التسويق والنمو",
+  "Get found on Google and turn clicks into customers.":
+    "كن ظاهرًا على Google وحوّل النقرات إلى عملاء.",
+  "SEO, Google & Meta Ads engineered around revenue — more visibility, more qualified traffic, more conversions.":
+    "SEO وإعلانات Google وMeta مبنية حول الإيرادات: ظهور أكبر، وزوار أنسب، وتحويلات أكثر.",
+  "Explore SEO & Ads":
+    "اكتشف SEO والإعلانات",
+  "Creative Studio":
+    "استوديو إبداعي",
+  "Design that doesn't just look good. It works.":
+    "تصميم لا يكتفي بالجمال، بل يؤدي الغرض.",
+  "Brand identity, UI/UX and graphics designed to make your brand unforgettable and impossible to ignore.":
+    "هوية بصرية وواجهات استخدام وتصاميم تجعل علامتك لا تُنسى ولا يمكن تجاهلها.",
+  "Explore Design":
+    "اكتشف التصميم",
+  "AI agents that do the busywork for you.":
+    "مساعدون بالذكاء الاصطناعي ينجزون الأعمال الروتينية عنك.",
+  "Automate follow-ups, qualify leads, and sync data — while you focus on closing deals and growing your business.":
+    "أتمتة المتابعات وفرز العملاء المحتملين ومزامنة البيانات، بينما تركز أنت على إتمام الصفقات وتنمية نشاطك.",
+  "Explore Automation":
+    "اكتشف الأتمتة",
+  "CRM & Sales":
+    "نظام CRM والمبيعات",
+  "Turn every lead into a lasting customer.":
+    "حوّل كل عميل محتمل إلى عميل دائم.",
+  "Track leads, manage pipelines and nurture relationships in one CRM that keeps your sales team organized.":
+    "تابع العملاء المحتملين وأدر مراحل البيع ونمِّ العلاقات في نظام CRM واحد يبقي فريق مبيعاتك منظمًا.",
+  "Explore CRM":
+    "اكتشف نظام CRM",
+  "Video Production":
+    "إنتاج الفيديو",
+  "Scroll-stopping video for every channel.":
+    "فيديو يوقف التمرير على كل منصة.",
+  "Cinematic ads, product demos, and brand stories that capture attention and drive action across all platforms.":
+    "إعلانات سينمائية وعروض منتجات وقصص علامات تجذب الانتباه وتدفع إلى التفاعل على كل المنصات.",
+  "Explore Video":
+    "اكتشف الفيديو",
 };

@@ -77,8 +77,6 @@ export const libBuy: Texts = {
     "نرسل لك جدول منتجات لتملأه: الأسماء والأسعار والمقاسات والصور.",
   "Compare all store plans":
     "قارن بين جميع باقات المتاجر",
-  "Cafe Reel Pack":
-    "باقة ريلز المقهى",
   "One shoot of up to 2 hours at your cafe and 3 finished reels.":
     "جلسة تصوير واحدة حتى ساعتين في مقهاك و3 مقاطع ريلز جاهزة.",
   "Homestay film":

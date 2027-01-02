@@ -85,8 +85,54 @@ export const contact: Texts = {
     "اختر خدمة",
   "We respect your privacy. Your details are never shared.":
     "نحترم خصوصيتك. ولا نشارك بياناتك أبدًا.",
+  "I need":
+    "أحتاج إلى",
+  "About the project":
+    "عن المشروع",
+  "3+ Years of Excellence":
+    "أكثر من 3 سنوات من التميز",
+  "AI Agents & Automation":
+    "مساعدو الذكاء الاصطناعي والأتمتة",
+  "Web & App Development":
+    "تطوير المواقع والتطبيقات",
+  "Cloud & DevOps":
+    "السحابة وDevOps",
+  "UI/UX & Branding":
+    "واجهات الاستخدام والهوية",
+  "Full Digital Partnership":
+    "شراكة رقمية كاملة",
+  "Other":
+    "أخرى",
+  "Business and city":
+    "النشاط والمدينة",
+  "Website or Instagram":
+    "الموقع أو إنستغرام",
+  "My business and city":
+    "نشاطي ومدينتي",
+  "Website number":
+    "رقم الموقع",
+  "Name used for the payment":
+    "الاسم المستخدم في الدفع",
+  "Open my website":
+    "افتح موقعي",
+  "AI Lead Scoring":
+    "تقييم العملاء بالذكاء الاصطناعي",
+  "Arabic + English":
+    "العربية والإنجليزية",
+  "Applied AI":
+    "ذكاء اصطناعي تطبيقي",
+  "Tracked Events":
+    "أحداث متتبَّعة",
+  "Full Bilingual + RTL":
+    "لغتان بالكامل مع RTL",
+  "Sign Practice + Agents":
+    "تدريب على الإشارة ومساعدون أذكياء",
   "Hello Sidpin Digital, I have a project to discuss.":
     "مرحبًا Sidpin Digital، لدي مشروع أود مناقشته.",
+  "WhatsApp":
+    "واتساب",
+  "₹2,499 once":
+    "₹2,499 مرة واحدة",
   "Now press send in WhatsApp":
     "اضغط الآن على إرسال في واتساب",
   "Your message is written and waiting in the chat. It reaches us when you press send. You can add photos or files there too.":

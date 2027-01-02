@@ -17,6 +17,16 @@ export const ui: Texts = {
     "موافقة",
   "Decline":
     "رفض",
+  "Strictly Necessary":
+    "ضرورية",
+  "Required for the website to function — theme preference, security, and basic navigation. Always active.":
+    "لازمة لعمل الموقع: تفضيل المظهر والأمان والتنقل الأساسي. مفعّلة دائمًا.",
+  "Analytics":
+    "التحليلات",
+  "Help us understand how visitors use our site so we can improve pages, content, and performance.":
+    "تساعدنا على فهم كيفية استخدام الزوار للموقع لنحسّن الصفحات والمحتوى والأداء.",
+  "Used to measure our campaigns and show you relevant Sidpin Digital offers across platforms.":
+    "تُستخدم لقياس حملاتنا وعرض ما يناسبك من عروض Sidpin Digital على المنصات المختلفة.",
   "Hi Sidpin Digital! I'm interested in your services. Can we talk?":
     "مرحبًا Sidpin Digital! تهمني خدماتكم. هل يمكننا التحدث؟",
   "Close WhatsApp chat panel":

@@ -1,6 +1,8 @@
 import type { Texts } from "../../core";
 
 export const websiteBuilder: Texts = {
+  "one payment":
+    "دفعة واحدة",
   "Open":
     "فتح",
   "Yatra and travel":
@@ -41,8 +43,14 @@ export const websiteBuilder: Texts = {
     "هاريدوار",
   "Open a saved file":
     "افتح ملفًا محفوظًا",
+  "Homestay":
+    "بيت ضيافة",
   "Instagram":
     "إنستغرام",
+  "Fair questions":
+    "أسئلة في محلها",
+  "Before you book":
+    "قبل أن تحجز",
   "Section deleted.":
     "حُذف القسم.",
   "Page":
@@ -241,6 +249,32 @@ export const websiteBuilder: Texts = {
     "{x} يصلنا الموقع الذي أنشأته واسمك ورقمك، ولا شيء غير ذلك.",
   "You pay after this step. ":
     "الدفع بعد هذه الخطوة. ",
+  "I put it online myself":
+    "أنشره على الإنترنت بنفسي",
+  "Download it as clean code for any hosting, and as a WordPress theme. Both are yours.":
+    "نزّله ككود نظيف لأي استضافة، وكقالب WordPress. كلاهما لك.",
+  "You put it online for me":
+    "أنتم تنشرونه لي",
+  "first year, then ₹999 a year":
+    "السنة الأولى، ثم ₹999 سنويًا",
+  "We host what you made here. On a free address, or on an address you own.":
+    "نستضيف ما أنشأته هنا، على عنوان مجاني أو على عنوان تملكه.",
+  "You fill it in and put it online":
+    "أنتم تملؤونه وتنشرونه",
+  "Send us photos, prices and text. We do the rest, with a .in address and Google setup.":
+    "أرسل إلينا الصور والأسعار والنصوص، ونتولى الباقي، مع عنوان ‎.in وإعداد Google.",
+  "Yatra":
+    "رحلات",
+  "Yoga":
+    "يوغا",
+  "Shelter":
+    "مأوى",
+  "Clinic":
+    "عيادة",
+  "New one":
+    "عنصر جديد",
+  "One sentence that makes people want it.":
+    "جملة واحدة تجعل الناس يرغبون فيه.",
   "This is not a photo. Choose a JPG, PNG or WebP file.":
     "هذه ليست صورة. اختر ملف JPG أو PNG أو WebP.",
   "This photo could not be opened. If it is a HEIC file from an iPhone, save it as JPG first.":
@@ -539,8 +573,6 @@ export const websiteBuilder: Texts = {
     "لا توجد صفحة تعرض مقالاتك بعد. أضف قسم «الأخبار والمقالات» إلى إحدى الصفحات.",
   "These details appear on every page, in the forms and on Google.":
     "تظهر هذه البيانات في كل صفحة وفي النماذج وعلى Google.",
-  "Name":
-    "الاسم",
   "Changes everywhere on the website":
     "يتغير في كل أنحاء الموقع",
   "Logo (instead of the name)":
@@ -3307,8 +3339,6 @@ export const websiteBuilder: Texts = {
     "كلماته",
   "Copy a real review, for example from Google":
     "انسخ رأيًا حقيقيًا، من Google مثلًا",
-  "Name and city":
-    "الاسم والمدينة",
   "Partners":
     "الشركاء",
   "Logo":
@@ -3799,4 +3829,36 @@ export const websiteBuilder: Texts = {
     "خريطة",
   "icon cloud sun":
     "شمس وغيمة",
+  "Add section":
+    "إضافة قسم",
+  "Section":
+    "قسم",
+  "Settings of this section":
+    "إعدادات هذا القسم",
+  "Change the photo":
+    "تغيير الصورة",
+  "Copy this section":
+    "نسخ هذا القسم",
+  "Hide or show":
+    "إخفاء أو إظهار",
+  "Delete this section":
+    "حذف هذا القسم",
+  "Move back":
+    "نقل للخلف",
+  "Move forward":
+    "نقل للأمام",
+  "Add one more":
+    "إضافة عنصر آخر",
+  "Delete this one":
+    "حذف هذا العنصر",
+  "Bold":
+    "غامق",
+  "Italic":
+    "مائل",
+  "Full photo":
+    "صورة كاملة",
+  "Poster":
+    "ملصق",
+  "On a photo":
+    "على صورة",
 };

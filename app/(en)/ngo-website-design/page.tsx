@@ -1,4 +1,4 @@
-import { t } from "#i18n";
+import { t, to } from "#i18n";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/i18n/Link";
@@ -256,7 +256,7 @@ export default function NgoPage() {
                     ))}
                   </ul>
                   <a
-                    href={plan.href}
+                    href={to(plan.href)}
                     {...(plan.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                     className={`${BUTTON} mt-auto w-full border border-fg/40 text-fg hover:border-fg`}
                     style={HEAD}

@@ -1,12 +1,8 @@
 import type { Texts } from "../../core";
 
 export const layout: Texts = {
-  "Website builder":
-    "أداة إنشاء المواقع",
   "Website prices in India":
     "أسعار المواقع في الهند",
-  "Hotel videos":
-    "فيديوهات الفنادق",
   "Cafe reels":
     "ريلز المقاهي",
   "Solar enquiries":
@@ -37,8 +33,6 @@ export const layout: Texts = {
     "{service} في {name}",
   "Digital marketing":
     "تسويق رقمي",
-  "Marketing":
-    "التسويق",
   "Website design":
     "تصميم مواقع",
   "© 2026 Sidpin Digital. MSME registered, Udyam No. UDYAM-UK-05-0104688":

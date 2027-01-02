@@ -5,7 +5,7 @@ export const RUNTIME = String.raw`(function(){
 var D=document,W=window,mem={},wired=false;
 var $=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
 var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set:function(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-var inr=function(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN")};
+var inr=function(n){return (rtl()?"\u200E":"")+"\u20B9"+Math.round(n).toLocaleString("en-IN")};
 function data(){try{return JSON.parse($("#site-data").textContent)}catch(e){return {}}}
 /* The words of this script, in the language of the website. */
 function T(s,x){s=(data().t||{})[s]||s;return x==null?s:s.replace("{x}",x)}

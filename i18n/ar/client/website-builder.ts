@@ -25,4 +25,8 @@ export const websiteBuilder: Texts = {
     "المدينة",
   "Phone":
     "الهاتف",
+  "Name":
+    "الاسم",
+  "Name and city":
+    "الاسم والمدينة",
 };
